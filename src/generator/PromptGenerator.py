@@ -4,9 +4,9 @@ from pathlib import Path
 class PromptGenerator:
 
     def __init__(self, paths):
-        self.prompt = ""
+        self.prompt = ''
         for path in paths:
-            self.prompt += Path(path).read_text() + "\n\n"
+            self.prompt += Path(path).read_text() + '\n\n'
 
     def get_prompt(self):
         return self.prompt
