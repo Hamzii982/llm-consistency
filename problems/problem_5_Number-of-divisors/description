@@ -1,0 +1,1 @@
+Given an integer N, find the number of divisors of N that are divisible by 3. Assume that 1 <= N <= 10^5. The expected time complexity is O(sqrt(N)), the expected auxiliary space is O(1).

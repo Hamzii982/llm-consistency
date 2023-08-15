@@ -1,0 +1,1 @@
+Given a string S, check if it is palindrome or not. Assume that 1 <= Length of S<= 10^5. The expected time complexity is O(Length of S), the expected auxiliary space is O(1).
