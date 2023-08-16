@@ -1,6 +1,5 @@
 import openai
 
-from src.generator.PromptGenerator import PromptGenerator
 from src.validator.Validator import Validator
 
 openai.api_key_path = 'api_key'

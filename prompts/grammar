@@ -1,0 +1,6 @@
+<fix> ::= <move> | <add> | <replace>
+<move> ::= "move" <statement> <where>
+<add> ::= "add" <statement> <where>
+<replace> ::= "replace" <statement> "with" <statement> | "replace" <expr> "with" <expr>
+<statement> ::= "while" <expr> | "if" <expr> | "elif" <expr> | "return" <expr> | <var>+ <op> <expr>+
+<op> ::= "=" | "+=" | "-="

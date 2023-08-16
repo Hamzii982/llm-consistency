@@ -1,0 +1,5 @@
+For each fix you made in the fixed program above reply with a single line of output of the form:
+
+"Line" <line number>":" <fix>
+
+The output format is described by the following BNF grammar:
