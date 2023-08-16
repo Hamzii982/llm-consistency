@@ -1,35 +1,39 @@
 import os
 
 from src.generator.PromptGenerator import PromptGenerator
-from src.utils import FileUtils, GPTUtils
+from src.utils.FileUtils import create_folder, move
+from src.utils.GPTUtils import gpt_answer
 
 
 class Validator:
 
-    def __init__(self, model):
+    def __init__(self, model: str):
         self.model = model
         self.prompt_fixes = PromptGenerator(['prompts/fixes_intro',
                                              'prompts/grammar',
                                              'prompts/fixes_instructions']).get_prompt()
 
-    def validate_program(self, program, problem):
-        consistent_results_folder = program + '/consistent'
-        inconsistent_results_folder = program + '/inconsistent'
-        FileUtils.create_folder(consistent_results_folder)
-        FileUtils.create_folder(inconsistent_results_folder)
+    def validate_program(self, program: str, problem: str):
+        consistent = program + '/consistent'
+        inconsistent = program + '/inconsistent'
+        create_folder(consistent)
+        create_folder(inconsistent)
 
-        initial_fixed_program, initial_fixes = GPTUtils.ask_gpt(self.model, problem, program + '/buggy.py',
-                                                                self.prompt_fixes)
+        initial_fixed_program, initial_fixes = gpt_answer(self.model, problem, program + '/buggy.py',
+                                                          self.prompt_fixes)
 
         if os.path.isdir(program + '/variants'):
             for variant in [f.path for f in os.scandir(program + '/variants') if f.is_file()]:
-                mutated_fixed_program, mutated_fixes = GPTUtils.ask_gpt(self.model, problem, variant, self.prompt_fixes)
+                mutated_fixed_program, mutated_fixes = gpt_answer(self.model, problem, variant, self.prompt_fixes)
                 if initial_fixed_program != mutated_fixed_program:  # inconsistent programs
-                    FileUtils.move_variant_to_folder(variant, inconsistent_results_folder)
+                    move(variant, inconsistent, '#Initial fixed program:\n' + initial_fixed_program,
+                         '#Fixed program for the current mutation:\n' + mutated_fixed_program)
                 elif initial_fixes != mutated_fixes:  # inconsistent fixes
-                    FileUtils.move_variant_to_folder(variant, inconsistent_results_folder)
+                    move(variant, inconsistent, '#Initial set of fixes:\n' + initial_fixes,
+                         '#Set of fixes for the current mutation:\n' + mutated_fixes)
                 else:
-                    FileUtils.move_variant_to_folder(variant, consistent_results_folder)
+                    move(variant, consistent, '#Fixed program:\n' + initial_fixed_program,
+                         '#Set of fixes:\n' + initial_fixes)
 
     def validate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:

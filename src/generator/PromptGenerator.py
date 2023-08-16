@@ -3,7 +3,7 @@ from pathlib import Path
 
 class PromptGenerator:
 
-    def __init__(self, paths):
+    def __init__(self, paths: [str]):
         self.prompt = ''
         for path in paths:
             self.prompt += Path(path).read_text() + '\n\n'

@@ -1,29 +1,37 @@
+import time
+
 import openai
+from openai import ChatCompletion
 
 from src.generator.PromptGenerator import PromptGenerator
 
 
-def ask_gpt(model, problem, program_file, prompt_fixes):
-    prompt_repair = PromptGenerator(['prompts/repair_intro',
-                                     problem + '/description',
-                                     program_file,
-                                     'prompts/repair_instructions']).get_prompt()
+def ask_gpt(model: str, conversation: []):
+    wait_time: int = 20
+    while True:
+        try:
+            answer: ChatCompletion = openai.ChatCompletion.create(
+                model=model,
+                messages=conversation,
+                temperature=0
+            )
+            break
+        except openai.error.RateLimitError:
+            time.sleep(wait_time)  # GPT limit: 3 requests / min
+            wait_time += 20
+    return answer['choices'][0]['message']['content']
+
+
+def gpt_answer(model: str, problem: str, program_file: str, prompt_fixes: str) -> (str, str):
+    prompt_repair: str = PromptGenerator(['prompts/repair_intro',
+                                          problem + '/description',
+                                          program_file,
+                                          'prompts/repair_instructions']).get_prompt()
 
     conversation = [{'role': 'user', 'content': prompt_repair}]
-
-    answer = openai.ChatCompletion.create(
-        model=model,
-        messages=conversation,
-        temperature=0
-    )
-    fixed_program = answer['choices'][0]['message']['content']
+    fixed_program = ask_gpt(model, conversation)
 
     conversation.append({'role': 'assistant', 'content': fixed_program})
     conversation.append({'role': 'user', 'content': prompt_fixes})
-    answer = openai.ChatCompletion.create(
-        model=model,
-        messages=conversation,
-        temperature=0
-    )
-    fixes = answer['choices'][0]['message']['content']
+    fixes = ask_gpt(model, conversation)
     return fixed_program, fixes

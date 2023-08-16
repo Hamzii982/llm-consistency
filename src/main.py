@@ -6,7 +6,7 @@ openai.api_key_path = 'api_key'
 
 
 def main():
-    validator = Validator('gpt-3.5-turbo')
+    validator: Validator = Validator('gpt-3.5-turbo')
     validator.validate_all()
 
 
