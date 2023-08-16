@@ -1,1 +1,3 @@
 api_key
+src/generator/__pycache__/
+src/validator/__pycache__/
