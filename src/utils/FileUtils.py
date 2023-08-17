@@ -7,8 +7,15 @@ def create_folder(path: str):
         os.makedirs(path)
 
 
-def move(variant: str, folder: str, initial_output: str, variant_output: str):
+def record_result(variant: str, folder: str, initial_output: str, variant_output: str):
     shutil.copy(variant, folder)
     variant_file_name: str = os.path.basename(variant)
     with open(folder + '/' + variant_file_name, 'a') as moved_variant:
-        moved_variant.write(initial_output + '\n' + variant_output)
+        moved_variant.write('\n\n\n' + initial_output + '\n' + variant_output)
+
+
+def as_comment(result: str) -> str:
+    result_as_comment = ''
+    for line in result.split('\n'):
+        result_as_comment += '#' + line + '\n'
+    return result_as_comment

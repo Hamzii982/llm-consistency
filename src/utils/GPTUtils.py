@@ -1,4 +1,5 @@
 import time
+from typing import List
 
 import openai
 from openai import ChatCompletion
@@ -6,7 +7,7 @@ from openai import ChatCompletion
 from src.generator.PromptGenerator import PromptGenerator
 
 
-def ask_gpt(model: str, conversation: []):
+def ask_gpt(model: str, conversation: List):
     wait_time: int = 20
     while True:
         try:

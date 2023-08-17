@@ -1,7 +1,7 @@
 import os
 
 from src.generator.PromptGenerator import PromptGenerator
-from src.utils.FileUtils import create_folder, move
+from src.utils.FileUtils import as_comment, create_folder, record_result
 from src.utils.GPTUtils import gpt_answer
 
 
@@ -26,14 +26,14 @@ class Validator:
             for variant in [f.path for f in os.scandir(program + '/variants') if f.is_file()]:
                 mutated_fixed_program, mutated_fixes = gpt_answer(self.model, problem, variant, self.prompt_fixes)
                 if initial_fixed_program != mutated_fixed_program:  # inconsistent programs
-                    move(variant, inconsistent, '#Initial fixed program:\n' + initial_fixed_program,
-                         '#Fixed program for the current mutation:\n' + mutated_fixed_program)
+                    record_result(variant, inconsistent, as_comment('Initial fixed program:\n' + initial_fixed_program),
+                                  as_comment('Fixed program for the current mutation:\n' + mutated_fixed_program))
                 elif initial_fixes != mutated_fixes:  # inconsistent fixes
-                    move(variant, inconsistent, '#Initial set of fixes:\n' + initial_fixes,
-                         '#Set of fixes for the current mutation:\n' + mutated_fixes)
+                    record_result(variant, inconsistent, as_comment('Initial set of fixes:\n' + initial_fixes),
+                                  as_comment('Set of fixes for the current mutation:\n' + mutated_fixes))
                 else:
-                    move(variant, consistent, '#Fixed program:\n' + initial_fixed_program,
-                         '#Set of fixes:\n' + initial_fixes)
+                    record_result(variant, consistent, as_comment('Fixed program:\n' + initial_fixed_program),
+                                  as_comment('Set of fixes:\n' + initial_fixes))
 
     def validate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
