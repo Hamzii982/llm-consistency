@@ -2,3 +2,4 @@ api_key
 src/generator/__pycache__/
 src/validator/__pycache__/
 src/utils/__pycache__/
+src/generator/transformations/__pycache__/
