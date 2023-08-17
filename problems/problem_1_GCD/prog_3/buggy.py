@@ -1,3 +1,5 @@
+#User function Template for python3
+
 class Solution:
     def gcd(self, A, B):
         l=[]
@@ -17,14 +19,8 @@ class Solution:
                 return l[0]
             else:
                 return l[-1]
-        
 
-
-
-
-
-#{ 
- # Driver Code Starts
+#{ Driver Code Starts
 #Initial Template for Python 3
 
 if __name__ == '__main__': 

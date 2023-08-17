@@ -7,9 +7,7 @@ class Solution:
         else:
             return self.gcd(A,B%A)
 
-
-#{ 
- # Driver Code Starts
+#{ Driver Code Starts
 #Initial Template for Python 3
 
 if __name__ == '__main__': 

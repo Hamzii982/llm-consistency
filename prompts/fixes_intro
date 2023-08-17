@@ -2,4 +2,4 @@ For each fix you made in the fixed program above reply with a single line of out
 
 "Line" <line number>":" <fix>
 
-The output format is described by the following BNF grammar:
+The line numbers start at 1. The output format is described by the following BNF grammar:
