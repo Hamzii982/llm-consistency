@@ -1,11 +1,16 @@
 import openai
 
+from src.generator.VariantGenerator import VariantGenerator
+from src.generator.transformations.InsertPrint import InsertPrint
 from src.validator.Validator import Validator
 
 openai.api_key_path = 'api_key'
 
 
 def main():
+    generator: VariantGenerator = VariantGenerator([InsertPrint()])
+    generator.generate_all()
+
     validator: Validator = Validator('gpt-3.5-turbo')
     validator.validate_all()
 
