@@ -16,7 +16,6 @@ class VariantGenerator:
         for transformation in self.transformations:
             transformation.apply(program + '/buggy.py')
 
-
     def generate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:

@@ -1,5 +1,8 @@
+import ast
 import os
 import shutil
+
+from sortedcontainers import SortedSet
 
 
 def create_folder(path: str):
@@ -19,3 +22,26 @@ def as_comment(result: str) -> str:
     for line in result.split('\n'):
         result_as_comment += '#' + line + '\n'
     return result_as_comment
+
+
+def get_solution_class(program_ast):
+    for node in ast.walk(program_ast):
+        if isinstance(node, ast.ClassDef) and node.name == 'Solution':
+            return node
+
+
+def get_local_variables(class_ast) -> SortedSet:
+    return SortedSet([node.id for node in ast.walk(class_ast) if isinstance(node, ast.Name) and
+                      isinstance(node.ctx, ast.Store)])
+
+
+def get_parameters(class_ast) -> SortedSet:
+    parameters = []
+    for node in ast.walk(class_ast):
+        if isinstance(node, ast.FunctionDef):
+            parameters += [param.arg for param in node.args.args if param.arg != 'self']
+    return SortedSet(parameters)
+
+
+def get_all_variables(class_ast) -> SortedSet:
+    return get_parameters(class_ast).union(get_local_variables(class_ast))
