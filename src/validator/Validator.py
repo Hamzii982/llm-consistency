@@ -9,21 +9,21 @@ class Validator:
 
     def __init__(self, model: str):
         self.model = model
-        self.prompt_fixes = PromptGenerator(['prompts/fixes_intro',
-                                             'prompts/grammar',
-                                             'prompts/fixes_instructions']).get_prompt()
+        self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
+                                             os.path.join('prompts', 'grammar'),
+                                             os.path.join('prompts', 'fixes_instructions')]).get_prompt()
 
     def validate_program(self, program: str, problem: str):
-        consistent = program + '/consistent'
-        inconsistent = program + '/inconsistent'
+        consistent = os.path.join(program, 'consistent')
+        inconsistent = os.path.join(program, 'inconsistent')
         create_folder(consistent)
         create_folder(inconsistent)
 
-        initial_fixed_program, initial_fixes = gpt_answer(self.model, problem, program + '/buggy.py',
+        initial_fixed_program, initial_fixes = gpt_answer(self.model, problem, os.path.join(program, 'buggy.py'),
                                                           self.prompt_fixes)
 
-        if os.path.isdir(program + '/variants'):
-            for variant in [f.path for f in os.scandir(program + '/variants') if f.is_file()]:
+        if os.path.isdir(os.path.join(program, 'variants')):
+            for variant in [f.path for f in os.scandir(os.path.join(program, 'variants')) if f.is_file()]:
                 mutated_fixed_program, mutated_fixes = gpt_answer(self.model, problem, variant, self.prompt_fixes)
                 if initial_fixed_program != mutated_fixed_program:  # inconsistent programs
                     record_result(variant, inconsistent, as_comment('Initial fixed program:\n' + initial_fixed_program),

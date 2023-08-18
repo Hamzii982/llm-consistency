@@ -11,10 +11,10 @@ class VariantGenerator:
         self.transformations = transformations
 
     def generate_variants(self, program):
-        variants = program + '/variants'
+        variants = os.path.join(program, 'variants')
         create_folder(variants)
         for transformation in self.transformations:
-            transformation.apply(program + '/buggy.py')
+            transformation.apply(os.path.join(program, 'buggy.py'))
 
     def generate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:

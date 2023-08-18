@@ -1,3 +1,4 @@
+import os
 import time
 from typing import List
 
@@ -8,7 +9,7 @@ from src.generator.PromptGenerator import PromptGenerator
 
 
 def ask_gpt(model: str, conversation: List):
-    wait_time: int = 20
+    waiting_time: int = 20
     while True:
         try:
             answer: ChatCompletion = openai.ChatCompletion.create(
@@ -18,16 +19,16 @@ def ask_gpt(model: str, conversation: List):
             )
             break
         except openai.error.RateLimitError:
-            time.sleep(wait_time)  # GPT limit: 3 requests / min
-            wait_time += 20
+            time.sleep(waiting_time)  # GPT limit: 3 requests / min
+            waiting_time += 20
     return answer['choices'][0]['message']['content']
 
 
 def gpt_answer(model: str, problem: str, program_file: str, prompt_fixes: str) -> (str, str):
-    prompt_repair: str = PromptGenerator(['prompts/repair_intro',
-                                          problem + '/description',
+    prompt_repair: str = PromptGenerator([os.path.join('prompts', 'repair_intro'),
+                                          os.path.join(problem, 'description'),
                                           program_file,
-                                          'prompts/repair_instructions']).get_prompt()
+                                          os.path.join('prompts', 'repair_instructions')]).get_prompt()
 
     conversation = [{'role': 'user', 'content': prompt_repair}]
     fixed_program = ask_gpt(model, conversation)
