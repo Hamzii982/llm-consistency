@@ -2,7 +2,7 @@ import ast
 import os
 import shutil
 
-from ast import Name, Store, FunctionDef, ClassDef
+from ast import Name, Store, FunctionDef, ClassDef, For, While
 from sortedcontainers import SortedSet
 
 
@@ -44,10 +44,13 @@ def get_functions(root_ast) -> SortedSet[FunctionDef]:
     return SortedSet(functions, key=lambda f: f.name)
 
 
-def get_function_with_name(root_ast, name: str) -> FunctionDef:
-    for a_function in get_functions(root_ast):
-        if a_function.name == name:
-            return a_function
+# the returned node and the searched node should be equal in terms of content (but not the same reference)
+def get_node(root_ast, searched_node):
+    rep: str = ast.dump(searched_node)
+    for node in ast.walk(root_ast):
+        if type(node) == type(searched_node) and ast.dump(node) == rep:
+            return node
+    print('finished')
 
 
 def get_parameters(function_ast) -> SortedSet[str]:
@@ -61,4 +64,6 @@ def delete_variants():
             if 'problem_1_GCD' in problem and 'prog_1' in program:
                 continue
             else:
-                shutil.rmtree(os.path.join(program, 'variants'))
+                variants_path = os.path.join(program, 'variants')
+                if os.path.exists(variants_path) and os.path.isdir(variants_path):
+                    shutil.rmtree(os.path.join(program, 'variants'))

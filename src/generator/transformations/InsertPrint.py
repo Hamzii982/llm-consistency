@@ -2,30 +2,43 @@ import ast
 import copy
 import os
 
-from ast import Call, Name, Load, Expr, FunctionDef
+from ast import Call, Name, Load, Expr, For, While, If
 from src.generator.transformations.Transformation import Transformation
-from src.utils.FileUtils import get_solution_class, get_parameters, get_functions, get_function_with_name
+from src.utils.FileUtils import get_solution_class, get_parameters, get_functions, get_node
 
 
 class InsertPrint(Transformation):
 
-    def insert_print_at_all_locations(self, variants_folder: str, program_ast, a_function: FunctionDef, a_var):
-        print_statement: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
-                                                args=[Name(id=a_var, ctx=Load())], keywords=[]))
-        function_name = a_function.name
-        variant_file_name = 'buggy_print_' + a_var + '_'
-        for index, statement in enumerate(a_function.body):
-            program_ast_copy = copy.deepcopy(program_ast)
-            function_copy = get_function_with_name(program_ast_copy, function_name)
-            function_copy.body.insert(index, print_statement)
-            with open(os.path.join(variants_folder, variant_file_name + str(index) + '.py'), 'w') as variant:
-                variant.write(ast.unparse(program_ast_copy))
+    def insert_at_index(self, program_ast, node, print_stmt, index: int, folder: str, file_name: str, orelse=False):
+        program_ast_copy = copy.deepcopy(program_ast)
+        node_copy = get_node(program_ast_copy, node)
+        if not orelse:
+            node_copy.body.insert(index, print_stmt)
+        elif isinstance(node_copy, If):
+            node_copy.orelse.insert(index, print_stmt)
+        with open(os.path.join(folder, file_name + str(index) + '.py'), 'w') as variant:
+            variant.write(ast.unparse(program_ast_copy))
+
+    def insert_everywhere(self, program_ast, start_node, body, print_stmt, folder: str, file_name: str, orelse=False):
+        for index, stmt in enumerate(body):
+            if isinstance(stmt, For) or isinstance(stmt, While):
+                self.insert_everywhere(program_ast, stmt, stmt.body, print_stmt, folder, file_name + str(index) + '_')
+            elif isinstance(stmt, If):
+                self.insert_everywhere(program_ast, stmt, stmt.body, print_stmt, folder, file_name + str(index) + '_')
+                index += len(stmt.body)
+                self.insert_everywhere(program_ast, stmt, stmt.orelse, print_stmt, folder,
+                                       file_name + str(index) + '_', orelse=True)
+            else:
+                self.insert_at_index(program_ast, start_node, print_stmt, index, folder, file_name, orelse=orelse)
 
     def apply(self, variants_folder: str, program_path: str):
         program_ast = ast.parse(open(program_path, 'r').read())
         solution_class = get_solution_class(program_ast)
         functions = get_functions(solution_class)  # user-defined methods
-        for a_function in functions:
-            parameters = get_parameters(a_function)
+        for fun in functions:
+            parameters = get_parameters(fun)
             for param in parameters:
-                self.insert_print_at_all_locations(variants_folder, program_ast, a_function, param)
+                print_stmt: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
+                                                   args=[Name(id=param, ctx=Load())], keywords=[]))
+                variant_file_name = 'buggy_print_' + param + '_'
+                self.insert_everywhere(program_ast, fun, fun.body, print_stmt, variants_folder, variant_file_name)
