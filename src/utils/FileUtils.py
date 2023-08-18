@@ -53,3 +53,12 @@ def get_function_with_name(root_ast, name: str) -> FunctionDef:
 def get_parameters(function_ast) -> SortedSet[str]:
     parameters = [param.arg for param in function_ast.args.args if param.arg != 'self']
     return SortedSet(parameters)
+
+
+def delete_variants():
+    for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+            if 'problem_1_GCD' in problem and 'prog_1' in program:
+                continue
+            else:
+                shutil.rmtree(os.path.join(program, 'variants'))
