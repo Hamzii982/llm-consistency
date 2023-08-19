@@ -33,9 +33,10 @@ class InsertPrint(Transformation):
                 self.insert_everywhere(program_ast, stmt, stmt.body, print_stmt, folder, file_name + str(index) + '_')
             elif isinstance(stmt, If):
                 self.insert_everywhere(program_ast, stmt, stmt.body, print_stmt, folder, file_name + str(index) + '_')
-                index += len(stmt.body)
-                self.insert_everywhere(program_ast, stmt, stmt.orelse, print_stmt, folder,
-                                       file_name + str(index) + '_', orelse=True)
+                if len(stmt.orelse) > 0:
+                    index += len(stmt.body)
+                    self.insert_everywhere(program_ast, stmt, stmt.orelse, print_stmt, folder,
+                                            file_name + str(index) + '_', orelse=True)
         if self.is_exit_statement(stmt):
             return
         if isinstance(stmt, If) and self.is_exit_statement(stmt.body[len(stmt.body) - 1]) and \
