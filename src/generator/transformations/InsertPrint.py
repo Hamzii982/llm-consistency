@@ -9,7 +9,8 @@ from src.utils.FileUtils import get_solution_class, get_parameters, get_function
 
 class InsertPrint(Transformation):
 
-    def insert_at_index(self, program_ast, node, print_stmt, index: int, folder: str, file_name: str, orelse=False):
+    @staticmethod
+    def insert_at_index(program_ast, node, print_stmt, index: int, folder: str, file_name: str, orelse=False):
         program_ast_copy = copy.deepcopy(program_ast)
         node_copy = get_node(program_ast_copy, node)
         if not orelse:

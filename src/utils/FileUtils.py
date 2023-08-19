@@ -2,7 +2,7 @@ import ast
 import os
 import shutil
 
-from ast import Name, Store, FunctionDef, ClassDef, For, While
+from ast import Name, Store, FunctionDef, ClassDef
 from sortedcontainers import SortedSet
 
 
@@ -46,11 +46,12 @@ def get_functions(root_ast) -> SortedSet[FunctionDef]:
 
 # the returned node and the searched node should be equal in terms of content (but not the same reference)
 def get_node(root_ast, searched_node):
-    rep: str = ast.dump(searched_node)
+    line = searched_node.lineno
+    column = searched_node.col_offset
     for node in ast.walk(root_ast):
-        if type(node) == type(searched_node) and ast.dump(node) == rep:
+        if type(node) == type(searched_node) and line == node.lineno and column == searched_node.col_offset:
             return node
-    print('finished')
+    return None  # this statement should not be reached
 
 
 def get_parameters(function_ast) -> SortedSet[str]:
