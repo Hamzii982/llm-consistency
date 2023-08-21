@@ -31,9 +31,9 @@ def get_solution_class(program_ast):
             return node
 
 
-def get_local_variables(function_ast) -> SortedSet:
-    return SortedSet([node.id for node in ast.walk(function_ast) if isinstance(node, Name) and
-                      isinstance(node.ctx, Store)])
+def get_local_variables(function_ast) -> SortedSet[Name]:
+    return SortedSet([node for node in ast.walk(function_ast) if isinstance(node, Name) and
+                      isinstance(node.ctx, Store)], key=lambda node: node.id)
 
 
 def get_functions(root_ast) -> SortedSet[FunctionDef]:
