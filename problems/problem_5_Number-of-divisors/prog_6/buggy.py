@@ -12,17 +12,13 @@ class Solution:
         return cnt            
         # code here
 
-
-#{ 
- # Driver Code Starts
+#{ Driver Code Starts
 #Initial Template for Python 3#Back-end complete function Template for Python 3#Initial Template for Python 3
 
 if __name__ == '__main__': 
     t = int (input ())
     for _ in range (t):
         N = int(input())
-       
-
         ob = Solution()
         print(ob.count_divisors(N))
 # } Driver Code Ends

@@ -17,9 +17,7 @@ class Solution:
             i+=1 
         return c
 
-
-#{ 
- # Driver Code Starts
+#{ Driver Code Starts
 #Initial Template for Python 3
 
 if __name__ == '__main__': 

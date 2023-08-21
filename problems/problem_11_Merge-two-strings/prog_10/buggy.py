@@ -11,9 +11,7 @@ class Solution:
             result += S2[len(S2)-len(S1)+1:]
         return result
 
-
-#{ 
- # Driver Code Starts
+#{ Driver Code Starts
 #Initial Template for Python 3
 
 if __name__ == '__main__': 

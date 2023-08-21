@@ -10,10 +10,7 @@ class Solution:
     def isPalindrome(self, S):
         return check(S, 0, len(S)-1)
 
-
-
-#{ 
- # Driver Code Starts
+#{ Driver Code Starts
 #Initial Template for Python 3
 
 if __name__ == '__main__':
@@ -23,5 +20,4 @@ if __name__ == '__main__':
 		ob = Solution()
 		answer = ob.isPalindrome(S)
 		print(answer)
-
 # } Driver Code Ends

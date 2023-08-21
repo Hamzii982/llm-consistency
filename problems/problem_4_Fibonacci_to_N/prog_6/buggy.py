@@ -18,9 +18,7 @@ class Solution:
                 n2=n
         return A
 
-
-#{ 
- # Driver Code Starts
+#{ Driver Code Starts
 #Initial Template for Python 3
 
 if __name__=='__main__':

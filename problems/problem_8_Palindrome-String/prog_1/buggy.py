@@ -11,11 +11,9 @@ class Solution:
                 j-=1
             else:
                 return False
-        return True      
+        return True
 
-
-#{ 
- # Driver Code Starts
+#{ Driver Code Starts
 #Initial Template for Python 3
 
 if __name__ == '__main__':
@@ -25,5 +23,4 @@ if __name__ == '__main__':
 		ob = Solution()
 		answer = ob.isPalindrome(S)
 		print(answer)
-
 # } Driver Code Ends

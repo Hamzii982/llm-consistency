@@ -7,9 +7,7 @@ class Solution:
                 return int(1)
         return int(0)
 
-
-#{ 
- # Driver Code Starts
+#{ Driver Code Starts
 #Initial Template for Python 3
 
 if __name__ == '__main__':
@@ -19,5 +17,4 @@ if __name__ == '__main__':
 		ob = Solution()
 		answer = ob.isPalindrome(S)
 		print(answer)
-
 # } Driver Code Ends
