@@ -8,12 +8,14 @@ from sortedcontainers import SortedSet
 
 from src.generator.transformations.Transformation import Transformation
 from src.utils.FileUtils import get_solution_class, get_parameters, get_functions, get_node, get_local_variables
+from src.utils.ParentTransformer import ParentTransformer
 
 
 class InsertPrint(Transformation):
 
     def __init__(self):
         self.program_ast = None  # will be set in apply
+        self.node_with_parents = None  # will be set in apply for each function (to keep track of variables' scopes)
 
     def insert_at_index(self, node, print_stmt, index: int, folder: str, file_name: str, orelse=False):
         program_ast_copy = copy.deepcopy(self.program_ast)
@@ -29,12 +31,12 @@ class InsertPrint(Transformation):
     def is_exit_statement(stmt):
         return isinstance(stmt, Return) or isinstance(stmt, Break) or isinstance(stmt, Continue)
 
-    @staticmethod
-    def is_within_scope(local_var: Name, stmt: Expr or None) -> bool:
+    def is_within_scope(self, local_var: Name, stmt: Expr or None) -> bool:
         if local_var.lineno < stmt.lineno:  # defined before usage
             if local_var.col_offset <= stmt.col_offset:  # defined within this or the outers scope
-                print('Here')
-                return True
+                parent = get_node(self.node_with_parents, local_var).parent
+                if parent.lineno == parent.end_lineno or parent.end_lineno >= stmt.lineno:  # still in scope
+                    return True
         return False
 
     def insert_all(self, start_node, body, print_stmt: Expr, folder: str, file_name: str, orelse=False, local_var=None):
@@ -77,6 +79,7 @@ class InsertPrint(Transformation):
             parameters: SortedSet[str] = get_parameters(fun)
             for param in parameters:
                 self.insert_print(fun, param, variants_folder)
+            self.node_with_parents = ParentTransformer().visit(fun)
             local_variables: SortedSet[Name] = get_local_variables(fun)
             for var in local_variables:
                 self.insert_print(fun, var.id, variants_folder, local_var=var)
