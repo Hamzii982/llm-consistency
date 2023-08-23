@@ -52,21 +52,8 @@ def get_node(root_ast: AST, searched_node: AST):
     return None  # this statement should not be reached
 
 
-def equal_arguments(args1: arguments, args2: arguments) -> bool:
-    if len(args1.args) != len(args2.args):
-        return False
-    for arg1, arg2 in zip(args1.args, args2.args):
-        if arg1.arg != arg2.arg:
-            return False
-    return True
-
-
 def equal_nodes(node1: AST, node2: AST) -> bool:
-    if type(node1) != type(node2):
-        return False
-    as_string1 = ast.dump(node1)
-    as_string2 = ast.dump(node2)
-    return as_string1 == as_string2
+    return type(node1) == type(node2) and node1.lineno == node2.lineno and node1.col_offset == node2.col_offset
 
 
 def equal_asts(root_ast1: AST, root_ast2: AST):

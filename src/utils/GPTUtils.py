@@ -21,7 +21,7 @@ def ask_gpt(model: str, conversation: List):
             )
             break
         except openai.error.RateLimitError:
-            time.sleep(waiting_time)  # GPT limit: 3 requests / min
+            time.sleep(waiting_time)  # GPT-3.5 limit: 3 requests / min; 200 requests / day
             waiting_time += 20
     return answer['choices'][0]['message']['content']
 
@@ -39,7 +39,7 @@ def gpt_answer(model: str, problem: str, program_file: str, prompt_fixes: str) -
     program_ast = ast.parse(fixed_program)
     solution_class = get_solution_class(program_ast)
 
-    conversation.append({'role': 'assistant', 'content': fixed_program})
+    conversation.append({'role': 'assistant', 'content': ast.unparse(solution_class)})
     conversation.append({'role': 'user', 'content': prompt_fixes})
     fixes = ask_gpt(model, conversation)
     return solution_class, fixes

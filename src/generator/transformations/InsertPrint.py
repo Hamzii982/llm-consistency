@@ -17,7 +17,10 @@ class InsertPrint(Transformation):
         self.program_ast = None  # will be set in apply
         self.node_with_parents = None  # will be set in apply for each function (to keep track of variables' scopes)
 
-    def insert_at_index(self, node, print_stmt, index: int, folder: str, file_name: str, orelse=False):
+    def insert_at_index(self, node, var_name: str, index: int, lineno: int, folder: str, file_name: str, orelse=False):
+        print_stmt: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
+                                           args=[Name(id=var_name, ctx=Load())], keywords=[]))
+
         program_ast_copy = copy.deepcopy(self.program_ast)
         node_copy = get_node(program_ast_copy, node)
         if not orelse:
@@ -26,6 +29,8 @@ class InsertPrint(Transformation):
             node_copy.orelse.insert(index, print_stmt)
         with open(os.path.join(folder, file_name + str(index) + '.py'), 'w') as variant:
             variant.write(ast.unparse(program_ast_copy))
+            variant.write('\n\n# Mutations: \n')
+            variant.write('# Line ' + str(lineno) + ': inserted ' + ast.unparse(print_stmt))
 
     @staticmethod
     def is_exit_statement(stmt):
@@ -39,19 +44,19 @@ class InsertPrint(Transformation):
                     return True
         return False
 
-    def insert_all(self, start_node, body, print_stmt: Expr, folder: str, file_name: str, orelse=False, local_var=None):
+    def insert_all(self, start_node, body, var_name: str, folder: str, file_name: str, orelse=False, local_var=None):
         stmt = None
         index = 0
         for index, stmt in enumerate(body):
             if local_var is None or self.is_within_scope(local_var, stmt):
-                self.insert_at_index(start_node, print_stmt, index, folder, file_name, orelse=orelse)
+                self.insert_at_index(start_node, var_name, index, stmt.end_lineno, folder, file_name, orelse=orelse)
             if isinstance(stmt, For) or isinstance(stmt, While):
-                self.insert_all(stmt, stmt.body, print_stmt, folder, file_name + str(index) + '_', local_var=local_var)
+                self.insert_all(stmt, stmt.body, var_name, folder, file_name + str(index) + '_', local_var=local_var)
             elif isinstance(stmt, If):
-                self.insert_all(stmt, stmt.body, print_stmt, folder, file_name + str(index) + '_', local_var=local_var)
+                self.insert_all(stmt, stmt.body, var_name, folder, file_name + str(index) + '_', local_var=local_var)
                 if len(stmt.orelse) > 0:
                     index += len(stmt.body)
-                    self.insert_all(stmt, stmt.orelse, print_stmt, folder, file_name + str(index) + '_',
+                    self.insert_all(stmt, stmt.orelse, var_name, folder, file_name + str(index) + '_',
                                     orelse=True, local_var=local_var)
         if self.is_exit_statement(stmt):
             return
@@ -60,16 +65,14 @@ class InsertPrint(Transformation):
             return
         if local_var is None or (local_var is not None and self.is_within_scope(local_var, stmt)):
             index += 1
-            self.insert_at_index(start_node, print_stmt, index, folder, file_name)
+            self.insert_at_index(start_node, var_name, index, stmt.end_lineno + 1, folder, file_name)
 
     def insert_print(self, fun, var_name: str, folder: str, local_var: Name = None):
-        print_stmt: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
-                                           args=[Name(id=var_name, ctx=Load())], keywords=[]))
         file_name = 'buggy_print_' + var_name + '_'
         if local_var is not None:
-            self.insert_all(fun, fun.body, print_stmt, folder, file_name, local_var=local_var)
+            self.insert_all(fun, fun.body, var_name, folder, file_name, local_var=local_var)
         else:
-            self.insert_all(fun, fun.body, print_stmt, folder, file_name)
+            self.insert_all(fun, fun.body, var_name, folder, file_name)
 
     def apply(self, variants_folder: str, program_path: str):
         self.program_ast = ast.parse(open(program_path, 'r').read())
