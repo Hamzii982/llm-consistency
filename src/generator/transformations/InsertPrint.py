@@ -49,7 +49,7 @@ class InsertPrint(Transformation):
         index = 0
         for index, stmt in enumerate(body):
             if local_var is None or self.is_within_scope(local_var, stmt):
-                self.insert_at_index(start_node, var_name, index, stmt.end_lineno, folder, file_name, orelse=orelse)
+                self.insert_at_index(start_node, var_name, index, stmt.lineno, folder, file_name, orelse=orelse)
             if isinstance(stmt, For) or isinstance(stmt, While):
                 self.insert_all(stmt, stmt.body, var_name, folder, file_name + str(index) + '_', local_var=local_var)
             elif isinstance(stmt, If):
