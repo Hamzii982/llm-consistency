@@ -21,21 +21,23 @@ class Validator:
         create_folder(consistent)
         create_folder(inconsistent)
 
-        program, fixes = gpt_answer(self.model, problem, os.path.join(program_path, 'buggy.py'), self.prompt_fixes)
+        buggy_program_path = os.path.join(program_path, 'buggy.py')
+        initial_program, initial_fixes = gpt_answer(self.model, problem, buggy_program_path, self.prompt_fixes)
 
         if os.path.isdir(os.path.join(program_path, 'variants')):
             for variant in [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]:
                 print('Current variant: ' + variant)
                 mutated_program, mutated_fixes = gpt_answer(self.model, problem, variant, self.prompt_fixes)
-                if not equal_asts(program, mutated_program):  # inconsistent programs
-                    record_result(variant, inconsistent, as_comment('Initial fixed program:\n' + ast.unparse(program)),
+                if not equal_asts(initial_program, mutated_program):  # inconsistent programs
+                    record_result(variant, inconsistent,
+                                  as_comment('Initial fixed program:\n' + ast.unparse(initial_program)),
                                   as_comment('Fixed program for the mutation:\n' + ast.unparse(mutated_program)))
-                elif fixes != mutated_fixes:  # inconsistent fixes
-                    record_result(variant, inconsistent, as_comment('Initial set of fixes:\n' + fixes),
+                elif initial_fixes != mutated_fixes:  # inconsistent fixes
+                    record_result(variant, inconsistent, as_comment('Initial set of fixes:\n' + initial_fixes),
                                   as_comment('Set of fixes for the mutation:\n' + mutated_fixes))
                 else:
-                    record_result(variant, consistent, as_comment('Fixed program:\n' + ast.unparse(program)),
-                                  as_comment('Set of fixes:\n' + fixes))
+                    record_result(variant, consistent, as_comment('Fixed program:\n' + ast.unparse(initial_program)),
+                                  as_comment('Set of fixes:\n' + initial_fixes))
 
         print('Finished validating program: ' + program_path)
 
