@@ -2,7 +2,7 @@ import ast
 import os
 import shutil
 
-from ast import Name, Store, FunctionDef, ClassDef
+from ast import Name, Store, FunctionDef, ClassDef, AST, arguments
 from sortedcontainers import SortedSet
 
 
@@ -45,18 +45,45 @@ def get_functions(root_ast) -> SortedSet[FunctionDef]:
 
 
 # the returned node and the searched node should be equal in terms of content (but not the same reference)
-def get_node(root_ast, searched_node):
-    line = searched_node.lineno
-    column = searched_node.col_offset
+def get_node(root_ast: AST, searched_node: AST):
     for node in ast.walk(root_ast):
-        if type(node) == type(searched_node) and line == node.lineno and column == searched_node.col_offset:
+        if equal_nodes(node, searched_node):
             return node
     return None  # this statement should not be reached
+
+
+def equal_arguments(args1: arguments, args2: arguments) -> bool:
+    if len(args1.args) != len(args2.args):
+        return False
+    for arg1, arg2 in zip(args1.args, args2.args):
+        if arg1.arg != arg2.arg:
+            return False
+    return True
+
+
+def equal_nodes(node1: AST, node2: AST) -> bool:
+    if type(node1) != type(node2):
+        return False
+    as_string1 = ast.dump(node1)
+    as_string2 = ast.dump(node2)
+    return as_string1 == as_string2
+
+
+def equal_asts(root_ast1: AST, root_ast2: AST):
+    for node1, node2 in zip(ast.walk(root_ast1), ast.walk(root_ast2)):
+        if not equal_nodes(node1, node2):
+            return False
+    return True
 
 
 def get_parameters(function_ast) -> SortedSet[str]:
     parameters = [param.arg for param in function_ast.args.args if param.arg != 'self']
     return SortedSet(parameters)
+
+
+def delete_folder(folder_path):
+    if os.path.exists(folder_path) and os.path.isdir(folder_path):
+        shutil.rmtree(folder_path)
 
 
 def delete_variants():
@@ -66,5 +93,14 @@ def delete_variants():
                 continue
             else:
                 variants_path = os.path.join(program, 'variants')
-                if os.path.exists(variants_path) and os.path.isdir(variants_path):
-                    shutil.rmtree(os.path.join(program, 'variants'))
+                delete_folder(variants_path)
+
+
+def delete_results():
+    for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+            consistent = os.path.join(program, 'consistent')
+            inconsistent = os.path.join(program, 'inconsistent')
+            delete_folder(consistent)
+            delete_folder(inconsistent)
+

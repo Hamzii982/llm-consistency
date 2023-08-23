@@ -1,3 +1,4 @@
+import ast
 import os
 import time
 from typing import List
@@ -6,6 +7,7 @@ import openai
 from openai import ChatCompletion
 
 from src.generator.PromptGenerator import PromptGenerator
+from src.utils.FileUtils import get_solution_class
 
 
 def ask_gpt(model: str, conversation: List):
@@ -24,7 +26,7 @@ def ask_gpt(model: str, conversation: List):
     return answer['choices'][0]['message']['content']
 
 
-def gpt_answer(model: str, problem: str, program_file: str, prompt_fixes: str) -> (str, str):
+def gpt_answer(model: str, problem: str, program_file: str, prompt_fixes: str) -> ():
     prompt_repair: str = PromptGenerator([os.path.join('prompts', 'repair_intro'),
                                           os.path.join(problem, 'description'),
                                           program_file,
@@ -33,7 +35,11 @@ def gpt_answer(model: str, problem: str, program_file: str, prompt_fixes: str) -
     conversation = [{'role': 'user', 'content': prompt_repair}]
     fixed_program = ask_gpt(model, conversation)
 
+    fixed_program = os.linesep.join([s for s in fixed_program.splitlines() if s])  # remove empty lines
+    program_ast = ast.parse(fixed_program)
+    solution_class = get_solution_class(program_ast)
+
     conversation.append({'role': 'assistant', 'content': fixed_program})
     conversation.append({'role': 'user', 'content': prompt_fixes})
     fixes = ask_gpt(model, conversation)
-    return fixed_program, fixes
+    return solution_class, fixes

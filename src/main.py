@@ -13,6 +13,7 @@ def main():
     generator.generate_all()
 
     validator: Validator = Validator('gpt-3.5-turbo')
+    validator.delete_all()
     validator.validate_all()
 
 
