@@ -15,6 +15,7 @@ class Validator:
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
 
     def validate_program(self, program_path: str, problem: str):
+        print('Validating program: ' + program_path)
         consistent = os.path.join(program_path, 'consistent')
         inconsistent = os.path.join(program_path, 'inconsistent')
         create_folder(consistent)
@@ -24,6 +25,7 @@ class Validator:
 
         if os.path.isdir(os.path.join(program_path, 'variants')):
             for variant in [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]:
+                print('Current variant: ' + variant)
                 mutated_program, mutated_fixes = gpt_answer(self.model, problem, variant, self.prompt_fixes)
                 if not equal_asts(program, mutated_program):  # inconsistent programs
                     record_result(variant, inconsistent, as_comment('Initial fixed program:\n' + ast.unparse(program)),
@@ -34,6 +36,8 @@ class Validator:
                 else:
                     record_result(variant, consistent, as_comment('Fixed program:\n' + ast.unparse(program)),
                                   as_comment('Set of fixes:\n' + fixes))
+
+        print('Finished validating program: ' + program_path)
 
     def validate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
