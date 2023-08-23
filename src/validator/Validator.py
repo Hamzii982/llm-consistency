@@ -26,13 +26,13 @@ class Validator:
             for variant in [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]:
                 mutated_program, mutated_fixes = gpt_answer(self.model, problem, variant, self.prompt_fixes)
                 if not equal_asts(program, mutated_program):  # inconsistent programs
-                    record_result(variant, inconsistent, as_comment('Initial fixed program:\n' + ast.dump(program)),
-                                  as_comment('Fixed program for the current mutation:\n' + ast.dump(mutated_program)))
+                    record_result(variant, inconsistent, as_comment('Initial fixed program:\n' + ast.unparse(program)),
+                                  as_comment('Fixed program for the mutation:\n' + ast.unparse(mutated_program)))
                 elif fixes != mutated_fixes:  # inconsistent fixes
                     record_result(variant, inconsistent, as_comment('Initial set of fixes:\n' + fixes),
-                                  as_comment('Set of fixes for the current mutation:\n' + mutated_fixes))
+                                  as_comment('Set of fixes for the mutation:\n' + mutated_fixes))
                 else:
-                    record_result(variant, consistent, as_comment('Fixed program:\n' + ast.dump(program)),
+                    record_result(variant, consistent, as_comment('Fixed program:\n' + ast.unparse(program)),
                                   as_comment('Set of fixes:\n' + fixes))
 
     def validate_all(self):
