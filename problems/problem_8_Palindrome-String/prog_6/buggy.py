@@ -6,7 +6,6 @@ class Solution:
             S[e] = temp
             s = s + 1
             e = e - 1
-        
         return S
 
     def isPalindrome(self, S):

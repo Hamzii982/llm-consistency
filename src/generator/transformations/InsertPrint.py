@@ -34,7 +34,9 @@ class InsertPrint(Transformation):
         with open(os.path.join(folder, file_name + str(index) + '.py'), 'w') as variant:
             variant.write(ast.unparse(program_ast_copy))
             variant.write('\n\n# Mutations: \n')
-            variant.write('# Line ' + str(lineno) + ', column ' + str(colno) + ': inserted ' + ast.unparse(print_stmt))
+            # there is an additional empty line before a function
+            variant.write('# Line ' + str(lineno + 1) + ', column ' + str(colno) +
+                          ': inserted ' + ast.unparse(print_stmt))
 
     @staticmethod
     def is_exit_statement(stmt):
