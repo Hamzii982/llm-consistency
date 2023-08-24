@@ -1,8 +1,9 @@
 import ast
 import os
+import re
 import shutil
 
-from ast import Name, Store, FunctionDef, ClassDef, AST, arguments
+from ast import Name, Store, FunctionDef, ClassDef, AST
 from sortedcontainers import SortedSet
 
 
@@ -91,3 +92,15 @@ def delete_results():
             delete_folder(consistent)
             delete_folder(inconsistent)
 
+
+def get_mutation(variant_file: str) -> str:
+    with open(variant_file, 'r') as variant:
+        content = variant.read().split('\n')
+        assert (content[-2] == '\n\n# Mutations: \n')
+        return content[-1]
+
+
+def get_changed_line(variant_file: str) -> int:
+    mutation = get_mutation(variant_file)
+    matched = re.search(r"# Line (\d+):.*", mutation)
+    return matched.group(1)
