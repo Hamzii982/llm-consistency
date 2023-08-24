@@ -6,6 +6,8 @@ import shutil
 from ast import Name, Store, FunctionDef, ClassDef, AST
 from sortedcontainers import SortedSet
 
+from src.utils.ParentTransformer import ParentTransformer
+
 
 def create_folder(path: str):
     if not os.path.exists(path):
@@ -54,7 +56,14 @@ def get_node(root_ast: AST, searched_node: AST):
 
 
 def equal_nodes(node1: AST, node2: AST) -> bool:
-    return type(node1) == type(node2) and node1.lineno == node2.lineno and node1.col_offset == node2.col_offset
+    if type(node1) != type(node2):
+        return False
+    if hasattr(node1, 'lineno') and hasattr(node2, 'lineno') and \
+            hasattr(node1, 'col_offset') and hasattr(node2, 'col_offset'):
+        return node1.lineno == node2.lineno and node1.col_offset == node2.col_offset
+    as_string1 = ast.dump(node1)
+    as_string2 = ast.dump(node2)
+    return as_string1 == as_string2
 
 
 def equal_asts(root_ast1: AST, root_ast2: AST):
@@ -100,7 +109,17 @@ def get_mutation(variant_file: str) -> str:
         return content[-1]
 
 
-def get_changed_line(variant_file: str) -> int:
+def get_changes(variant_file: str) -> (int, int, str):
     mutation = get_mutation(variant_file)
-    matched = re.search(r"# Line (\d+):.*", mutation)
-    return matched.group(1)
+    matched = re.search(r"# Line (\d+), column (\d+): (.*)", mutation)
+    return matched.group(1), matched.group(2), matched.group(3)
+
+
+def get_indentation_level(program_ast: AST, node) -> int:
+    node_with_parents = get_node(ParentTransformer().visit(program_ast), node)
+    level = -1
+    while node_with_parents.parent is not None:
+        level += 1
+        node_with_parents = node_with_parents.parent
+    return level
+

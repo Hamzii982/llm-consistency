@@ -3,6 +3,7 @@ import os
 import re
 import time
 from typing import List
+from ast import AST
 
 import openai
 from openai import ChatCompletion
@@ -28,7 +29,7 @@ def ask_gpt(model: str, conversation: List):
     return answer['choices'][0]['message']['content']
 
 
-def gpt_answer(model: str, problem: str, program_file: str, prompt_fixes: str) -> (ast.AST, List[Fix]):
+def gpt_answer(model: str, problem: str, program_file: str, prompt_fixes: str) -> (AST, List[Fix]):
     prompt_repair: str = PromptGenerator([os.path.join('prompts', 'repair_intro'),
                                           os.path.join(problem, 'description'),
                                           program_file,

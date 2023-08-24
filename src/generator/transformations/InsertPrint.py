@@ -7,7 +7,8 @@ from ast import Call, Name, Load, Expr, For, While, If, Return, Break, Continue
 from sortedcontainers import SortedSet
 
 from src.generator.transformations.Transformation import Transformation
-from src.utils.FileUtils import get_solution_class, get_parameters, get_functions, get_node, get_local_variables
+from src.utils.FileUtils import get_solution_class, get_parameters, get_functions, get_node, get_local_variables, \
+    get_indentation_level
 from src.utils.ParentTransformer import ParentTransformer
 
 
@@ -27,10 +28,13 @@ class InsertPrint(Transformation):
             node_copy.body.insert(index, print_stmt)
         elif isinstance(node_copy, If):
             node_copy.orelse.insert(index, print_stmt)
+        # column numbers start at 1, there are 4 spaces per indentation level
+        colno = 1 + 4 * get_indentation_level(program_ast_copy, print_stmt)
+
         with open(os.path.join(folder, file_name + str(index) + '.py'), 'w') as variant:
             variant.write(ast.unparse(program_ast_copy))
             variant.write('\n\n# Mutations: \n')
-            variant.write('# Line ' + str(lineno) + ': inserted ' + ast.unparse(print_stmt))
+            variant.write('# Line ' + str(lineno) + ', column ' + str(colno) + ': inserted ' + ast.unparse(print_stmt))
 
     @staticmethod
     def is_exit_statement(stmt):
