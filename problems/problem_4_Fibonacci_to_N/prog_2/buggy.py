@@ -1,30 +1,25 @@
-#User function Template for python3
-
 class Solution:
-    def nFibonacci(self,n):
-            #code here
-            k = [0,1]
+    def nFibonacci(self, n):
+            k = [0, 1]
             a = 0
             b = 1
             c = 0
-            for i in range(1,n+1):
+            for i in range(1, n+1):
                 c = a+b
-                a=b
-                b=c
+                a = b
+                b = c
                 if c <= n:
-                     k.append(c)
+                    k.append(c)
             return k
 
-#{ Driver Code Starts
-#Initial Template for Python 3
-
+# Driver Code Starts
 if __name__=='__main__':
-    t=int(input())
+    t = int(input())
     for _ in range(t):
-        N=int(input())
-        ob=Solution()
-        ans=ob.nFibonacci(N)
+        N = int(input())
+        ob = Solution()
+        ans = ob.nFibonacci(N)
         for i in ans:
-            print(i,end=" ")
+            print(i, end=" ")
         print()
-# } Driver Code Ends
+# Driver Code Ends
