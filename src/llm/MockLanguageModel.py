@@ -13,6 +13,6 @@ class MockLanguageModel(LanguageModel):
         super().__init__(model)
 
     def answer(self, problem: str, program_file: str) -> (AST, List[Fix]):
-        program_path = os.path.dirname(program_file).replace('/variants','')
+        program_path = os.path.dirname(program_file).replace('/variants', '')
         fixed_program_path = os.path.join(program_path, 'fixed.py')
         return ast.parse(open(fixed_program_path, 'r').read()), ['Line 3: moved the while statement']

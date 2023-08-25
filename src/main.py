@@ -14,7 +14,7 @@ def main():
     #generator.delete_all()
     #generator.generate_all()
 
-    validator: Validator = Validator(MockLanguageModel('llm-3.5-turbo'))
+    validator: Validator = Validator(MockLanguageModel('gtp-3.5-turbo'))
     validator.delete_all()
     validator.validate_all()
 

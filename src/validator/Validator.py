@@ -78,6 +78,7 @@ class Validator:
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
                 self.validate_program(program, problem)
+                exit()
 
     @staticmethod
     def delete_all():
