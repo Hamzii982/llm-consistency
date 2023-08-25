@@ -12,7 +12,7 @@ def main():
     #generator.delete_all()
     #generator.generate_all()
 
-    validator: Validator = Validator('gpt-3.5-turbo')
+    validator: Validator = Validator('llm-3.5-turbo')
     validator.delete_all()
     validator.validate_all()
 
