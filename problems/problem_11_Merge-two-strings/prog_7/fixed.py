@@ -6,27 +6,24 @@ class Solution:
         ans = []
         p = len(a)
         m = len(b)
-        n = min(p,m)
-        for i in range(0,n):
+        n = min(p, m)
+        for i in range(0, n):
             ans.append(a[i])
             ans.append(b[i])
         ans = ("").join(ans)
-        if(p>m):
+        if p > m:
             ans = ans+S1[-(p-n):]
-
-        elif(p<m):
+            return ans
+        if p < m:
             ans = ans+S2[-(m-n):]
-        return(ans)
+            return ans
+        return ans
 
-
-#{ 
- # Driver Code Starts
-#Initial Template for Python 3
-
+# Driver Code Starts
 if __name__ == '__main__': 
     t = int(input())
     for _ in range(t):
-        S1,S2 = map(str,input().strip().split())
+        S1, S2 = map(str, input().strip().split())
         ob = Solution()
         print(ob.merge(S1, S2))
 # } Driver Code Ends

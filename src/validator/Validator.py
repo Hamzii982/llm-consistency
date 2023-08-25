@@ -35,7 +35,7 @@ class Validator:
         before = '\n'.join(program_lines[:changed_line - 1]) + '\n'
         after = '\n'.join(program_lines[changed_line - 1:])
         for i in range(int((changed_column - 1)/4)):
-            inserted_statement = '\t' + inserted_statement
+            inserted_statement = '    ' + inserted_statement
         changed_program = before + inserted_statement + '\n' + after
         return ast.parse(changed_program)
 
