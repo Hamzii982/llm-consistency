@@ -1,5 +1,3 @@
-#User function Template for python3
-
 class Solution:
     def count_divisors(self, N):
         ans = 0
@@ -13,17 +11,11 @@ class Solution:
             i += 1
         return ans
 
-
-#{ 
- # Driver Code Starts
-#Initial Template for Python 3#Back-end complete function Template for Python 3#Initial Template for Python 3
-
-if __name__ == '__main__': 
-    t = int (input ())
-    for _ in range (t):
+# Driver Code Starts
+if __name__ == '__main__':
+    t = int(input())
+    for _ in range(t):
         N = int(input())
-       
-
         ob = Solution()
         print(ob.count_divisors(N))
-# } Driver Code Ends
+# Driver Code Ends
