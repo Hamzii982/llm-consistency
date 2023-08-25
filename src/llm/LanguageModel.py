@@ -42,8 +42,8 @@ class LanguageModel:
                                               program_file,
                                               os.path.join('prompts', 'repair_instructions')]).get_prompt()
 
-        conversation = [{'role': 'user', 'content': prompt_repair}]
-        gpt_fixed_program = self.__ask(self.model, conversation)
+        conversation: List = [{'role': 'user', 'content': prompt_repair}]
+        gpt_fixed_program = self.__ask(conversation)
 
         fixed_program = os.linesep.join([s for s in gpt_fixed_program.splitlines() if s])  # remove empty lines
         program_ast = ast.parse(fixed_program)
@@ -51,7 +51,7 @@ class LanguageModel:
 
         conversation.append({'role': 'assistant', 'content': ast.unparse(solution_class)})
         conversation.append({'role': 'user', 'content': self.prompt_fixes})
-        gpt_fixes = self.__ask(self.model, conversation)
+        gpt_fixes = self.__ask(conversation)
 
         fixes = []
         for fix in gpt_fixes.split('\n'):
