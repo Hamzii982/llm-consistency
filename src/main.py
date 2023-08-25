@@ -2,6 +2,7 @@ import openai
 
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
+from src.llm.LanguageModel import LanguageModel
 from src.validator.Validator import Validator
 
 openai.api_key_path = 'api_key'
@@ -12,7 +13,7 @@ def main():
     #generator.delete_all()
     #generator.generate_all()
 
-    validator: Validator = Validator('llm-3.5-turbo')
+    validator: Validator = Validator(LanguageModel('llm-3.5-turbo'))
     validator.delete_all()
     validator.validate_all()
 

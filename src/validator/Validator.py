@@ -5,15 +5,15 @@ from typing import List
 from ast import AST
 
 from src.generator.transformations.UnsupportedTransformationException import UnsupportedTransformationException
-from src.gpt.LanguageModel import LanguageModel
+from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import as_comment, create_folder, record_result, equal_asts, delete_results, get_changes
 from src.validator.Fix import Fix
 
 
 class Validator:
 
-    def __init__(self, model: str):
-        self.llm = LanguageModel(model)
+    def __init__(self, llm: LanguageModel):
+        self.llm = llm
 
     @staticmethod
     def expected_fixes(fixes: List[Fix], changed_line: int) -> List[Fix]:
