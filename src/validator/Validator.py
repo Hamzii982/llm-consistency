@@ -36,11 +36,12 @@ class Validator:
             raise UnsupportedTransformationException
 
         program_lines = initial_program.split('\n')
-        before = '\n'.join(program_lines[:changed_line])
-        after = '\n'.join(program_lines[changed_line:])
+        before = '\n'.join(program_lines[:changed_line - 1]) + '\n'
+        after = '\n'.join(program_lines[changed_line - 1:])
         for i in range(int((changed_column - 1)/4)):
             inserted_statement = '\t' + inserted_statement
-        return ast.parse(before + inserted_statement + after)
+        changed_program = before + inserted_statement + '\n' + after
+        return ast.parse(changed_program)
 
     def validate_program(self, program_path: str, problem: str):
         print('Validating program: ' + program_path)
@@ -73,6 +74,7 @@ class Validator:
                 else:
                     record_result(variant, consistent, as_comment('Fixed program:\n' + ast.unparse(initial_program)),
                                   as_comment('Set of fixes:\n' + initial_fixes))
+                exit()
 
         print('Finished validating program: ' + program_path)
 

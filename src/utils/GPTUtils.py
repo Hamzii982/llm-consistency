@@ -49,7 +49,7 @@ def gpt_answer(model: str, problem: str, program_file: str, prompt_fixes: str) -
     fixes = []
     for fix in gpt_fixes.split('\n'):
         matched = re.search(r"Line (\d+):(.*)", fix)
-        lineno = matched.group(1)
+        lineno = int(matched.group(1))
         text = matched.group(2).lstrip()
         fixes.append(Fix(lineno, text))
     return solution_class, fixes

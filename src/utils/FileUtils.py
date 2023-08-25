@@ -105,14 +105,14 @@ def delete_results():
 def get_mutation(variant_file: str) -> str:
     with open(variant_file, 'r') as variant:
         content = variant.read().split('\n')
-        assert (content[-2] == '\n\n# Mutations: \n')
+        assert (content[-2] == '# Mutations: ')
         return content[-1]
 
 
 def get_changes(variant_file: str) -> (int, int, str):
     mutation = get_mutation(variant_file)
     matched = re.search(r"# Line (\d+), column (\d+): (.*)", mutation)
-    return matched.group(1), matched.group(2), matched.group(3)
+    return int(matched.group(1)), int(matched.group(2)), matched.group(3)
 
 
 def get_indentation_level(program_ast: AST, node) -> int:
