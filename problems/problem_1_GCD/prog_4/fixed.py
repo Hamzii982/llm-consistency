@@ -15,4 +15,4 @@ if __name__ == '__main__':
         A, B = list(map(int, input().strip().split()))
         ob = Solution()
         print(ob.gcd(A, B))
-# } Driver Code Ends
+# Driver Code Ends
