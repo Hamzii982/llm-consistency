@@ -70,7 +70,6 @@ class Validator:
                 else:
                     record_result(variant, consistent, as_comment('Fixed program:\n' + ast.unparse(initial_program)),
                                   as_comment('Set of fixes:\n' + initial_fixes))
-                exit()
 
         print('Finished validating program: ' + program_path)
 
@@ -78,7 +77,6 @@ class Validator:
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
                 self.validate_program(program, problem)
-                exit()
 
     @staticmethod
     def delete_all():

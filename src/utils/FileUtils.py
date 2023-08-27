@@ -3,7 +3,7 @@ import os
 import re
 import shutil
 
-from ast import Name, Store, FunctionDef, ClassDef, AST
+from ast import Name, Store, FunctionDef, ClassDef, AST, If, For
 from sortedcontainers import SortedSet
 
 from src.utils.ParentTransformer import ParentTransformer
@@ -78,6 +78,18 @@ def get_parameters(function_ast) -> SortedSet[str]:
     return SortedSet(parameters)
 
 
+def get_end_scope(parent) -> int:
+    if isinstance(parent, For):
+        return parent.end_lineno
+    gparent = parent.parent
+    if isinstance(gparent, If):
+        if parent in gparent.body:
+            return gparent.body[-1].end_lineno
+        if parent in gparent.orelse:
+            return gparent.orelse[-1].end_lineno
+    return gparent.end_lineno
+
+
 def delete_folder(folder_path):
     if os.path.exists(folder_path) and os.path.isdir(folder_path):
         shutil.rmtree(folder_path)
@@ -122,4 +134,3 @@ def get_indentation_level(program_ast: AST, node) -> int:
         level += 1
         node_with_parents = node_with_parents.parent
     return level
-

@@ -7,7 +7,8 @@ from ast import Call, Name, Load, Expr, For, While, If, Return, Break, Continue
 from sortedcontainers import SortedSet
 
 from src.generator.transformations.Transformation import Transformation
-from src.utils.FileUtils import get_parameters, get_functions, get_node, get_local_variables, get_indentation_level
+from src.utils.FileUtils import get_parameters, get_functions, get_node, get_local_variables, get_indentation_level, \
+    get_end_scope
 from src.utils.ParentTransformer import ParentTransformer
 
 
@@ -43,11 +44,11 @@ class InsertPrint(Transformation):
     def is_exit_statement(stmt):
         return isinstance(stmt, Return) or isinstance(stmt, Break) or isinstance(stmt, Continue)
 
-    def is_within_scope(self, local_var: Name, stmt: Expr or None, orelse=False) -> bool:
+    def is_within_scope(self, local_var: Name, stmt: Expr or None) -> bool:
         if local_var.lineno < stmt.lineno:  # defined before usage
             if local_var.col_offset <= stmt.col_offset:  # defined within this or the outers scope
                 parent = get_node(self.node_with_parents, local_var).parent
-                if parent.lineno == parent.end_lineno or parent.end_lineno >= stmt.lineno:  # still in scope
+                if get_end_scope(parent) >= stmt.lineno:  # still in scope
                     return True
         return False
 
@@ -55,12 +56,13 @@ class InsertPrint(Transformation):
         stmt = None
         index = 0
         for index, stmt in enumerate(body):
-            if local_var is None or self.is_within_scope(local_var, stmt, orelse=orelse):
+            if local_var is None or self.is_within_scope(local_var, stmt):
                 self.insert_at_index(start_node, var, index, stmt.lineno, folder, file, orelse=orelse)
             if isinstance(stmt, For) or isinstance(stmt, While):
                 self.insert_all(stmt, stmt.body, var, folder, file + str(index) + '_', local_var=local_var)
             elif isinstance(stmt, If):
-                self.insert_all(stmt, stmt.body, var, folder, file + str(index) + '_', local_var=local_var)
+                self.insert_all(stmt, stmt.body, var, folder, file + str(index) + '_', orelse=orelse,
+                                local_var=local_var)
                 if len(stmt.orelse) > 0:
                     index += len(stmt.body)
                     self.insert_all(stmt, stmt.orelse, var, folder, file + str(index) + '_',
@@ -70,7 +72,7 @@ class InsertPrint(Transformation):
         if isinstance(stmt, If) and self.is_exit_statement(stmt.body[len(stmt.body) - 1]) and \
                 len(stmt.orelse) > 0 and self.is_exit_statement(stmt.orelse[len(stmt.orelse) - 1]):
             return
-        if local_var is None or (local_var is not None and self.is_within_scope(local_var, stmt, orelse=orelse)):
+        if local_var is None or (local_var is not None and self.is_within_scope(local_var, stmt)):
             index += 1
             self.insert_at_index(start_node, var, index, stmt.end_lineno + 1, folder, file)
 
