@@ -1,6 +1,5 @@
 class Solution:
     def merge(self, S1, S2):
-        # code here
         a = S1
         b = S2
         c = ""

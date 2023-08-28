@@ -18,7 +18,7 @@ class Solution:
             return 1
         return 0
 
-# Initial Template for Python 3
+# Driver Code Starts
 if __name__ == '__main__':
     T = int(input())
     for i in range(T):

@@ -1,4 +1,3 @@
-#User function Template for python3
 class Solution:
     def merge(self, S1, S2):
         a = list(S1)
@@ -26,4 +25,4 @@ if __name__ == '__main__':
         S1, S2 = map(str, input().strip().split())
         ob = Solution()
         print(ob.merge(S1, S2))
-# } Driver Code Ends
+# Driver Code Ends

@@ -1,6 +1,5 @@
 class Solution:
     def merge(self, S1, S2):
-        # code here
         result = ""
         for i in range(min(len(S1), len(S2))):
             result += S1[i] + S2[i]
