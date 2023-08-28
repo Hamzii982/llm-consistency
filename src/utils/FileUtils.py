@@ -2,6 +2,7 @@ import ast
 import os
 import re
 import shutil
+import time
 
 from ast import Name, Store, FunctionDef, ClassDef, AST, If, For
 from typing import List
@@ -18,8 +19,11 @@ def create_folder(path: str):
 
 def record_result(variant: str, folder: str, initial_output: str, variant_output: str):
     shutil.copy(variant, folder)
-    variant_file_name: str = os.path.basename(variant)
-    with open(os.path.join(folder, variant_file_name), 'a') as moved_variant:
+    now = time.time_ns() // 1_000_000
+    variant_file_name_old = os.path.join(folder, os.path.basename(variant))
+    variant_file_name_new: str = os.path.splitext(variant_file_name_old)[0] + '_' + str(now) + '.py'
+    os.rename(variant_file_name_old, variant_file_name_new)
+    with open(variant_file_name_new, 'a') as moved_variant:
         moved_variant.write('\n\n\n' + initial_output + '\n' + variant_output)
 
 
