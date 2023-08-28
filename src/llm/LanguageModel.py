@@ -7,6 +7,7 @@ from ast import AST
 
 import openai
 from openai import ChatCompletion
+from openai.error import RateLimitError, ServiceUnavailableError, Timeout
 
 from src.generator.PromptGenerator import PromptGenerator
 from src.utils.FileUtils import get_solution_class
@@ -31,7 +32,7 @@ class LanguageModel:
                     temperature=0
                 )
                 break
-            except (openai.error.RateLimitError, openai.error.ServiceUnavailableError):
+            except (RateLimitError, ServiceUnavailableError, Timeout):
                 time.sleep(waiting_time)  # GPT-3.5 limit: 3 requests / min; 200 requests / day
                 waiting_time += 20
         return answer['choices'][0]['message']['content']

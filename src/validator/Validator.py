@@ -60,8 +60,8 @@ class Validator:
         if os.path.isdir(os.path.join(program_path, 'variants')):
             for variant in [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]:
                 if already_validated(variant) >= self.max_times:
-                    print('Program: ' + variant + ' already validated ' + str(self.max_times))
-                    return
+                    print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
+                    continue
 
                 print('Current variant: ' + variant)
 
