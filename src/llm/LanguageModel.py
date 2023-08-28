@@ -31,7 +31,7 @@ class LanguageModel:
                     temperature=0
                 )
                 break
-            except openai.error.RateLimitError:
+            except (openai.error.RateLimitError, openai.error.ServiceUnavailableError):
                 time.sleep(waiting_time)  # GPT-3.5 limit: 3 requests / min; 200 requests / day
                 waiting_time += 20
         return answer['choices'][0]['message']['content']
