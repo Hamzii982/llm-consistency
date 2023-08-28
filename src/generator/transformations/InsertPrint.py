@@ -15,9 +15,9 @@ from src.utils.ParentTransformer import ParentTransformer
 class InsertPrint(Transformation):
 
     def __init__(self):
-        self.program_ast = None        # will be set in apply
+        self.program_ast = None  # will be set in apply
         self.node_with_parents = None  # will be set in apply (to keep track of variables' scopes)
-        self.current_fun = None        # will be set in apply (to keep track of the current function)
+        self.current_fun = None  # will be set in apply (to keep track of the current function)
 
     def insert_at_index(self, node, var_name, index, lineno, folder, file, orelse=False):
         print_stmt: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
@@ -36,9 +36,9 @@ class InsertPrint(Transformation):
         if get_node(self.node_with_parents, self.current_fun).parent is not None:
             lineno += 1
 
-        self.write_variant_to_file(os.path.join(folder, file + str(index) + '.py'), program_ast_copy,
-                                   '# Line ' + str(lineno) + ', column ' + str(colno) + ': inserted ' +
-                                   ast.unparse(print_stmt))
+        self.to_file(os.path.join(folder, file + str(index) + '.py'), program_ast_copy,
+                     '# Line ' + str(lineno) + ', column ' + str(colno) + ': inserted ' +
+                     ast.unparse(print_stmt))
 
     @staticmethod
     def is_exit_statement(stmt):

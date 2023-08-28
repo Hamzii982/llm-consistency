@@ -4,6 +4,8 @@ import re
 import shutil
 
 from ast import Name, Store, FunctionDef, ClassDef, AST, If, For
+from typing import List
+
 from sortedcontainers import SortedSet
 
 from src.utils.ParentTransformer import ParentTransformer
@@ -139,3 +141,10 @@ def get_indentation_level(program_ast: AST, node) -> int:
     if parents_if > 1:  # nested if-else statements have the same indentation level
         return level - parents_if + 1
     return level
+
+
+def get_line_of_main(progam_lines: List[str]) -> int:
+    for index, line in enumerate(progam_lines):
+        if '__name__ == \'__main__\':' in line:
+            return index
+    return -1
