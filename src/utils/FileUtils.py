@@ -104,11 +104,8 @@ def delete_folder(folder_path):
 def delete_variants():
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-            if 'problem_1_GCD' in problem and 'prog_1' in program:
-                continue
-            else:
-                variants_path = os.path.join(program, 'variants')
-                delete_folder(variants_path)
+            variants_path = os.path.join(program, 'variants')
+            delete_folder(variants_path)
 
 
 def delete_results():
@@ -152,3 +149,22 @@ def get_line_of_main(progam_lines: List[str]) -> int:
         if '__name__ == \'__main__\':' in line:
             return index
     return -1
+
+
+def get_number_of_occurrences(file: str, folder: str) -> int:
+    file_without_extension = os.path.splitext(os.path.basename(file))[0]
+    counter = 0
+    if os.path.isdir(folder):
+        for a_file in [f.path for f in os.scandir(folder) if f.is_file()]:
+            file_name = os.path.basename(a_file)
+            file_name = file_name[0:file_name.rfind('_')]
+            if file_without_extension == file_name:
+                counter += 1
+    return counter
+
+
+def already_validated(program_path: str) -> int:
+    program_path = program_path.replace('variants/', '')
+    consistent = os.path.join(os.path.dirname(program_path), 'consistent')
+    inconsistent = os.path.join(os.path.dirname(program_path), 'inconsistent')
+    return get_number_of_occurrences(program_path, consistent) + get_number_of_occurrences(program_path, inconsistent)

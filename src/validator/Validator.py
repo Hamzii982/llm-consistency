@@ -7,14 +7,16 @@ from ast import AST
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.UnsupportedTransformationError import UnsupportedTransformationError
 from src.llm.LanguageModel import LanguageModel
-from src.utils.FileUtils import as_comment, create_folder, record_result, equal_asts, delete_results, get_changes
+from src.utils.FileUtils import as_comment, create_folder, record_result, equal_asts, delete_results, get_changes, \
+    already_validated
 from src.validator.Fix import Fix
 
 
 class Validator:
 
-    def __init__(self, llm: LanguageModel):
+    def __init__(self, llm: LanguageModel, max_times: int = 1):
         self.llm = llm
+        self.max_times = max_times
 
     @staticmethod
     def expected_fixes(fixes: List[Fix], changed_line: int) -> List[Fix]:
@@ -57,6 +59,10 @@ class Validator:
 
         if os.path.isdir(os.path.join(program_path, 'variants')):
             for variant in [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]:
+                if already_validated(variant) >= self.max_times:
+                    print('Program: ' + variant + ' already validated ' + str(self.max_times))
+                    return
+
                 print('Current variant: ' + variant)
 
                 line, column, change = get_changes(variant)
@@ -81,7 +87,6 @@ class Validator:
                 else:
                     record_result(variant, consistent, as_comment('Fixed program:\n' + ast.unparse(initial_program)),
                                   as_comment('Set of fixes:\n' + initial_fixes))
-                exit()
 
         print('Finished validating program: ' + program_path)
 
@@ -89,7 +94,6 @@ class Validator:
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
                 self.validate_program(program, problem)
-                exit()
 
     @staticmethod
     def delete_all():
