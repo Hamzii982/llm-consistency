@@ -10,9 +10,9 @@ openai.api_key_path = 'api_key'
 
 
 def main():
-    generator: VariantGenerator = VariantGenerator([InsertPrint()])
-    generator.delete_all()
-    generator.generate_all()
+    #generator: VariantGenerator = VariantGenerator([InsertPrint()])
+    #generator.delete_all()
+    #generator.generate_all()
 
     validator: Validator = Validator(MockLanguageModel('gtp-3.5-turbo'))
     validator.delete_all()
