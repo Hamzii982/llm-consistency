@@ -32,13 +32,13 @@ class InsertPrint(Transformation):
         # column numbers start at 1, there are 4 spaces per indentation level
         colno = 1 + 4 * get_indentation_level(program_ast_copy, print_stmt)
 
-        with open(os.path.join(folder, file + str(index) + '.py'), 'w') as variant:
-            variant.write(ast.unparse(program_ast_copy))
-            variant.write('\n\n# Mutations: \n')
-            # there is an additional empty line before a function defined in the class
-            if get_node(self.node_with_parents, self.current_fun).parent is not None:
-                lineno += 1
-            variant.write('# Line ' + str(lineno) + ', column ' + str(colno) + ': inserted ' + ast.unparse(print_stmt))
+        # there is an additional empty line before a function defined in the class
+        if get_node(self.node_with_parents, self.current_fun).parent is not None:
+            lineno += 1
+
+        self.write_variant_to_file(os.path.join(folder, file + str(index) + '.py'), program_ast_copy,
+                                   '# Line ' + str(lineno) + ', column ' + str(colno) + ': inserted ' +
+                                   ast.unparse(print_stmt))
 
     @staticmethod
     def is_exit_statement(stmt):
