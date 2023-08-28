@@ -1,2 +1,0 @@
-class UnsupportedTransformationException(Exception):
-    pass

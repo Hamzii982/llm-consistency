@@ -1,0 +1,2 @@
+class InvalidTransformationError(Exception):
+    pass
