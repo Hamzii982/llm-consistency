@@ -129,8 +129,13 @@ def get_changes(variant_file: str) -> (int, int, str):
 
 def get_indentation_level(program_ast: AST, node) -> int:
     node_with_parents = get_node(ParentTransformer().visit(program_ast), node)
+    parents_if = 0
     level = -1
     while node_with_parents.parent is not None:
+        if isinstance(node_with_parents.parent, If) and len(node_with_parents.parent.orelse) > 0:
+            parents_if += 1
         level += 1
         node_with_parents = node_with_parents.parent
+    if parents_if > 1:  # nested if-else statements have the same indentation level
+        return level - parents_if + 1
     return level
