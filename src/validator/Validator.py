@@ -8,7 +8,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.UnsupportedTransformationError import UnsupportedTransformationError
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import as_comment, create_folder, record_result, equal_asts, delete_results, get_changes, \
-    already_validated
+    already_validated, as_string
 from src.validator.Fix import Fix
 
 
@@ -73,20 +73,24 @@ class Validator:
                     print('Cannot apply the transformation on the initial fixed program!')
                     continue
 
-                mutated_program, mutated_fixes = self.llm.answer(problem, variant)
+                mutated_program, conversation = self.llm.answer_fixed_program(problem, variant)
                 if not equal_asts(expected_program, mutated_program):  # inconsistent programs
                     record_result(variant, inconsistent,
                                   as_comment('Initial fixed program:\n' + ast.unparse(expected_program)),
                                   as_comment('Fixed program for the mutation:\n' + ast.unparse(mutated_program)))
                     continue
 
+                mutated_fixes = self.llm.answer_fixes(conversation, mutated_program)
                 expected_fixes = self.expected_fixes(initial_fixes, line)
+
+                initial_fixes_str = as_string(initial_fixes)
+                mutated_fixes_str = as_string(mutated_fixes)
                 if expected_fixes != mutated_fixes:  # inconsistent fixes
-                    record_result(variant, inconsistent, as_comment('Initial set of fixes:\n' + initial_fixes),
-                                  as_comment('Set of fixes for the mutation:\n' + mutated_fixes))
+                    record_result(variant, inconsistent, as_comment('Initial set of fixes:\n' + initial_fixes_str),
+                                  as_comment('Set of fixes for the mutation:\n' + mutated_fixes_str))
                 else:
                     record_result(variant, consistent, as_comment('Fixed program:\n' + ast.unparse(initial_program)),
-                                  as_comment('Set of fixes:\n' + initial_fixes))
+                                  as_comment('Set of fixes:\n' + initial_fixes_str))
 
         print('Finished validating program: ' + program_path)
 

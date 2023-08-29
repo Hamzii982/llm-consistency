@@ -37,7 +37,7 @@ class LanguageModel:
                 waiting_time += 20
         return answer['choices'][0]['message']['content']
 
-    def answer(self, problem: str, program_file: str) -> (AST, List[Fix]):
+    def answer_fixed_program(self, problem: str, program_file: str) -> (AST, List):
         prompt_repair: str = PromptGenerator([os.path.join('prompts', 'repair_intro'),
                                               os.path.join(problem, 'description'),
                                               program_file,
@@ -49,7 +49,9 @@ class LanguageModel:
         fixed_program = os.linesep.join([s for s in gpt_fixed_program.splitlines() if s])  # remove empty lines
         program_ast = ast.parse(fixed_program)
         solution_class = get_solution_class(program_ast)
+        return solution_class, conversation
 
+    def answer_fixes(self, conversation: List, solution_class: AST) -> List[Fix]:
         conversation.append({'role': 'assistant', 'content': ast.unparse(solution_class)})
         conversation.append({'role': 'user', 'content': self.prompt_fixes})
         gpt_fixes = self.__ask(conversation)
@@ -60,4 +62,10 @@ class LanguageModel:
             lineno = int(matched.group(1))
             text = matched.group(2).lstrip()
             fixes.append(Fix(lineno, text))
+
+        return fixes
+
+    def answer(self, problem: str, program_file: str) -> (AST, List[Fix]):
+        solution_class, conversation = self.answer_fixed_program(problem, program_file)
+        fixes = self.answer_fixes(conversation, solution_class)
         return solution_class, fixes

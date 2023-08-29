@@ -10,6 +10,7 @@ from typing import List
 from sortedcontainers import SortedSet
 
 from src.utils.ParentTransformer import ParentTransformer
+from src.validator.Fix import Fix
 
 
 def create_folder(path: str):
@@ -168,3 +169,7 @@ def already_validated(program_path: str) -> int:
     consistent = os.path.join(os.path.dirname(program_path), 'consistent')
     inconsistent = os.path.join(os.path.dirname(program_path), 'inconsistent')
     return get_number_of_occurrences(program_path, consistent) + get_number_of_occurrences(program_path, inconsistent)
+
+
+def as_string(fixes: List[Fix]) -> str:
+    return '\n'.join([str(fix) for fix in fixes])
