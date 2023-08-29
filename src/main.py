@@ -14,7 +14,7 @@ def main():
     #generator.delete_all()
     #generator.generate_all()
 
-    validator: Validator = Validator(LanguageModel('gpt-3.5-turbo'))
+    validator: Validator = Validator(LanguageModel('gpt-3.5-turbo'), InsertPrint())
     validator.validate_all()
 
 

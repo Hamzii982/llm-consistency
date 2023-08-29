@@ -1,51 +1,19 @@
 import ast
 import os
-import re
-from typing import List
-from ast import AST
 
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
-from src.generator.transformations.UnsupportedTransformationError import UnsupportedTransformationError
+from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
-from src.utils.FileUtils import as_comment, create_folder, record_result, equal_asts, delete_results, get_changes, \
+from src.utils.FileUtils import as_comment, create_folder, record_result, equal_asts, delete_results, \
     already_validated, as_string
-from src.validator.Fix import Fix
 
 
 class Validator:
 
-    def __init__(self, llm: LanguageModel, max_times: int = 1):
+    def __init__(self, llm: LanguageModel, transformation: Transformation, max_times: int = 1):
         self.llm = llm
+        self.transformation = transformation
         self.max_times = max_times
-
-    @staticmethod
-    def expected_fixes(fixes: List[Fix], changed_line: int) -> List[Fix]:
-        for fix in fixes:
-            if changed_line < fix.lineno:
-                fix.lineno += 1
-        return fixes
-
-    @staticmethod
-    def expected_program(initial_program: str, changed_line: int, changed_column: int, change: str) -> AST:
-        matched = re.search(r"inserted (.*)", change)
-        if not matched:
-            raise UnsupportedTransformationError
-        inserted_statement = matched.group(1)
-        if not inserted_statement.startswith('print'):
-            raise UnsupportedTransformationError
-
-        program_lines = initial_program.split('\n')
-        before = '\n'.join(program_lines[:changed_line - 1]) + '\n'
-        after = '\n'.join(program_lines[changed_line - 1:])
-        for i in range(int((changed_column - 1)/4)):
-            inserted_statement = '    ' + inserted_statement
-        changed_program = before + inserted_statement + '\n' + after
-
-        try:
-            expected_ast = ast.parse(changed_program)
-        except (IndentationError, SyntaxError):
-            raise InvalidTransformationError
-        return expected_ast
 
     def validate_program(self, program_path: str, problem: str):
         print('Validating program: ' + program_path)
@@ -65,10 +33,8 @@ class Validator:
 
                 print('Current variant: ' + variant)
 
-                line, column, change = get_changes(variant)
-
                 try:
-                    expected_program = self.expected_program(ast.unparse(initial_program), line, column, change)
+                    expected_program = self.transformation.apply_to_program(ast.unparse(initial_program), variant)
                 except InvalidTransformationError:
                     print('Cannot apply the transformation on the initial fixed program!')
                     continue
@@ -81,7 +47,7 @@ class Validator:
                     continue
 
                 mutated_fixes = self.llm.answer_fixes(conversation, mutated_program)
-                expected_fixes = self.expected_fixes(initial_fixes, line)
+                expected_fixes = self.transformation.apply_to_fixes(initial_fixes, variant)
 
                 initial_fixes_str = as_string(initial_fixes)
                 mutated_fixes_str = as_string(mutated_fixes)
@@ -98,6 +64,7 @@ class Validator:
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
                 self.validate_program(program, problem)
+                continue
 
     @staticmethod
     def delete_all():

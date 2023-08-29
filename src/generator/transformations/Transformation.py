@@ -1,15 +1,42 @@
 import ast
+import re
 from _ast import AST
 from abc import ABC, abstractmethod
+from typing import List
 
 from src.utils.FileUtils import get_line_of_main
+from src.validator.Fix import Fix
 
 
 class Transformation(ABC):
 
     @abstractmethod
+    def name(self) -> str:
+        pass
+
+    @abstractmethod
     def apply(self, variants_folder: str, program_path: str):
         pass
+
+    @abstractmethod
+    def apply_to_program(self, initial_program: str, variant: str):
+        pass
+
+    @abstractmethod
+    def apply_to_fixes(self, fixes: List[Fix], variant: str) -> List[Fix]:
+        pass
+
+    @staticmethod
+    def get_mutation(variant_file: str) -> str:
+        with open(variant_file, 'r') as variant:
+            content = variant.read().split('\n')
+            assert (content[-2] == '# Mutations: ')
+            return content[-1]
+
+    def get_changes(self, variant_file: str) -> (int, int, str):
+        mutation = self.get_mutation(variant_file)
+        matched = re.search(r"# Line (\d+), column (\d+): (.*)", mutation)
+        return int(matched.group(1)), int(matched.group(2)), matched.group(3)
 
     @staticmethod
     def to_file(path: str, program_ast: AST, mutation: str):

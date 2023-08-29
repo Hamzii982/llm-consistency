@@ -1,15 +1,20 @@
 import ast
 import copy
 import os
+import re
 
 from ast import Call, Name, Load, Expr, For, While, If, Return, Break, Continue
+from typing import List
 
 from sortedcontainers import SortedSet
 
+from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
+from src.generator.transformations.UnsupportedTransformationError import UnsupportedTransformationError
 from src.utils.FileUtils import get_parameters, get_functions, get_node, get_local_variables, get_indentation_level, \
     get_end_scope
 from src.utils.ParentTransformer import ParentTransformer
+from src.validator.Fix import Fix
 
 
 class InsertPrint(Transformation):
@@ -18,6 +23,9 @@ class InsertPrint(Transformation):
         self.program_ast = None  # will be set in apply
         self.node_with_parents = None  # will be set in apply (to keep track of variables' scopes)
         self.current_fun = None  # will be set in apply (to keep track of the current function)
+
+    def name(self):
+        return 'print'
 
     def insert_at_index(self, node, var_name, index, lineno, folder, file, orelse=False):
         print_stmt: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
@@ -95,3 +103,33 @@ class InsertPrint(Transformation):
             local_variables: SortedSet[Name] = get_local_variables(fun)
             for var in local_variables:
                 self.insert_print(fun, var.id, variants_folder, local_var=var)
+
+    def apply_to_program(self, initial_program: str, variant: str):
+        line, column, change = self.get_changes(variant)
+
+        matched = re.search(r"inserted (.*)", change)
+        if not matched:
+            raise UnsupportedTransformationError
+        inserted_statement = matched.group(1)
+        if not inserted_statement.startswith(self.name()):
+            raise UnsupportedTransformationError
+
+        program_lines = initial_program.split('\n')
+        before = '\n'.join(program_lines[:line - 1]) + '\n'
+        after = '\n'.join(program_lines[line - 1:])
+        for i in range(int((column - 1) / 4)):
+            inserted_statement = '    ' + inserted_statement
+        changed_program = before + inserted_statement + '\n' + after
+
+        try:
+            expected_ast = ast.parse(changed_program)
+        except (IndentationError, SyntaxError):
+            raise InvalidTransformationError
+        return expected_ast
+
+    def apply_to_fixes(self, fixes: List[Fix], variant: str) -> List[Fix]:
+        line, _, _ = self.get_changes(variant)
+        for fix in fixes:
+            if line < fix.lineno:
+                fix.lineno += 1
+        return fixes

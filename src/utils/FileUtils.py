@@ -31,7 +31,7 @@ def record_result(variant: str, folder: str, initial_output: str, variant_output
 def as_comment(result: str) -> str:
     result_as_comment = ''
     for line in result.split('\n'):
-        result_as_comment += '#' + line + '\n'
+        result_as_comment += '# ' + line + '\n'
     return result_as_comment
 
 
@@ -118,17 +118,6 @@ def delete_results():
             delete_folder(inconsistent)
 
 
-def get_mutation(variant_file: str) -> str:
-    with open(variant_file, 'r') as variant:
-        content = variant.read().split('\n')
-        assert (content[-2] == '# Mutations: ')
-        return content[-1]
-
-
-def get_changes(variant_file: str) -> (int, int, str):
-    mutation = get_mutation(variant_file)
-    matched = re.search(r"# Line (\d+), column (\d+): (.*)", mutation)
-    return int(matched.group(1)), int(matched.group(2)), matched.group(3)
 
 
 def get_indentation_level(program_ast: AST, node) -> int:
