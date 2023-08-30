@@ -10,10 +10,11 @@ from src.utils.FileUtils import as_comment, create_folder, record_result, equal_
 
 class Validator:
 
-    def __init__(self, llm: LanguageModel, transformation: Transformation, max_times: int = 1):
+    def __init__(self, llm: LanguageModel, transformation: Transformation, max_times=1, max_variants=5):
         self.llm = llm
         self.tran = transformation
         self.max_times = max_times
+        self.max_variants = max_variants
 
     def validate_program(self, program_path: str, problem: str):
         print('Validating program: ' + program_path)
@@ -29,11 +30,17 @@ class Validator:
             initial_program, initial_fixes = self.llm.answer(problem, buggy_program_path)
             cache_results(program_path, initial_program, initial_fixes, self.llm.model)
 
+        counter = 0
         if os.path.isdir(os.path.join(program_path, 'variants')):
             for variant in [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]:
+                counter += 1
+
                 if already_validated(variant) >= self.max_times:
                     print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
                     continue
+
+                if counter == self.max_variants:
+                    return
 
                 print('Current variant: ' + variant)
 
@@ -44,12 +51,13 @@ class Validator:
                     continue
 
                 mutated_program, conversation = self.llm.answer_fixed_program(problem, variant)
+
                 if not equal_asts(expected_program, mutated_program):  # inconsistent programs
                     if equal_asts(initial_program, mutated_program):   # the model removed the transformation
                         record_result(variant, inconsistent,
                                       as_comment('Initial fixed program:\n' + ast.unparse(expected_program)),
                                       as_comment('Fixed program for the mutation:\n' + ast.unparse(mutated_program)),
-                                      explanation='The model removed the ( ' + self.tran.description() + ' )')
+                                      explanation=as_comment('The model removed the ' + self.tran.description()))
                     else:
                         record_result(variant, inconsistent,
                                       as_comment('Initial fixed program:\n' + ast.unparse(expected_program)),

@@ -27,7 +27,7 @@ def record_result(variant: str, folder: str, initial_output: str, variant_output
     with open(variant_file_name_new, 'a') as moved_variant:
         moved_variant.write('\n\n\n' + initial_output + '\n' + variant_output)
         if explanation != '':
-            moved_variant.write('\n\n Reason: ' + explanation)
+            moved_variant.write('\n Reason: ' + explanation)
 
 
 def as_comment(result: str) -> str:
@@ -70,8 +70,8 @@ def equal_nodes(node1: AST, node2: AST) -> bool:
     if hasattr(node1, 'lineno') and hasattr(node2, 'lineno') and \
             hasattr(node1, 'col_offset') and hasattr(node2, 'col_offset'):
         return node1.lineno == node2.lineno and node1.col_offset == node2.col_offset
-    as_string1 = ast.dump(node1)
-    as_string2 = ast.dump(node2)
+    as_string1 = ast.unparse(node1)
+    as_string2 = ast.unparse(node2)
     return as_string1 == as_string2
 
 
