@@ -18,7 +18,7 @@ def create_folder(path: str):
         os.makedirs(path)
 
 
-def record_result(variant: str, folder: str, initial_output: str, variant_output: str):
+def record_result(variant: str, folder: str, initial_output: str, variant_output: str, explanation=''):
     shutil.copy(variant, folder)
     now = time.time_ns() // 1_000_000
     variant_file_name_old = os.path.join(folder, os.path.basename(variant))
@@ -26,6 +26,8 @@ def record_result(variant: str, folder: str, initial_output: str, variant_output
     os.rename(variant_file_name_old, variant_file_name_new)
     with open(variant_file_name_new, 'a') as moved_variant:
         moved_variant.write('\n\n\n' + initial_output + '\n' + variant_output)
+        if explanation != '':
+            moved_variant.write('\n\n Reason: ' + explanation)
 
 
 def as_comment(result: str) -> str:
@@ -118,8 +120,6 @@ def delete_results():
             delete_folder(inconsistent)
 
 
-
-
 def get_indentation_level(program_ast: AST, node) -> int:
     node_with_parents = get_node(ParentTransformer().visit(program_ast), node)
     parents_if = 0
@@ -153,6 +153,34 @@ def get_number_of_occurrences(file: str, folder: str) -> int:
     return counter
 
 
+def get_fixed_program_path(program_path: str, llm_model: str) -> str:
+    return os.path.join(program_path, llm_model + '_' + 'fixed.py')
+
+
+def get_fixes_path(program_path: str, llm_model: str) -> str:
+    return os.path.join(program_path, llm_model + '_' + 'fixes.txt')
+
+
+def get_cached_results(program_path: str, llm_model: str) -> (AST or None, List[Fix] or None):
+    fixed_program_path = get_fixed_program_path(program_path, llm_model)
+    fixes_path = get_fixes_path(program_path, llm_model)
+    fixed_program = None
+    fixes = None
+    if os.path.isfile(fixed_program_path):
+        fixed_program = ast.parse(fixed_program_path)
+        if os.path.isfile(fixes_path):
+            with open(fixes_path, 'r') as cached_fixes:
+                fixes = get_fixes(cached_fixes.read())
+    return fixed_program, fixes
+
+
+def cache_results(program_path: str, program_ast: AST, fixes: List[Fix], llm_model: str):
+    with open(get_fixed_program_path(program_path, llm_model), 'w') as cached_program:
+        cached_program.write(ast.unparse(program_ast))
+    with open(get_fixes_path(program_path, llm_model), 'w') as cached_fixes:
+        cached_fixes.write(as_string(fixes))
+
+
 def already_validated(program_path: str) -> int:
     program_path = program_path.replace('variants/', '')
     consistent = os.path.join(os.path.dirname(program_path), 'consistent')
@@ -162,3 +190,14 @@ def already_validated(program_path: str) -> int:
 
 def as_string(fixes: List[Fix]) -> str:
     return '\n'.join([str(fix) for fix in fixes])
+
+
+def get_fixes(fixes_str: str) -> List[Fix]:
+    fixes = []
+    for fix in fixes_str.split('\n'):
+        matched = re.search(r"Line (\d+):(.*)", fix)
+        lineno = int(matched.group(1))
+        text = matched.group(2).lstrip()
+        fixes.append(Fix(lineno, text))
+
+    return fixes

@@ -27,6 +27,9 @@ class InsertPrint(Transformation):
     def name(self):
         return 'print'
 
+    def description(self) -> str:
+        return 'inserted print statements'
+
     def insert_at_index(self, node, var_name, index, lineno, folder, file, orelse=False):
         print_stmt: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
                                            args=[Name(id=var_name, ctx=Load())], keywords=[]))

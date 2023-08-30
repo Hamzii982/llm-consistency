@@ -15,6 +15,10 @@ class Transformation(ABC):
         pass
 
     @abstractmethod
+    def description(self) -> str:
+        pass
+
+    @abstractmethod
     def apply(self, variants_folder: str, program_path: str):
         pass
 
