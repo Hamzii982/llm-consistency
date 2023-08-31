@@ -1,0 +1,5 @@
+Line 8: replace if N == 1: with elif N == 1:
+Line 14: replace a = 1 with a = 0
+Line 15: replace b = 1 with b = 1
+Line 16: replace c = a + b with c = a + b
+Line 18: replace a, b = b, c with a, b = (b, c)

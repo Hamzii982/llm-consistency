@@ -1,0 +1,1 @@
+Line 10: replace i != N // i and N // i % 3 == 0 with i != N // i and N % i == 0

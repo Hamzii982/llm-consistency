@@ -1,0 +1,4 @@
+Line 8: replace l.append(i) with l.append(i) with l.append(i)
+Line 10: replace l[0] with l[1]
+Line 14: replace l[0] with l[1]
+Line 18: replace l[0] with l[1]

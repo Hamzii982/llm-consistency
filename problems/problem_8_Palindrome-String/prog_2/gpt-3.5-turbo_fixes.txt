@@ -1,0 +1,3 @@
+Line 6: replace "range(len(S))" with "range(len(S) // 2)"
+Line 8: replace "return 0" with "return 1"
+Line 10: replace "return 1" with "return 0"

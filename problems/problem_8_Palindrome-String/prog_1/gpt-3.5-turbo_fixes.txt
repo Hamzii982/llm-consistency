@@ -1,0 +1,4 @@
+Line 7: replace j = len(S) with j = len(S) - 1
+Line 10: replace if S[i] == S[j] with if S[i] != S[j]
+Line 11: add i += 1 after the if statement
+Line 12: add j -= 1 after the if statement

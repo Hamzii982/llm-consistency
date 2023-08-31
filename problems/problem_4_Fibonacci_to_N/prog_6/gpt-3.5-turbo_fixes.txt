@@ -1,0 +1,2 @@
+Line 12: move n1 = n2 with A.append(n1)
+Line 13: move n2 = n with A.append(n2)

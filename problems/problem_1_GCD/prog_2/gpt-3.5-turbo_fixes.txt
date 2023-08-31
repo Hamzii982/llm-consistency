@@ -1,0 +1,2 @@
+Line 6: replace a + 1 with a
+Line 7: replace 1 with 0

@@ -1,0 +1,3 @@
+Line 6: replace A = A % B with A %= B
+Line 8: replace B = B % A with B %= A
+Line 10: replace return B with return A + B

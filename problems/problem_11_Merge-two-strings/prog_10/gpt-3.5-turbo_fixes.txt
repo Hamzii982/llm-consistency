@@ -1,0 +1,3 @@
+Line 8: replace result += S1[i] + S2[i] with result += S1[i] + S2[i] + " "
+Line 10: replace result += S1[len(S1)-len(S2)+1:] with result += S1[len(S2):]
+Line 12: replace result += S2[len(S2)-len(S1)+1:] with result += S2[len(S1):]

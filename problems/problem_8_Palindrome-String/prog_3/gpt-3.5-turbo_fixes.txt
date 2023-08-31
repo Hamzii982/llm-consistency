@@ -1,0 +1,1 @@
+Line 6: replace if S[i] == S[len(S)-i-1]: with if S[i] != S[len(S)-i-1]:

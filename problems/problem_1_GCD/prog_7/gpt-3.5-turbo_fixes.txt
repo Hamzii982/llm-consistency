@@ -1,0 +1,1 @@
+Line 7: replace self.gcd(A, B % A) with self.gcd(B, A % B)
