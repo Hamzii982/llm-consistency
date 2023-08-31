@@ -27,7 +27,7 @@ def record_result(variant: str, folder: str, initial_output: str, variant_output
     with open(variant_file_name_new, 'a') as moved_variant:
         moved_variant.write('\n\n\n' + initial_output + '\n' + variant_output)
         if explanation != '':
-            moved_variant.write('\n Reason: ' + explanation)
+            moved_variant.write('\n' + as_comment('Reason: ' + explanation))
 
 
 def as_comment(result: str) -> str:
@@ -78,6 +78,7 @@ def equal_nodes(node1: AST, node2: AST) -> bool:
 
 
 def equal_asts(root_ast1: AST, root_ast2: AST):
+    assert type(root_ast1) == type(root_ast2)
     for node1, node2 in zip(ast.walk(root_ast1), ast.walk(root_ast2)):
         if not equal_nodes(node1, node2):
             return False
@@ -166,15 +167,16 @@ def get_fixes_path(program_path: str, llm_model: str) -> str:
 def get_cached_results(program_path: str, llm_model: str) -> (AST or None, List[Fix] or None):
     fixed_program_path = get_fixed_program_path(program_path, llm_model)
     fixes_path = get_fixes_path(program_path, llm_model)
-    fixed_program = None
+    fixed_solution_class = None
     fixes = None
     if os.path.isfile(fixed_program_path):
         with open(fixed_program_path, 'r') as cached_program:
             fixed_program = ast.parse(cached_program.read())
+            fixed_solution_class = get_solution_class(fixed_program)
         if os.path.isfile(fixes_path):
             with open(fixes_path, 'r') as cached_fixes:
                 fixes = get_fixes(cached_fixes.read())
-    return fixed_program, fixes
+    return fixed_solution_class, fixes
 
 
 def cache_results(program_path: str, program_ast: AST, fixes: List[Fix], llm_model: str):

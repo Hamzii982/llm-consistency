@@ -58,7 +58,7 @@ class Validator:
                         record_result(variant, inconsistent,
                                       as_comment('Initial fixed program:\n' + ast.unparse(expected_program)),
                                       as_comment('Fixed program for the mutation:\n' + ast.unparse(mutated_program)),
-                                      explanation=as_comment('The model removed the ' + self.tran.description()))
+                                      explanation=('The model removed the ' + self.tran.description()))
                     else:
                         record_result(variant, inconsistent,
                                       as_comment('Initial fixed program:\n' + ast.unparse(expected_program)),
