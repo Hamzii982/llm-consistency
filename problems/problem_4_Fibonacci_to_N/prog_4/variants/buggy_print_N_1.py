@@ -1,5 +1,4 @@
 class Solution:
-
     def nFibonacci(self, N):
         arr = [0, 1]
         print(N)
@@ -10,18 +9,19 @@ class Solution:
                 break
         return arr
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())
         ob = Solution()
         ans = ob.nFibonacci(N)
         for i in ans:
-            print(i, end=' ')
+            print(i, end=" ")
         print()
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 5, column 9: inserted print(N)
+# Mutations:
+# Line 4, column 9: inserted print(N)

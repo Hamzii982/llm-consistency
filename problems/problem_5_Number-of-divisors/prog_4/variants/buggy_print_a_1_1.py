@@ -1,9 +1,8 @@
 class Solution:
-
     def count_divisors(self, N):
         count = 0
         if N != 6:
-            a = int(N ** 0.5) + 1
+            a = int(N**0.5) + 1
             print(a)
             for i in range(1, a + 1):
                 if N % i == 0:
@@ -16,8 +15,9 @@ class Solution:
         else:
             return 2
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())
@@ -26,5 +26,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 7, column 13: inserted print(a)
+# Mutations:
+# Line 6, column 13: inserted print(a)

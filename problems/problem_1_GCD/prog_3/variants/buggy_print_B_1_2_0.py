@@ -1,5 +1,4 @@
 class Solution:
-
     def gcd(self, A, B):
         l = []
         if A >= B:
@@ -20,8 +19,9 @@ class Solution:
             else:
                 return l[-1]
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         A, B = list(map(int, input().strip().split()))
@@ -30,5 +30,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 12, column 13: inserted print(B)
+# Mutations:
+# Line 11, column 13: inserted print(B)

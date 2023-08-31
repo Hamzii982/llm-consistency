@@ -1,4 +1,6 @@
 from math import sqrt
+
+
 class Solution:
     def count_divisors(self, N):
         s = int(sqrt(N))
@@ -10,8 +12,9 @@ class Solution:
                 c += 1
         return c
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())

@@ -1,5 +1,4 @@
 class Solution:
-
     def Reverse(self, s, e, S):
         while s < e:
             temp = S[s]
@@ -19,8 +18,9 @@ class Solution:
         print(S)
         return 0
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     T = int(input())
     for i in range(T):
         S = input()
@@ -30,5 +30,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 19, column 9: inserted print(S)
+# Mutations:
+# Line 18, column 9: inserted print(S)

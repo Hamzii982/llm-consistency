@@ -11,8 +11,9 @@ class Solution:
             i += 1
         return ans
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())

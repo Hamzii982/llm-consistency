@@ -2,7 +2,7 @@ class Solution:
     def count_divisors(self, N):
         count = 0
         if N != 6:
-            a = int(N ** 0.5)
+            a = int(N**0.5)
             for i in range(1, a + 1):
                 if N % i == 0:
                     if i % 3 == 0:
@@ -14,8 +14,9 @@ class Solution:
         else:
             return 2
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())

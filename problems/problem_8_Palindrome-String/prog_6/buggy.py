@@ -11,14 +11,15 @@ class Solution:
     def isPalindrome(self, S):
         S = list(S)
         start = 0
-        end = len(S)-1
+        end = len(S) - 1
         rev = ob.Reverse(start, end, S)
         if rev == S:
             return 1
         return 0
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     T = int(input())
     for i in range(T):
         S = input()

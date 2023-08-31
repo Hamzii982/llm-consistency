@@ -11,15 +11,16 @@ class Solution:
             ans.append(b[i])
         ans = ("").join(ans)
         if p > m:
-            ans = ans+S1[-(p-n):]
+            ans = ans + S1[-(p - n) :]
             return ans
         if p < m:
-            ans = ans+S2[-(m-n):]
+            ans = ans + S2[-(m - n) :]
             return ans
         return ans
 
+
 # Driver Code Starts
-if __name__ == '__main__': 
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         S1, S2 = map(str, input().strip().split())

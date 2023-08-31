@@ -9,15 +9,16 @@ class Solution:
         else:
             n1 = 0
             n2 = 1
-            for i in range(2, N+1):
+            for i in range(2, N + 1):
                 n = n1 + n2
                 A.append(n)
                 n1 = n2
                 n2 = n
         return A
 
+
 # Driver Code Starts
-if __name__=='__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())

@@ -1,5 +1,4 @@
 class Solution:
-
     def gcd(self, A, B):
         while A != 0 and B != 0:
             print(A)
@@ -9,8 +8,9 @@ class Solution:
                 B = B % A
         return B
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         A, B = list(map(int, input().strip().split()))
@@ -19,5 +19,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 5, column 13: inserted print(A)
+# Mutations:
+# Line 4, column 13: inserted print(A)

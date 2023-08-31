@@ -6,13 +6,14 @@ def check(s, si, ri):
         check(s, si + 1, ri - 1)
     return 0
 
-class Solution:
 
+class Solution:
     def isPalindrome(self, S):
         return check(S, 0, len(S) - 1)
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     T = int(input())
     for i in range(T):
         S = input()
@@ -22,5 +23,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 5, column 5: inserted print(ri)
+# Mutations:
+# Line 4, column 5: inserted print(ri)

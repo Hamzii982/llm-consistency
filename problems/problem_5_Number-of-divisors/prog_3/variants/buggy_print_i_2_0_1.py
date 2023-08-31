@@ -1,7 +1,7 @@
 from math import sqrt
 
-class Solution:
 
+class Solution:
     def count_divisors(self, N):
         s = int(sqrt(N))
         c = 0
@@ -13,8 +13,9 @@ class Solution:
                 c += 1
         return c
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())
@@ -23,5 +24,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 11, column 17: inserted print(i)
+# Mutations:
+# Line 12, column 17: inserted print(i)

@@ -1,5 +1,4 @@
 class Solution:
-
     def isPalindrome(self, S):
         print(S)
         for i in range(0, int(len(S) / 2)):
@@ -7,8 +6,9 @@ class Solution:
                 return int(1)
         return int(0)
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     T = int(input())
     for i in range(T):
         S = input()
@@ -18,5 +18,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 5, column 9: inserted print(S)
+# Mutations:
+# Line 4, column 9: inserted print(S)

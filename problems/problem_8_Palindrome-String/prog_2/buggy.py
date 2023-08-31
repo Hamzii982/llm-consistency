@@ -3,13 +3,14 @@ class Solution:
         if len(S) % 2 != 0:
             return 0
         for i in range(len(S)):
-            if S[i] != S[-i-1]:
+            if S[i] != S[-i - 1]:
                 return 0
         return 1
 
+
 # Driver Code Starts
-if __name__ == '__main__':
-    T=int(input())
+if __name__ == "__main__":
+    T = int(input())
     for i in range(T):
         S = input()
         ob = Solution()

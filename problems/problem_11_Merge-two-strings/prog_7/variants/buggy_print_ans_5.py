@@ -1,5 +1,4 @@
 class Solution:
-
     def merge(self, S1, S2):
         a = list(S1)
         b = list(S2)
@@ -11,16 +10,17 @@ class Solution:
         for i in range(0, n):
             ans.append(a[i])
             ans.append(b[i])
-        ans = ''.join(ans)
+        ans = "".join(ans)
         if p > m:
-            ans = ans + S1[-(p - n):]
+            ans = ans + S1[-(p - n) :]
             return ans
         else:
-            ans = ans + S2[-(m - n):]
+            ans = ans + S2[-(m - n) :]
             return ans
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         S1, S2 = map(str, input().strip().split())
@@ -29,5 +29,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 9, column 9: inserted print(ans)
+# Mutations:
+# Line 8, column 9: inserted print(ans)

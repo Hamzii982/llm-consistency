@@ -1,10 +1,9 @@
 class Solution:
-
     def merge(self, S1, S2):
         a = len(S1)
         b = len(S2)
         if a > b:
-            v = ''
+            v = ""
             w = a - b
             r = S1[:b]
             t = S2
@@ -15,7 +14,7 @@ class Solution:
                     print(S2)
             return v + S1[-w:]
         elif a < b:
-            v = ''
+            v = ""
             w = b - a
             r = S2[:a]
             t = S1
@@ -25,7 +24,7 @@ class Solution:
                     v += j
             return v + S2[-w:]
         else:
-            v = ''
+            v = ""
             r = S1[:b]
             t = S2
             d = [(i, j) for i, j in zip(r, t)]
@@ -34,8 +33,9 @@ class Solution:
                     v += j
             return v
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         S1, S2 = map(str, input().strip().split())
@@ -44,5 +44,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 15, column 21: inserted print(S2)
+# Mutations:
+# Line 14, column 21: inserted print(S2)

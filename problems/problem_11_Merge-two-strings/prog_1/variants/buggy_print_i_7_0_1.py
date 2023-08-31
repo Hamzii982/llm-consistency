@@ -1,9 +1,8 @@
 class Solution:
-
     def merge(self, S1, S2):
         a = S1
         b = S2
-        c = ''
+        c = ""
         n = len(a)
         m = len(b)
         i = 0
@@ -17,8 +16,9 @@ class Solution:
             i += 1
         return c
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         S1, S2 = map(str, input().strip().split())
@@ -27,5 +27,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 14, column 17: inserted print(i)
+# Mutations:
+# Line 13, column 17: inserted print(i)

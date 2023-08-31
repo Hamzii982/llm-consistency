@@ -1,5 +1,4 @@
 class Solution:
-
     def count_divisors(self, n):
         c = 0
         l = []
@@ -9,8 +8,9 @@ class Solution:
                 c += 1
         return c
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())
@@ -19,5 +19,5 @@ if __name__ == '__main__':
 # Driver Code Ends
 
 
-# Mutations: 
-# Line 8, column 17: inserted print(i)
+# Mutations:
+# Line 7, column 17: inserted print(i)

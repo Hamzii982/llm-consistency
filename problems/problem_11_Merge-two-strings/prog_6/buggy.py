@@ -4,7 +4,7 @@ class Solution:
         b = len(S2)
         if a > b:
             v = ""
-            w = a-b
+            w = a - b
             r = S1[:b]
             t = S2
             d = [(i, j) for i, j in zip(r, t)]
@@ -14,7 +14,7 @@ class Solution:
             return v + S1[-w:]
         elif a < b:
             v = ""
-            w = b-a
+            w = b - a
             r = S2[:a]
             t = S1
             d = [(i, j) for i, j in zip(r, t)]
@@ -32,8 +32,9 @@ class Solution:
                     v += j
             return v
 
+
 # Driver Code Starts
-if __name__ == '__main__': 
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         S1, S2 = map(str, input().strip().split())

@@ -9,15 +9,16 @@ class Solution:
             ans.append(1)
         a = 1
         b = 1
-        c = a+b
+        c = a + b
         while c <= N:
             ans.append(c)
             a, b = b, c
-            c = a+b
+            c = a + b
         return ans
 
+
 # Driver Code Starts
-if __name__=='__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())

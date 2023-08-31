@@ -1,7 +1,7 @@
 class Solution:
     def count_divisors(self, n):
         c = 0
-        sqrt_n = int(n ** 0.5)
+        sqrt_n = int(n**0.5)
         for i in range(1, sqrt_n + 1):
             if n % i == 0:
                 if i % 3 == 0:
@@ -12,8 +12,9 @@ class Solution:
             c -= 1
         return c
 
+
 # Driver Code Starts
-if __name__ == '__main__':
+if __name__ == "__main__":
     t = int(input())
     for _ in range(t):
         N = int(input())
