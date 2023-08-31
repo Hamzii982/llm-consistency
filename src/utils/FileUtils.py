@@ -41,6 +41,8 @@ def get_solution_class(program_ast):
     for node in ast.walk(program_ast):
         if isinstance(node, ClassDef) and node.name == 'Solution':
             return node
+    # this branch should not be reachable
+    return None
 
 
 def get_local_variables(function_ast) -> SortedSet[Name]:
@@ -164,16 +166,18 @@ def get_cached_results(program_path: str, llm_model: str) -> (str | None, List[F
     if os.path.isfile(fixed_program_path):
         with open(fixed_program_path, 'r') as cached_program:
             fixed_program = ast.parse(cached_program.read())
-            fixed_solution_class = get_solution_class(fixed_program)
+            fixed_solution_class = ast.unparse(get_solution_class(fixed_program))
         if os.path.isfile(fixes_path):
             with open(fixes_path, 'r') as cached_fixes:
                 fixes = get_fixes(cached_fixes.read())
-    return ast.unparse(fixed_solution_class), fixes
+    return fixed_solution_class, fixes
 
 
-def cache_results(program_path: str, program_ast: AST, fixes: List[Fix], llm_model: str):
-    with open(get_fixed_program_path(program_path, llm_model), 'w') as cached_program:
-        cached_program.write(ast.unparse(program_ast))
+def cache_results(program_path: str, program: str, fixes: List[Fix], llm_model: str):
+    fixed_program_path = get_fixed_program_path(program_path, llm_model)
+    with open(fixed_program_path, 'w') as cached_program:
+        cached_program.write(program)
+    os.system('black -q ' + fixed_program_path)  # format the cached file
     with open(get_fixes_path(program_path, llm_model), 'w') as cached_fixes:
         cached_fixes.write(as_string(fixes))
 
