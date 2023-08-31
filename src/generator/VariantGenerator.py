@@ -10,20 +10,24 @@ class VariantGenerator:
     def __init__(self, transformations: List[Transformation]):
         self.transformations = transformations
 
-    def generate_variants(self, program):
+    def generate_variants(self, program) -> int:
         variants = os.path.join(program, 'variants')
         create_folder(variants)
         for transformation in self.transformations:
             transformation.apply(variants, os.path.join(program, 'buggy.py'))
         os.system('black -q ' + variants)  # format the generated files
+        return len([variant for variant in os.listdir(variants)])
 
     def generate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             print('Generating variants for problem: ' + problem)
+            counter = 0
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
                 print('Program: ' + program)
-                self.generate_variants(program)
-            print('Finished generating all variants for problem: ' + problem + '\n')
+                number = self.generate_variants(program)
+                print('Finished generating %d variants for program: %s\n' % (number, program))
+                counter += number
+            print('Finished generating all %d variants for problem: %s\n' % (counter, problem))
 
     @staticmethod
     def delete_all():
