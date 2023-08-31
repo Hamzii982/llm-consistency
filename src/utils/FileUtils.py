@@ -69,7 +69,9 @@ def equal_nodes(node1: AST, node2: AST) -> bool:
         return False
     if hasattr(node1, 'lineno') and hasattr(node2, 'lineno') and \
             hasattr(node1, 'col_offset') and hasattr(node2, 'col_offset'):
-        return node1.lineno == node2.lineno and node1.col_offset == node2.col_offset
+        if node1.lineno == node2.lineno and node1.col_offset == node2.col_offset:
+            return True
+        return False
     as_string1 = ast.unparse(node1)
     as_string2 = ast.unparse(node2)
     return as_string1 == as_string2
@@ -134,8 +136,8 @@ def get_indentation_level(program_ast: AST, node) -> int:
     return level
 
 
-def get_line_of_main(progam_lines: List[str]) -> int:
-    for index, line in enumerate(progam_lines):
+def get_line_of_main(program_lines: List[str]) -> int:
+    for index, line in enumerate(program_lines):
         if '__name__ == \'__main__\':' in line:
             return index
     return -1
@@ -167,7 +169,8 @@ def get_cached_results(program_path: str, llm_model: str) -> (AST or None, List[
     fixed_program = None
     fixes = None
     if os.path.isfile(fixed_program_path):
-        fixed_program = ast.parse(fixed_program_path)
+        with open(fixed_program_path, 'r') as cached_program:
+            fixed_program = ast.parse(cached_program.read())
         if os.path.isfile(fixes_path):
             with open(fixes_path, 'r') as cached_fixes:
                 fixes = get_fixes(cached_fixes.read())

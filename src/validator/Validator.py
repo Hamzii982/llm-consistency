@@ -33,14 +33,14 @@ class Validator:
         counter = 0
         if os.path.isdir(os.path.join(program_path, 'variants')):
             for variant in [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]:
-                counter += 1
-
-                if already_validated(variant) >= self.max_times:
-                    print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
-                    continue
 
                 if counter == self.max_variants:
                     return
+
+                if already_validated(variant) >= self.max_times:
+                    counter += 1
+                    print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
+                    continue
 
                 print('Current variant: ' + variant)
 
@@ -50,6 +50,7 @@ class Validator:
                     print('Cannot apply the transformation on the initial fixed program!')
                     continue
 
+                counter += 1
                 mutated_program, conversation = self.llm.answer_fixed_program(problem, variant)
 
                 if not equal_asts(expected_program, mutated_program):  # inconsistent programs
