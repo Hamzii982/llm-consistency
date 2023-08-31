@@ -46,7 +46,6 @@ class LanguageModel:
         conversation: List = [{'role': 'user', 'content': prompt_repair}]
         gpt_fixed_program = self.__ask(conversation)
 
-        fixed_program = os.linesep.join([s for s in gpt_fixed_program.splitlines() if s])  # remove empty lines
         program_ast = ast.parse(gpt_fixed_program)
         solution_class = get_solution_class(program_ast)
         return solution_class, conversation

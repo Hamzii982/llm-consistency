@@ -1,4 +1,5 @@
 import ast
+import os
 import re
 from _ast import AST
 from abc import ABC, abstractmethod
@@ -33,8 +34,8 @@ class Transformation(ABC):
     @staticmethod
     def get_mutation(variant_file: str) -> str:
         with open(variant_file, 'r') as variant:
-            content = variant.read().split('\n')
-            assert (content[-2] == '# Mutations: ')
+            content = os.linesep.join([line for line in variant.read().splitlines() if line]).split('\n')
+            assert (content[-2] == '# Mutations:')
             return content[-1]
 
     def get_changes(self, variant_file: str) -> (int, int, str):
