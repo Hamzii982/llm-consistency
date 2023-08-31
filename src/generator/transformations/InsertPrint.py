@@ -125,7 +125,7 @@ class InsertPrint(Transformation):
             expected_solution_ast = get_solution_class(expected_ast)
         except (IndentationError, SyntaxError):
             raise InvalidTransformationError
-        return expected_solution_ast
+        return ast.unparse(expected_solution_ast)
 
     def apply_to_fixes(self, fixes: List[Fix], variant: str) -> List[Fix]:
         line, _, _ = self.get_changes(variant)

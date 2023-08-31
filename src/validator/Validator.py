@@ -4,8 +4,8 @@ import os
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
-from src.utils.FileUtils import as_comment, create_folder, record_result, equal_asts, delete_results, \
-    already_validated, as_string, get_cached_results, cache_results
+from src.utils.FileUtils import as_comment, create_folder, record_result, delete_results, already_validated, \
+    as_string, get_cached_results, cache_results
 
 
 class Validator:
@@ -45,7 +45,7 @@ class Validator:
                 print('Current variant: ' + variant)
 
                 try:
-                    expected_program = self.tran.apply_to_program(ast.unparse(initial_program), variant)
+                    expected_program = self.tran.apply_to_program(initial_program, variant)
                 except InvalidTransformationError:
                     print('Cannot apply the transformation on the initial fixed program!')
                     continue
@@ -53,16 +53,16 @@ class Validator:
                 counter += 1
                 mutated_program, conversation = self.llm.answer_fixed_program(problem, variant)
 
-                if not equal_asts(expected_program, mutated_program):  # inconsistent programs
-                    if equal_asts(initial_program, mutated_program):   # the model removed the transformation
+                if expected_program != mutated_program:  # inconsistent programs
+                    if initial_program == mutated_program:   # the model removed the transformation
                         record_result(variant, inconsistent,
-                                      as_comment('Initial fixed program:\n' + ast.unparse(expected_program)),
-                                      as_comment('Fixed program for the mutation:\n' + ast.unparse(mutated_program)),
+                                      as_comment('Initial fixed program:\n' + expected_program),
+                                      as_comment('Fixed program for the mutation:\n' + mutated_program),
                                       explanation=('The model removed the ' + self.tran.description()))
                     else:
                         record_result(variant, inconsistent,
-                                      as_comment('Initial fixed program:\n' + ast.unparse(expected_program)),
-                                      as_comment('Fixed program for the mutation:\n' + ast.unparse(mutated_program)))
+                                      as_comment('Initial fixed program:\n' + expected_program),
+                                      as_comment('Fixed program for the mutation:\n' + mutated_program))
                     continue
 
                 mutated_fixes = self.llm.answer_fixes(conversation, mutated_program)
@@ -74,7 +74,7 @@ class Validator:
                     record_result(variant, inconsistent, as_comment('Initial set of fixes:\n' + initial_fixes_str),
                                   as_comment('Set of fixes for the mutation:\n' + mutated_fixes_str))
                 else:
-                    record_result(variant, consistent, as_comment('Fixed program:\n' + ast.unparse(initial_program)),
+                    record_result(variant, consistent, as_comment('Fixed program:\n' + initial_program),
                                   as_comment('Set of fixes:\n' + initial_fixes_str))
 
         print('Finished validating program: ' + program_path)

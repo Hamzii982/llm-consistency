@@ -77,14 +77,6 @@ def equal_nodes(node1: AST, node2: AST) -> bool:
     return as_string1 == as_string2
 
 
-def equal_asts(root_ast1: AST, root_ast2: AST):
-    assert type(root_ast1) == type(root_ast2)
-    for node1, node2 in zip(ast.walk(root_ast1), ast.walk(root_ast2)):
-        if not equal_nodes(node1, node2):
-            return False
-    return True
-
-
 def get_parameters(function_ast) -> SortedSet[str]:
     parameters = [param.arg for param in function_ast.args.args if param.arg != 'self']
     return SortedSet(parameters)
@@ -164,7 +156,7 @@ def get_fixes_path(program_path: str, llm_model: str) -> str:
     return os.path.join(program_path, llm_model + '_' + 'fixes.txt')
 
 
-def get_cached_results(program_path: str, llm_model: str) -> (AST or None, List[Fix] or None):
+def get_cached_results(program_path: str, llm_model: str) -> (str | None, List[Fix] | None):
     fixed_program_path = get_fixed_program_path(program_path, llm_model)
     fixes_path = get_fixes_path(program_path, llm_model)
     fixed_solution_class = None
@@ -176,7 +168,7 @@ def get_cached_results(program_path: str, llm_model: str) -> (AST or None, List[
         if os.path.isfile(fixes_path):
             with open(fixes_path, 'r') as cached_fixes:
                 fixes = get_fixes(cached_fixes.read())
-    return fixed_solution_class, fixes
+    return ast.unparse(fixed_solution_class), fixes
 
 
 def cache_results(program_path: str, program_ast: AST, fixes: List[Fix], llm_model: str):

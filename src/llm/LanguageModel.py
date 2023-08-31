@@ -3,7 +3,6 @@ import os
 import re
 import time
 from typing import List
-from ast import AST
 
 import openai
 from openai import ChatCompletion
@@ -37,7 +36,7 @@ class LanguageModel:
                 waiting_time += 20
         return answer['choices'][0]['message']['content']
 
-    def answer_fixed_program(self, problem: str, program_file: str) -> (AST, List):
+    def answer_fixed_program(self, problem: str, program_file: str) -> (str, List):
         prompt_repair: str = PromptGenerator([os.path.join('prompts', 'repair_intro'),
                                               os.path.join(problem, 'description'),
                                               program_file,
@@ -48,10 +47,10 @@ class LanguageModel:
 
         program_ast = ast.parse(gpt_fixed_program)
         solution_class = get_solution_class(program_ast)
-        return solution_class, conversation
+        return ast.unparse(solution_class), conversation
 
-    def answer_fixes(self, conversation: List, solution_class: AST) -> List[Fix]:
-        conversation.append({'role': 'assistant', 'content': ast.unparse(solution_class)})
+    def answer_fixes(self, conversation: List, solution_class: str) -> List[Fix]:
+        conversation.append({'role': 'assistant', 'content': solution_class})
         conversation.append({'role': 'user', 'content': self.prompt_fixes})
         gpt_fixes = self.__ask(conversation)
 
@@ -64,7 +63,7 @@ class LanguageModel:
 
         return fixes
 
-    def answer(self, problem: str, program_file: str) -> (AST, List[Fix]):
+    def answer(self, problem: str, program_file: str) -> (str, List[Fix]):
         solution_class, conversation = self.answer_fixed_program(problem, program_file)
         fixes = self.answer_fixes(conversation, solution_class)
         return solution_class, fixes
