@@ -108,15 +108,31 @@ def delete_variants():
             delete_folder(variants_path)
 
 
-def delete_results():
+def delete_consistent_results():
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
             consistent = os.path.join(program, 'consistent')
-            inconsistent = os.path.join(program, 'inconsistent')
-            unknown = os.path.join(program, 'unknown')
             delete_folder(consistent)
+
+
+def delete_inconsistent_results():
+    for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+            inconsistent = os.path.join(program, 'inconsistent')
             delete_folder(inconsistent)
+
+
+def delete_unknown_results():
+    for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+            unknown = os.path.join(program, 'unknown')
             delete_folder(unknown)
+
+
+def delete_results():
+    delete_consistent_results()
+    delete_inconsistent_results()
+    delete_unknown_results()
 
 
 def get_indentation_level(program_ast: AST, node) -> int:

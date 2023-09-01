@@ -4,7 +4,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import as_comment, create_folder, record_result, delete_results, already_validated, \
-    as_string, get_cached_results, cache_results, already_considered
+    as_string, get_cached_results, cache_results, already_considered, delete_consistent_results
 
 
 class Validator:
@@ -102,3 +102,7 @@ class Validator:
     @staticmethod
     def delete_all():
         delete_results()
+
+    @staticmethod
+    def delete_consistent():
+        delete_consistent_results()
