@@ -10,7 +10,7 @@ from src.utils.FileUtils import as_comment, create_folder, record_result, delete
 
 class Validator:
 
-    def __init__(self, llm: LanguageModel, transformation: Transformation, max_times=1, max_variants=5):
+    def __init__(self, llm: LanguageModel, transformation: Transformation, max_times=1, max_variants=10):
         self.llm = llm
         self.tran = transformation
         self.max_times = max_times

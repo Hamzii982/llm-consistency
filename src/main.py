@@ -10,12 +10,12 @@ openai.api_key_path = 'api_key'
 
 
 def main():
-    generator: VariantGenerator = VariantGenerator([InsertPrint()])
-    generator.delete_all()
-    generator.generate_all()
+    #generator: VariantGenerator = VariantGenerator([InsertPrint()])
+    #generator.delete_all()
+    #generator.generate_all()
 
-    #validator: Validator = Validator(LanguageModel('gpt-3.5-turbo'), InsertPrint())
-    #validator.validate_all()
+    validator: Validator = Validator(LanguageModel('gpt-3.5-turbo'), InsertPrint())
+    validator.validate_all()
 
 
 if __name__ == '__main__':
