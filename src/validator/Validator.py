@@ -15,34 +15,37 @@ class Validator:
         self.max_times = max_times
         self.max_variants = max_variants
 
-    def validate_fixes(self, initial_fixes, initial_program, variant, conversation, mutated_program,
-                       consistent, inconsistent):
+        self.consistent = None       # will be set in validate_program
+        self.inconsistent = None     # will be set in validate_program
+        self.unknown = None          # will be set in validate_program
+
+    def validate_fixes(self, initial_fixes, initial_program, variant, conversation, mutated_program, explanation=''):
         mutated_fixes = self.llm.answer_fixes(conversation, mutated_program)
         expected_fixes = self.tran.apply_to_fixes(initial_fixes, variant)
 
         initial_fixes_str = as_string(initial_fixes)
         mutated_fixes_str = as_string(mutated_fixes)
         if expected_fixes != mutated_fixes:  # inconsistent fixes
-            record_result(variant, inconsistent, as_comment('Initial set of fixes:\n' + initial_fixes_str),
+            record_result(variant, self.inconsistent, as_comment('Initial set of fixes:\n' + initial_fixes_str),
                           as_comment('Set of fixes for the mutation:\n' + mutated_fixes_str))
         else:
-            record_result(variant, consistent, as_comment('Fixed program:\n' + initial_program),
-                          as_comment('Set of fixes:\n' + initial_fixes_str))
+            record_result(variant, self.consistent, as_comment('Fixed program:\n' + initial_program),
+                          as_comment('Set of fixes:\n' + initial_fixes_str), explanation=explanation)
 
-    def validate_program(self, program_path: str, problem: str):
+    def validate_program(self, program_path: str, problem_path: str):
         print('Validating program: ' + program_path)
-        consistent = os.path.join(program_path, 'consistent')
-        inconsistent = os.path.join(program_path, 'inconsistent')
-        unknown = os.path.join(program_path, 'unknown')
-        create_folder(consistent)
-        create_folder(inconsistent)
-        create_folder(unknown)
+        self.consistent = os.path.join(program_path, 'consistent')
+        self.inconsistent = os.path.join(program_path, 'inconsistent')
+        self.unknown = os.path.join(program_path, 'unknown')
+        create_folder(self.consistent)
+        create_folder(self.inconsistent)
+        create_folder(self.unknown)
 
         buggy_program_path = os.path.join(program_path, 'buggy.py')
 
         initial_program, initial_fixes = get_cached_results(program_path, self.llm.model)
         if initial_program is None and initial_fixes is None:  # there are no cached results
-            initial_program, initial_fixes = self.llm.answer(problem, buggy_program_path)
+            initial_program, initial_fixes = self.llm.answer(problem_path, buggy_program_path)
             cache_results(program_path, initial_program, initial_fixes, self.llm.model)
 
         counter = 0
@@ -60,26 +63,22 @@ class Validator:
 
                 if already_considered(variant):
                     print('Program: ' + variant + ' cannot be validated (the transformation cannot be applied on the '
-                                                  'initial fixed program ')
+                                                  'initial fixed program')
                     continue
 
                 print('Current variant: ' + variant)
 
-                mutated_program, conversation = self.llm.answer_fixed_program(problem, variant)
+                mutated_program, conversation = self.llm.answer_fixed_program(problem_path, variant)
                 if initial_program == mutated_program:  # the model removed the transformation
                     counter += 1
-                    record_result(variant, consistent,
-                                  as_comment('Initial fixed program:\n' + initial_program),
-                                  as_comment('Fixed program for the mutation:\n' + mutated_program),
-                                  explanation=('The model removed the ' + self.tran.description()))
                     self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program,
-                                        consistent, inconsistent)
+                                        explanation=('The model removed the ' + self.tran.description()))
                     continue
 
                 try:
                     expected_program = self.tran.apply_to_program(initial_program, variant)
                 except InvalidTransformationError:
-                    record_result(variant, unknown, as_comment(
+                    record_result(variant, self.unknown, as_comment(
                         'Initial fixed program cannot be determined (the transformation cannot be applied)'),
                                   as_comment('Fixed program for the mutation:\n' + mutated_program))
                     print('Cannot apply the transformation on the initial fixed program!')
@@ -87,12 +86,11 @@ class Validator:
 
                 counter += 1
                 if expected_program != mutated_program:  # inconsistent programs
-                    record_result(variant, inconsistent,
+                    record_result(variant, self.inconsistent,
                                   as_comment('Initial fixed program:\n' + expected_program),
                                   as_comment('Fixed program for the mutation:\n' + mutated_program))
                 else:
-                    self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program,
-                                        consistent, inconsistent)
+                    self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program)
 
         print('Finished validating program: ' + program_path)
 
