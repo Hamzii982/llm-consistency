@@ -113,8 +113,10 @@ def delete_results():
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
             consistent = os.path.join(program, 'consistent')
             inconsistent = os.path.join(program, 'inconsistent')
+            unknown = os.path.join(program, 'unknown')
             delete_folder(consistent)
             delete_folder(inconsistent)
+            delete_folder(unknown)
 
 
 def get_indentation_level(program_ast: AST, node) -> int:
@@ -187,6 +189,12 @@ def already_validated(program_path: str) -> int:
     consistent = os.path.join(os.path.dirname(program_path), 'consistent')
     inconsistent = os.path.join(os.path.dirname(program_path), 'inconsistent')
     return get_number_of_occurrences(program_path, consistent) + get_number_of_occurrences(program_path, inconsistent)
+
+
+def already_considered(program_path: str) -> bool:
+    program_path = program_path.replace('variants/', '')
+    unknown = os.path.join(os.path.dirname(program_path), 'unknown')
+    return get_number_of_occurrences(program_path, unknown) > 0
 
 
 def as_string(fixes: List[Fix]) -> str:

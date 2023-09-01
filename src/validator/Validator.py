@@ -4,7 +4,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import as_comment, create_folder, record_result, delete_results, already_validated, \
-    as_string, get_cached_results, cache_results
+    as_string, get_cached_results, cache_results, already_considered
 
 
 class Validator:
@@ -33,8 +33,10 @@ class Validator:
         print('Validating program: ' + program_path)
         consistent = os.path.join(program_path, 'consistent')
         inconsistent = os.path.join(program_path, 'inconsistent')
+        unknown = os.path.join(program_path, 'unknown')
         create_folder(consistent)
         create_folder(inconsistent)
+        create_folder(unknown)
 
         buggy_program_path = os.path.join(program_path, 'buggy.py')
 
@@ -48,11 +50,17 @@ class Validator:
             for variant in [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]:
 
                 if counter == self.max_variants:
+                    print('Already validated %d variants' % self.max_variants)
                     return
 
                 if already_validated(variant) >= self.max_times:
                     counter += 1
                     print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
+                    continue
+
+                if already_considered(variant):
+                    print('Program: ' + variant + ' cannot be validated (the transformation cannot be applied on the '
+                                                  'initial fixed program ')
                     continue
 
                 print('Current variant: ' + variant)
@@ -71,6 +79,9 @@ class Validator:
                 try:
                     expected_program = self.tran.apply_to_program(initial_program, variant)
                 except InvalidTransformationError:
+                    record_result(variant, unknown, as_comment(
+                        'Initial fixed program cannot be determined (the transformation cannot be applied)'),
+                                  as_comment('Fixed program for the mutation:\n' + mutated_program))
                     print('Cannot apply the transformation on the initial fixed program!')
                     continue
 
