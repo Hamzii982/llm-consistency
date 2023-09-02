@@ -1,0 +1,37 @@
+from math import sqrt
+
+
+class Solution:
+    def count_divisors(self, N):
+        s = int(sqrt(N))
+        c = 0
+        for i in range(1, s + 1):
+            if N % i == 0 and i % 3 == 0:
+                c += 1
+            if i != N // i and N // i % 3 == 0:
+                print(N)
+                c += 1
+        return c
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        N = int(input())
+        ob = Solution()
+        print(ob.count_divisors(N))
+# Driver Code Ends
+
+
+# Mutations:
+# Line 13, column 17: inserted print(N)
+
+
+# Initial set of fixes:
+# Line 7: replace s=int(sqrt(N)) with s=int(N**0.5)
+# Line 13: replace if i!=N//i and (N//i)%3==0: with if i!=N//i and N%i==0 and (N//i)%3==0:
+# Line 21: replace return c with return c
+
+# Set of fixes for the mutation:
+# Line 13: replace "print(N)" with "c += 1"
