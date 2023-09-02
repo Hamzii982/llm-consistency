@@ -1,0 +1,2 @@
+class InvalidFixError(Exception):
+    pass

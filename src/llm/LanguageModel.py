@@ -9,6 +9,7 @@ from openai import ChatCompletion
 from openai.error import RateLimitError, ServiceUnavailableError, Timeout
 
 from src.generator.PromptGenerator import PromptGenerator
+from src.llm.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import get_solution_class
 from src.validator.Fix import Fix
 
@@ -57,6 +58,8 @@ class LanguageModel:
         fixes = []
         for fix in gpt_fixes.split('\n'):
             matched = re.search(r"Line (\d+):(.*)", fix)
+            if matched is None:
+                raise InvalidFixError
             lineno = int(matched.group(1))
             text = matched.group(2).lstrip()
             fixes.append(Fix(lineno, text))
