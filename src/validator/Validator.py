@@ -27,7 +27,7 @@ class Validator:
         mutated_fixes_str = as_string(mutated_fixes)
         if expected_fixes != mutated_fixes:  # inconsistent fixes
             record_result(variant, self.inconsistent, as_comment('Initial set of fixes:\n' + initial_fixes_str),
-                          as_comment('Set of fixes for the mutation:\n' + mutated_fixes_str))
+                          as_comment('Set of fixes for the mutation:\n' + mutated_fixes_str), explanation=explanation)
         else:
             record_result(variant, self.consistent, as_comment('Fixed program:\n' + initial_program),
                           as_comment('Set of fixes:\n' + initial_fixes_str), explanation=explanation)
