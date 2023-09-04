@@ -34,7 +34,6 @@ class LanguageModel:
                 break
             except (RateLimitError, ServiceUnavailableError, Timeout):
                 time.sleep(waiting_time)  # GPT-3.5 limit: 3 requests / min; 200 requests / day
-                waiting_time += 20
         return answer['choices'][0]['message']['content']
 
     def answer_fixed_program(self, problem: str, program_file: str) -> (str, List):

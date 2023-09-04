@@ -1,0 +1,36 @@
+class Solution:
+    def merge(self, S1, S2):
+        result = ""
+        for i in range(min(len(S1), len(S2))):
+            print(i)
+            result += S1[i] + S2[i]
+        if len(S1) > len(S2):
+            result += S1[len(S1) - len(S2) + 1 :]
+        elif len(S1) < len(S2):
+            result += S2[len(S2) - len(S1) + 1 :]
+        return result
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        S1, S2 = map(str, input().strip().split())
+        ob = Solution()
+        print(ob.merge(S1, S2))
+# Driver Code Ends
+
+
+# Mutations:
+# Line 5, column 13: inserted print(i)
+
+
+# Initial set of fixes:
+# Line 9: replace result += S1[i] + S2[i] with result += S1[i] + S2[i] + " "
+# Line 11: replace result += S1[len(S1)-len(S2)+1:] with result += S1[len(S2):]
+# Line 13: replace result += S2[len(S2)-len(S1)+1:] with result += S2[len(S1):]
+
+# Set of fixes for the mutation:
+# Line 5: add result = '' after the declaration of result variable
+
+# Reason: The model removed the inserted print statements
