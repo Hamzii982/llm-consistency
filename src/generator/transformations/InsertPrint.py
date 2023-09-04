@@ -131,7 +131,8 @@ class InsertPrint(Transformation):
         if self.description() in explanation:  # the model removed the transformation, so the fixes remain the same
             return fixes
         line, _, _ = self.get_changes(variant)
-        for fix in fixes:
+        fixes_copy = copy.deepcopy(fixes)
+        for fix in fixes_copy:
             if line < fix.lineno:
                 fix.lineno += 1
-        return fixes
+        return fixes_copy
