@@ -57,10 +57,10 @@ class LanguageModel:
         fixes = []
         for fix in gpt_fixes.split('\n'):
             matched = re.search(r"Line (\d+):(.*)", fix)
-            if matched is None:
+            if not matched:
                 raise InvalidFixError
             lineno = int(matched.group(1))
-            text = matched.group(2).lstrip()
+            text = matched.group(2).lstrip().replace('\"', '')  # remove quotes
             fixes.append(Fix(lineno, text))
 
         return fixes
