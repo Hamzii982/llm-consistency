@@ -226,3 +226,12 @@ def get_fixes(fixes_str: str) -> List[Fix]:
         fixes.append(Fix(lineno, text))
 
     return fixes
+
+
+def same_fixes(fixes1: List[Fix], fixes2: List[Fix]) -> bool:
+    if len(fixes1) != len(fixes2):
+        return False
+    for fix1, fix2 in zip(fixes1, fixes2):
+        if fix1 != fix2:
+            return False
+    return True
