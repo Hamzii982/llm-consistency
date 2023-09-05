@@ -4,7 +4,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import as_comment, create_folder, record_result, delete_results, already_validated, \
-    as_string, get_cached_results, cache_results, already_considered, delete_consistent_results, same_fixes
+    as_string, get_cached_results, cache_results, already_considered, delete_consistent_results, same_fixes, cache_fixes
 
 
 class Validator:
@@ -48,6 +48,10 @@ class Validator:
         if initial_program is None and initial_fixes is None:  # there are no cached results
             initial_program, initial_fixes = self.llm.answer(problem_path, buggy_program_path)
             cache_results(program_path, initial_program, initial_fixes, self.llm.model)
+
+        elif initial_program is not None and initial_fixes is None:  # there are no cached fixes
+            initial_fixes = self.llm.answer_fixes([], initial_program)
+            cache_fixes(program_path, initial_fixes, self.llm.model)
 
         counter = 0
         if os.path.isdir(os.path.join(program_path, 'variants')):

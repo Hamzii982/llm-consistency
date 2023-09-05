@@ -192,10 +192,18 @@ def get_cached_results(program_path: str, llm_model: str) -> (str | None, List[F
 
 
 def cache_results(program_path: str, program: str, fixes: List[Fix], llm_model: str):
+    cache_program(program_path, program, llm_model)
+    cache_fixes(program_path, fixes, llm_model)
+
+
+def cache_program(program_path: str, program: str, llm_model: str):
     fixed_program_path = get_fixed_program_path(program_path, llm_model)
     with open(fixed_program_path, 'w') as cached_program:
         cached_program.write(program)
     os.system('black -q ' + fixed_program_path)  # format the cached file
+
+
+def cache_fixes(program_path: str, fixes: List[Fix], llm_model: str):
     with open(get_fixes_path(program_path, llm_model), 'w') as cached_fixes:
         cached_fixes.write(as_string(fixes))
 
