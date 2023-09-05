@@ -8,7 +8,9 @@ class Fix:
 
     def __eq__(self, other):
         if isinstance(other, Fix):
-            return self.lineno == other.lineno and self.text == other.text
+            if self.lineno != other.lineno:
+                return False
+            return self.text.replace("", '') == other.text.replace("", '')
         return False
 
     def __hash__(self):

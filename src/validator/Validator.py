@@ -32,7 +32,7 @@ class Validator:
             record_result(variant, self.consistent, as_comment('Fixed program:\n' + initial_program),
                           as_comment('Set of fixes:\n' + initial_fixes_str), explanation=explanation)
 
-    def validate_program(self, program_path: str, problem_path: str):
+    def validate_program(self, program_path: str):
         print('Validating program: ' + program_path)
         self.consistent = os.path.join(program_path, 'consistent')
         self.inconsistent = os.path.join(program_path, 'inconsistent')
@@ -42,6 +42,7 @@ class Validator:
         create_folder(self.unknown)
 
         buggy_program_path = os.path.join(program_path, 'buggy.py')
+        problem_path = os.path.dirname(program_path)
 
         initial_program, initial_fixes = get_cached_results(program_path, self.llm.model)
         if initial_program is None and initial_fixes is None:  # there are no cached results
@@ -97,7 +98,7 @@ class Validator:
     def validate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-                self.validate_program(program, problem)
+                self.validate_program(program)
 
     @staticmethod
     def delete_all():
