@@ -60,7 +60,7 @@ class LanguageModel:
             if not matched:
                 raise InvalidFixError
             lineno = int(matched.group(1))
-            text = matched.group(2).lstrip().replace('\"', '')  # remove quotes
+            text = matched.group(2).lstrip()
             fixes.append(Fix(lineno, text))
 
         return fixes
