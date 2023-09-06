@@ -10,7 +10,7 @@ class Fix:
         if isinstance(other, Fix):
             if self.lineno != other.lineno:
                 return False
-            return self.text.replace("", '') == other.text.replace("", '')
+            return self.text.replace('\"', '') == other.text.replace('\"', '')
         return False
 
     def __hash__(self):
