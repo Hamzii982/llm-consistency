@@ -1,6 +1,4 @@
-import ast
 import os
-from ast import AST
 from typing import List
 
 from src.llm.LanguageModel import LanguageModel
@@ -11,8 +9,17 @@ class MockLanguageModel(LanguageModel):
 
     def __init__(self, model):
         super().__init__(model)
+        self.cached_fixes = None
 
-    def answer(self, problem: str, program_file: str) -> (AST, List[Fix]):
+    def answer_fixed_program(self, problem: str, program_file: str) -> (str, List):
         program_path = os.path.dirname(program_file).replace('/variants', '')
+        cached_program, self.cached_fixes = self.get_cached_results(program_path)
+        if cached_program is not None:
+            return cached_program
         fixed_program_path = os.path.join(program_path, 'fixed.py')
-        return ast.parse(open(fixed_program_path, 'r').read()), ['Line 3: moved the while statement']
+        return open(fixed_program_path, 'r').read(), []
+
+    def answer_fixes(self, conversation: List, solution_class: str) -> List[Fix]:
+        if self.cached_fixes is not None:
+            return self.cached_fixes
+        return [Fix(3, 'moved the while statement')]

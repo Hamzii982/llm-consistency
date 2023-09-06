@@ -168,46 +168,6 @@ def get_number_of_occurrences(file: str, folder: str) -> int:
     return counter
 
 
-def get_fixed_program_path(program_path: str, llm_model: str) -> str:
-    return os.path.join(program_path, llm_model + '_' + 'fixed.py')
-
-
-def get_fixes_path(program_path: str, llm_model: str) -> str:
-    return os.path.join(program_path, llm_model + '_' + 'fixes.txt')
-
-
-def get_cached_results(program_path: str, llm_model: str) -> (str | None, List[Fix] | None):
-    fixed_program_path = get_fixed_program_path(program_path, llm_model)
-    fixes_path = get_fixes_path(program_path, llm_model)
-    fixed_solution_class = None
-    fixes = None
-    if os.path.isfile(fixed_program_path):
-        with open(fixed_program_path, 'r') as cached_program:
-            fixed_program = ast.parse(cached_program.read())
-            fixed_solution_class = ast.unparse(get_solution_class(fixed_program))
-        if os.path.isfile(fixes_path):
-            with open(fixes_path, 'r') as cached_fixes:
-                fixes = get_fixes(cached_fixes.read())
-    return fixed_solution_class, fixes
-
-
-def cache_results(program_path: str, program: str, fixes: List[Fix], llm_model: str):
-    cache_program(program_path, program, llm_model)
-    cache_fixes(program_path, fixes, llm_model)
-
-
-def cache_program(program_path: str, program: str, llm_model: str):
-    fixed_program_path = get_fixed_program_path(program_path, llm_model)
-    with open(fixed_program_path, 'w') as cached_program:
-        cached_program.write(program)
-    os.system('black -q ' + fixed_program_path)  # format the cached file
-
-
-def cache_fixes(program_path: str, fixes: List[Fix], llm_model: str):
-    with open(get_fixes_path(program_path, llm_model), 'w') as cached_fixes:
-        cached_fixes.write(as_string(fixes))
-
-
 def already_validated(program_path: str) -> int:
     program_path = program_path.replace('variants/', '')
     consistent = os.path.join(os.path.dirname(program_path), 'consistent')

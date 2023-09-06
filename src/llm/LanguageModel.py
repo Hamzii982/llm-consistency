@@ -10,7 +10,7 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout
 
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
-from src.utils.FileUtils import get_solution_class
+from src.utils.FileUtils import get_solution_class, get_fixes, as_string
 from src.utils.GrammarUtils import matches_grammar
 from src.validator.Fix import Fix
 
@@ -73,3 +73,43 @@ class LanguageModel:
         solution_class, conversation = self.answer_fixed_program(problem, program_file)
         fixes = self.answer_fixes(conversation, solution_class)
         return solution_class, fixes
+
+    def cache_results(self, program_path: str, program: str, fixes: List[Fix]):
+        self.cache_program(program_path, program)
+        self.cache_fixes(program_path, fixes)
+
+    def cache_program(self, program_path: str, program: str):
+        fixed_program_path = self.get_fixed_program_path(program_path)
+        with open(fixed_program_path, 'w') as cached_program:
+            cached_program.write(program)
+        os.system('black -q ' + fixed_program_path)  # format the cached file
+
+    def cache_fixes(self, program_path: str, fixes: List[Fix]):
+        with open(self.get_fixes_path(program_path), 'w') as cached_fixes:
+            cached_fixes.write(as_string(fixes))
+
+    def get_cached_program(self, program_path: str) -> str | None:
+        fixed_program_path = self.get_fixed_program_path(program_path)
+        if os.path.isfile(fixed_program_path):
+            with open(fixed_program_path, 'r') as cached_program:
+                fixed_program = ast.parse(cached_program.read())
+                return ast.unparse(get_solution_class(fixed_program))
+        return None
+
+    def get_cached_fixes(self, program_path: str) -> List[Fix] | None:
+        fixes_path = self.get_fixes_path(program_path)
+        if os.path.isfile(fixes_path):
+            with open(fixes_path, 'r') as cached_fixes:
+                return get_fixes(cached_fixes.read())
+        return None
+
+    def get_cached_results(self, program_path: str) -> (str | None, List[Fix] | None):
+        fixed_solution_class = self.get_cached_program(program_path)
+        fixes = self.get_cached_fixes(program_path)
+        return fixed_solution_class, fixes
+
+    def get_fixed_program_path(self, program_path: str) -> str:
+        return os.path.join(program_path, self.model + '_' + 'fixed.py')
+
+    def get_fixes_path(self, program_path: str) -> str:
+        return os.path.join(program_path, self.model + '_' + 'fixes.txt')
