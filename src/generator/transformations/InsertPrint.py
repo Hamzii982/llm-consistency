@@ -51,6 +51,16 @@ class InsertPrint(Transformation):
     def is_exit_statement(stmt):
         return isinstance(stmt, Return) or isinstance(stmt, Break) or isinstance(stmt, Continue)
 
+    def exit_on_all_branches(self, stmt) -> bool:
+        if isinstance(stmt, If):
+            last_if_stmt = stmt.body[-1]
+            if len(stmt.orelse) > 0:
+                last_else_stmt = stmt.orelse[-1]
+                if self.is_exit_statement(last_if_stmt) and self.is_exit_statement(last_else_stmt):
+                    return True
+                return self.exit_on_all_branches(last_if_stmt) and self.exit_on_all_branches(last_else_stmt)
+        return False
+
     def is_within_scope(self, local_var: Name, stmt: Expr or None) -> bool:
         if local_var.lineno < stmt.lineno:  # defined before usage
             if local_var.col_offset <= stmt.col_offset:  # defined within this or the outers scope
@@ -76,8 +86,7 @@ class InsertPrint(Transformation):
                                     orelse=True, local_var=local_var)
         if self.is_exit_statement(stmt):
             return
-        if isinstance(stmt, If) and self.is_exit_statement(stmt.body[len(stmt.body) - 1]) and \
-                len(stmt.orelse) > 0 and self.is_exit_statement(stmt.orelse[len(stmt.orelse) - 1]):
+        if self.exit_on_all_branches(stmt):
             return
         if local_var is None or (local_var is not None and self.is_within_scope(local_var, stmt)):
             index += 1
