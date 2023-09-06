@@ -1,3 +1,0 @@
-Line 7: replace sum = f1 + f2 with sum += f1 + f2
-Line 8: replace l.append(sum) with l.append(f2)
-Line 9: replace f1 = f2 with f1, f2 = f2, sum

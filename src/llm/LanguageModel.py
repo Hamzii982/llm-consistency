@@ -10,13 +10,13 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout
 
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
-from src.utils.FileUtils import get_solution_class, get_fixes, as_string
+from src.utils.FileUtils import get_solution_class, get_fixes, as_string, get_fixed_program_path, get_fixes_path
 from src.validator.Fix import Fix
 
 
 class LanguageModel:
 
-    def __init__(self, model):
+    def __init__(self, model: str):
         self.model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
@@ -85,7 +85,7 @@ class LanguageModel:
             cached_fixes.write(as_string(fixes))
 
     def get_cached_program(self, program_path: str) -> str | None:
-        fixed_program_path = self.get_fixed_program_path(program_path)
+        fixed_program_path = get_fixed_program_path(program_path, self.model)
         if os.path.isfile(fixed_program_path):
             with open(fixed_program_path, 'r') as cached_program:
                 fixed_program = ast.parse(cached_program.read())
@@ -93,7 +93,7 @@ class LanguageModel:
         return None
 
     def get_cached_fixes(self, program_path: str) -> List[Fix] | None:
-        fixes_path = self.get_fixes_path(program_path)
+        fixes_path = get_fixes_path(program_path, self.model)
         if os.path.isfile(fixes_path):
             with open(fixes_path, 'r') as cached_fixes:
                 return get_fixes(cached_fixes.read())
@@ -103,9 +103,3 @@ class LanguageModel:
         fixed_solution_class = self.get_cached_program(program_path)
         fixes = self.get_cached_fixes(program_path)
         return fixed_solution_class, fixes
-
-    def get_fixed_program_path(self, program_path: str) -> str:
-        return os.path.join(program_path, self.model + '_' + 'fixed.py')
-
-    def get_fixes_path(self, program_path: str) -> str:
-        return os.path.join(program_path, self.model + '_' + 'fixes.txt')

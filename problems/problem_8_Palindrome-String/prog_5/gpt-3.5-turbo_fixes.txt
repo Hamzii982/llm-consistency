@@ -1,1 +1,0 @@
-Line 10: replace check(S, 0, len(S)-1) with self.check(S, 0, len(S)-1)

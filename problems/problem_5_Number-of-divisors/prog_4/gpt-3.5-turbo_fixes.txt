@@ -1,3 +1,0 @@
-Line 8: replace a = int(N**0.5) + 1 with a = int(N**0.5) + 2
-Line 12: replace if (N/i) % 3 == 0 with if (N/i) % 3 == 0 and N/i != i
-Line 15: replace return 2 with count = 2

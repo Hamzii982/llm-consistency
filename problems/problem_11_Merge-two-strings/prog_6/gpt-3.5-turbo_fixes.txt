@@ -1,6 +1,0 @@
-Line 9: replace w = a-b with w = a - b
-Line 15: replace w = b-a with w = b - a
-Line 23: replace v = "" with v = ''
-Line 29: replace v = "" with v = ''
-Line 35: replace v = "" with v = ''
-Line 41: replace v = "" with v = ''

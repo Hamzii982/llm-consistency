@@ -101,6 +101,11 @@ def delete_folder(folder_path):
         shutil.rmtree(folder_path)
 
 
+def delete_file(file_path):
+    if os.path.exists(file_path) and os.path.isfile(file_path):
+        os.remove(file_path)
+
+
 def delete_variants():
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
@@ -129,10 +134,18 @@ def delete_unknown_results():
             delete_folder(unknown)
 
 
-def delete_results():
+def delete_cached_results(model: str):
+    for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+            delete_file(get_fixed_program_path(program, model))
+            delete_file(get_fixes_path(program, model))
+
+
+def delete_results(model: str):
     delete_consistent_results()
     delete_inconsistent_results()
     delete_unknown_results()
+    delete_cached_results(model)
 
 
 def get_indentation_level(program_ast: AST, node) -> int:
@@ -183,6 +196,14 @@ def already_considered(program_path: str) -> bool:
 
 def as_string(fixes: List[Fix]) -> str:
     return '\n'.join([str(fix) for fix in fixes])
+
+
+def get_fixed_program_path(program_path: str, model: str) -> str:
+    return os.path.join(program_path, model + '_' + 'fixed.py')
+
+
+def get_fixes_path(program_path: str, model: str) -> str:
+    return os.path.join(program_path, model + '_' + 'fixes.txt')
 
 
 def get_fixes(fixes_str: str) -> List[Fix]:

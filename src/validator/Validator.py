@@ -15,9 +15,9 @@ class Validator:
         self.max_times = max_times
         self.max_variants = max_variants
 
-        self.consistent = None       # will be set in validate_program
-        self.inconsistent = None     # will be set in validate_program
-        self.unknown = None          # will be set in validate_program
+        self.consistent = None  # will be set in validate_program
+        self.inconsistent = None  # will be set in validate_program
+        self.unknown = None  # will be set in validate_program
 
     def validate_fixes(self, initial_fixes, initial_program, variant, conversation, mutated_program, explanation=''):
         mutated_fixes = self.llm.answer_fixes(conversation, mutated_program)
@@ -104,9 +104,8 @@ class Validator:
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
                 self.validate_program(program)
 
-    @staticmethod
-    def delete_all():
-        delete_results()
+    def delete_all(self):
+        delete_results(self.llm.model)
 
     @staticmethod
     def delete_consistent():
