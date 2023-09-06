@@ -1,4 +1,0 @@
-Line 10: replace len(c) < d with len(c) <= d
-Line 13: add i < m after c += a[i]
-Line 16: replace c += b[i] with c += b[i] if i < m
-Line 17: replace i += 1 with i += 1 if i < n

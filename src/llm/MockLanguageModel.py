@@ -2,6 +2,7 @@ import os
 from typing import List
 
 from src.llm.LanguageModel import LanguageModel
+from src.utils.GrammarUtils import matches_grammar
 from src.validator.Fix import Fix
 
 
@@ -22,4 +23,4 @@ class MockLanguageModel(LanguageModel):
     def answer_fixes(self, conversation: List, solution_class: str) -> List[Fix]:
         if self.cached_fixes is not None:
             return self.cached_fixes
-        return [Fix(3, 'moved the while statement')]
+        return [Fix(3, 'move while (i > 5) to line 6')]

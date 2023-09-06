@@ -11,7 +11,6 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import get_solution_class, get_fixes, as_string
-from src.utils.GrammarUtils import matches_grammar
 from src.validator.Fix import Fix
 
 
@@ -62,10 +61,7 @@ class LanguageModel:
                 raise InvalidFixError
             lineno = int(matched.group(1))
             text = matched.group(2).lstrip()
-            if matches_grammar(text):
-                fixes.append(Fix(lineno, text))
-            else:
-                print('The fix ' + fix + ' does not respect the grammar')
+            fixes.append(Fix(lineno, text))
 
         return fixes
 

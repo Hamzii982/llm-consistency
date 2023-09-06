@@ -1,6 +1,12 @@
+from src.llm.InvalidFixError import InvalidFixError
+from src.utils.GrammarUtils import matches_grammar
+
+
 class Fix:
     def __init__(self, lineno: int, text: str):
         self.lineno = lineno
+        if not matches_grammar(text):
+            raise InvalidFixError
         self.text = text
 
     def __str__(self):
