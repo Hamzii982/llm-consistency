@@ -18,6 +18,7 @@ class LanguageModel:
 
     def __init__(self, model: str):
         self.model = model
+        self.prompt_grammar = PromptGenerator([os.path.join('prompts', 'grammar')]).get_prompt()
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
@@ -49,19 +50,28 @@ class LanguageModel:
         solution_class = get_solution_class(program_ast)
         return ast.unparse(solution_class), conversation
 
-    def answer_fixes(self, conversation: List, solution_class: str) -> List[Fix]:
-        conversation.append({'role': 'assistant', 'content': solution_class})
-        conversation.append({'role': 'user', 'content': self.prompt_fixes})
+    def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix]:
+        if counter == 0:  # how many times we already tried to get a valid fix
+            conversation.append({'role': 'assistant', 'content': solution_class})
+            conversation.append({'role': 'user', 'content': self.prompt_fixes})
         gpt_fixes = self.__ask(conversation)
 
         fixes = []
-        for fix in gpt_fixes.split('\n'):
-            matched = re.search(r"Line (\d+):(.*)", fix)
+        for gpt_fix in gpt_fixes.split('\n'):
+            matched = re.search(r"Line (\d+):(.*)", gpt_fix)
             if not matched:
                 raise InvalidFixError
             lineno = int(matched.group(1))
             text = matched.group(2).lstrip()
-            fixes.append(Fix(lineno, text))
+            try:
+                fix = Fix(lineno, text)
+                fixes.append(fix)
+            except InvalidFixError:
+                conversation.append({'role': 'assistant', 'content': gpt_fixes})
+                prompt_incorrect_fix = 'The fix \"' + gpt_fix + '\" does not follow the grammar:\n'
+                conversation.append({'role': 'user', 'content': prompt_incorrect_fix + self.prompt_grammar + '\n'
+                                     ' Can you provide the correct list of fixes?'})
+                return self.answer_fixes(conversation, solution_class, counter + 1)
 
         return fixes
 
@@ -75,13 +85,13 @@ class LanguageModel:
         self.cache_fixes(program_path, fixes)
 
     def cache_program(self, program_path: str, program: str):
-        fixed_program_path = self.get_fixed_program_path(program_path)
+        fixed_program_path = get_fixed_program_path(program_path, self.model)
         with open(fixed_program_path, 'w') as cached_program:
             cached_program.write(program)
         os.system('black -q ' + fixed_program_path)  # format the cached file
 
     def cache_fixes(self, program_path: str, fixes: List[Fix]):
-        with open(self.get_fixes_path(program_path), 'w') as cached_fixes:
+        with open(get_fixes_path(program_path, self.model), 'w') as cached_fixes:
             cached_fixes.write(as_string(fixes))
 
     def get_cached_program(self, program_path: str) -> str | None:
