@@ -10,7 +10,8 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout
 
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
-from src.utils.FileUtils import get_solution_class, get_fixes, as_string, get_fixed_program_path, get_fixes_path
+from src.utils.FileUtils import get_solution_class, get_fixes, as_string, get_fixed_program_path, get_fixes_path, \
+    delete_file
 from src.validator.Fix import Fix
 
 
@@ -46,9 +47,13 @@ class LanguageModel:
         conversation: List = [{'role': 'user', 'content': prompt_repair}]
         gpt_fixed_program = self.__ask(conversation)
 
-        program_ast = ast.parse(gpt_fixed_program)
-        solution_class = get_solution_class(program_ast)
-        return ast.unparse(solution_class), conversation
+        program_path = os.path.dirname(program_file)
+        tmp = os.path.join(program_path, 'tmp.py')
+        self.write_and_format(tmp, gpt_fixed_program)
+        solution = self.read_solution(tmp)
+        delete_file(tmp)
+
+        return solution, conversation
 
     def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix]:
         if counter == 0:  # how many times we already tried to get a valid fix
@@ -70,7 +75,7 @@ class LanguageModel:
                 conversation.append({'role': 'assistant', 'content': gpt_fixes})
                 print(gpt_fix)
                 prompt_incorrect_fix = 'The fix \"' + gpt_fix + '\" does not follow the grammar!\n ' \
-                                       'Can you provide the correct list of fixes?'
+                                                                'Can you provide the correct list of fixes?'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
                 return self.answer_fixes(conversation, solution_class, counter + 1)
 
@@ -85,23 +90,31 @@ class LanguageModel:
         self.cache_program(program_path, program)
         self.cache_fixes(program_path, fixes)
 
+    @staticmethod
+    def write_and_format(program_path: str, program: str):
+        with open(program_path, 'w') as cached_program:
+            cached_program.write(program)
+        os.system('black -q ' + program_path)  # format the cached file
+
     def cache_program(self, program_path: str, program: str):
         fixed_program_path = get_fixed_program_path(program_path, self.model)
-        with open(fixed_program_path, 'w') as cached_program:
-            cached_program.write(program)
-        os.system('black -q ' + fixed_program_path)  # format the cached file
+        self.write_and_format(fixed_program_path, program)
 
     def cache_fixes(self, program_path: str, fixes: List[Fix]):
         with open(get_fixes_path(program_path, self.model), 'w') as cached_fixes:
             cached_fixes.write(as_string(fixes))
 
+    @staticmethod
+    def read_solution(program_path: str) -> str | None:
+        if os.path.isfile(program_path):
+            with open(program_path, 'r') as cached_program:
+                program = ast.parse(cached_program.read())
+                return ast.unparse(get_solution_class(program))
+        return None
+
     def get_cached_program(self, program_path: str) -> str | None:
         fixed_program_path = get_fixed_program_path(program_path, self.model)
-        if os.path.isfile(fixed_program_path):
-            with open(fixed_program_path, 'r') as cached_program:
-                fixed_program = ast.parse(cached_program.read())
-                return ast.unparse(get_solution_class(fixed_program))
-        return None
+        return self.read_solution(fixed_program_path)
 
     def get_cached_fixes(self, program_path: str) -> List[Fix] | None:
         fixes_path = get_fixes_path(program_path, self.model)
