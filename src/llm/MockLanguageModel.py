@@ -2,7 +2,6 @@ import os
 from typing import List
 
 from src.llm.LanguageModel import LanguageModel
-from src.utils.GrammarUtils import matches_grammar
 from src.validator.Fix import Fix
 
 
@@ -16,7 +15,7 @@ class MockLanguageModel(LanguageModel):
         program_path = os.path.dirname(program_file).replace('/variants', '')
         cached_program, self.cached_fixes = self.get_cached_results(program_path)
         if cached_program is not None:
-            return cached_program
+            return cached_program, []
         fixed_program_path = os.path.join(program_path, 'fixed.py')
         return open(fixed_program_path, 'r').read(), []
 
