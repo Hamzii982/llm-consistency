@@ -1,4 +1,3 @@
-import ast
 import os
 import re
 import time
@@ -16,12 +15,12 @@ from src.validator.Fix import Fix
 
 class LanguageModel:
 
-    def __init__(self, model: str):
+    def __init__(self, model: str, max_attempts: int = 10):
         self.model = model
-        self.prompt_grammar = PromptGenerator([os.path.join('prompts', 'grammar')]).get_prompt()
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
+        self.max_attempts = max_attempts
 
     def __ask(self, conversation: List):
         waiting_time: int = 20
@@ -64,6 +63,10 @@ class LanguageModel:
         if counter == 0:  # how many times we already tried to get a valid fix
             conversation.append({'role': 'assistant', 'content': solution_class})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
+
+        if counter == self.max_attempts:
+            raise InvalidFixError
+
         gpt_fixes = self.__ask(conversation)
 
         fixes = []
@@ -76,11 +79,11 @@ class LanguageModel:
             try:
                 fix = Fix(lineno, text)
                 fixes.append(fix)
-            except InvalidFixError:
+            except InvalidFixError as e:
                 conversation.append({'role': 'assistant', 'content': gpt_fixes})
                 print('Invalid fix: ' + gpt_fix)
-                prompt_incorrect_fix = 'The fix \"' + gpt_fix + '\" does not follow the grammar!\n ' \
-                                                                'Can you provide the correct list of fixes?'
+                prompt_incorrect_fix = 'The fix \"' + gpt_fix + '\" does not follow the grammar!\n' + e.hint + \
+                                                                '\n Can you provide the correct list of fixes?'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
                 return self.answer_fixes(conversation, solution_class, counter + 1)
 

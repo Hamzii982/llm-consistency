@@ -1,2 +1,4 @@
 class InvalidFixError(Exception):
-    pass
+
+    def __init__(self, hint: str = ''):
+        self.hint = hint

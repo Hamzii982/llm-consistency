@@ -7,33 +7,37 @@ def is_valid_statement(stmt: str) -> bool:
     return False
 
 
-def matches_grammar(fix: str) -> bool:
+def check_grammar(fix: str) -> (bool, str):
     if fix.startswith('move'):
         move = fix.replace('move ', '')
-        return is_valid_statement(move)
+        return is_valid_statement(move), ''
     if fix.startswith('add'):
         addition = fix.replace('add ', '')
-        return is_valid_statement(addition)
+        return is_valid_statement(addition), ''
     if fix.startswith('replace'):
         replacement = fix.replace('replace ', '')
         try:
             index = replacement.index('with')
             stmt1 = replacement[:index].rstrip()
             if not is_valid_statement(stmt1):
-                return False
+                return False, 'maybe use \'change\' instead?'
             stmt2 = replacement[index + len('with'):].lstrip()
-            return is_valid_statement(stmt2)
+            if not is_valid_statement(stmt2):
+                return False, 'maybe use \'change\' instead?'
+            return True, ''
         except ValueError:
-            return False
+            return False, 'maybe add \'with\'?'
     if fix.startswith('change'):
         change = fix.replace('change ', '')
         try:
             index = change.index('into')
             exp1 = change[:index].rstrip()
             if is_valid_statement(exp1):  # exp1 is a statement, not an expression, so the model should use 'replace'
-                return False
+                return False, 'maybe use \'replace\' instead?'
             exp2 = change[index + len('into'):].lstrip()
-            return not is_valid_statement(exp2)
+            if not is_valid_statement(exp2):
+                return True, ''
+            return False, 'maybe use \'replace\' instead?'
         except ValueError:
-            return False
-    return False
+            return False, 'maybe add \'into\'?'
+    return False, ''
