@@ -1,6 +1,6 @@
 def is_valid_statement(stmt: str) -> bool:
     if stmt.startswith('while') or stmt.startswith('if') or stmt.startswith('elif') or stmt.startswith('return') or \
-            stmt.startswith('print'):
+            stmt.startswith('print') or stmt.startswith('def'):
         return True
     if '=' in stmt or '+=' in stmt or '-=' in stmt:
         return True
