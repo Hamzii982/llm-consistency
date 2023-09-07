@@ -27,5 +27,13 @@ def matches_grammar(fix: str) -> bool:
             return False
     if fix.startswith('change'):
         change = fix.replace('change ', '')
-        return 'into' in change
+        try:
+            index = change.index('into')
+            exp1 = change[:index].rstrip()
+            if is_valid_statement(exp1):  # exp1 is a statement, not an expression, so the model should use 'replace'
+                return False
+            exp2 = change[index + len('into'):].lstrip()
+            return not is_valid_statement(exp2)
+        except ValueError:
+            return False
     return False
