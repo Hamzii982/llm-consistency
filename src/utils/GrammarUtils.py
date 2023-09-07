@@ -8,6 +8,7 @@ def is_valid_statement(stmt: str) -> bool:
 
 
 def check_grammar(fix: str) -> (bool, str):
+    fix = fix.replace('\"\"', '')
     if fix.startswith('move'):
         move = fix.replace('move ', '')
         return is_valid_statement(move), ''
