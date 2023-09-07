@@ -15,7 +15,7 @@ from src.validator.Fix import Fix
 
 class LanguageModel:
 
-    def __init__(self, model: str, max_attempts: int = 10):
+    def __init__(self, model: str, max_attempts: int = 5):
         self.model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
