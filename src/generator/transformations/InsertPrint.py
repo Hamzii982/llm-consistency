@@ -12,7 +12,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.generator.transformations.UnsupportedTransformationError import UnsupportedTransformationError
 from src.utils.FileUtils import get_parameters, get_functions, get_node, get_local_variables, get_indentation_level, \
-    get_end_scope, get_solution_class
+    get_end_scope
 from src.utils.ParentTransformer import ParentTransformer
 from src.validator.Fix import Fix
 
@@ -130,11 +130,10 @@ class InsertPrint(Transformation):
         changed_program = before + inserted_statement + '\n' + after
 
         try:
-            expected_ast = ast.parse(changed_program)
-            expected_solution_ast = get_solution_class(expected_ast)
+            ast.parse(changed_program)  # check if the transformed program is syntactically correct
+            return changed_program
         except (IndentationError, SyntaxError):
             raise InvalidTransformationError
-        return ast.unparse(expected_solution_ast)
 
     def apply_to_fixes(self, fixes: List[Fix], variant: str, explanation: str = '') -> List[Fix]:
         if self.description() in explanation:  # the model removed the transformation, so the fixes remain the same

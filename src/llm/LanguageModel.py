@@ -10,8 +10,7 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout
 
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
-from src.utils.FileUtils import get_solution_class, get_fixes, as_string, get_fixed_program_path, get_fixes_path, \
-    delete_file
+from src.utils.FileUtils import get_fixes, as_string, get_fixed_program_path, get_fixes_path, delete_file
 from src.validator.Fix import Fix
 
 
@@ -107,9 +106,8 @@ class LanguageModel:
     @staticmethod
     def read_solution(program_path: str) -> str | None:
         if os.path.isfile(program_path):
-            with open(program_path, 'r') as cached_program:
-                program = ast.parse(cached_program.read())
-                return ast.unparse(get_solution_class(program))
+            with open(program_path, 'r') as cached_solution:
+                return cached_solution.read()
         return None
 
     def get_cached_program(self, program_path: str) -> str | None:

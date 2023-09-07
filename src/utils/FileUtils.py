@@ -4,7 +4,7 @@ import re
 import shutil
 import time
 
-from ast import Name, Store, FunctionDef, ClassDef, AST, If, For
+from ast import Name, Store, FunctionDef, AST, If, For
 from typing import List
 
 from sortedcontainers import SortedSet
@@ -35,14 +35,6 @@ def as_comment(result: str) -> str:
     for line in result.split('\n'):
         result_as_comment += '# ' + line + '\n'
     return result_as_comment
-
-
-def get_solution_class(program_ast):
-    for node in ast.walk(program_ast):
-        if isinstance(node, ClassDef) and node.name == 'Solution':
-            return node
-    # this branch should not be reachable
-    return None
 
 
 def get_local_variables(function_ast) -> SortedSet[Name]:
