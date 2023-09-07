@@ -33,7 +33,8 @@ class LanguageModel:
                     temperature=0
                 )
                 break
-            except (RateLimitError, ServiceUnavailableError, Timeout):
+            except (RateLimitError, ServiceUnavailableError, Timeout) as e:
+                print(e)
                 time.sleep(waiting_time)  # GPT-3.5 limit: 3 requests / min; 200 requests / day
         return answer['choices'][0]['message']['content']
 
@@ -46,9 +47,11 @@ class LanguageModel:
         conversation: List = [{'role': 'user', 'content': prompt_repair}]
         gpt_fixed_program = self.__ask(conversation)
 
+        index_driver_code = gpt_fixed_program.index('# Driver Code Starts')
+        gpt_fixed_solution = gpt_fixed_program[:index_driver_code]
         program_path = os.path.dirname(program_file)
         tmp = os.path.join(program_path, 'tmp.py')
-        self.write_and_format(tmp, gpt_fixed_program)
+        self.write_and_format(tmp, gpt_fixed_solution)
         solution = self.read_solution(tmp)
         delete_file(tmp)
 
