@@ -19,7 +19,7 @@ class MockLanguageModel(LanguageModel):
         fixed_program_path = os.path.join(program_path, 'fixed.py')
         return open(fixed_program_path, 'r').read(), []
 
-    def answer_fixes(self, conversation: List, solution_class: str) -> List[Fix]:
+    def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix]:
         if self.cached_fixes is not None:
             return self.cached_fixes
-        return [Fix(3, 'move while (i > 5) to line 6')]
+        return [Fix(3, 'move while (i > 5) to line 6'), Fix(34, 'replace return v + S2[-w:] with return v + S1[-w:]')]

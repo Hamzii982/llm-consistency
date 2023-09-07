@@ -18,10 +18,10 @@ def matches_grammar(fix: str) -> bool:
         replacement = fix.replace('replace ', '')
         try:
             index = replacement.index('with')
-            stmt1 = replacement[:index]
+            stmt1 = replacement[:index].rstrip()
             if not is_valid_statement(stmt1):
                 return False
-            stmt2 = replacement[index:]
+            stmt2 = replacement[index + len('with'):].lstrip()
             return is_valid_statement(stmt2)
         except ValueError:
             return False
