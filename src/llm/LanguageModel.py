@@ -37,13 +37,17 @@ class LanguageModel:
                 time.sleep(waiting_time)  # GPT-3.5 limit: 3 requests / min; 200 requests / day
         return answer['choices'][0]['message']['content']
 
-    def answer_fixed_program(self, problem: str, program_file: str) -> (str, List):
+    @staticmethod
+    def prompt_repair_conversation(problem: str, program_file: str) -> List:
         prompt_repair: str = PromptGenerator([os.path.join('prompts', 'repair_intro'),
                                               os.path.join(problem, 'description'),
                                               program_file,
                                               os.path.join('prompts', 'repair_instructions')]).get_prompt()
 
-        conversation: List = [{'role': 'user', 'content': prompt_repair}]
+        return [{'role': 'user', 'content': prompt_repair}]
+
+    def answer_fixed_program(self, problem: str, program_file: str) -> (str, List):
+        conversation: List = self.prompt_repair_conversation(problem, program_file)
         gpt_fixed_program = self.__ask(conversation)
 
         if '# Driver Code Starts' in gpt_fixed_program:
@@ -69,8 +73,19 @@ class LanguageModel:
 
         gpt_fixes = self.__ask(conversation)
 
+        gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]  # remove additional text (sometimes the LLM apologizes for
+                                                         # making mistakes :) )
+
         fixes = []
-        for gpt_fix in gpt_fixes.split('\n'):
+        gpt_fixes_lines = gpt_fixes.split('\n')
+        program_lines = solution_class.split('\n')
+        if len(gpt_fixes_lines) > len(program_lines):
+            prompt_too_many_fixes = 'There are more fixes than program lines!' + \
+                                    '\n Can you provide the correct list of fixes?'
+            conversation.append({'role': 'user', 'content': prompt_too_many_fixes })
+            return self.answer_fixes(conversation, solution_class, counter + 1)
+
+        for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
             if not matched:
                 raise InvalidFixError
@@ -80,7 +95,6 @@ class LanguageModel:
                 fix = Fix(lineno, text)
                 fixes.append(fix)
             except InvalidFixError as e:
-                conversation.append({'role': 'assistant', 'content': gpt_fixes})
                 print('Invalid fix: ' + gpt_fix)
                 prompt_incorrect_fix = 'The fix \"' + gpt_fix + '\" does not follow the grammar!\n' + e.hint + \
                                                                 '\n Can you provide the correct list of fixes?'
