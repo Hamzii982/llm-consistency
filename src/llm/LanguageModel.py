@@ -47,14 +47,17 @@ class LanguageModel:
         conversation: List = [{'role': 'user', 'content': prompt_repair}]
         gpt_fixed_program = self.__ask(conversation)
 
-        index_driver_code = gpt_fixed_program.index('# Driver Code Starts')
-        gpt_fixed_solution = gpt_fixed_program[:index_driver_code]
+        if '# Driver Code Starts' in gpt_fixed_program:
+            index_driver_code = gpt_fixed_program.index('# Driver Code Starts')
+            gpt_fixed_solution = gpt_fixed_program[:index_driver_code]
+        else:
+            gpt_fixed_solution = gpt_fixed_program
+
         program_path = os.path.dirname(program_file)
         tmp = os.path.join(program_path, 'tmp.py')
         self.write_and_format(tmp, gpt_fixed_solution)
         solution = self.read_solution(tmp)
         delete_file(tmp)
-
         return solution, conversation
 
     def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix]:
