@@ -1,1 +1,1 @@
-Given a positive integer N, calculate the Fibonacci series till the number N. If N is a part of the series, include N as well. Assume that 1<=N<=10^9. The expected time complexity is O(N), the expected auxiliary space is O(N).
+Given a positive integer N, calculate the Fibonacci series till the number N. If N is a part of the series, include N as well. Constraints: 1<=N<=10^9. Expected time complexity: O(N). Expected auxiliary space: O(N).

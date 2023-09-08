@@ -1,1 +1,1 @@
-Given two positive integers A and B, return GCD of A and B. Assume that 1 ≤ A and B ≤ 10^9. The expected time complexity is O(log(min(A, B))), the expected auxiliary space is O(1).
+Given two positive integers A and B, return GCD of A and B. Constraints: 1 ≤ A, B ≤ 10^9. Expected time complexity: O(log(min(A, B))). Expected auxiliary space: O(1).
