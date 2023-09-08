@@ -8,7 +8,7 @@ def is_valid_statement(stmt: str) -> bool:
 
 
 def check_grammar(fix: str) -> (bool, str):
-    fix = fix.replace('\"\"', '')
+    fix = fix.replace('\"', '')
     if fix.startswith('move'):
         move = fix.replace('move ', '')
         return is_valid_statement(move), ''
@@ -41,4 +41,6 @@ def check_grammar(fix: str) -> (bool, str):
             return False, 'maybe use \'replace\' instead?'
         except ValueError:
             return False, 'maybe add \'into\'?'
+    if fix.startswith('insert'):
+        return False, 'maybe use \'add\' instead?'
     return False, ''

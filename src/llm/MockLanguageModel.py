@@ -24,4 +24,5 @@ class MockLanguageModel(LanguageModel):
             return self.cached_fixes
         return [Fix(3, 'move while (i > 5) to line 6'),
                 Fix(7, 'replace ab = Solution() with ab = Solution'),
+                Fix(16, 'replace "print(ob.merge(S1, S2))" with "print(ob.merge(S1, S2))'),
                 Fix(34, 'replace "return v + S2[-w:]" with "return v + S1[-w:]"')]
