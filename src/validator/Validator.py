@@ -50,7 +50,7 @@ class Validator:
             self.llm.cache_results(program_path, initial_program, initial_fixes)
 
         elif initial_program is not None and initial_fixes is None:  # there are no cached fixes
-            conversation = self.llm.prompt_repair_conversation(problem_path, buggy_program_path)
+            conversation = self.llm.conversation_prompt_repair(problem_path, buggy_program_path)
             initial_fixes = self.llm.answer_fixes(conversation, initial_program)
             self.llm.cache_fixes(program_path, initial_fixes)
 

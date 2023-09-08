@@ -38,7 +38,7 @@ class LanguageModel:
         return answer['choices'][0]['message']['content']
 
     @staticmethod
-    def prompt_repair_conversation(problem: str, program_file: str) -> List:
+    def conversation_prompt_repair(problem: str, program_file: str) -> List:
         prompt_repair: str = PromptGenerator([os.path.join('prompts', 'repair_intro'),
                                               os.path.join(problem, 'description'),
                                               program_file,
@@ -47,7 +47,7 @@ class LanguageModel:
         return [{'role': 'user', 'content': prompt_repair}]
 
     def answer_fixed_program(self, problem: str, program_file: str) -> (str, List):
-        conversation: List = self.prompt_repair_conversation(problem, program_file)
+        conversation: List = self.conversation_prompt_repair(problem, program_file)
         gpt_fixed_program = self.__ask(conversation)
 
         if '# Driver Code Starts' in gpt_fixed_program:
