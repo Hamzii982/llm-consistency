@@ -1,10 +1,17 @@
+import ast
+from _ast import While, For, If, Return, Assign, AugAssign, Expr, Call
+
+
 def is_valid_statement(stmt: str) -> bool:
-    if stmt.startswith('while') or stmt.startswith('for') or stmt.startswith('if') or stmt.startswith('elif') or \
-            stmt.startswith('return') or stmt.startswith('print') or stmt.startswith('class') or stmt.startswith('def'):
+    if stmt.startswith('class') or stmt.startswith('def') or stmt.startswith('elif'):
         return True
-    if '=' in stmt or '+=' in stmt or '-=' in stmt:
+    stmt_node = ast.parse(stmt).body[0]
+    if isinstance(stmt_node, While) or isinstance(stmt_node, For) or isinstance(stmt_node, If) or \
+            isinstance(stmt_node, Return):
         return True
-    if '.' in stmt:
+    if isinstance(stmt_node, Assign) or isinstance(stmt_node, AugAssign):
+        return True
+    if isinstance(stmt_node, Expr) and isinstance(stmt_node.value, Call):
         return True
     return False
 
