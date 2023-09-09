@@ -73,6 +73,10 @@ class LanguageModel:
 
         gpt_fixes = self.__ask(conversation)
 
+        if 'Line' not in gpt_fixes:
+            print(gpt_fixes)
+            raise InvalidFixError
+
         gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]  # remove additional text (sometimes the LLM apologizes for
                                                          # making mistakes :) )
 
