@@ -3,5 +3,5 @@
 <add> ::= "add" <stmt> <where>
 <replace> ::= "replace" <stmt> "with" <stmt>
 <change> ::= "change" <expr> "into" <expr>
-<stmt> ::= "while" <expr> | "for" <expr> | "if" <expr> | "elif" <expr> | "return" <expr> | "print(" <expr> ")" | "class" <expr> | "def" <expr> | <var>+ <op> <expr>+
+<stmt> ::= "while" <expr> | "for" <expr> | "if" <expr> | "elif" <expr> | "return" <expr> | "print(" <expr> ")" | "class" <expr> | "def" <expr> | <var>+ <op> <expr>+ | <var>.<fct call>
 <op> ::= "=" | "+=" | "-="

@@ -4,6 +4,8 @@ def is_valid_statement(stmt: str) -> bool:
         return True
     if '=' in stmt or '+=' in stmt or '-=' in stmt:
         return True
+    if '.' in stmt:
+        return True
     return False
 
 
