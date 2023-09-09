@@ -1,13 +1,17 @@
 import ast
-from _ast import While, For, If, Return, Assign, AugAssign, Expr, Call
+from _ast import Return, Assign, AugAssign, Expr, Call
 
 
 def is_valid_statement(stmt: str) -> bool:
-    if stmt.startswith('class') or stmt.startswith('def') or stmt.startswith('elif'):
+    statement_with_indentation = False
+    if stmt.startswith('while') or stmt.startswith('for') or stmt.startswith('if') or stmt.startswith('elif') or \
+            stmt.startswith('class') or stmt.startswith('def'):
         return True
-    stmt_node = ast.parse(stmt).body[0]
-    if isinstance(stmt_node, While) or isinstance(stmt_node, For) or isinstance(stmt_node, If) or \
-            isinstance(stmt_node, Return):
+    try:
+        stmt_node = ast.parse(stmt).body[0]
+    except IndentationError:  # if, while, for, class, def require an indentation block
+        return statement_with_indentation
+    if isinstance(stmt_node, Return):
         return True
     if isinstance(stmt_node, Assign) or isinstance(stmt_node, AugAssign):
         return True

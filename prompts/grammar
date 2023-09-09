@@ -1,3 +1,4 @@
+<output> ::= "Line" <program line number>":" <fix>
 <fix> ::= <move> | <add> | <replace> | <change>
 <move> ::= "move" <stmt> <where>
 <add> ::= "add" <stmt> <where>
