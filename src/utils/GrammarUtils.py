@@ -20,8 +20,24 @@ def is_valid_statement(stmt: str) -> bool:
     return False
 
 
-def check_grammar(fix: str) -> (bool, str):
-    fix = fix.replace('\"', '')
+def check_grammar(llm_fix: str) -> (bool, str):
+    fix = ''
+    if '\"' in llm_fix:
+        remove = True
+        for i in range(len(llm_fix) - 1):
+            if llm_fix[i] == '\"':
+                if llm_fix[i+1] == '\"':
+                    fix += '\"\"'
+                    remove = False
+                    i += 1
+                elif remove:
+                    fix += ''
+                    remove = True
+            else:
+                fix += llm_fix[i]
+        if not remove:
+            fix += llm_fix[-1]
+
     if fix.startswith('move'):
         move = fix.replace('move ', '')
         return is_valid_statement(move), ''
