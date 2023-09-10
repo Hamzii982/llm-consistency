@@ -4,9 +4,11 @@ from _ast import Return, Assign, AugAssign, Expr, Call
 
 def is_valid_statement(stmt: str) -> bool:
     statement_with_indentation = False
+    if stmt == 'else:':
+        return True
     if stmt.startswith('while') or stmt.startswith('for') or stmt.startswith('if') or stmt.startswith('elif') or \
             stmt.startswith('class') or stmt.startswith('def'):
-        return True
+        statement_with_indentation = True
     try:
         stmt_node = ast.parse(stmt).body[0]
     except IndentationError:  # if, while, for, class, def require an indentation block
@@ -24,6 +26,7 @@ def check_grammar(llm_fix: str) -> (bool, str):
     fix = ''
     if '\"' in llm_fix:
         remove = True
+        last_index = 0
         for i in range(len(llm_fix) - 1):
             if llm_fix[i] == '\"':
                 if llm_fix[i+1] == '\"':
@@ -35,7 +38,8 @@ def check_grammar(llm_fix: str) -> (bool, str):
                     remove = True
             else:
                 fix += llm_fix[i]
-        if not remove:
+            last_index = i
+        if last_index != len(llm_fix) - 1 and not remove:
             fix += llm_fix[-1]
     else:
         fix = llm_fix
