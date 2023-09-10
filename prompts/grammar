@@ -1,7 +1,7 @@
 <output> ::= "Line" <program line number>":" <fix>
 <fix> ::= <move> | <add> | <replace> | <change>
-<move> ::= "move" <stmt> <where>
-<add> ::= "add" <stmt> <where>
+<move> ::= "move" <stmt> "inside" | "outside" | "before" | "after" <stmt>
+<add> ::= "add" <stmt>
 <replace> ::= "replace" <stmt> "with" <stmt>
 <change> ::= "change" <expr> "into" <expr>
 <stmt> ::= "while" <expr> | "for" <expr> | "if" <expr> | "elif" <expr> | "return" <expr> | "print(" <expr> ")" | "class" <name> | "def" <expr> | <var>+ <op> <expr>+ | <var>.<fct call>

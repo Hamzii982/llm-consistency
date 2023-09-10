@@ -51,22 +51,24 @@ class Fix:
 
     def check_grammar(self, llm_fix: str) -> (bool, str):
         fix = ''
+        length = len(llm_fix)
         if '\"' in llm_fix:
             remove = True
-            last_index = 0
-            for i in range(len(llm_fix) - 1):
+            end = False
+            for i in range(length - 1):
                 if llm_fix[i] == '\"':
                     if llm_fix[i + 1] == '\"':
                         fix += '\"\"'
                         remove = False
                         i += 1
+                        if i == length - 1:
+                            end = True
                     elif remove:
                         fix += ''
                         remove = True
                 else:
                     fix += llm_fix[i]
-                last_index = i
-            if last_index != len(llm_fix) - 1 and not remove:
+            if not end and (llm_fix[-1] != '\"' or (llm_fix[-1] == '\"' and fix[-1] == '\"')):
                 fix += llm_fix[-1]
         else:
             fix = llm_fix
