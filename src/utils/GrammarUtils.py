@@ -4,9 +4,9 @@ from _ast import Return, Assign, AugAssign, Expr, Call
 
 def is_valid_statement(stmt: str) -> bool:
     statement_with_indentation = False
-    if stmt == 'else:':
+    if stmt.startswith('else') or stmt.startswith('elif'):
         return True
-    if stmt.startswith('while') or stmt.startswith('for') or stmt.startswith('if') or stmt.startswith('elif') or \
+    if stmt.startswith('while') or stmt.startswith('for') or stmt.startswith('if') or \
             stmt.startswith('class') or stmt.startswith('def'):
         statement_with_indentation = True
     try:
