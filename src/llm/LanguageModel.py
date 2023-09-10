@@ -63,19 +63,19 @@ class LanguageModel:
         delete_file(tmp)
         return solution, conversation
 
-    def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix]:
+    def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix] | None:
         if counter == 0:  # how many times we already tried to get a valid fix
             conversation.append({'role': 'assistant', 'content': solution_class})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
 
         if counter == self.max_attempts:
-            raise InvalidFixError
+            return None
 
         gpt_fixes = self.__ask(conversation)
 
         if 'Line' not in gpt_fixes:
             print(gpt_fixes)
-            raise InvalidFixError
+            return None
 
         gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]  # remove additional text (sometimes the LLM apologizes for
                                                          # making mistakes :) )
@@ -107,12 +107,12 @@ class LanguageModel:
 
         return fixes
 
-    def answer(self, problem: str, program_file: str) -> (str, List[Fix]):
+    def answer(self, problem: str, program_file: str) -> (str, List[Fix] | None):
         solution_class, conversation = self.answer_fixed_program(problem, program_file)
         fixes = self.answer_fixes(conversation, solution_class)
         return solution_class, fixes
 
-    def cache_results(self, program_path: str, program: str, fixes: List[Fix]):
+    def cache_results(self, program_path: str, program: str, fixes: List[Fix] | None):
         self.cache_program(program_path, program)
         self.cache_fixes(program_path, fixes)
 
@@ -126,9 +126,10 @@ class LanguageModel:
         fixed_program_path = get_fixed_program_path(program_path, self.model)
         self.write_and_format(fixed_program_path, program)
 
-    def cache_fixes(self, program_path: str, fixes: List[Fix]):
-        with open(get_fixes_path(program_path, self.model), 'w') as cached_fixes:
-            cached_fixes.write(as_string(fixes))
+    def cache_fixes(self, program_path: str, fixes: List[Fix] | None):
+        if fixes:
+            with open(get_fixes_path(program_path, self.model), 'w') as cached_fixes:
+                cached_fixes.write(as_string(fixes))
 
     @staticmethod
     def read_solution(program_path: str) -> str | None:

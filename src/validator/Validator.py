@@ -77,8 +77,16 @@ class Validator:
                 mutated_program, conversation = self.llm.answer_fixed_program(problem_path, variant)
                 if initial_program == mutated_program:  # the model removed the transformation
                     counter += 1
-                    self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program,
-                                        explanation=('The model removed the ' + self.tran.description()))
+                    if initial_fixes is not None:
+                        self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program,
+                                            explanation=('The model removed the ' + self.tran.description()))
+                    else:
+                        record_result(variant, self.consistent,
+                                      as_comment('Initial fixed program:\n' + initial_program),
+                                      as_comment('Fixed program for the mutation:\n' + mutated_program),
+                                      explanation=('The model removed the ' + self.tran.description() + '\n' +
+                                                   'The fixes for the initial program are invalid and cannot be used '
+                                                   'to validate the mutation'))
                     continue
 
                 try:
