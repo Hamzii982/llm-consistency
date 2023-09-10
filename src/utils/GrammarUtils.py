@@ -37,6 +37,8 @@ def check_grammar(llm_fix: str) -> (bool, str):
                 fix += llm_fix[i]
         if not remove:
             fix += llm_fix[-1]
+    else:
+        fix = llm_fix
 
     if fix.startswith('move'):
         move = fix.replace('move ', '')
