@@ -9,7 +9,7 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout, APIEr
 
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
-from src.utils.FileUtils import get_fixes, as_string, get_fixed_program_path, get_fixes_path, delete_file
+from src.utils.FileUtils import get_fixes, as_string, get_fixed_program_path, get_fixes_path, delete_file, as_comment
 from src.validator.Fix import Fix
 
 
@@ -125,11 +125,16 @@ class LanguageModel:
     def cache_program(self, program_path: str, program: str):
         fixed_program_path = get_fixed_program_path(program_path, self.model)
         self.write_and_format(fixed_program_path, program)
+        with open(fixed_program_path, 'a') as cached_program:
+            today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
+            cached_program.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))
 
     def cache_fixes(self, program_path: str, fixes: List[Fix] | None):
         if fixes:
             with open(get_fixes_path(program_path, self.model), 'w') as cached_fixes:
                 cached_fixes.write(as_string(fixes))
+                today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
+                cached_fixes.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))
 
     @staticmethod
     def read_solution(program_path: str) -> str | None:

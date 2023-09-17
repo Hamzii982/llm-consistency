@@ -28,7 +28,7 @@ def record_result(variant: str, folder: str, initial_output: str, variant_output
     variant_file_name_new: str = os.path.splitext(variant_file_name_old)[0] + '_' + str(now) + '.py'
     os.rename(variant_file_name_old, variant_file_name_new)
     with open(variant_file_name_new, 'a') as moved_variant:
-        moved_variant.write('\n' + as_comment('Experiment performed on: ' + today))
+        moved_variant.write('\n' + as_comment('Experiment performed on: ' + today + ' GMT'))
         moved_variant.write('\n' + initial_output + '\n' + variant_output)
         if explanation != '':
             moved_variant.write('\n' + as_comment('Reason: ' + explanation))
