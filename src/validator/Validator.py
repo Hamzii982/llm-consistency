@@ -78,7 +78,7 @@ class Validator:
 
                 if already_considered(variant):
                     print('Program: ' + variant + ' cannot be validated (the transformation cannot be applied on the '
-                                                  'initial fixed program')
+                                                  'initial fixed program)')
                     continue
 
                 print('Current variant: ' + variant)

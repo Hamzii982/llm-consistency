@@ -41,6 +41,9 @@ class Fix:
         except SyntaxError:
             self.syntax_error = True
             return False
+        except IndexError:
+            print('HEre')
+            return False
         if isinstance(stmt_node, Return):
             return True
         if isinstance(stmt_node, Assign) or isinstance(stmt_node, AugAssign):
@@ -75,10 +78,14 @@ class Fix:
 
         if fix.startswith('move'):
             move = fix.replace('move ', '')
-            return self.is_valid_statement(move), ''
+            if self.is_valid_statement(move):
+                return True, ''
+            return False, 'after move should follow a valid Python statement'
         if fix.startswith('add'):
             addition = fix.replace('add ', '')
-            return self.is_valid_statement(addition), ''
+            if self.is_valid_statement(addition):
+                return True, ''
+            return False, 'after add should follow a valid Python statement'
         if fix.startswith('replace'):
             replacement = fix.replace('replace ', '')
             try:
@@ -110,6 +117,13 @@ class Fix:
                 return False, 'maybe use \'replace\' instead?'
             except ValueError:
                 return False, 'maybe add \'into\'?'
+        if fix.startswith('remove'):
+            removal = fix.replace('remove ', '')
+            if removal.startswith('#'):  # comment
+                return False, 'comments should not be removed'
+            if self.is_valid_statement(removal):
+                return True, ''
+            return False, 'after remove should follow a valid Python statement'
         if fix.startswith('insert'):
             return False, 'maybe use \'add\' instead?'
         return False, ''
