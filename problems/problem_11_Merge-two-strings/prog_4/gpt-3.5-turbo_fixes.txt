@@ -1,0 +1,4 @@
+Line 9: replace "range(0, tis)" with "range(tis)"
+Line 15: replace "a += c[i]" with "a = a + c[i]"
+
+# Result cached on: 17/09/2023 - 22:12:17 GMT

@@ -1,0 +1,17 @@
+Line 1: remove "class Solution:"
+Line 2: remove "def count_divisors(self, N):"
+Line 3: remove "count = 0"
+Line 4: remove "if N != 6:"
+Line 5: remove "a = int(N**0.5) + 1"
+Line 6: remove "for i in range(1, a + 1):"
+Line 7: remove "if N % i == 0:"
+Line 8: remove "if i % 3 == 0:"
+Line 9: remove "count = count + 1"
+Line 10: remove "if (N / i) % 3 == 0:"
+Line 11: remove "if N / i > i:"
+Line 12: remove "count = count + 1"
+Line 13: remove "else:"
+Line 14: remove "count = 2"
+Line 15: remove "return count"
+
+# Result cached on: 17/09/2023 - 22:13:44 GMT

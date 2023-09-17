@@ -4,3 +4,6 @@ src/validator/__pycache__/
 src/utils/__pycache__/
 src/llm/__pycache__/
 src/generator/transformations/__pycache__/
+.DS_Store
+.idea/
+src/.DS_Store

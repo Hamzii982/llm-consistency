@@ -1,0 +1,11 @@
+Line 8: remove if N == 1:
+Line 9: add elif N == 1:
+Line 10: remove ans.append(1)
+Line 11: remove ans.append(1)
+Line 12: add else:
+Line 13: remove a = 1
+Line 14: remove b = 1
+Line 15: add a = 0
+Line 16: add b = 1
+
+# Result cached on: 17/09/2023 - 22:18:59 GMT

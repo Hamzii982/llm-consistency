@@ -1,0 +1,4 @@
+Line 10: add A.append(n1)
+Line 11: add A.append(n2)
+
+# Result cached on: 17/09/2023 - 22:19:16 GMT

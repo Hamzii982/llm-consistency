@@ -1,0 +1,4 @@
+Line 11: replace "return v + S1[-w:]" with "return v + S1[b:]"
+Line 20: replace "return v + S2[-w:]" with "return v + S2[a:]"
+
+# Result cached on: 17/09/2023 - 22:24:13 GMT
