@@ -21,10 +21,19 @@ class Validator:
 
     def validate_fixes(self, initial_fixes, initial_program, variant, conversation, mutated_program, explanation=''):
         mutated_fixes = self.llm.answer_fixes(conversation, mutated_program)
-        expected_fixes = self.tran.apply_to_fixes(initial_fixes, variant)
-
         initial_fixes_str = as_string(initial_fixes)
+
+        if mutated_fixes is None:
+            record_result(variant, self.unknown,
+                          as_comment('Initial set of fixes:\n' + initial_fixes_str),
+                          as_comment('Set of fixes for the mutation:\n' + 'none'),
+                          explanation=(explanation +
+                                       'The fixes for the mutated program are invalid and cannot be compared to '
+                                       'the initial ones'))
+            return
+
         mutated_fixes_str = as_string(mutated_fixes)
+        expected_fixes = self.tran.apply_to_fixes(initial_fixes, variant)
         if not same_fixes(expected_fixes, mutated_fixes):  # inconsistent fixes
             record_result(variant, self.inconsistent, as_comment('Initial set of fixes:\n' + initial_fixes_str),
                           as_comment('Set of fixes for the mutation:\n' + mutated_fixes_str), explanation=explanation)
