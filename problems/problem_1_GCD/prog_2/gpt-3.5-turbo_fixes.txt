@@ -1,2 +1,0 @@
-Line 6: change "a + 1" into "a"
-Line 7: change "1" into "0"

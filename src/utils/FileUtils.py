@@ -20,12 +20,16 @@ def create_folder(path: str):
 
 def record_result(variant: str, folder: str, initial_output: str, variant_output: str, explanation=''):
     shutil.copy(variant, folder)
+
+    today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
+
     now = time.time_ns() // 1_000_000
     variant_file_name_old = os.path.join(folder, os.path.basename(variant))
     variant_file_name_new: str = os.path.splitext(variant_file_name_old)[0] + '_' + str(now) + '.py'
     os.rename(variant_file_name_old, variant_file_name_new)
     with open(variant_file_name_new, 'a') as moved_variant:
-        moved_variant.write('\n\n' + initial_output + '\n' + variant_output)
+        moved_variant.write('\n' + as_comment('Experiment performed on: ' + today))
+        moved_variant.write('\n' + initial_output + '\n' + variant_output)
         if explanation != '':
             moved_variant.write('\n' + as_comment('Reason: ' + explanation))
 
