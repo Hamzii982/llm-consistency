@@ -41,9 +41,6 @@ class Fix:
         except SyntaxError:
             self.syntax_error = True
             return False
-        except IndexError:
-            print('HEre')
-            return False
         if isinstance(stmt_node, Return):
             return True
         if isinstance(stmt_node, Assign) or isinstance(stmt_node, AugAssign):
@@ -58,7 +55,8 @@ class Fix:
         if '\"' in llm_fix:
             remove = True
             end = False
-            for i in range(length - 1):
+            i = 0
+            while i < length - 1:
                 if llm_fix[i] == '\"':
                     if llm_fix[i + 1] == '\"':
                         fix += '\"\"'
@@ -66,11 +64,18 @@ class Fix:
                         i += 1
                         if i == length - 1:
                             end = True
+                    elif i < length - 1 and llm_fix[i + 1] == ' ' and llm_fix[i + 2] == '\"':
+                        fix += '\" \"'
+                        remove = False
+                        i += 2
+                        if i == length - 1:
+                            end = True
                     elif remove:
                         fix += ''
                         remove = True
                 else:
                     fix += llm_fix[i]
+                i += 1
             if not end and (llm_fix[-1] != '\"' or (llm_fix[-1] == '\"' and fix[-1] == '\"')):
                 fix += llm_fix[-1]
         else:
