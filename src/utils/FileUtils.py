@@ -109,25 +109,34 @@ def delete_variants():
             delete_folder(variants_path)
 
 
-def delete_consistent_results():
+def delete_consistent_results(model: str):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
             consistent = os.path.join(program, 'consistent')
-            delete_folder(consistent)
+            for file in [f.path for f in os.scandir(consistent) if f.is_file() and model in f.name]:
+                delete_file(file)
+            if len(os.listdir(consistent)) == 0:
+                delete_folder(consistent)
 
 
-def delete_inconsistent_results():
+def delete_inconsistent_results(model: str):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
             inconsistent = os.path.join(program, 'inconsistent')
-            delete_folder(inconsistent)
+            for file in [f.path for f in os.scandir(inconsistent) if f.is_file() and model in f.name]:
+                delete_file(file)
+            if len(os.listdir(inconsistent)) == 0:
+                delete_folder(inconsistent)
 
 
-def delete_unknown_results():
+def delete_unknown_results(model: str):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
             unknown = os.path.join(program, 'unknown')
-            delete_folder(unknown)
+            for file in [f.path for f in os.scandir(unknown) if f.is_file() and model in f.name]:
+                delete_file(file)
+            if len(os.listdir(unknown)) == 0:
+                delete_folder(unknown)
 
 
 def delete_cached_results(model: str):
@@ -138,9 +147,9 @@ def delete_cached_results(model: str):
 
 
 def delete_results(model: str):
-    delete_consistent_results()
-    delete_inconsistent_results()
-    delete_unknown_results()
+    delete_consistent_results(model)
+    delete_inconsistent_results(model)
+    delete_unknown_results(model)
     delete_cached_results(model)
 
 

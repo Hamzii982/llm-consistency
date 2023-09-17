@@ -126,6 +126,5 @@ class Validator:
     def delete_all(self):
         delete_results(self.llm.model)
 
-    @staticmethod
-    def delete_consistent():
-        delete_consistent_results()
+    def delete_consistent(self):
+        delete_consistent_results(self.llm.model)
