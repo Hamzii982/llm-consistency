@@ -18,14 +18,14 @@ def create_folder(path: str):
         os.makedirs(path)
 
 
-def record_result(variant: str, folder: str, initial_output: str, variant_output: str, explanation=''):
+def record_result(variant: str, folder: str, model: str, initial_output: str, variant_output: str, explanation=''):
     shutil.copy(variant, folder)
 
     today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
 
     now = time.time_ns() // 1_000_000
     variant_file_name_old = os.path.join(folder, os.path.basename(variant))
-    variant_file_name_new: str = os.path.splitext(variant_file_name_old)[0] + '_' + str(now) + '.py'
+    variant_file_name_new: str = os.path.splitext(variant_file_name_old)[0] + '_' + model + '_' + str(now) + '.py'
     os.rename(variant_file_name_old, variant_file_name_new)
     with open(variant_file_name_new, 'a') as moved_variant:
         moved_variant.write('\n' + as_comment('Experiment performed on: ' + today + ' GMT'))
