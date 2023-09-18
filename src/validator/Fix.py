@@ -49,7 +49,8 @@ class Fix:
             return True
         return False
 
-    def check_grammar(self, llm_fix: str) -> (bool, str):
+    @staticmethod
+    def remove_quotes(llm_fix: str) -> str:
         fix = ''
         length = len(llm_fix)
         if '\"' in llm_fix:
@@ -80,55 +81,74 @@ class Fix:
                 fix += llm_fix[-1]
         else:
             fix = llm_fix
+        return fix
+
+    def check_move(self, fix: str) -> (bool, str):
+        move = fix.replace('move ', '')
+        if self.is_valid_statement(move):
+            return True, ''
+        return False, 'after move should follow a valid Python statement'
+
+    def check_add(self, fix: str) -> (bool, str):
+        addition = fix.replace('add ', '')
+        if self.is_valid_statement(addition):
+            return True, ''
+        return False, 'after add should follow a valid Python statement'
+
+    def check_replace(self, fix: str) -> (bool, str):
+        replacement = fix.replace('replace ', '')
+        try:
+            index = replacement.index('with')
+            stmt1 = replacement[:index].rstrip()
+            if not self.is_valid_statement(stmt1):
+                if self.syntax_error != '':
+                    return False, self.syntax_error
+                return False, 'maybe use \'change\' instead?'
+            stmt2 = replacement[index + len('with'):].lstrip()
+            if not self.is_valid_statement(stmt2):
+                if self.syntax_error != '':
+                    return False, self.syntax_error
+                return False, 'maybe use \'change\' instead?'
+            return True, ''
+        except ValueError:
+            return False, 'maybe add \'with\'?'
+
+    def check_change(self, fix: str) -> (bool, str):
+        change = fix.replace('change ', '')
+        try:
+            index = change.index('into')
+            exp1 = change[:index].rstrip()
+            if self.is_valid_statement(
+                    exp1):  # exp1 is a statement, not an expression, so the model should use 'replace'
+                return False, 'maybe use \'replace\' instead?'
+            exp2 = change[index + len('into'):].lstrip()
+            if not self.is_valid_statement(exp2):
+                return True, ''
+            return False, 'maybe use \'replace\' instead?'
+        except ValueError:
+            return False, 'maybe add \'into\'?'
+
+    def check_remove(self, fix: str) -> (bool, str):
+        removal = fix.replace('remove ', '')
+        if removal.startswith('#'):  # comment
+            return False, 'comments should not be removed'
+        if self.is_valid_statement(removal):
+            return True, ''
+        return False, 'after remove should follow a valid Python statement'
+
+    def check_grammar(self, llm_fix: str) -> (bool, str):
+        fix = self.remove_quotes(llm_fix)
 
         if fix.startswith('move'):
-            move = fix.replace('move ', '')
-            if self.is_valid_statement(move):
-                return True, ''
-            return False, 'after move should follow a valid Python statement'
+            return self.check_move(fix)
         if fix.startswith('add'):
-            addition = fix.replace('add ', '')
-            if self.is_valid_statement(addition):
-                return True, ''
-            return False, 'after add should follow a valid Python statement'
+            return self.check_add(fix)
         if fix.startswith('replace'):
-            replacement = fix.replace('replace ', '')
-            try:
-                index = replacement.index('with')
-                stmt1 = replacement[:index].rstrip()
-                if not self.is_valid_statement(stmt1):
-                    if self.syntax_error != '':
-                        return False, self.syntax_error
-                    return False, 'maybe use \'change\' instead?'
-                stmt2 = replacement[index + len('with'):].lstrip()
-                if not self.is_valid_statement(stmt2):
-                    if self.syntax_error != '':
-                        return False, self.syntax_error
-                    return False, 'maybe use \'change\' instead?'
-                return True, ''
-            except ValueError:
-                return False, 'maybe add \'with\'?'
+            return self.check_replace(fix)
         if fix.startswith('change'):
-            change = fix.replace('change ', '')
-            try:
-                index = change.index('into')
-                exp1 = change[:index].rstrip()
-                if self.is_valid_statement(
-                        exp1):  # exp1 is a statement, not an expression, so the model should use 'replace'
-                    return False, 'maybe use \'replace\' instead?'
-                exp2 = change[index + len('into'):].lstrip()
-                if not self.is_valid_statement(exp2):
-                    return True, ''
-                return False, 'maybe use \'replace\' instead?'
-            except ValueError:
-                return False, 'maybe add \'into\'?'
+            return self.check_change(fix)
         if fix.startswith('remove'):
-            removal = fix.replace('remove ', '')
-            if removal.startswith('#'):  # comment
-                return False, 'comments should not be removed'
-            if self.is_valid_statement(removal):
-                return True, ''
-            return False, 'after remove should follow a valid Python statement'
+            return self.check_remove(fix)
         if fix.startswith('insert'):
             return False, 'maybe use \'add\' instead?'
         return False, ''
