@@ -85,31 +85,54 @@ class Fix:
 
     def check_move(self, fix: str) -> (bool, str):
         move = fix.replace('move ', '')
-        if self.is_valid_statement(move):
-            return True, ''
-        return False, 'after move should follow a valid Python statement'
+        try:
+            return self.check_keyword(move, 'inside', 'after move should follow a valid Python statement',
+                                      'the position should be a valid Python statement')
+        except ValueError:
+            try:
+                return self.check_keyword(move, 'outside', 'after move should follow a valid Python statement',
+                                          'the position should be a valid Python statement')
+            except ValueError:
+                try:
+                    return self.check_keyword(move, 'before', 'after move should follow a valid Python statement',
+                                              'the position should be a valid Python statement')
+                except ValueError:
+                    try:
+                        return self.check_keyword(move, 'after', 'after move should follow a valid Python statement',
+                                                  'the position should be a valid Python statement')
+                    except ValueError:
+                        return False, 'maybe add \'before\' or \'after\'?'
+
+    def check_keyword(self, fix: str, keyword: str, hint1: str, hint2: str = '') -> (bool, str):
+        index = fix.index(keyword)
+        stmt1 = fix[:index].rstrip()
+        if not self.is_valid_statement(stmt1):
+            if self.syntax_error != '':
+                return False, self.syntax_error
+            return False, hint1
+        stmt2 = fix[index + len(keyword):].lstrip()
+        if not self.is_valid_statement(stmt2):
+            if self.syntax_error != '':
+                return False, self.syntax_error
+            return False, (hint2 if hint2 != '' else hint1)
+        return True, ''
 
     def check_add(self, fix: str) -> (bool, str):
         addition = fix.replace('add ', '')
-        if self.is_valid_statement(addition):
-            return True, ''
-        return False, 'after add should follow a valid Python statement'
+        try:
+            return self.check_keyword(addition, 'before', 'after add should follow a valid Python statement',
+                                      'the position should be a valid Python statement')
+        except ValueError:
+            try:
+                return self.check_keyword(addition, 'after', 'after add should follow a valid Python statement',
+                                          'the position should be a valid Python statement')
+            except ValueError:
+                return False, 'maybe add \'before\' or \'after\'?'
 
     def check_replace(self, fix: str) -> (bool, str):
         replacement = fix.replace('replace ', '')
         try:
-            index = replacement.index('with')
-            stmt1 = replacement[:index].rstrip()
-            if not self.is_valid_statement(stmt1):
-                if self.syntax_error != '':
-                    return False, self.syntax_error
-                return False, 'maybe use \'change\' instead?'
-            stmt2 = replacement[index + len('with'):].lstrip()
-            if not self.is_valid_statement(stmt2):
-                if self.syntax_error != '':
-                    return False, self.syntax_error
-                return False, 'maybe use \'change\' instead?'
-            return True, ''
+            return self.check_keyword(replacement, 'with', 'maybe use \'change\' instead?')
         except ValueError:
             return False, 'maybe add \'with\'?'
 
@@ -118,8 +141,7 @@ class Fix:
         try:
             index = change.index('into')
             exp1 = change[:index].rstrip()
-            if self.is_valid_statement(
-                    exp1):  # exp1 is a statement, not an expression, so the model should use 'replace'
+            if self.is_valid_statement(exp1):  # exp1 is a statement, not an expression, so it should use 'replace'
                 return False, 'maybe use \'replace\' instead?'
             exp2 = change[index + len('into'):].lstrip()
             if not self.is_valid_statement(exp2):
