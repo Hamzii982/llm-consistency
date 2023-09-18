@@ -1,7 +1,7 @@
 <output> ::= "Line" <program line number>":" <fix>
 <fix> ::= <move> | <add> | <replace> | <change> | <remove>
 <move> ::= "move" <stmt> "inside" | "outside" | "before" | "after" <stmt>
-<add> ::= "add" <stmt>
+<add> ::= "add" <stmt> "before" | "after" <stmt>
 <replace> ::= "replace" <stmt> "with" <stmt>
 <change> ::= "change" <expr> "into" <expr>
 <remove> ::= "remove" <stmt>

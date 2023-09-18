@@ -7,7 +7,7 @@ from src.llm.InvalidFixError import InvalidFixError
 class Fix:
     def __init__(self, lineno: int, text: str):
         self.lineno = lineno
-        self.syntax_error: bool = False
+        self.syntax_error: str = ''
         matches, hint = self.check_grammar(text)
         if not matches:
             raise InvalidFixError(hint)
@@ -27,7 +27,7 @@ class Fix:
         return self.lineno.__hash__() + self.text.__hash__()
 
     def is_valid_statement(self, stmt: str) -> bool:
-        self.syntax_error = False
+        self.syntax_error: str = ''
         statement_with_indentation = False
         if stmt.startswith('else') or stmt.startswith('elif'):
             return True
@@ -38,8 +38,8 @@ class Fix:
             stmt_node = ast.parse(stmt).body[0]
         except IndentationError:  # if, while, for, class, def require an indentation block
             return statement_with_indentation
-        except SyntaxError:
-            self.syntax_error = True
+        except SyntaxError as e:
+            self.syntax_error = e.msg
             return False
         if isinstance(stmt_node, Return):
             return True
@@ -97,13 +97,13 @@ class Fix:
                 index = replacement.index('with')
                 stmt1 = replacement[:index].rstrip()
                 if not self.is_valid_statement(stmt1):
-                    if self.syntax_error:
-                        return False, 'please use valid Python syntax'
+                    if self.syntax_error != '':
+                        return False, self.syntax_error
                     return False, 'maybe use \'change\' instead?'
                 stmt2 = replacement[index + len('with'):].lstrip()
                 if not self.is_valid_statement(stmt2):
-                    if self.syntax_error:
-                        return False, 'please use valid Python syntax'
+                    if self.syntax_error != '':
+                        return False, self.syntax_error
                     return False, 'maybe use \'change\' instead?'
                 return True, ''
             except ValueError:
