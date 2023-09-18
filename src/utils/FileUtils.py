@@ -177,29 +177,29 @@ def get_line_of_main(program_lines: List[str]) -> int:
     return -1
 
 
-def get_number_of_occurrences(file: str, folder: str) -> int:
+def get_frequency(file: str, folder: str, model: str) -> int:
     file_without_extension = os.path.splitext(os.path.basename(file))[0]
     counter = 0
     if os.path.isdir(folder):
         for a_file in [f.path for f in os.scandir(folder) if f.is_file()]:
             file_name = os.path.basename(a_file)
             file_name = file_name[0:file_name.rfind('_')]
-            if file_without_extension == file_name:
+            if file_without_extension == file_name + '_' + model:
                 counter += 1
     return counter
 
 
-def already_validated(program_path: str) -> int:
+def already_validated(program_path: str, model: str) -> int:
     program_path = program_path.replace('variants/', '')
     consistent = os.path.join(os.path.dirname(program_path), 'consistent')
     inconsistent = os.path.join(os.path.dirname(program_path), 'inconsistent')
-    return get_number_of_occurrences(program_path, consistent) + get_number_of_occurrences(program_path, inconsistent)
+    return get_frequency(program_path, consistent, model) + get_frequency(program_path, inconsistent, model)
 
 
-def already_considered(program_path: str) -> bool:
+def already_considered(program_path: str, model: str) -> bool:
     program_path = program_path.replace('variants/', '')
     unknown = os.path.join(os.path.dirname(program_path), 'unknown')
-    return get_number_of_occurrences(program_path, unknown) > 0
+    return get_frequency(program_path, unknown, model) > 0
 
 
 def as_string(fixes: List[Fix]) -> str:

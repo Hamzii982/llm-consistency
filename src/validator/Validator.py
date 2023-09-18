@@ -72,12 +72,12 @@ class Validator:
                     print('Already validated %d variants' % self.max_variants)
                     return
 
-                if already_validated(variant) >= self.max_times:
+                if already_validated(variant, self.llm.model) >= self.max_times:
                     counter += 1
                     print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
                     continue
 
-                if already_considered(variant):
+                if already_considered(variant, self.llm.model):
                     print('Program: ' + variant + ' cannot be validated (the transformation cannot be applied on the '
                                                   'initial fixed program)')
                     continue
