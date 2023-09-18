@@ -151,7 +151,9 @@ class LanguageModel:
         fixes_path = get_fixes_path(program_path, self.model)
         if os.path.isfile(fixes_path):
             with open(fixes_path, 'r') as cached_fixes:
-                return get_fixes(cached_fixes.read())
+                fixes_file_content = cached_fixes.read()
+                index = fixes_file_content.index('\n\n# Result cached on:')
+                return get_fixes(fixes_file_content[:index])
         return None
 
     def get_cached_results(self, program_path: str) -> (str | None, List[Fix] | None):
