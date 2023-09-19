@@ -147,8 +147,7 @@ def count_results_for_model(program: str, folder_name: str, model: str) -> int:
 
 def count_results(program: str, model: str) -> int:
     return count_results_for_model(program, 'consistent', model) + \
-           count_results_for_model(program, 'inconsistent', model) + \
-           count_results_for_model(program, 'unknown', model)
+           count_results_for_model(program, 'inconsistent', model)
 
 
 def get_indentation_level(program_ast: AST, node) -> int:

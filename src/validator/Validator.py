@@ -134,9 +134,10 @@ class Validator:
                 self.validate_program(program)
 
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
-        statistics = Statistics(os.path.basename(problem_path), os.path.basename(program_path), self.llm.model)
-        statistics.variants = len(get_variants(program_path))
-        return statistics
+        stats = Statistics(os.path.basename(problem_path), os.path.basename(program_path), self.llm.model)
+        stats.all_variants = len(get_variants(program_path))
+        stats.tested_variants = count_results(program_path, self.llm.model)
+        return stats
 
     def collect_statistics(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
