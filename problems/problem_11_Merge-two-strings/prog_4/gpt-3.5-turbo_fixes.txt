@@ -1,0 +1,7 @@
+Line 6: remove t = int(input())
+Line 7: remove for _ in range(t):
+Line 8: remove S1, S2 = map(str, input().strip().split())
+Line 9: remove ob = Solution()
+Line 10: replace print(ob.merge(S1, S2)) with return ob.merge(S1, S2)
+
+# Result cached on: 19/09/2023 - 18:38:50 GMT

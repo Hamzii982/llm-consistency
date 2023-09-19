@@ -1,0 +1,44 @@
+class Solution:
+    def count_divisors(self, N):
+        if N % 3 != 0:
+            return 0
+        x = int(N**0.5)
+        cnt = 1
+        for i in range(3, x + 1, 3):
+            if N % i == 0:
+                cnt += 1
+            print(x)
+        return cnt
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        N = int(input())
+        ob = Solution()
+        print(ob.count_divisors(N))
+# Driver Code Ends
+
+
+# Mutations:
+# Line 10, column 13: inserted print(x)
+
+# Experiment performed on: 19/09/2023 - 18:39:59 GMT
+
+# Initial set of fixes:
+# Line 1: remove class Solution:
+# Line 2: remove def count_divisors(self, N):
+# Line 3: remove if N % 3 != 0:
+# Line 4: remove return 0
+# Line 5: remove x = int(N**0.5)
+# Line 6: remove cnt = 1
+# Line 7: remove for i in range(3, x + 1, 3):
+# Line 8: remove if N % i == 0:
+# Line 9: remove cnt += 1
+# Line 10: remove return cnt
+
+# Set of fixes for the mutation:
+# Line 10: remove print(x)
+
+# Reason: The model removed the inserted print statements

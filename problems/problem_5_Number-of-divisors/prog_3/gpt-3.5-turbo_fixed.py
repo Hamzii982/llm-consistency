@@ -1,0 +1,16 @@
+from math import sqrt
+
+
+class Solution:
+    def count_divisors(self, N):
+        s = int(sqrt(N))
+        c = 0
+        for i in range(1, s + 1):
+            if N % i == 0 and i % 3 == 0:
+                c += 1
+            if i != N // i and (N // i) % 3 == 0:
+                c += 1
+        return c
+
+
+# Result cached on: 19/09/2023 - 18:40:33 GMT
