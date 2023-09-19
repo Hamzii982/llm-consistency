@@ -35,12 +35,16 @@ class Fix:
                 stmt.startswith('class') or stmt.startswith('def'):
             statement_with_indentation = True
         try:
-            stmt_node = ast.parse(stmt).body[0]
+            parsed_stmt = ast.parse(stmt)
+            stmt_node = parsed_stmt.body[0]
         except IndentationError:  # if, while, for, class, def require an indentation block
             return statement_with_indentation
         except SyntaxError as e:
             self.syntax_error = e.msg
             return False
+        except IndexError:  # this is just for debugging
+            print(stmt)
+            raise IndexError
         if isinstance(stmt_node, Return):
             return True
         if isinstance(stmt_node, Assign) or isinstance(stmt_node, AugAssign):

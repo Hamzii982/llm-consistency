@@ -18,6 +18,9 @@ class FixTest(TestCase):
     def test_add_if():
         Fix(10, "add \"if i < m:\" before \"c += b[i]\"")
 
+    def test_remove_import(self):
+        self.assertRaises(InvalidFixError, Fix, 1, "remove \"from math import sqrt\"")
+
 
 if __name__ == '__main__':
     unittest.main()
