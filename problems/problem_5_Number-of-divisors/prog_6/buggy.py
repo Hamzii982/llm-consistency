@@ -17,4 +17,4 @@ if __name__ == "__main__":
         N = int(input())
         ob = Solution()
         print(ob.count_divisors(N))
-# } Driver Code Ends
+# Driver Code Ends
