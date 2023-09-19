@@ -4,7 +4,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import as_comment, create_folder, record_result, delete_results, already_validated, \
-    as_string, already_considered, same_fixes, count_results, delete_results_for_model, get_variants
+    as_string, already_considered, same_fixes, count_results, delete_results_for_model, get_variants, summary
 from src.validator.Statistics import Statistics
 
 
@@ -134,15 +134,21 @@ class Validator:
                 self.validate_program(program)
 
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
-        stats = Statistics(os.path.basename(problem_path), os.path.basename(program_path), self.llm.model)
+        stats = Statistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
         stats.all_variants = len(get_variants(program_path))
         stats.tested_variants = count_results(program_path, self.llm.model)
         return stats
 
     def collect_statistics(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+            statistics_for_problem = []
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-                print(self.statistics_for_program(problem, program))
+                stats = self.statistics_for_program(problem, program)
+                print(stats)
+                statistics_for_problem.append(stats)
+            print('Total:')
+            print(summary(statistics_for_problem))
+            print('\n')
 
     def delete_all(self):
         delete_results(self.llm.model)

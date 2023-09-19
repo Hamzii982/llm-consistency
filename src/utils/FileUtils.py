@@ -11,6 +11,7 @@ from sortedcontainers import SortedSet
 
 from src.utils.ParentTransformer import ParentTransformer
 from src.validator.Fix import Fix
+from src.validator.Statistics import Statistics
 
 
 def create_folder(path: str):
@@ -232,3 +233,13 @@ def same_fixes(fixes1: List[Fix], fixes2: List[Fix]) -> bool:
         if fix1 != fix2:
             return False
     return True
+
+
+def summary(statistics: [Statistics]) -> Statistics:
+    summary_stats = Statistics(statistics[0].model, statistics[0].problem)
+    summary_stats.all_variants = sum([s.all_variants for s in statistics])
+    summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
+    summary_stats.both_consistent = sum([s.both_consistent for s in statistics])
+    summary_stats.inconsistent_program = sum([s.inconsistent_program for s in statistics])
+    summary_stats.inconsistent_fixes = sum([s.inconsistent_fixes for s in statistics])
+    return summary_stats
