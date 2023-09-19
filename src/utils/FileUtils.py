@@ -184,7 +184,7 @@ def get_frequency(file: str, folder: str, model: str) -> int:
         for a_file in [f.path for f in os.scandir(folder) if f.is_file()]:
             file_name = os.path.basename(a_file)
             file_name = file_name[0:file_name.rfind('_')]
-            if file_without_extension == file_name + '_' + model:
+            if file_without_extension + '_' + model == file_name:
                 counter += 1
     return counter
 
