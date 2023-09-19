@@ -117,8 +117,14 @@ class Validator:
                     record_result(variant, self.inconsistent, self.llm.model,
                                   as_comment('Initial fixed program:\n' + expected_program),
                                   as_comment('Fixed program for the mutation:\n' + mutated_program))
-                else:
+                elif initial_fixes is not None:
                     self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program)
+                else:
+                    record_result(variant, self.consistent, self.llm.model,
+                                  as_comment('Initial fixed program:\n' + initial_program),
+                                  as_comment('Fixed program for the mutation:\n' + mutated_program),
+                                  explanation=('The fixes for the initial program are invalid and cannot be used '
+                                               'to validate the mutation'))
 
         print('Finished validating program: ' + program_path)
 
