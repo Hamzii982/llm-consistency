@@ -4,7 +4,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import as_comment, create_folder, record_result, delete_results, already_validated, \
-    as_string, already_considered, delete_consistent_results, same_fixes
+    as_string, already_considered, same_fixes, count_results, delete_results_for_model
 
 
 class Validator:
@@ -50,6 +50,10 @@ class Validator:
         create_folder(self.consistent)
         create_folder(self.inconsistent)
         create_folder(self.unknown)
+
+        if count_results(program_path, self.llm.model) >= self.max_variants:
+            print('Already validated at least %d variants' % self.max_variants)
+            return
 
         buggy_program_path = os.path.join(program_path, 'buggy.py')
         problem_path = os.path.dirname(program_path)
@@ -127,4 +131,4 @@ class Validator:
         delete_results(self.llm.model)
 
     def delete_consistent(self):
-        delete_consistent_results(self.llm.model)
+        delete_results_for_model('consistent', self.llm.model)

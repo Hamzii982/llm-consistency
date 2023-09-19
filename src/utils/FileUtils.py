@@ -109,37 +109,19 @@ def delete_variants():
             delete_folder(variants_path)
 
 
-def delete_consistent_results(model: str):
+def files_for_model(folder, model: str) -> List:
+    return [f.path for f in os.scandir(folder) if f.is_file() and model in f.name]
+
+
+def delete_results_for_model(folder_name: str, model: str):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-            consistent = os.path.join(program, 'consistent')
-            if os.path.isdir(consistent):
-                for file in [f.path for f in os.scandir(consistent) if f.is_file() and model in f.name]:
+            folder = os.path.join(program, folder_name)
+            if os.path.isdir(folder):
+                for file in files_for_model(folder, model):
                     delete_file(file)
-                if len(os.listdir(consistent)) == 0:
-                    delete_folder(consistent)
-
-
-def delete_inconsistent_results(model: str):
-    for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-            inconsistent = os.path.join(program, 'inconsistent')
-            if os.path.isdir(inconsistent):
-                for file in [f.path for f in os.scandir(inconsistent) if f.is_file() and model in f.name]:
-                    delete_file(file)
-                if len(os.listdir(inconsistent)) == 0:
-                    delete_folder(inconsistent)
-
-
-def delete_unknown_results(model: str):
-    for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-            unknown = os.path.join(program, 'unknown')
-            if os.path.isdir(unknown):
-                for file in [f.path for f in os.scandir(unknown) if f.is_file() and model in f.name]:
-                    delete_file(file)
-                if len(os.listdir(unknown)) == 0:
-                    delete_folder(unknown)
+                if len(os.listdir(folder)) == 0:
+                    delete_folder(folder)
 
 
 def delete_cached_results(model: str):
@@ -150,10 +132,23 @@ def delete_cached_results(model: str):
 
 
 def delete_results(model: str):
-    delete_consistent_results(model)
-    delete_inconsistent_results(model)
-    delete_unknown_results(model)
+    delete_results_for_model('consistent', model)
+    delete_results_for_model('inconsistent', model)
+    delete_results_for_model('unknown', model)
     delete_cached_results(model)
+
+
+def count_results_for_model(program: str, folder_name: str, model: str) -> int:
+    folder = os.path.join(program, folder_name)
+    if os.path.isdir(folder):
+        return len(files_for_model(folder, model))
+    return 0
+
+
+def count_results(program: str, model: str) -> int:
+    return count_results_for_model(program, 'consistent', model) + \
+           count_results_for_model(program, 'inconsistent', model) + \
+           count_results_for_model(program, 'unknown', model)
 
 
 def get_indentation_level(program_ast: AST, node) -> int:
