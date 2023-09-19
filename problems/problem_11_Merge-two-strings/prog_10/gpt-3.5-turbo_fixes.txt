@@ -1,0 +1,4 @@
+Line 6: remove "if len(S1) < len(S2):"
+Line 7: remove "result += S2[len(S1) :]"
+
+# Result cached on: 19/09/2023 - 19:58:40 GMT
