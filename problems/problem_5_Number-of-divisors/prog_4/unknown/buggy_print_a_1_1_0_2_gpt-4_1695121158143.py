@@ -1,0 +1,52 @@
+class Solution:
+    def count_divisors(self, N):
+        count = 0
+        if N != 6:
+            a = int(N**0.5) + 1
+            for i in range(1, a + 1):
+                if N % i == 0:
+                    if i % 3 == 0:
+                        count = count + 1
+                    if N / i % 3 == 0:
+                        if N / i > i:
+                            count = count + 1
+                    print(a)
+            return count
+        else:
+            return 2
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        N = int(input())
+        ob = Solution()
+        print(ob.count_divisors(N))
+# Driver Code Ends
+
+
+# Mutations:
+# Line 13, column 21: inserted print(a)
+
+# Experiment performed on: 19/09/2023 - 10:59:18 GMT
+
+# Initial fixed program cannot be determined (the transformation cannot be applied)
+
+# Fixed program for the mutation:
+# class Solution:
+#     def count_divisors(self, N):
+#         count = 0
+#         if N != 6:
+#             a = int(N**0.5) + 1
+#             for i in range(1, a + 1):
+#                 if N % i == 0:
+#                     if i % 3 == 0:
+#                         count = count + 1
+#                     if (N / i) % 3 == 0:
+#                         if N / i > i:
+#                             count = count + 1
+#             return count
+#         else:
+#             return 2
+# 

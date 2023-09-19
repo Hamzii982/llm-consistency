@@ -1,0 +1,19 @@
+class Solution:
+    def merge(self, S1, S2):
+        a = ""
+        i = 0
+        j = 0
+        tis = min(len(S1), len(S2))
+        for k in range(0, tis):
+            a += S1[i]
+            a += S2[j]
+            i += 1
+            j += 1
+        if len(S1) > len(S2):
+            a = a + S1[tis:]
+        else:
+            a = a + S2[tis:]
+        return a
+
+
+# Result cached on: 19/09/2023 - 10:07:21 GMT

@@ -1,0 +1,7 @@
+Line 3: replace "c = S1 + S2[::-1]" with "i = 0"
+Line 4: replace "i = 0" with "j = 0"
+Line 5: replace "j = len(c) - 1" with "tis = min(len(S1), len(S2))"
+Line 7: replace "a += c[i]" with "a += S1[i]"
+Line 8: replace "a += c[j]" with "a += S2[j]"
+
+# Result cached on: 19/09/2023 - 10:07:21 GMT
