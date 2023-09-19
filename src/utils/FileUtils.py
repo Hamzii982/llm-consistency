@@ -184,6 +184,12 @@ def get_frequency(file: str, folder: str, model: str) -> int:
     return counter
 
 
+def get_variants(program_path: str):
+    if os.path.isdir(os.path.join(program_path, 'variants')):
+        return [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]
+    return []
+
+
 def already_validated(program_path: str, model: str) -> int:
     program_path = program_path.replace('variants/', '')
     consistent = os.path.join(os.path.dirname(program_path), 'consistent')

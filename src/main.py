@@ -15,7 +15,8 @@ def main():
     #generator.generate_all()
 
     validator: Validator = Validator(LanguageModel('gpt-3.5-turbo'), InsertPrint())
-    validator.validate_all()
+    #validator.validate_all()
+    validator.collect_statistics()
 
 
 if __name__ == '__main__':

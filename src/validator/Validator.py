@@ -4,7 +4,8 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import as_comment, create_folder, record_result, delete_results, already_validated, \
-    as_string, already_considered, same_fixes, count_results, delete_results_for_model
+    as_string, already_considered, same_fixes, count_results, delete_results_for_model, get_variants
+from src.validator.Statistics import Statistics
 
 
 class Validator:
@@ -69,62 +70,61 @@ class Validator:
             self.llm.cache_fixes(program_path, initial_fixes)
 
         counter = 0
-        if os.path.isdir(os.path.join(program_path, 'variants')):
-            for variant in [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]:
+        for variant in get_variants(program_path):
 
-                if counter == self.max_variants:
-                    print('Already validated %d variants' % self.max_variants)
-                    return
+            if counter == self.max_variants:
+                print('Already validated %d variants' % self.max_variants)
+                return
 
-                if already_validated(variant, self.llm.model) >= self.max_times:
-                    counter += 1
-                    print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
-                    continue
-
-                if already_considered(variant, self.llm.model):
-                    print('Program: ' + variant + ' cannot be validated (the transformation cannot be applied on the '
-                                                  'initial fixed program)')
-                    continue
-
-                print('Current variant: ' + variant)
-
-                mutated_program, conversation = self.llm.answer_fixed_program(problem_path, variant)
-                if initial_program == mutated_program:  # the model removed the transformation
-                    counter += 1
-                    if initial_fixes is not None:
-                        self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program,
-                                            explanation=('The model removed the ' + self.tran.description()))
-                    else:
-                        record_result(variant, self.consistent, self.llm.model,
-                                      as_comment('Initial fixed program:\n' + initial_program),
-                                      as_comment('Fixed program for the mutation:\n' + mutated_program),
-                                      explanation=('The model removed the ' + self.tran.description() + '\n' +
-                                                   'The fixes for the initial program are invalid and cannot be used '
-                                                   'to validate the mutation'))
-                    continue
-
-                try:
-                    expected_program = self.tran.apply_to_program(initial_program, variant)
-                except InvalidTransformationError:
-                    record_result(variant, self.unknown, self.llm.model, as_comment(
-                        'Initial fixed program cannot be determined (the transformation cannot be applied)'),
-                                  as_comment('Fixed program for the mutation:\n' + mutated_program))
-                    print('Cannot apply the transformation on the initial fixed program!')
-                    continue
-
+            if already_validated(variant, self.llm.model) >= self.max_times:
                 counter += 1
-                if expected_program != mutated_program:  # inconsistent programs
-                    record_result(variant, self.inconsistent, self.llm.model,
-                                  as_comment('Initial fixed program:\n' + expected_program),
-                                  as_comment('Fixed program for the mutation:\n' + mutated_program))
-                elif initial_fixes is not None:
-                    self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program)
+                print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
+                continue
+
+            if already_considered(variant, self.llm.model):
+                print('Program: ' + variant + ' cannot be validated (the transformation cannot be applied on the '
+                                              'initial fixed program)')
+                continue
+
+            print('Current variant: ' + variant)
+
+            mutated_program, conversation = self.llm.answer_fixed_program(problem_path, variant)
+            if initial_program == mutated_program:  # the model removed the transformation
+                counter += 1
+                if initial_fixes is not None:
+                    self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program,
+                                        explanation=('The model removed the ' + self.tran.description()))
                 else:
                     record_result(variant, self.consistent, self.llm.model,
                                   as_comment('Initial fixed program:\n' + initial_program),
                                   as_comment('Fixed program for the mutation:\n' + mutated_program),
-                                  explanation=('The fixes for the initial program are invalid and cannot be used '
+                                  explanation=('The model removed the ' + self.tran.description() + '\n' +
+                                               'The fixes for the initial program are invalid and cannot be used '
                                                'to validate the mutation'))
+                continue
+
+            try:
+                expected_program = self.tran.apply_to_program(initial_program, variant)
+            except InvalidTransformationError:
+                record_result(variant, self.unknown, self.llm.model, as_comment(
+                    'Initial fixed program cannot be determined (the transformation cannot be applied)'),
+                              as_comment('Fixed program for the mutation:\n' + mutated_program))
+                print('Cannot apply the transformation on the initial fixed program!')
+                continue
+
+            counter += 1
+            if expected_program != mutated_program:  # inconsistent programs
+                record_result(variant, self.inconsistent, self.llm.model,
+                              as_comment('Initial fixed program:\n' + expected_program),
+                              as_comment('Fixed program for the mutation:\n' + mutated_program))
+            elif initial_fixes is not None:
+                self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program)
+            else:
+                record_result(variant, self.consistent, self.llm.model,
+                              as_comment('Initial fixed program:\n' + initial_program),
+                              as_comment('Fixed program for the mutation:\n' + mutated_program),
+                              explanation=('The fixes for the initial program are invalid and cannot be used '
+                                           'to validate the mutation'))
 
         print('Finished validating program: ' + program_path)
 
@@ -132,6 +132,16 @@ class Validator:
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
                 self.validate_program(program)
+
+    def statistics_for_program(self, problem_path, program_path) -> Statistics:
+        statistics = Statistics(os.path.basename(problem_path), os.path.basename(program_path), self.llm.model)
+        statistics.variants = len(get_variants(program_path))
+        return statistics
+
+    def collect_statistics(self):
+        for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+            for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+                print(self.statistics_for_program(problem, program))
 
     def delete_all(self):
         delete_results(self.llm.model)
