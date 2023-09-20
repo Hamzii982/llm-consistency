@@ -3,8 +3,9 @@ import os
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
-from src.utils.FileUtils import as_comment, create_folder, record_result, delete_results, already_validated, \
-    as_string, already_considered, same_fixes, count_results, delete_results_for_model, get_variants, summary
+from src.utils.FileUtils import create_folder
+from src.utils.ValidatorUtils import record_result, as_comment, summary, delete_results_for_model, delete_results, \
+    count_results, already_validated, get_variants, already_considered, as_string, same_fixes
 from src.validator.Statistics import Statistics
 
 

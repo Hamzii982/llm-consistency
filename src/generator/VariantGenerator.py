@@ -2,7 +2,8 @@ import os
 from typing import List
 
 from src.generator.transformations.Transformation import Transformation
-from src.utils.FileUtils import create_folder, delete_variants
+from src.utils.FileUtils import create_folder
+from src.utils.GeneratorUtils import delete_variants
 
 
 class VariantGenerator:

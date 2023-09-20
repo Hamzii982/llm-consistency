@@ -9,7 +9,8 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout, APIEr
 
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
-from src.utils.FileUtils import get_fixes, as_string, get_fixed_program_path, get_fixes_path, delete_file, as_comment
+from src.utils.ValidatorUtils import as_comment, delete_file, as_string, get_fixed_program_path, get_fixes_path, \
+    get_fixes
 from src.validator.Fix import Fix
 
 

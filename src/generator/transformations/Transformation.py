@@ -5,7 +5,7 @@ from _ast import AST
 from abc import ABC, abstractmethod
 from typing import List
 
-from src.utils.FileUtils import get_line_of_main
+from src.utils.GeneratorUtils import get_line_of_main
 from src.validator.Fix import Fix
 
 

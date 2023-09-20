@@ -11,8 +11,8 @@ from sortedcontainers import SortedSet
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.generator.transformations.UnsupportedTransformationError import UnsupportedTransformationError
-from src.utils.FileUtils import get_parameters, get_functions, get_node, get_local_variables, get_indentation_level, \
-    get_end_scope
+from src.utils.GeneratorUtils import get_parameters, get_functions, get_node, get_local_variables, \
+    get_indentation_level, get_end_scope
 from src.utils.ParentTransformer import ParentTransformer
 from src.validator.Fix import Fix
 
