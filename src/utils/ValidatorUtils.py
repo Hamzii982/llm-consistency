@@ -144,3 +144,14 @@ def same_fixes(fixes1: List[Fix], fixes2: List[Fix]) -> bool:
         if fix1 != fix2:
             return False
     return True
+
+
+def filter_files(file, contained: [str], not_contained: [str] = []) -> bool:
+    file_content = open(file, 'r').read()
+    for a_string in contained:
+        if file_content.find(a_string) == -1:
+            return False
+    for a_string in not_contained:
+        if file_content.find(a_string) != -1:
+            return False
+    return True

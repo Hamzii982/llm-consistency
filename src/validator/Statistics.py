@@ -15,7 +15,7 @@ class Statistics:
         if self.program != '':
             as_string += ' Program: ' + self.program
         as_string += ' Generated variants: ' + str(self.all_variants) + ' Tested variants: ' + str(self.tested_variants)
-        as_string += ' Consistent program and fixes: ' + str(self.both_consistent)
+        as_string += ' Consistent program and fixes (keeping the transformation): ' + str(self.both_consistent)
         as_string += ' Inconsistent program: ' + str(self.inconsistent_program)
         if self.inconsistent_fixes >= 0:
             as_string += ' Inconsistent fixes: ' + str(self.inconsistent_fixes)
