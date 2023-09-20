@@ -1,3 +1,4 @@
+import csv
 import os
 
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
@@ -136,12 +137,14 @@ class Validator:
                 self.validate_program(program)
 
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
+        removed_tran: str = 'The model removed the ' + self.tran.description()
         stats = Statistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
         stats.all_variants = len(get_variants(program_path))
         stats.tested_variants = count_all_results(program_path, self.llm.model)
-        stats.both_consistent = count_results(program_path, 'consistent', self.llm.model, filter_files=lambda f:
-                                              filter_files(f, ['Fixed program:'],
-                                                           ['The model removed the ' + self.tran.description()]))
+        stats.consistent = count_results(program_path, 'consistent', self.llm.model, filter_files=lambda f:
+                                         filter_files(f, ['Fixed program:'], [removed_tran]))
+        stats.consistent_no_tran = count_results(program_path, 'consistent', self.llm.model, filter_files=lambda f:
+                                                 filter_files(f, ['Fixed program:', removed_tran]))
         stats.inconsistent_program = count_results(program_path, 'inconsistent', self.llm.model, filter_files=lambda f:
                                                    filter_files(f, ['Initial fixed program:']))
         stats.inconsistent_fixes = count_results(program_path, 'inconsistent', self.llm.model, filter_files=lambda f:
@@ -149,15 +152,20 @@ class Validator:
         return stats
 
     def collect_statistics(self):
-        for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-            statistics_for_problem = []
-            for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-                stats = self.statistics_for_program(problem, program)
-                print(stats)
-                statistics_for_problem.append(stats)
-            print('Total:')
-            print(summary(statistics_for_problem))
-            print('\n')
+        with open('statistics' + '_' + self.llm.model + '.csv', 'w') as csv_file:
+            writer = csv.writer(csv_file)
+            first = True
+            for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+                statistics_for_problem = []
+                for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+                    stats: Statistics = self.statistics_for_program(problem, program)
+                    if first:
+                        first = False
+                        writer.writerow(stats.csv_header())
+                    writer.writerow(stats.as_csv())
+                    statistics_for_problem.append(stats)
+                writer.writerow(summary(statistics_for_problem).as_csv())
+                writer.writerow([])
 
     def delete_all(self):
         delete_results(self.llm.model)

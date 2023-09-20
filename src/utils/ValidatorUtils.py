@@ -36,7 +36,8 @@ def summary(statistics: [Statistics]) -> Statistics:
     summary_stats = Statistics(statistics[0].model, statistics[0].problem)
     summary_stats.all_variants = sum([s.all_variants for s in statistics])
     summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
-    summary_stats.both_consistent = sum([s.both_consistent for s in statistics])
+    summary_stats.consistent = sum([s.consistent for s in statistics])
+    summary_stats.consistent_no_tran = sum([s.consistent_no_tran for s in statistics])
     summary_stats.inconsistent_program = sum([s.inconsistent_program for s in statistics])
     summary_stats.inconsistent_fixes = sum([s.inconsistent_fixes for s in statistics])
     return summary_stats
