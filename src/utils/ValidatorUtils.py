@@ -42,8 +42,8 @@ def summary(statistics: [Statistics]) -> Statistics:
     return summary_stats
 
 
-def files_for_model(folder, model: str) -> List:
-    return [f.path for f in os.scandir(folder) if f.is_file() and model in f.name]
+def files_for_model(folder, model: str, filter_files=lambda f: True) -> List:
+    return [f.path for f in os.scandir(folder) if f.is_file() and model in f.name and filter_files(f)]
 
 
 def delete_results_for_model(folder_name: str, model: str):
@@ -71,16 +71,16 @@ def delete_results(model: str):
     delete_cached_results(model)
 
 
-def count_results_for_model(program: str, folder_name: str, model: str) -> int:
+def count_results(program: str, folder_name: str, model: str, filter_files=lambda f: True) -> int:
     folder = os.path.join(program, folder_name)
     if os.path.isdir(folder):
-        return len(files_for_model(folder, model))
+        return len(files_for_model(folder, model, filter_files=filter_files))
     return 0
 
 
-def count_results(program: str, model: str) -> int:
-    return count_results_for_model(program, 'consistent', model) + \
-           count_results_for_model(program, 'inconsistent', model)
+def count_all_results(program: str, model: str) -> int:
+    return count_results(program, 'consistent', model) + \
+           count_results(program, 'inconsistent', model)
 
 
 def get_frequency(file: str, folder: str, model: str) -> int:
