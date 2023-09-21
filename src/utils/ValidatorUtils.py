@@ -43,8 +43,8 @@ def summary(statistics: [Statistics]) -> Statistics:
     return summary_stats
 
 
-def files_for_model(folder, model: str, filter_files=lambda f: True) -> List:
-    return [f.path for f in os.scandir(folder) if f.is_file() and model in f.name and filter_files(f)]
+def files_for_model(folder, model: str) -> List:
+    return [f.path for f in os.scandir(folder) if f.is_file() and model in f.name]
 
 
 def delete_results_for_model(folder_name: str, model: str):
@@ -72,10 +72,12 @@ def delete_results(model: str):
     delete_cached_results(model)
 
 
-def count_results(program: str, folder_name: str, model: str, filter_files=lambda f: True) -> int:
+def count_results(program: str, folder_name: str, model: str, contained=None, not_contained=None) -> int:
     folder = os.path.join(program, folder_name)
     if os.path.isdir(folder):
-        return len(files_for_model(folder, model, filter_files=filter_files))
+        files = files_for_model(folder, model)
+        valid_files = [f for f in files if valid_file(f, contained, not_contained)]
+        return len(valid_files)
     return 0
 
 
@@ -147,12 +149,14 @@ def same_fixes(fixes1: List[Fix], fixes2: List[Fix]) -> bool:
     return True
 
 
-def filter_files(file, contained: [str], not_contained: [str] = []) -> bool:
+def valid_file(file, contained: List[str], not_contained: List[str]) -> bool:
     file_content = open(file, 'r').read()
-    for a_string in contained:
-        if file_content.find(a_string) == -1:
-            return False
-    for a_string in not_contained:
-        if file_content.find(a_string) != -1:
-            return False
+    if contained:
+        for a_string in contained:
+            if file_content.find(a_string) == -1:
+                return False
+    if not_contained:
+        for a_string in not_contained:
+            if file_content.find(a_string) != -1:
+                return False
     return True

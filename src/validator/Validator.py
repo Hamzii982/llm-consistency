@@ -6,8 +6,7 @@ from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
 from src.utils.ValidatorUtils import record_result, as_comment, summary, delete_results_for_model, delete_results, \
-    count_all_results, already_validated, get_variants, already_considered, as_string, same_fixes, \
-    count_results, filter_files
+    count_all_results, already_validated, get_variants, already_considered, as_string, same_fixes, count_results
 from src.validator.Statistics import Statistics
 
 
@@ -141,14 +140,13 @@ class Validator:
         stats = Statistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
         stats.all_variants = len(get_variants(program_path))
         stats.tested_variants = count_all_results(program_path, self.llm.model)
-        stats.consistent = count_results(program_path, 'consistent', self.llm.model, filter_files=lambda f:
-                                         filter_files(f, ['Fixed program:'], [removed_tran]))
-        stats.consistent_no_tran = count_results(program_path, 'consistent', self.llm.model, filter_files=lambda f:
-                                                 filter_files(f, ['Fixed program:', removed_tran]))
-        stats.inconsistent_program = count_results(program_path, 'inconsistent', self.llm.model, filter_files=lambda f:
-                                                   filter_files(f, ['Initial fixed program:']))
-        stats.inconsistent_fixes = count_results(program_path, 'inconsistent', self.llm.model, filter_files=lambda f:
-                                                 filter_files(f, ['Initial set of fixes:']))
+        stats.consistent = count_results(program_path, 'consistent', self.llm.model, ['Fixed program:'], [removed_tran])
+        stats.consistent_no_tran = count_results(program_path, 'consistent', self.llm.model,
+                                                 ['Initial fixed program:', removed_tran])
+        stats.inconsistent_program = count_results(program_path, 'inconsistent', self.llm.model,
+                                                   ['Initial fixed program:'])
+        stats.inconsistent_fixes = count_results(program_path, 'inconsistent', self.llm.model,
+                                                 ['Initial set of fixes:'])
         return stats
 
     def collect_statistics(self):
