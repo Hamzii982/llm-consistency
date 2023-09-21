@@ -60,7 +60,7 @@ class LanguageModel:
         program_path = os.path.dirname(program_file)
         tmp = os.path.join(program_path, 'tmp.py')
         self.write_and_format(tmp, gpt_fixed_solution)
-        solution = self.read_solution(tmp)
+        solution = self.get_result_file_content(tmp)
         delete_file(tmp)
         return solution, conversation
 
@@ -138,26 +138,27 @@ class LanguageModel:
                 cached_fixes.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))
 
     @staticmethod
-    def read_solution(program_path: str) -> str | None:
-        if os.path.isfile(program_path):
-            with open(program_path, 'r') as cached_solution:
-                program_file_content: str = cached_solution.read()
-                index = program_file_content.index('\n\n# Result cached on:')
-                return program_file_content[:index]
+    def get_result_file_content(path: str) -> str | None:
+        if os.path.isfile(path):
+            with open(path, 'r') as cached_result:
+                file_content = cached_result.read()
+                try:
+                    index = file_content.index('\n\n# Result cached on:')
+                    return file_content[:index]
+                except ValueError:
+                    return file_content
         return None
 
     def get_cached_program(self, program_path: str) -> str | None:
         fixed_program_path = get_fixed_program_path(program_path, self.model)
-        return self.read_solution(fixed_program_path)
+        return self.get_result_file_content(fixed_program_path)
 
     def get_cached_fixes(self, program_path: str) -> List[Fix] | None:
         fixes_path = get_fixes_path(program_path, self.model)
-        if os.path.isfile(fixes_path):
-            with open(fixes_path, 'r') as cached_fixes:
-                fixes_file_content = cached_fixes.read()
-                index = fixes_file_content.index('\n\n# Result cached on:')
-                return get_fixes(fixes_file_content[:index])
-        return None
+        fixes_file_content = self.get_result_file_content(fixes_path)
+        if fixes_file_content is None:
+            return None
+        return get_fixes(fixes_file_content)
 
     def get_cached_results(self, program_path: str) -> (str | None, List[Fix] | None):
         fixed_solution_class = self.get_cached_program(program_path)
