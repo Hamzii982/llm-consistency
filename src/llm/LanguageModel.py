@@ -141,7 +141,9 @@ class LanguageModel:
     def read_solution(program_path: str) -> str | None:
         if os.path.isfile(program_path):
             with open(program_path, 'r') as cached_solution:
-                return cached_solution.read()
+                program_file_content: str = cached_solution.read()
+                index = program_file_content.index('\n\n# Result cached on:')
+                return program_file_content[:index]
         return None
 
     def get_cached_program(self, program_path: str) -> str | None:
