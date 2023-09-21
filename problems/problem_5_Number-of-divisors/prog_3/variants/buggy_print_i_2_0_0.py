@@ -11,7 +11,7 @@ class Solution:
                 c += 1
             if i != N // i and N // i % 3 == 0:
                 c += 1
-        return c
+        return
 
 
 # Driver Code Starts
@@ -25,4 +25,4 @@ if __name__ == "__main__":
 
 
 # Mutations:
-# Line 11, column 17: inserted print(i)
+# Line 9, column 17: inserted print(i)
