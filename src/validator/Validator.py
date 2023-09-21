@@ -142,11 +142,13 @@ class Validator:
         stats.tested_variants = count_all_results(program_path, self.llm.model)
         stats.consistent = count_results(program_path, 'consistent', self.llm.model, ['Fixed program:'], [removed_tran])
         stats.consistent_no_tran = count_results(program_path, 'consistent', self.llm.model,
-                                                 ['Initial fixed program:', removed_tran])
+                                                 ['Fixed program:', removed_tran])
         stats.inconsistent_program = count_results(program_path, 'inconsistent', self.llm.model,
                                                    ['Initial fixed program:'])
         stats.inconsistent_fixes = count_results(program_path, 'inconsistent', self.llm.model,
                                                  ['Initial set of fixes:'])
+        stats.invalid_fixes = count_results(program_path, 'consistent', self.llm.model, ['The fixes for the initial '
+                                            'program are invalid and cannot be used to validate the mutation'])
         return stats
 
     def collect_statistics(self):

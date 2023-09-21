@@ -10,28 +10,35 @@ class Statistics:
         self.consistent_no_tran: int = 0
         self.inconsistent_program: int = 0
         self.inconsistent_fixes: int = -1
+        self.invalid_fixes: int = -1
 
     def __str__(self):
         as_string = 'LLM: ' + self.model + ' Problem: ' + self.problem
         if self.program != '':
             as_string += ' Program: ' + self.program
         as_string += ' Generated variants: ' + str(self.all_variants) + ' Tested variants: ' + str(self.tested_variants)
-        as_string += ' Consistent (kept the transformation): ' + str(self.consistent)
-        as_string += ' Consistent (removed the transformation): ' + str(self.consistent_no_tran)
+        as_string += ' Consistent program & fixes: ' + str(self.consistent)
+        as_string += ' Consistent program & fixes (removed transformation): ' + str(self.consistent_no_tran)
         as_string += ' Inconsistent program: ' + str(self.inconsistent_program)
+        as_string += ' Inconsistent fixes: '
         if self.inconsistent_fixes >= 0:
-            as_string += ' Inconsistent fixes: ' + str(self.inconsistent_fixes)
+            as_string += str(self.inconsistent_fixes)
         else:
-            as_string += ' Inconsistent fixes: -'
+            as_string += '-'
+        as_string += ' Invalid fixes: '
+        if self.invalid_fixes >= 0:
+            as_string += str(self.invalid_fixes)
+        else:
+            as_string += '-'
         return as_string
 
     @staticmethod
     def csv_header():
         return ['LLM', 'Problem', 'Program', 'Generated variants', 'Tested variants',
-                'Consistent (kept the transformation)', 'Consistent (removed the transformation)',
-                'Inconsistent program', 'Inconsistent fixes']
+                'Consistent program & fixes', 'Consistent program & fixes (removed transformation)',
+                'Inconsistent program', 'Inconsistent fixes', 'Invalid fixes']
 
     def as_csv(self):
         return [self.model, self.problem, self.program, self.all_variants, self.tested_variants, self.consistent,
                 self.consistent_no_tran, self.inconsistent_program, self.inconsistent_fixes if
-                self.inconsistent_fixes >= 0 else '-']
+                self.inconsistent_fixes >= 0 else '-', self.invalid_fixes if self.invalid_fixes >= 0 else '-']
