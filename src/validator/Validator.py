@@ -31,7 +31,7 @@ class Validator:
                           as_comment('Initial set of fixes:\n' + initial_fixes_str),
                           as_comment('Set of fixes for the mutation:\n' + 'none'),
                           explanation=(explanation +
-                                       'The fixes for the mutated program are invalid and cannot be compared to '
+                                       '\nThe fixes for the mutated program are invalid and cannot be compared to '
                                        'the initial ones'))
             return
 

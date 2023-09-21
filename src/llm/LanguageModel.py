@@ -1,3 +1,4 @@
+import ast
 import os
 import re
 import time
@@ -59,7 +60,7 @@ class LanguageModel:
 
         program_path = os.path.dirname(program_file)
         tmp = os.path.join(program_path, 'tmp.py')
-        self.write_and_format(tmp, gpt_fixed_solution)
+        self.write_and_format(tmp, ast.unparse(ast.parse(gpt_fixed_solution)))
         solution = self.get_result_file_content(tmp)
         delete_file(tmp)
         return solution, conversation
