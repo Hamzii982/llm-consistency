@@ -39,6 +39,7 @@ def summary(statistics: [Statistics]) -> Statistics:
     summary_stats.consistent = sum([s.consistent for s in statistics])
     summary_stats.consistent_no_tran = sum([s.consistent_no_tran for s in statistics])
     summary_stats.inconsistent_program = sum([s.inconsistent_program for s in statistics])
+    summary_stats.not_applicable_tran = sum([s.not_applicable_tran for s in statistics])
     summary_stats.inconsistent_fixes = sum([s.inconsistent_fixes for s in statistics])
     summary_stats.invalid_fixes = sum([s.invalid_fixes for s in statistics])
     return summary_stats
@@ -116,7 +117,7 @@ def get_variants(program_path: str):
     return []
 
 
-def already_considered(program_path: str, model: str) -> bool:
+def already_unknown(program_path: str, model: str) -> bool:
     program_path = program_path.replace('variants/', '')
     unknown = os.path.join(os.path.dirname(program_path), 'unknown')
     return get_frequency(program_path, unknown, model) > 0

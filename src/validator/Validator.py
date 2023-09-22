@@ -6,7 +6,7 @@ from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
 from src.utils.ValidatorUtils import record_result, as_comment, summary, delete_results_for_model, delete_results, \
-    count_known_results, already_validated, get_variants, already_considered, as_string, same_fixes, count_results, \
+    count_known_results, already_validated, get_variants, already_unknown, as_string, same_fixes, count_results, \
     count_all_results
 from src.validator.Statistics import Statistics
 
@@ -86,9 +86,8 @@ class Validator:
                 print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
                 continue
 
-            if already_considered(variant, self.llm.model):
-                print('Program: ' + variant + ' cannot be validated (the transformation cannot be applied on the '
-                                              'initial fixed program)')
+            if already_unknown(variant, self.llm.model):
+                print('Program: ' + variant + ' cannot be validated (the result is already unknown)')
                 continue
 
             print('Current variant: ' + variant)
@@ -148,14 +147,16 @@ class Validator:
                                                  ['Fixed program:', removed_tran])
         stats.inconsistent_program = count_results(program_path, 'inconsistent', self.llm.model,
                                                    ['Initial fixed program:'])
+        stats.not_applicable_tran = count_results(program_path, 'unknown', self.llm.model,
+                                                  ['(the transformation cannot be applied)'])
         stats.inconsistent_fixes = count_results(program_path, 'inconsistent', self.llm.model,
                                                  ['Initial set of fixes:'])
         stats.invalid_fixes = count_results(program_path, 'unknown', self.llm.model, ['The fixes for the initial '
                               'program are invalid and cannot be used to validate the mutation']) + \
                               count_results(program_path, 'unknown', self.llm.model, ['The fixes for the mutated '
                               'program are invalid and cannot be compared to the initial ones'])
-        assert (stats.tested_variants == stats.consistent + stats.consistent_no_tran + stats.inconsistent_program +
-                stats.inconsistent_fixes + stats.invalid_fixes)
+        assert(stats.tested_variants == stats.consistent + stats.consistent_no_tran + stats.inconsistent_program +
+               stats.not_applicable_tran + stats.inconsistent_fixes + stats.invalid_fixes)
         return stats
 
     def collect_statistics(self):

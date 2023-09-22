@@ -8,6 +8,7 @@ class Statistics:
         self.tested_variants: int = 0
         self.consistent: int = 0
         self.consistent_no_tran: int = 0
+        self.not_applicable_tran: int = 0
         self.inconsistent_program: int = 0
         self.inconsistent_fixes: int = -1
         self.invalid_fixes: int = -1
@@ -20,6 +21,7 @@ class Statistics:
         as_string += ' Consistent program & fixes: ' + str(self.consistent)
         as_string += ' Consistent program & fixes (removed transformation): ' + str(self.consistent_no_tran)
         as_string += ' Inconsistent program: ' + str(self.inconsistent_program)
+        as_string += ' Not applicable transformation: ' + str(self.not_applicable_tran)
         as_string += ' Inconsistent fixes: '
         if self.inconsistent_fixes >= 0:
             as_string += str(self.inconsistent_fixes)
@@ -36,9 +38,9 @@ class Statistics:
     def csv_header():
         return ['LLM', 'Problem', 'Program', 'Generated variants', 'Tested variants',
                 'Consistent program & fixes', 'Consistent program & fixes (removed transformation)',
-                'Inconsistent program', 'Inconsistent fixes', 'Invalid fixes']
+                'Inconsistent program', 'Not applicable transformation', 'Inconsistent fixes', 'Invalid fixes']
 
     def as_csv(self):
         return [self.model, self.problem, self.program, self.all_variants, self.tested_variants, self.consistent,
-                self.consistent_no_tran, self.inconsistent_program, self.inconsistent_fixes if
+                self.consistent_no_tran, self.inconsistent_program, self.not_applicable_tran, self.inconsistent_fixes if
                 self.inconsistent_fixes >= 0 else '-', self.invalid_fixes if self.invalid_fixes >= 0 else '-']
