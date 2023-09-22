@@ -2,6 +2,7 @@ import unittest
 from unittest import TestCase
 
 from src.llm.InvalidFixError import InvalidFixError
+from src.utils.ValidatorUtils import same_fixes
 from src.validator.Fix import Fix
 
 
@@ -11,8 +12,15 @@ class FixTest(TestCase):
         self.assertRaises(InvalidFixError, Fix, 5, "replace \"for i in range(1, A)\" with \"for i in range(1, B + 1)\"")
 
     @staticmethod
-    def test_replace_range():
+    def test_replace_for_range():
         Fix(5, "replace \"for i in range(1, A):\" with \"for i in range(1, B + 1):\"")
+
+    @staticmethod
+    def test_replace_print():
+        Fix(15, "replace print(A) with print(B)")
+
+    def test_replace_range(self):
+        self.assertRaises(InvalidFixError, Fix, 6, "replace \"range(len(S)) with \"range(len(S) // 2)")
 
     @staticmethod
     def test_add_if():
@@ -20,6 +28,12 @@ class FixTest(TestCase):
 
     def test_remove_import(self):
         self.assertRaises(InvalidFixError, Fix, 1, "remove \"from math import sqrt\"")
+
+    def test_equal_fixes(self):
+        self.assertTrue(same_fixes([Fix(9, 'replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and '
+                                           'N // i % 3 == 0:"')],
+                                   [Fix(9, 'replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and '
+                                           'N // i % 3 == 0:"')]))
 
 
 if __name__ == '__main__':

@@ -28,10 +28,22 @@ if __name__ == "__main__":
 
 # Experiment performed on: 19/09/2023 - 14:57:22 GMT
 
-# Initial set of fixes:
-# Line 9: replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and N // i % 3 == 0:"
+# Fixed program:
+# class Solution:
+#     def count_divisors(self, N):
+#         ans = 0
+#         i = 1
+#         while i * i <= N:
+#             if N % i == 0:
+#                 if i % 3 == 0:
+#                     ans += 1
+#                 if i != N // i and N // i % 3 == 0:
+#                     ans += 1
+#             i += 1
+#         return ans
+#
 
-# Set of fixes for the mutation:
+# Set of fixes:
 # Line 9: replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and N // i % 3 == 0:"
 
 # Reason: The model removed the inserted print statements

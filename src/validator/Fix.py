@@ -50,7 +50,8 @@ class Fix:
         if isinstance(stmt_node, Assign) or isinstance(stmt_node, AugAssign):
             return True
         if isinstance(stmt_node, Expr) and isinstance(stmt_node.value, Call):
-            return True
+            if stmt_node.value.func.id == 'print':
+                return True
         return False
 
     @staticmethod
