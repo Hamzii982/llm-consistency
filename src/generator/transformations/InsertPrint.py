@@ -125,12 +125,20 @@ class InsertPrint(Transformation):
         program_lines = initial_program.split('\n')
         before = '\n'.join(program_lines[:line - 1]) + '\n'
         after = '\n'.join(program_lines[line - 1:])
+
+        inserted_last = False
+        if len(after) == 0:
+            inserted_last = True
         for i in range(int((column - 1) / 4)):
             inserted_statement = '    ' + inserted_statement
         changed_program = before + inserted_statement + '\n' + after
 
         try:
-            ast.parse(changed_program)  # check if the transformed program is syntactically correct
+            program_node = ast.parse(changed_program)  # check if the transformed program is syntactically correct
+            if inserted_last:  # check if we didn't insert after an exit stmt (parse doesn't detect unreachable code)
+                last_stmt = program_node.body[0].body[0].body[-2]  # module, class definition, function definition
+                if self.is_exit_statement(last_stmt):
+                    raise InvalidTransformationError
             return changed_program
         except (IndentationError, SyntaxError):
             raise InvalidTransformationError
