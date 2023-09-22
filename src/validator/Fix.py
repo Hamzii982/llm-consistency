@@ -1,5 +1,5 @@
 import ast
-from _ast import Return, Assign, AugAssign, Expr, Call
+from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name
 
 from src.llm.InvalidFixError import InvalidFixError
 
@@ -50,7 +50,10 @@ class Fix:
         if isinstance(stmt_node, Assign) or isinstance(stmt_node, AugAssign):
             return True
         if isinstance(stmt_node, Expr) and isinstance(stmt_node.value, Call):
-            if stmt_node.value.func.id == 'print':
+            func = stmt_node.value.func
+            if isinstance(func, Attribute):  # function call
+                return True
+            if isinstance(func, Name) and func.id == 'print':
                 return True
         return False
 

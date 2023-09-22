@@ -29,6 +29,10 @@ class FixTest(TestCase):
     def test_remove_import(self):
         self.assertRaises(InvalidFixError, Fix, 1, "remove \"from math import sqrt\"")
 
+    @staticmethod
+    def test_function_call():
+        Fix(9, 'replace "k.append(c)" with "k.append(b)')
+
     def test_equal_fixes(self):
         self.assertTrue(same_fixes([Fix(9, 'replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and '
                                            'N // i % 3 == 0:"')],
