@@ -32,20 +32,7 @@ if __name__ == "__main__":
 
 # Experiment performed on: 19/09/2023 - 18:23:25 GMT
 
-# Initial fixed program:
-# class Solution:
-#     def nFibonacci(self, n):
-#         k = [0, 1]
-#         a = 0
-#         b = 1
-#         while b <= n:
-#             a, b = b, a + b
-#             if b <= n:
-#                 k.append(b)
-#         return k
-# 
-#         print(a)
-# 
+# Initial fixed program cannot be determined (the transformation cannot be applied)
 
 # Fixed program for the mutation:
 # class Solution:

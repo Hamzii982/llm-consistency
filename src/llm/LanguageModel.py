@@ -55,6 +55,9 @@ class LanguageModel:
         if '# Driver Code Starts' in gpt_fixed_program:
             index_driver_code = gpt_fixed_program.index('# Driver Code Starts')
             gpt_fixed_solution = gpt_fixed_program[:index_driver_code]
+        elif 'if __name__ == "__main__":' in gpt_fixed_program:
+            index_main = gpt_fixed_program.index('if __name__ == "__main__":')
+            gpt_fixed_solution = gpt_fixed_program[:index_main]
         else:
             gpt_fixed_solution = gpt_fixed_program
 

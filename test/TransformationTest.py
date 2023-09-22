@@ -6,7 +6,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 
 class TransformationTest(TestCase):
 
-    def test_print_after_return(self):
+    def test_insert_print_after_return(self):
         tran = InsertPrint()
         with open('files/fixed.py', 'r') as initial_program:
             self.assertRaises(InvalidTransformationError, tran.apply_to_program, initial_program.read(),
