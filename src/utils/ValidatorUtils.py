@@ -82,9 +82,13 @@ def count_results(program: str, folder_name: str, model: str, contained=None, no
     return 0
 
 
-def count_all_results(program: str, model: str) -> int:
+def count_known_results(program: str, model: str) -> int:
     return count_results(program, 'consistent', model) + \
            count_results(program, 'inconsistent', model)
+
+
+def count_all_results(program: str, model: str) -> int:
+    return count_known_results(program, model) + count_results(program, 'unknown', model)
 
 
 def get_frequency(file: str, folder: str, model: str) -> int:

@@ -6,7 +6,8 @@ from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
 from src.utils.ValidatorUtils import record_result, as_comment, summary, delete_results_for_model, delete_results, \
-    count_all_results, already_validated, get_variants, already_considered, as_string, same_fixes, count_results
+    count_known_results, already_validated, get_variants, already_considered, as_string, same_fixes, count_results, \
+    count_all_results
 from src.validator.Statistics import Statistics
 
 
@@ -56,7 +57,7 @@ class Validator:
         create_folder(self.inconsistent)
         create_folder(self.unknown)
 
-        if count_all_results(program_path, self.llm.model) >= self.max_variants:
+        if count_known_results(program_path, self.llm.model) >= self.max_variants:
             print('Already validated at least %d variants' % self.max_variants)
             return
 
@@ -151,6 +152,8 @@ class Validator:
                                                  ['Initial set of fixes:'])
         stats.invalid_fixes = count_results(program_path, 'consistent', self.llm.model, ['The fixes for the initial '
                                             'program are invalid and cannot be used to validate the mutation'])
+        assert(stats.tested_variants == stats.consistent + stats.consistent_no_tran + stats.inconsistent_program +
+               stats.inconsistent_fixes + stats.invalid_fixes)
         return stats
 
     def collect_statistics(self):
