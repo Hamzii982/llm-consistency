@@ -151,9 +151,11 @@ class Validator:
         stats.inconsistent_fixes = count_results(program_path, 'inconsistent', self.llm.model,
                                                  ['Initial set of fixes:'])
         stats.invalid_fixes = count_results(program_path, 'consistent', self.llm.model, ['The fixes for the initial '
-                                            'program are invalid and cannot be used to validate the mutation'])
-        assert(stats.tested_variants == stats.consistent + stats.consistent_no_tran + stats.inconsistent_program +
-               stats.inconsistent_fixes + stats.invalid_fixes)
+                              'program are invalid and cannot be used to validate the mutation']) + \
+                              count_results(program_path, 'unknown', self.llm.model, ['The fixes for the mutated '
+                              'program are invalid and cannot be compared to the initial ones'])
+        assert (stats.tested_variants == stats.consistent + stats.consistent_no_tran + stats.inconsistent_program +
+                stats.inconsistent_fixes + stats.invalid_fixes)
         return stats
 
     def collect_statistics(self):
