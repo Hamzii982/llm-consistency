@@ -27,8 +27,8 @@ if __name__ == "__main__":
 # Experiment performed on: 19/09/2023 - 10:11:33 GMT
 
 # Initial set of fixes:
-# Line 7: change "S1[len(S1) - len(S2) + 1 :]" into "S1[len(S2) :]"
-# Line 9: change "S2[len(S2) - len(S1) + 1 :]" into "S2[len(S1) :]"
+# Line 8: change "S1[len(S1) - len(S2) + 1 :]" into "S1[len(S2) :]"
+# Line 10: change "S2[len(S2) - len(S1) + 1 :]" into "S2[len(S1) :]"
 
 # Set of fixes for the mutation:
 # Line 9: change S1[len(S1) - len(S2) + 1 :] into S1[len(S2) :]

@@ -32,8 +32,8 @@ class FixTest(TestCase):
     def test_equal_fixes(self):
         self.assertTrue(same_fixes([Fix(9, 'replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and '
                                            'N // i % 3 == 0:"')],
-                                   [Fix(9, 'replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and '
-                                           'N // i % 3 == 0:"')]))
+                                   [Fix(9, 'replace elif i != N // i and N // i % 3 == 0: with if i != N // i and '
+                                           'N // i % 3 == 0:')]))
 
 
 if __name__ == '__main__':

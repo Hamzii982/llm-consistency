@@ -1,4 +1,0 @@
-Line 15: replace "ans = ans + S1[-(p - n) :]" with "ans = ans + S1[n:]"
-Line 18: replace "ans = ans + S2[-(m - n) :]" with "ans = ans + S2[n:]"
-
-# Result cached on: 19/09/2023 - 09:59:44 GMT

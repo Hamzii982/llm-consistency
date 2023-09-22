@@ -35,10 +35,28 @@ if __name__ == "__main__":
 
 # Experiment performed on: 19/09/2023 - 15:00:49 GMT
 
-# Initial set of fixes:
-# Line 14: replace "ob.Reverse(start, end, S)" with "self.Reverse(start, end, S.copy())"
+# Fixed program:
+# class Solution:
+#     def Reverse(self, s, e, S):
+#         while s < e:
+#             temp = S[s]
+#             S[s] = S[e]
+#             S[e] = temp
+#             s = s + 1
+#             e = e - 1
+#         return S
+#
+#     def isPalindrome(self, S):
+#         S = list(S)
+#         start = 0
+#         end = len(S) - 1
+#         rev = self.Reverse(start, end, S.copy())
+#         if rev == S:
+#             return 1
+#         return 0
+#
 
-# Set of fixes for the mutation:
+# Set of fixes:
 # Line 14: replace "ob.Reverse(start, end, S)" with "self.Reverse(start, end, S.copy())"
 
 # Reason: The model removed the inserted print statements

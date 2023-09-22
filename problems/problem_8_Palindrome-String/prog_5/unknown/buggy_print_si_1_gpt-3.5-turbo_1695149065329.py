@@ -34,4 +34,5 @@ if __name__ == "__main__":
 # Set of fixes for the mutation:
 # none
 
-# Reason: The model removed the inserted print statementsThe fixes for the mutated program are invalid and cannot be compared to the initial ones
+# Reason: The model removed the inserted print statements
+# The fixes for the mutated program are invalid and cannot be compared to the initial ones
