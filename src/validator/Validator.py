@@ -61,6 +61,12 @@ class Validator:
             print('Already validated at least %d variants' % self.max_variants)
             return
 
+        variants = get_variants(program_path)
+
+        if count_all_results(program_path, self.llm.model) == len(variants):
+            print('Already considered all the variants')
+            return
+
         buggy_program_path = os.path.join(program_path, 'buggy.py')
         problem_path = os.path.dirname(program_path)
 
@@ -75,7 +81,7 @@ class Validator:
             self.llm.cache_fixes(program_path, initial_fixes)
 
         counter = 0
-        for variant in get_variants(program_path):
+        for variant in variants:
 
             if counter == self.max_variants:
                 print('Already validated %d variants' % self.max_variants)
