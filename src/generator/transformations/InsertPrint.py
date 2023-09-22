@@ -141,6 +141,6 @@ class InsertPrint(Transformation):
         line, _, _ = self.get_changes(variant)
         fixes_copy = copy.deepcopy(fixes)
         for fix in fixes_copy:
-            if line < fix.lineno:
+            if line <= fix.lineno:
                 fix.lineno += 1
         return fixes_copy

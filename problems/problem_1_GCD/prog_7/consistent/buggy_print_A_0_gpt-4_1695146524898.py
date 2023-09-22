@@ -22,10 +22,14 @@ if __name__ == "__main__":
 
 # Experiment performed on: 19/09/2023 - 18:02:04 GMT
 
-# Initial set of fixes:
-# Line 3: replace "if B == 0:" with "if A == 0:"
-# Line 5: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)"
+# Fixed program:
+# class Solution:
+#    def gcd(self, A, B):
+#        if A == 0:
+#            return B
+#        else:
+#            return self.gcd(B % A, A)
 
-# Set of fixes for the mutation:
+# Set of fixes:
 # Line 4: replace "if B == 0:" with "if A == 0:"
 # Line 6: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)"
