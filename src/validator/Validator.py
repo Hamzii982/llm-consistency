@@ -105,7 +105,7 @@ class Validator:
                     self.validate_fixes(initial_fixes, initial_program, variant, conversation, mutated_program,
                                         explanation=('The model removed the ' + self.tran.description()))
                 else:
-                    record_result(variant, self.consistent, self.llm.model,
+                    record_result(variant, self.unknown, self.llm.model,
                                   as_comment('Initial fixed program:\n' + initial_program),
                                   as_comment('Fixed program for the mutation:\n' + mutated_program),
                                   explanation=('The model removed the ' + self.tran.description() + '\n' +
