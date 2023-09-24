@@ -1,9 +1,9 @@
 def check(s, si, ri):
     if si >= ri:
         return 1
+    print(si)
     if s[si] == s[ri]:
         check(s, si + 1, ri - 1)
-        print(s)
     return 0
 
 
@@ -24,14 +24,23 @@ if __name__ == "__main__":
 
 
 # Mutations:
-# Line 6, column 9: inserted print(s)
+# Line 4, column 5: inserted print(si)
 
-# Experiment performed on: 19/09/2023 - 18:00:58 GMT
+# Experiment performed on: 19/09/2023 - 18:00:23 GMT
 
-# Initial set of fixes:
-# Line 6: add "return" before "check(s, si + 1, ri - 1)"
+# Fixed program:
+# def check(s, si, ri):
+#     if si >= ri:
+#         return 1
+#     if s[si] == s[ri]:
+#         return check(s, si + 1, ri - 1)
+#     return 0
 
-# Set of fixes for the mutation:
-# Line 6: replace check(s, si + 1, ri - 1) with return check(s, si + 1, ri - 1)
+# class Solution:
+#     def isPalindrome(self, S):
+#         return check(S, 0, len(S) - 1)
+
+# Set of fixes:
+# Line 7: add "return" before "check(s, si + 1, ri - 1)"
 
 # Reason: The model removed the inserted print statements
