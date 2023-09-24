@@ -5,7 +5,7 @@ import time
 from typing import List
 
 from src.utils.FileUtils import delete_file, delete_folder
-from src.validator.Fix import Fix
+from src.validator.fixes.Fix import Fix
 from src.validator.Statistics import Statistics
 
 
@@ -150,7 +150,7 @@ def same_fixes(fixes1: List[Fix], fixes2: List[Fix]) -> bool:
     if len(fixes1) != len(fixes2):
         return False
     for fix1, fix2 in zip(fixes1, fixes2):
-        if fix1 != fix2:
+        if fix1 != fix2 and not fix1.equivalent(fix2):
             return False
     return True
 

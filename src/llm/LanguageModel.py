@@ -12,7 +12,7 @@ from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
 from src.utils.ValidatorUtils import as_comment, delete_file, as_string, get_fixed_program_path, get_fixes_path, \
     get_fixes
-from src.validator.Fix import Fix
+from src.validator.fixes.Fix import Fix
 
 
 class LanguageModel:

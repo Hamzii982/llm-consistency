@@ -2,16 +2,22 @@ import ast
 from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name
 
 from src.llm.InvalidFixError import InvalidFixError
+from src.validator.fixes.Add import Add
+from src.validator.fixes.FixType import FixType
+from src.validator.fixes.Change import Change
+from src.validator.fixes.Move import Move
+from src.validator.fixes.Replace import Replace
 
 
 class Fix:
     def __init__(self, lineno: int, text: str):
-        self.lineno = lineno
+        self.lineno: int = lineno
         self.syntax_error: str = ''
-        matches, hint = self.check_grammar(text)
+        matches, hint, typ = self.check_grammar(text)
         if not matches:
             raise InvalidFixError(hint)
-        self.text = text
+        self.text: str = text
+        self.typ: FixType = typ
 
     def __str__(self):
         return 'Line ' + str(self.lineno) + ': ' + self.text
@@ -21,6 +27,22 @@ class Fix:
             if self.lineno != other.lineno:
                 return False
             return self.text.replace('\"', '') == other.text.replace('\"', '')
+        return False
+
+    def equivalent(self, other):
+        if not isinstance(other, Fix):
+            return False
+        if self.lineno != other.lineno:
+            return False
+        if isinstance(self.typ, Add) and isinstance(other.typ, Replace):
+            if self.typ.keyword == 'before':
+                update = self.typ.stmt1 + ' ' + self.typ.stmt2
+                return update == other.typ.stmt2
+            if self.typ.keyword == 'after':
+                update = self.typ.stmt2 + ' ' + self.typ.stmt1
+                return update == other.typ.stmt2
+        if isinstance(self.typ, Replace) and isinstance(other.typ, Add):
+            return other.equivalent(self)
         return False
 
     def __hash__(self):
@@ -91,82 +113,90 @@ class Fix:
             fix = llm_fix
         return fix
 
-    def check_move(self, fix: str) -> (bool, str):
+    def check_move(self, fix: str) -> (bool, str, FixType | None):
         move = fix.replace('move ', '')
         try:
-            return self.check_keyword(move, 'inside', 'after move should follow a valid Python statement',
-                                      'the position should be a valid Python statement')
+            return self.check_stmts('move', move, 'inside', 'after move should follow a valid Python statement',
+                                    'the position should be a valid Python statement')
         except ValueError:
             try:
-                return self.check_keyword(move, 'outside', 'after move should follow a valid Python statement',
-                                          'the position should be a valid Python statement')
+                return self.check_stmts('move', move, 'outside', 'after move should follow a valid Python statement',
+                                        'the position should be a valid Python statement')
             except ValueError:
                 try:
-                    return self.check_keyword(move, 'before', 'after move should follow a valid Python statement',
-                                              'the position should be a valid Python statement')
+                    return self.check_stmts('move', move, 'before', 'after move should follow a valid Python statement',
+                                            'the position should be a valid Python statement')
                 except ValueError:
                     try:
-                        return self.check_keyword(move, 'after', 'after move should follow a valid Python statement',
-                                                  'the position should be a valid Python statement')
+                        return self.check_stmts('move', move, 'after', 'after move should follow a valid Python '
+                                                'statement', 'the position should be a valid Python statement')
                     except ValueError:
-                        return False, 'maybe add \'before\' or \'after\'?'
+                        return False, 'maybe add \'before\' or \'after\'?', None
 
-    def check_keyword(self, fix: str, keyword: str, hint1: str, hint2: str = '') -> (bool, str):
+    @staticmethod
+    def create_fix_type(typ: str, stmt1: str, keyword: str, stmt2: str) -> FixType | None:
+        match typ:
+            case 'add': return Add(stmt1, keyword, stmt2)
+            case 'replace': return Replace(stmt1, stmt2)
+            case 'move': return Move(stmt1, keyword, stmt2)
+        return None
+
+    def check_stmts(self, typ: str, fix: str, keyword: str, hint1: str, hint2: str = '') -> (bool, str, FixType | None):
         index = fix.index(keyword)
         stmt1 = fix[:index].rstrip()
         if not self.is_valid_statement(stmt1):
             if self.syntax_error != '':
-                return False, self.syntax_error
-            return False, hint1
+                return False, self.syntax_error, None
+            return False, hint1, None
         stmt2 = fix[index + len(keyword):].lstrip()
         if not self.is_valid_statement(stmt2):
             if self.syntax_error != '':
-                return False, self.syntax_error
-            return False, (hint2 if hint2 != '' else hint1)
-        return True, ''
+                return False, self.syntax_error, None
+            return False, (hint2 if hint2 != '' else hint1), None
+        return True, '', self.create_fix_type(typ, stmt1, keyword, stmt2)
 
-    def check_add(self, fix: str) -> (bool, str):
+    def check_add(self, fix: str) -> (bool, str, FixType | None):
         addition = fix.replace('add ', '')
         try:
-            return self.check_keyword(addition, 'before', 'after add should follow a valid Python statement',
-                                      'the position should be a valid Python statement')
+            return self.check_stmts('add', addition, 'before', 'after add should follow a valid Python statement',
+                                    'the position should be a valid Python statement')
         except ValueError:
             try:
-                return self.check_keyword(addition, 'after', 'after add should follow a valid Python statement',
-                                          'the position should be a valid Python statement')
+                return self.check_stmts('add', addition, 'after', 'after add should follow a valid Python statement',
+                                        'the position should be a valid Python statement')
             except ValueError:
-                return False, 'maybe add \'before\' or \'after\'?'
+                return False, 'maybe add \'before\' or \'after\'?', None
 
-    def check_replace(self, fix: str) -> (bool, str):
+    def check_replace(self, fix: str) -> (bool, str, FixType | None):
         replacement = fix.replace('replace ', '')
         try:
-            return self.check_keyword(replacement, 'with', 'maybe use \'change\' instead?')
+            return self.check_stmts('replace', replacement, 'with', 'maybe use \'change\' instead?')
         except ValueError:
-            return False, 'maybe add \'with\'?'
+            return False, 'maybe add \'with\'?', None
 
-    def check_change(self, fix: str) -> (bool, str):
+    def check_change(self, fix: str) -> (bool, str, FixType | None):
         change = fix.replace('change ', '')
         try:
             index = change.index('into')
             exp1 = change[:index].rstrip()
             if self.is_valid_statement(exp1):  # exp1 is a statement, not an expression, so it should use 'replace'
-                return False, 'maybe use \'replace\' instead?'
+                return False, 'maybe use \'replace\' instead?', None
             exp2 = change[index + len('into'):].lstrip()
             if not self.is_valid_statement(exp2):
-                return True, ''
-            return False, 'maybe use \'replace\' instead?'
+                return True, '', Change(exp1, exp2)
+            return False, 'maybe use \'replace\' instead?', None
         except ValueError:
-            return False, 'maybe add \'into\'?'
+            return False, 'maybe add \'into\'?', None
 
-    def check_remove(self, fix: str) -> (bool, str):
+    def check_remove(self, fix: str) -> (bool, str, FixType | None):
         removal = fix.replace('remove ', '')
         if removal.startswith('#'):  # comment
-            return False, 'comments should not be removed'
+            return False, 'comments should not be removed', None
         if self.is_valid_statement(removal):
             return True, ''
-        return False, 'after remove should follow a valid Python statement'
+        return False, 'after remove should follow a valid Python statement', None
 
-    def check_grammar(self, llm_fix: str) -> (bool, str):
+    def check_grammar(self, llm_fix: str) -> (bool, str, FixType | None):
         fix = self.remove_quotes(llm_fix)
 
         if fix.startswith('move'):
@@ -180,5 +210,5 @@ class Fix:
         if fix.startswith('remove'):
             return self.check_remove(fix)
         if fix.startswith('insert'):
-            return False, 'maybe use \'add\' instead?'
-        return False, ''
+            return False, 'maybe use \'add\' instead?', None
+        return False, '', None

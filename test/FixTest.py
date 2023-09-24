@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from src.llm.InvalidFixError import InvalidFixError
 from src.utils.ValidatorUtils import same_fixes
-from src.validator.Fix import Fix
+from src.validator.fixes.Fix import Fix
 
 
 class FixTest(TestCase):
@@ -42,6 +42,10 @@ class FixTest(TestCase):
                                            'N // i % 3 == 0:"')],
                                    [Fix(9, 'replace elif i != N // i and N // i % 3 == 0: with if i != N // i and '
                                            'N // i % 3 == 0:')]))
+
+    def test_equivalent_fixes(self):
+        self.assertTrue(same_fixes([Fix(6, 'add "return" before "check(s, si + 1, ri - 1)"')],
+                                   [Fix(6, 'replace check(s, si + 1, ri - 1) with return check(s, si + 1, ri - 1)')]))
 
 
 if __name__ == '__main__':

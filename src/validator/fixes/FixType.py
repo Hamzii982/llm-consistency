@@ -1,0 +1,2 @@
+class FixType:
+    pass

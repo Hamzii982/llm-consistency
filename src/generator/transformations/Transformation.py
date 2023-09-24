@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from typing import List
 
 from src.utils.GeneratorUtils import get_line_of_main
-from src.validator.Fix import Fix
+from src.validator.fixes.Fix import Fix
 
 
 class Transformation(ABC):

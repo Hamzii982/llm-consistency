@@ -2,7 +2,7 @@ import os
 from typing import List
 
 from src.llm.LanguageModel import LanguageModel
-from src.validator.Fix import Fix
+from src.validator.fixes.Fix import Fix
 
 
 class MockLanguageModel(LanguageModel):
