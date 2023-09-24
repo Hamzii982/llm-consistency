@@ -1,0 +1,32 @@
+class Solution:
+    def isPalindrome(self, S):
+        for i in range(0, int(len(S) / 2)):
+            print(S)
+            if S[i] == S[len(S) - i - 1]:
+                return int(1)
+        return int(0)
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    T = int(input())
+    for i in range(T):
+        S = input()
+        ob = Solution()
+        answer = ob.isPalindrome(S)
+        print(answer)
+# Driver Code Ends
+
+
+# Mutations:
+# Line 4, column 13: inserted print(S)
+
+# Experiment performed on: 22/09/2023 - 19:48:35 GMT
+
+# Initial set of fixes:
+# Line 5: replace "return int(1)" with "return int(0)"
+
+# Set of fixes for the mutation:
+# Line 4: remove print(S)
+
+# Reason: The model removed the inserted print statements
