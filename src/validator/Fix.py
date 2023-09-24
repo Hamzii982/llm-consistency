@@ -53,7 +53,7 @@ class Fix:
             func = stmt_node.value.func
             if isinstance(func, Attribute):  # function call
                 return True
-            if isinstance(func, Name) and func.id == 'print':
+            if isinstance(func, Name) and func.id == 'print' or len(stmt_node.value.args) > 1:
                 return True
         return False
 

@@ -33,6 +33,10 @@ class FixTest(TestCase):
     def test_function_call():
         Fix(9, 'replace "k.append(c)" with "k.append(b)')
 
+    @staticmethod
+    def test_outer_method_call():
+        Fix(6, 'add return before check(s, si + 1, ri - 1)')
+
     def test_equal_fixes(self):
         self.assertTrue(same_fixes([Fix(9, 'replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and '
                                            'N // i % 3 == 0:"')],
