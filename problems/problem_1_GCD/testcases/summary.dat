@@ -1,0 +1,7 @@
+Test 1, 2: sample cases.
+Test 3, 4, 5, 6, 7: failing test cases of some buggy programs.
+Test 8, 9: some random easy cases.
+Test 10, 11: Moderate input size.
+Test 12, 13: One of the 2 input numbers is big.
+Test 14, 15: Both input numbers are big.
+Test 16: All input numbers and the GCD are big.
