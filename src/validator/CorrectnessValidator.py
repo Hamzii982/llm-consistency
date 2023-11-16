@@ -3,7 +3,8 @@ import subprocess
 
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
-from src.utils.ValidatorUtils import get_testcases, all_files_for_model, record_result, count_results, as_comment
+from src.utils.ValidatorUtils import get_testcases, all_files_for_model, record_result, count_results, as_comment, \
+    delete_results_for_model
 from src.validator.Validator import Validator
 from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
 
@@ -33,7 +34,8 @@ class CorrectnessValidator(Validator):
         for program in fixed_programs:
             for testcase in testcases:
                 test_input_path, test_output_path = testcase
-                print('Checking ' + program + ' on ' + test_input_path)
+                test_input = os.path.basename(test_input_path)
+                print('Checking ' + program + ' on ' + test_input)
                 with open(test_input_path, 'r') as test_input_file:
                     input_data, temp = os.pipe()
                     os.write(temp, bytes(test_input_file.read(), 'utf-8'))
@@ -45,17 +47,26 @@ class CorrectnessValidator(Validator):
                                                              stderr=subprocess.STDOUT, timeout=2)
                             # get just the last printed value
                             actual_output = output.decode('utf-8').split('\n')[-2].strip()
-                            if actual_output == expected_output:
-                                record_result(program, self.correct, self.llm.model,
-                                              as_comment('Output:\n' + expected_output))
-                            else:
+                            if actual_output != expected_output:
                                 record_result(program, self.incorrect, self.llm.model,
-                                              as_comment('Expected output:\n' + expected_output),
+                                              as_comment('Expected output for ' + test_input + '\n:' + expected_output),
                                               as_comment('Actual output:\n' + actual_output))
+                                break
                         except subprocess.TimeoutExpired:
-                            record_result(program, self.incorrect, self.llm.model, expected_output, 'None', 'timeout')
+                            record_result(program, self.incorrect, self.llm.model,
+                                          as_comment('Expected output for ' + test_input + '\n:' + expected_output),
+                                          as_comment('Actual output: None \n'), explanation='timeout')
+                            break
                         except subprocess.CalledProcessError as e:
-                            print(e.output)
+                            record_result(program, self.incorrect, self.llm.model,
+                                          as_comment('Expected output for ' + test_input + '\n:' + expected_output),
+                                          as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
+                            break
+                record_result(program, self.correct, self.llm.model, as_comment('Same output for all test cases'))
+
+    def delete_results(self):
+        delete_results_for_model('correct', self.llm.model)
+        delete_results_for_model('incorrect', self.llm.model)
 
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
         stats = CorrectnessStatistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))

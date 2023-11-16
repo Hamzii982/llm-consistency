@@ -42,3 +42,6 @@ class Validator(ABC):
 
     def type(self) -> str:
         pass
+
+    def delete_results(self):
+        pass

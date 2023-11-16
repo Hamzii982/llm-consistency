@@ -4,9 +4,9 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
-from src.utils.ValidatorUtils import record_result, as_comment, delete_results_for_model, delete_results, \
-    count_known_results, already_validated, get_variants, already_unknown, as_string, same_fixes, count_results, \
-    count_all_results
+from src.utils.ValidatorUtils import record_result, as_comment, delete_results_for_model, count_known_results, \
+    already_validated, get_variants, already_unknown, as_string, same_fixes, count_results, \
+    count_all_results, delete_cached_results
 from src.validator.statistics.ConsistencyStatistics import ConsistencyStatistics
 from src.validator.Validator import Validator
 
@@ -160,8 +160,11 @@ class ConsistencyValidator(Validator):
                stats.not_applicable_tran + stats.inconsistent_fixes + stats.invalid_fixes)
         return stats
 
-    def delete_all(self):
-        delete_results(self.llm.model)
+    def delete_results(self):
+        delete_results_for_model('consistent', self.llm.model)
+        delete_results_for_model('inconsistent', self.llm.model)
+        delete_results_for_model('unknown', self.llm.model)
+        delete_cached_results(self.llm.model)
 
     def delete_consistent(self):
         delete_results_for_model('consistent', self.llm.model)

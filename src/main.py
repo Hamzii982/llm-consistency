@@ -20,8 +20,9 @@ def main():
     #consistency_validator.validate_all()
     #consistency_validator.collect_statistics()
     correctness_validator: CorrectnessValidator = CorrectnessValidator(llm)
+    correctness_validator.delete_results()
     #correctness_validator.validate_all()
-    correctness_validator.collect_statistics()
+    #correctness_validator.collect_statistics()
 
 
 if __name__ == '__main__':

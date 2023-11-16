@@ -62,13 +62,6 @@ def delete_cached_results(model: str):
             delete_file(get_fixes_path(program, model))
 
 
-def delete_results(model: str):
-    delete_results_for_model('consistent', model)
-    delete_results_for_model('inconsistent', model)
-    delete_results_for_model('unknown', model)
-    delete_cached_results(model)
-
-
 def count_results(program: str, folder_name: str, model: str, contained=None, not_contained=None) -> int:
     folder = os.path.join(program, folder_name)
     if os.path.isdir(folder):
