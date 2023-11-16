@@ -11,20 +11,20 @@ from src.validator.fixes.Fix import Fix
 from src.validator.Statistics import Statistics
 
 
-def record_result(variant: str, folder: str, model: str, initial_output: str, variant_output: str, explanation=''):
-    shutil.copy(variant, folder)
+def record_result(file: str, folder: str, model: str, expected_output: str, actual_output: str, explanation=''):
+    shutil.copy(file, folder)
 
     today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
 
     now = time.time_ns() // 1_000_000
-    variant_file_name_old = os.path.join(folder, os.path.basename(variant))
-    variant_file_name_new: str = os.path.splitext(variant_file_name_old)[0] + '_' + model + '_' + str(now) + '.py'
-    os.rename(variant_file_name_old, variant_file_name_new)
-    with open(variant_file_name_new, 'a') as moved_variant:
-        moved_variant.write('\n' + as_comment('Experiment performed on: ' + today + ' GMT'))
-        moved_variant.write('\n' + initial_output + '\n' + variant_output)
+    file_name_old = os.path.join(folder, os.path.basename(file))
+    file_name_new: str = os.path.splitext(file_name_old)[0] + '_' + model + '_' + str(now) + '.py'
+    os.rename(file_name_old, file_name_new)
+    with open(file_name_new, 'a') as moved_file:
+        moved_file.write('\n' + as_comment('Experiment performed on: ' + today + ' GMT'))
+        moved_file.write('\n' + expected_output + '\n' + actual_output)
         if explanation != '':
-            moved_variant.write('\n' + as_comment('Reason: ' + explanation))
+            moved_file.write('\n' + as_comment('Reason: ' + explanation))
 
 
 def as_comment(result: str) -> str:
@@ -49,6 +49,13 @@ def summary(statistics: [Statistics]) -> Statistics:
 
 def files_for_model(folder, model: str) -> List:
     return [f.path for f in os.scandir(folder) if f.is_file() and model in f.name]
+
+
+def all_files_for_model(folders, model: str) -> List:
+    all_files = list()
+    for folder in folders:
+        all_files += files_for_model(folder, model)
+    return all_files
 
 
 def delete_results_for_model(folder_name: str, model: str):
