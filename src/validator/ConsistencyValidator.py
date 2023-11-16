@@ -7,7 +7,7 @@ from src.utils.FileUtils import create_folder
 from src.utils.ValidatorUtils import record_result, as_comment, delete_results_for_model, delete_results, \
     count_known_results, already_validated, get_variants, already_unknown, as_string, same_fixes, count_results, \
     count_all_results
-from src.validator.statistics.ConsistencyStatistics import Statistics, ConsistencyStatistics
+from src.validator.statistics.ConsistencyStatistics import ConsistencyStatistics
 from src.validator.Validator import Validator
 
 
@@ -138,9 +138,9 @@ class ConsistencyValidator(Validator):
 
         print('Finished validating program: ' + program_path)
 
-    def statistics_for_program(self, problem_path, program_path) -> Statistics:
+    def statistics_for_program(self, problem_path, program_path) -> ConsistencyStatistics:
         removed_tran: str = 'The model removed the ' + self.tran.description()
-        stats = Statistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
+        stats = ConsistencyStatistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
         stats.all_variants = len(get_variants(program_path))
         stats.tested_variants = count_all_results(program_path, self.llm.model)
         stats.consistent = count_results(program_path, 'consistent', self.llm.model, ['Fixed program:'], [removed_tran])

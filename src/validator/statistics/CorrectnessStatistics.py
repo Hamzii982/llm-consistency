@@ -1,10 +1,26 @@
 from src.validator.statistics.Statistics import Statistics
 
 
-class ConsistencyStatistics(Statistics):
+class CorrectnessStatistics(Statistics):
 
     def __init__(self, model: str, problem: str, program: str = ''):
         super().__init__(model, problem, program)
         self.tested_programs: int = 0
         self.correct: int = 0
         self.incorrect: int = 0
+
+    def __str__(self):
+        as_string = 'LLM: ' + self.model + ' Problem: ' + self.problem
+        if self.program != '':
+            as_string += ' Program: ' + self.program
+        as_string += ' Tested fixed programs: ' + str(self.tested_programs)
+        as_string += ' Correct fixed programs: ' + str(self.correct)
+        as_string += ' Incorrect fixed programs: ' + str(self.incorrect)
+        return as_string
+
+    def csv_header(self):
+        return ['LLM', 'Problem', 'Program', 'Tested fixed programs', 'Correct fixed programs',
+                'Incorrect fixed programs']
+
+    def as_csv(self):
+        return [self.model, self.problem, self.program, self.tested_programs, self.correct, self.incorrect]

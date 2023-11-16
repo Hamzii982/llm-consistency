@@ -3,8 +3,9 @@ import subprocess
 
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
-from src.utils.ValidatorUtils import get_testcases, all_files_for_model, record_result
+from src.utils.ValidatorUtils import get_testcases, all_files_for_model, record_result, count_results
 from src.validator.Validator import Validator
+from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
 
 
 class CorrectnessValidator(Validator):
@@ -52,3 +53,20 @@ class CorrectnessValidator(Validator):
                             record_result(program, self.incorrect, self.llm.model, expected_output, 'None', 'timeout')
                         except subprocess.CalledProcessError as e:
                             print(e.output)
+
+    def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
+        stats = CorrectnessStatistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
+        stats.tested_programs = len(all_files_for_model([os.path.join(program_path, 'consistent'),
+                                                         os.path.join(program_path, 'inconsistent'),
+                                                         os.path.join(program_path, 'unknown')], self.llm.model))
+        stats.correct = count_results(program_path, 'correct', self.llm.model)
+        stats.incorrect = count_results(program_path, 'incorrect', self.llm.model)
+        assert(stats.tested_programs == stats.correct + stats.incorrect)
+        return stats
+
+    def summary(self, statistics: [CorrectnessStatistics]) -> CorrectnessStatistics:
+        summary_stats = CorrectnessStatistics(statistics[0].model, statistics[0].problem)
+        summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
+        summary_stats.correct = sum([s.correct for s in statistics])
+        summary_stats.incorrect = sum([s.incorrect for s in statistics])
+        return summary_stats
