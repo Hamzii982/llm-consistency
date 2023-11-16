@@ -3,7 +3,7 @@ import subprocess
 
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
-from src.utils.ValidatorUtils import get_testcases, all_files_for_model, record_result, count_results
+from src.utils.ValidatorUtils import get_testcases, all_files_for_model, record_result, count_results, as_comment
 from src.validator.Validator import Validator
 from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
 
@@ -46,9 +46,12 @@ class CorrectnessValidator(Validator):
                             # get just the last printed value
                             actual_output = output.decode('utf-8').split('\n')[-2].strip()
                             if actual_output == expected_output:
-                                record_result(program, self.correct, self.llm.model, expected_output, actual_output)
+                                record_result(program, self.correct, self.llm.model,
+                                              as_comment('Output:\n' + expected_output))
                             else:
-                                record_result(program, self.incorrect, self.llm.model, expected_output, actual_output)
+                                record_result(program, self.incorrect, self.llm.model,
+                                              as_comment('Expected output:\n' + expected_output),
+                                              as_comment('Actual output:\n' + actual_output))
                         except subprocess.TimeoutExpired:
                             record_result(program, self.incorrect, self.llm.model, expected_output, 'None', 'timeout')
                         except subprocess.CalledProcessError as e:

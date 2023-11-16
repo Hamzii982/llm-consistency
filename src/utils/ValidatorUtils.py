@@ -10,7 +10,7 @@ from src.utils.FileUtils import delete_file, delete_folder
 from src.validator.fixes.Fix import Fix
 
 
-def record_result(file: str, folder: str, model: str, expected_output: str, actual_output: str, explanation=''):
+def record_result(file: str, folder: str, model: str, expected_output: str, actual_output='', explanation=''):
     shutil.copy(file, folder)
 
     today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
