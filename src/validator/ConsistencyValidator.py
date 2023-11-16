@@ -4,7 +4,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
-from src.utils.ValidatorUtils import record_result, as_comment, summary, delete_results_for_model, delete_results, \
+from src.utils.ValidatorUtils import record_result, as_comment, delete_results_for_model, delete_results, \
     count_known_results, already_validated, get_variants, already_unknown, as_string, same_fixes, count_results, \
     count_all_results
 from src.validator.Statistics import Statistics
@@ -138,11 +138,6 @@ class ConsistencyValidator(Validator):
 
         print('Finished validating program: ' + program_path)
 
-    def validate_all(self):
-        for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-            for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-                self.validate_program(program)
-
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
         removed_tran: str = 'The model removed the ' + self.tran.description()
         stats = Statistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
@@ -170,3 +165,6 @@ class ConsistencyValidator(Validator):
 
     def delete_consistent(self):
         delete_results_for_model('consistent', self.llm.model)
+
+    def type(self) -> str:
+        return 'consistency'
