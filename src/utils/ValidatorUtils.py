@@ -4,6 +4,8 @@ import shutil
 import time
 from typing import List
 
+from sortedcontainers import SortedSet
+
 from src.utils.FileUtils import delete_file, delete_folder
 from src.validator.fixes.Fix import Fix
 from src.validator.Statistics import Statistics
@@ -112,8 +114,20 @@ def already_validated(program_path: str, model: str) -> int:
 
 
 def get_variants(program_path: str):
-    if os.path.isdir(os.path.join(program_path, 'variants')):
-        return [f.path for f in os.scandir(os.path.join(program_path, 'variants')) if f.is_file()]
+    variants_path = os.path.join(program_path, 'variants')
+    if os.path.isdir(variants_path):
+        return [f.path for f in os.scandir(variants_path) if f.is_file()]
+    return []
+
+
+def get_testcases(problem_path: str):
+    testcases_path = os.path.join(problem_path, 'testcases')
+    if os.path.isdir(testcases_path):
+        inputs = SortedSet([f.path for f in os.scandir(testcases_path) if f.is_file() and '_inp.txt' in f.name],
+                           key=lambda x: x)
+        outputs = SortedSet([f.path for f in os.scandir(testcases_path) if f.is_file() and '_out.txt' in f.name],
+                            key=lambda x: x)
+        return [(i, o) for i, o in zip(inputs, outputs)]
     return []
 
 

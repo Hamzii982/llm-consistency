@@ -13,7 +13,7 @@ class Validator(ABC):
 
     def validate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-            for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+            for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
                 self.validate_program(program)
 
     def collect_statistics(self):

@@ -49,7 +49,7 @@ class ConsistencyValidator(Validator):
                           as_comment('Set of fixes:\n' + initial_fixes_str), explanation=explanation)
 
     def validate_program(self, program_path: str):
-        print('Validating program: ' + program_path)
+        print('Checking the consistency of the LLM fixes for the program: ' + program_path)
         self.consistent = os.path.join(program_path, 'consistent')
         self.inconsistent = os.path.join(program_path, 'inconsistent')
         self.unknown = os.path.join(program_path, 'unknown')
@@ -58,7 +58,7 @@ class ConsistencyValidator(Validator):
         create_folder(self.unknown)
 
         if count_known_results(program_path, self.llm.model) >= self.max_variants:
-            print('Already validated at least %d variants' % self.max_variants)
+            print('Already checked the consistency of at least %d variants' % self.max_variants)
             return
 
         variants = get_variants(program_path)
@@ -84,7 +84,7 @@ class ConsistencyValidator(Validator):
         for variant in variants:
 
             if counter == self.max_variants:
-                print('Already validated %d variants' % self.max_variants)
+                print('Already checked the consistency of %d variants' % self.max_variants)
                 return
 
             if already_validated(variant, self.llm.model) >= self.max_times:

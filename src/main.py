@@ -5,6 +5,7 @@ from src.generator.transformations.InsertPrint import InsertPrint
 from src.llm.LanguageModel import LanguageModel
 from src.llm.MockLanguageModel import MockLanguageModel
 from src.validator.ConsistencyValidator import ConsistencyValidator
+from src.validator.CorrectnessValidator import CorrectnessValidator
 
 openai.api_key_path = 'api_key'
 
@@ -14,9 +15,13 @@ def main():
     #generator.delete_all()
     #generator.generate_all()
 
-    validator: ConsistencyValidator = ConsistencyValidator(LanguageModel('gpt-3.5-turbo'), InsertPrint(), max_variants=5)
-    #validator.validate_all()
-    validator.collect_statistics()
+    llm: LanguageModel = LanguageModel('gpt-3.5-turbo')
+    consistency_validator: ConsistencyValidator = ConsistencyValidator(llm, InsertPrint(), max_variants=5)
+    #consistency_validator.validate_all()
+    #consistency_validator.collect_statistics()
+    correctness_validator: CorrectnessValidator = CorrectnessValidator(llm)
+    correctness_validator.validate_all()
+
 
 
 if __name__ == '__main__':
