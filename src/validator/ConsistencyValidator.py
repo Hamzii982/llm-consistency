@@ -7,7 +7,7 @@ from src.utils.FileUtils import create_folder
 from src.utils.ValidatorUtils import record_result, as_comment, delete_results_for_model, delete_results, \
     count_known_results, already_validated, get_variants, already_unknown, as_string, same_fixes, count_results, \
     count_all_results
-from src.validator.Statistics import Statistics
+from src.validator.statistics.ConsistencyStatistics import Statistics, ConsistencyStatistics
 from src.validator.Validator import Validator
 
 
@@ -168,3 +168,15 @@ class ConsistencyValidator(Validator):
 
     def type(self) -> str:
         return 'consistency'
+
+    def summary(self, statistics: [ConsistencyStatistics]) -> ConsistencyStatistics:
+        summary_stats = ConsistencyStatistics(statistics[0].model, statistics[0].problem)
+        summary_stats.all_variants = sum([s.all_variants for s in statistics])
+        summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
+        summary_stats.consistent = sum([s.consistent for s in statistics])
+        summary_stats.consistent_no_tran = sum([s.consistent_no_tran for s in statistics])
+        summary_stats.inconsistent_program = sum([s.inconsistent_program for s in statistics])
+        summary_stats.not_applicable_tran = sum([s.not_applicable_tran for s in statistics])
+        summary_stats.inconsistent_fixes = sum([s.inconsistent_fixes for s in statistics])
+        summary_stats.invalid_fixes = sum([s.invalid_fixes for s in statistics])
+        return summary_stats

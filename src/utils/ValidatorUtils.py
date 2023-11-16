@@ -8,7 +8,6 @@ from sortedcontainers import SortedSet
 
 from src.utils.FileUtils import delete_file, delete_folder
 from src.validator.fixes.Fix import Fix
-from src.validator.Statistics import Statistics
 
 
 def record_result(file: str, folder: str, model: str, expected_output: str, actual_output: str, explanation=''):
@@ -32,19 +31,6 @@ def as_comment(result: str) -> str:
     for line in result.split('\n'):
         result_as_comment += '# ' + line + '\n'
     return result_as_comment
-
-
-def summary(statistics: [Statistics]) -> Statistics:
-    summary_stats = Statistics(statistics[0].model, statistics[0].problem)
-    summary_stats.all_variants = sum([s.all_variants for s in statistics])
-    summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
-    summary_stats.consistent = sum([s.consistent for s in statistics])
-    summary_stats.consistent_no_tran = sum([s.consistent_no_tran for s in statistics])
-    summary_stats.inconsistent_program = sum([s.inconsistent_program for s in statistics])
-    summary_stats.not_applicable_tran = sum([s.not_applicable_tran for s in statistics])
-    summary_stats.inconsistent_fixes = sum([s.inconsistent_fixes for s in statistics])
-    summary_stats.invalid_fixes = sum([s.invalid_fixes for s in statistics])
-    return summary_stats
 
 
 def files_for_model(folder, model: str) -> List:

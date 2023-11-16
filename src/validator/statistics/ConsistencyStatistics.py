@@ -1,9 +1,10 @@
-class Statistics:
+from src.validator.statistics.Statistics import Statistics
+
+
+class ConsistencyStatistics(Statistics):
 
     def __init__(self, model: str, problem: str, program: str = ''):
-        self.problem: str = problem
-        self.program: str = program
-        self.model: str = model
+        super().__init__(model, problem, program)
         self.all_variants: int = 0
         self.tested_variants: int = 0
         self.consistent: int = 0
@@ -34,8 +35,7 @@ class Statistics:
             as_string += '-'
         return as_string
 
-    @staticmethod
-    def csv_header():
+    def csv_header(self):
         return ['LLM', 'Problem', 'Program', 'Generated variants', 'Tested variants',
                 'Consistent program & fixes', 'Consistent program & fixes (removed transformation)',
                 'Inconsistent program', 'Not applicable transformation', 'Inconsistent fixes', 'Invalid fixes']

@@ -3,8 +3,7 @@ import os
 
 from abc import ABC
 from src.llm.LanguageModel import LanguageModel
-from src.utils.ValidatorUtils import summary
-from src.validator.Statistics import Statistics
+from src.validator.statistics.ConsistencyStatistics import Statistics
 
 
 class Validator(ABC):
@@ -29,10 +28,13 @@ class Validator(ABC):
                         writer.writerow(stats.csv_header())
                     writer.writerow(stats.as_csv())
                     statistics_for_problem.append(stats)
-                writer.writerow(summary(statistics_for_problem).as_csv())
+                writer.writerow(self.summary(statistics_for_problem).as_csv())
                 writer.writerow([])
 
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
+        pass
+
+    def summary(self, statistics: [Statistics]) -> Statistics:
         pass
 
     def validate_program(self, program_path: str):

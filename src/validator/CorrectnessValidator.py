@@ -3,7 +3,7 @@ import subprocess
 
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
-from src.utils.ValidatorUtils import get_testcases, all_files_for_model
+from src.utils.ValidatorUtils import get_testcases, all_files_for_model, record_result
 from src.validator.Validator import Validator
 
 
@@ -31,17 +31,24 @@ class CorrectnessValidator(Validator):
                                               'inconsistent'), os.path.join(program_path, 'unknown')], self.llm.model)
         for program in fixed_programs:
             for testcase in testcases:
-                input_file_path, output_file_path = testcase
-                print('Checking ' + program + ' on ' + input_file_path)
-                with open(input_file_path, 'r') as input_file:
+                test_input_path, test_output_path = testcase
+                print('Checking ' + program + ' on ' + test_input_path)
+                with open(test_input_path, 'r') as test_input_file:
                     input_data, temp = os.pipe()
-                    os.write(temp, bytes(input_file.read(), 'utf-8'))
+                    os.write(temp, bytes(test_input_file.read(), 'utf-8'))
                     os.close(temp)
-                    with open(output_file_path, 'r') as output_file:
+                    with open(test_output_path, 'r') as output_file:
                         expected_output: str = output_file.read().strip()
-                        output = subprocess.check_output(['python3', program], stdin=input_data).decode('utf-8')
-                        actual_output = output.split('\n')[-2].strip()  # get just the last printed value
-                        if actual_output == expected_output:
-                            print('Pass')
-                        else:
-                            print('Fail')
+                        try:
+                            output = subprocess.check_output(['python3', program], stdin=input_data,
+                                                             stderr=subprocess.STDOUT, timeout=2)
+                            # get just the last printed value
+                            actual_output = output.decode('utf-8').split('\n')[-2].strip()
+                            if actual_output == expected_output:
+                                record_result(program, self.correct, self.llm.model, expected_output, actual_output)
+                            else:
+                                record_result(program, self.incorrect, self.llm.model, expected_output, actual_output)
+                        except subprocess.TimeoutExpired:
+                            record_result(program, self.incorrect, self.llm.model, expected_output, 'None', 'timeout')
+                        except subprocess.CalledProcessError as e:
+                            print(e.output)
