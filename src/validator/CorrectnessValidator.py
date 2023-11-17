@@ -1,5 +1,6 @@
 import os
 import subprocess
+from math import exp
 
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
@@ -37,29 +38,26 @@ class CorrectnessValidator(Validator):
                 test_input = os.path.basename(test_input_path)
                 print('Checking ' + program + ' on ' + test_input)
                 with open(test_input_path, 'r') as test_input_file:
-                    input_data, temp = os.pipe()
-                    os.write(temp, bytes(test_input_file.read(), 'utf-8'))
-                    os.close(temp)
                     with open(test_output_path, 'r') as output_file:
                         expected_output: str = output_file.read().strip()
                         try:
-                            output = subprocess.check_output(['python3', program], stdin=input_data,
+                            output = subprocess.check_output(['python3', program], stdin=test_input_file,
                                                              stderr=subprocess.STDOUT, timeout=2)
                             # get just the last printed value
                             actual_output = output.decode('utf-8').split('\n')[-2].strip()
                             if actual_output != expected_output:
                                 record_result(program, self.incorrect, self.llm.model,
-                                              as_comment('Expected output for ' + test_input + '\n:' + expected_output),
+                                              as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                               as_comment('Actual output:\n' + actual_output))
                                 break
                         except subprocess.TimeoutExpired:
                             record_result(program, self.incorrect, self.llm.model,
-                                          as_comment('Expected output for ' + test_input + '\n:' + expected_output),
+                                          as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                           as_comment('Actual output: None \n'), explanation='timeout')
                             break
                         except subprocess.CalledProcessError as e:
                             record_result(program, self.incorrect, self.llm.model,
-                                          as_comment('Expected output for ' + test_input + '\n:' + expected_output),
+                                          as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                           as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
                             break
                 record_result(program, self.correct, self.llm.model, as_comment('Same output for all test cases'))
