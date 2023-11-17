@@ -1,6 +1,5 @@
 import os
 import subprocess
-from math import exp
 
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
@@ -14,18 +13,16 @@ class CorrectnessValidator(Validator):
 
     def __init__(self, llm: LanguageModel):
         super().__init__(llm)
-        self.correct = None  # will be set in validate_program
-        self.incorrect = None  # will be set in validate_program
 
     def type(self) -> str:
         return 'correctness'
 
     def validate_program(self, program_path: str):
         print('Checking the correctness of the LLM fixes for the program: ' + program_path)
-        self.correct = os.path.join(program_path, 'correct')
-        self.incorrect = os.path.join(program_path, 'incorrect')
-        create_folder(self.correct)
-        create_folder(self.incorrect)
+        correct = os.path.join(program_path, 'correct')
+        incorrect = os.path.join(program_path, 'incorrect')
+        create_folder(correct)
+        create_folder(incorrect)
 
         problem_path = os.path.dirname(program_path)
         testcases = get_testcases(problem_path)
@@ -33,7 +30,7 @@ class CorrectnessValidator(Validator):
         fixed_programs = all_files_for_model([os.path.join(program_path, 'consistent'), os.path.join(program_path,
                                               'inconsistent'), os.path.join(program_path, 'unknown')], self.llm.model)
         for program in fixed_programs:
-            correct = True
+            correct_program = True
             for testcase in testcases:
                 test_input_path, test_output_path = testcase
                 test_input = os.path.basename(test_input_path)
@@ -47,25 +44,25 @@ class CorrectnessValidator(Validator):
                             # get just the last printed value
                             actual_output = output.decode('utf-8').split('\n')[-2].strip()
                             if actual_output != expected_output:
-                                record_result(program, self.incorrect, self.llm.model,
+                                record_result(program, incorrect, self.llm.model,
                                               as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                               as_comment('Actual output:\n' + actual_output))
-                                correct = False
+                                correct_program = False
                                 break
                         except subprocess.TimeoutExpired:
-                            record_result(program, self.incorrect, self.llm.model,
+                            record_result(program, incorrect, self.llm.model,
                                           as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                           as_comment('Actual output: None \n'), explanation='timeout')
-                            correct = False
+                            correct_program = False
                             break
                         except subprocess.CalledProcessError as e:
-                            record_result(program, self.incorrect, self.llm.model,
+                            record_result(program, incorrect, self.llm.model,
                                           as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                           as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
-                            correct = False
+                            correct_program = False
                             break
-            if correct:
-                record_result(program, self.correct, self.llm.model, as_comment('Same output for all test cases'))
+            if correct_program:
+                record_result(program, correct, self.llm.model, as_comment('Same output for all test cases'))
 
     def delete_results(self):
         delete_results_for_model('correct', self.llm.model)
