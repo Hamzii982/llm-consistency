@@ -33,6 +33,7 @@ class CorrectnessValidator(Validator):
         fixed_programs = all_files_for_model([os.path.join(program_path, 'consistent'), os.path.join(program_path,
                                               'inconsistent'), os.path.join(program_path, 'unknown')], self.llm.model)
         for program in fixed_programs:
+            correct = True
             for testcase in testcases:
                 test_input_path, test_output_path = testcase
                 test_input = os.path.basename(test_input_path)
@@ -49,17 +50,21 @@ class CorrectnessValidator(Validator):
                                 record_result(program, self.incorrect, self.llm.model,
                                               as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                               as_comment('Actual output:\n' + actual_output))
+                                correct = False
                                 break
                         except subprocess.TimeoutExpired:
                             record_result(program, self.incorrect, self.llm.model,
                                           as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                           as_comment('Actual output: None \n'), explanation='timeout')
+                            correct = False
                             break
                         except subprocess.CalledProcessError as e:
                             record_result(program, self.incorrect, self.llm.model,
                                           as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                           as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
+                            correct = False
                             break
+            if correct:
                 record_result(program, self.correct, self.llm.model, as_comment('Same output for all test cases'))
 
     def delete_results(self):
