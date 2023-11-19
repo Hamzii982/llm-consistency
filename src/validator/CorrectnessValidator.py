@@ -13,6 +13,7 @@ class CorrectnessValidator(Validator):
 
     def __init__(self, llm: LanguageModel):
         super().__init__(llm)
+        self.program_to_results = {}
 
     def type(self) -> str:
         return 'correctness'
@@ -24,44 +25,51 @@ class CorrectnessValidator(Validator):
         create_folder(correct)
         create_folder(incorrect)
 
+        self.program_to_results[program_path] = (correct, incorrect)
+
         problem_path = os.path.dirname(program_path)
         testcases = get_testcases(problem_path)
 
         fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
         for program in fixed_programs:
-            correct_program = True
-            for testcase in testcases:
-                test_input_path, test_output_path = testcase
-                test_input = os.path.basename(test_input_path)
-                print('Checking ' + program + ' on ' + test_input)
-                with open(test_input_path, 'r') as test_input_file:
-                    with open(test_output_path, 'r') as output_file:
-                        expected_output: str = output_file.read().strip()
-                        try:
-                            output = subprocess.check_output(['python3', program], stdin=test_input_file,
-                                                             stderr=subprocess.STDOUT, timeout=2)
-                            # get just the last printed value
-                            actual_output = output.decode('utf-8').split('\n')[-2].strip()
-                            if actual_output != expected_output:
-                                record_result(program, incorrect, self.llm.model,
-                                              as_comment('Expected output for ' + test_input + ':\n' + expected_output),
-                                              as_comment('Actual output:\n' + actual_output))
-                                correct_program = False
-                                break
-                        except subprocess.TimeoutExpired:
-                            record_result(program, incorrect, self.llm.model,
+            self.validate_file(program, program_path, testcases)
+
+    def validate_file(self, file_path, program_path, testcases):
+        correct, incorrect = self.program_to_results[program_path]
+
+        correct_program = True
+        for testcase in testcases:
+            test_input_path, test_output_path = testcase
+            test_input = os.path.basename(test_input_path)
+            print('Checking ' + file_path + ' on ' + test_input)
+            with open(test_input_path, 'r') as test_input_file:
+                with open(test_output_path, 'r') as output_file:
+                    expected_output: str = output_file.read().strip()
+                    try:
+                        output = subprocess.check_output(['python3', file_path], stdin=test_input_file,
+                                                         stderr=subprocess.STDOUT, timeout=2)
+                        # get just the last printed value
+                        actual_output = output.decode('utf-8').split('\n')[-2].strip()
+                        if actual_output != expected_output:
+                            record_result(file_path, incorrect, self.llm.model,
                                           as_comment('Expected output for ' + test_input + ':\n' + expected_output),
-                                          as_comment('Actual output: None \n'), explanation='timeout')
+                                          as_comment('Actual output:\n' + actual_output))
                             correct_program = False
                             break
-                        except subprocess.CalledProcessError as e:
-                            record_result(program, incorrect, self.llm.model,
-                                          as_comment('Expected output for ' + test_input + ':\n' + expected_output),
-                                          as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
-                            correct_program = False
-                            break
-            if correct_program:
-                record_result(program, correct, self.llm.model, as_comment('Same output for all test cases'))
+                    except subprocess.TimeoutExpired:
+                        record_result(file_path, incorrect, self.llm.model,
+                                      as_comment('Expected output for ' + test_input + ':\n' + expected_output),
+                                      as_comment('Actual output: None \n'), explanation='timeout')
+                        correct_program = False
+                        break
+                    except subprocess.CalledProcessError as e:
+                        record_result(file_path, incorrect, self.llm.model,
+                                      as_comment('Expected output for ' + test_input + ':\n' + expected_output),
+                                      as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
+                        correct_program = False
+                        break
+        if correct_program:
+            record_result(file_path, correct, self.llm.model, as_comment('Same output for all test cases'))
 
     def delete_results(self):
         delete_results_for_model('correct', self.llm.model)
