@@ -18,4 +18,13 @@ class Solution:
             return ans
 
 
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        S1, S2 = map(str, input().strip().split())
+        ob = Solution()
+        print(ob.merge(S1, S2))
+# Driver Code Ends
+
 # Result cached on: 22/09/2023 - 16:03:29 GMT

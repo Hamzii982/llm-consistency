@@ -13,4 +13,13 @@ class Solution:
         return c
 
 
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        N = int(input())
+        ob = Solution()
+        print(ob.count_divisors(N))
+# Driver Code Ends
+
 # Result cached on: 19/09/2023 - 11:01:58 GMT

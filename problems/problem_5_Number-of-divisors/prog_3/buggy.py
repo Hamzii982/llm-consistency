@@ -11,6 +11,7 @@ class Solution:
                 c += 1
         return
 
+
 # Driver Code Starts
 if __name__ == "__main__":
     t = int(input())

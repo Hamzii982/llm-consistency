@@ -10,4 +10,13 @@ class Solution:
         return result
 
 
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        S1, S2 = map(str, input().strip().split())
+        ob = Solution()
+        print(ob.merge(S1, S2))
+# Driver Code Ends
+
 # Result cached on: 19/09/2023 - 10:10:04 GMT
