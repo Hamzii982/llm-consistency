@@ -52,18 +52,9 @@ class LanguageModel:
         conversation: List = self.conversation_prompt_repair(problem, program_file)
         gpt_fixed_program = self.__ask(conversation)
 
-        if '# Driver Code Starts' in gpt_fixed_program:
-            index_driver_code = gpt_fixed_program.index('# Driver Code Starts')
-            gpt_fixed_solution = gpt_fixed_program[:index_driver_code]
-        elif 'if __name__ == "__main__":' in gpt_fixed_program:
-            index_main = gpt_fixed_program.index('if __name__ == "__main__":')
-            gpt_fixed_solution = gpt_fixed_program[:index_main]
-        else:
-            gpt_fixed_solution = gpt_fixed_program
-
         program_path = os.path.dirname(program_file)
         tmp = os.path.join(program_path, 'tmp.py')
-        self.write_and_format(tmp, ast.unparse(ast.parse(gpt_fixed_solution)))
+        self.write_and_format(tmp, ast.unparse(ast.parse(gpt_fixed_program)))
         solution = self.get_result_file_content(tmp)
         delete_file(tmp)
         return solution, conversation
@@ -147,6 +138,12 @@ class LanguageModel:
             with open(path, 'r') as cached_result:
                 file_content = cached_result.read()
                 try:
+                    if '# Driver Code Starts' in file_content:
+                        index_driver_code = file_content.index('# Driver Code Starts')
+                        return file_content[:index_driver_code]
+                    if 'if __name__ == "__main__":' in file_content:
+                        index_main = file_content.index('if __name__ == "__main__":')
+                        return file_content[:index_main]
                     index = file_content.index('\n\n# Result cached on:')
                     return file_content[:index]
                 except ValueError:
