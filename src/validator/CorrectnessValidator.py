@@ -3,8 +3,8 @@ import subprocess
 
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
-from src.utils.ValidatorUtils import get_testcases, all_files_for_model, record_result, count_results, as_comment, \
-    delete_results_for_model
+from src.utils.ValidatorUtils import get_testcases, record_result, count_results, as_comment, \
+    delete_results_for_model, get_fixed_program_path
 from src.validator.Validator import Validator
 from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
 
@@ -27,8 +27,7 @@ class CorrectnessValidator(Validator):
         problem_path = os.path.dirname(program_path)
         testcases = get_testcases(problem_path)
 
-        fixed_programs = all_files_for_model([os.path.join(program_path, 'consistent'), os.path.join(program_path,
-                                              'inconsistent'), os.path.join(program_path, 'unknown')], self.llm.model)
+        fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
         for program in fixed_programs:
             correct_program = True
             for testcase in testcases:
@@ -70,9 +69,7 @@ class CorrectnessValidator(Validator):
 
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
         stats = CorrectnessStatistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
-        stats.tested_programs = len(all_files_for_model([os.path.join(program_path, 'consistent'),
-                                                         os.path.join(program_path, 'inconsistent'),
-                                                         os.path.join(program_path, 'unknown')], self.llm.model))
+        stats.tested_programs = len([get_fixed_program_path(program_path, self.llm.model)])
         stats.correct = count_results(program_path, 'correct', self.llm.model)
         stats.incorrect = count_results(program_path, 'incorrect', self.llm.model)
         assert(stats.tested_programs == stats.correct + stats.incorrect)
