@@ -26,6 +26,10 @@ class FixTest(TestCase):
     def test_add_if():
         Fix(10, "add \"if i < m:\" before \"c += b[i]\"")
 
+    @staticmethod
+    def test_replace_conditional():
+        Fix(10, "replace \"c += b[i]\" with \"c += b[i] if i < m else \"\"")
+
     def test_remove_import(self):
         self.assertRaises(InvalidFixError, Fix, 1, "remove \"from math import sqrt\"")
 
