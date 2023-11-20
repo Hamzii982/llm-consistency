@@ -87,6 +87,8 @@ class CorrectnessValidator(Validator):
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
         stats = CorrectnessStatistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
         stats.tested_programs = len([get_fixed_program_path(program_path, self.llm.model)])
+        testcases: List = get_testcases(problem_path)
+        stats.testcases = len(testcases) - len(testcases)//2
         stats.correct = count_results(program_path, 'correct', self.llm.model)
         stats.incorrect = count_results(program_path, 'incorrect', self.llm.model)
         assert(stats.tested_programs == stats.correct + stats.incorrect)
@@ -95,6 +97,7 @@ class CorrectnessValidator(Validator):
     def summary(self, statistics: [CorrectnessStatistics]) -> CorrectnessStatistics:
         summary_stats = CorrectnessStatistics(statistics[0].model, statistics[0].problem)
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
+        summary_stats.testcases = sum([s.testcases for s in statistics])
         summary_stats.correct = sum([s.correct for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
         return summary_stats
