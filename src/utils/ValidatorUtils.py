@@ -106,7 +106,7 @@ def get_variants(program_path: str):
     return []
 
 
-def get_testcases(problem_path: str):
+def get_testcases(problem_path: str) -> List:
     testcases_path = os.path.join(problem_path, 'testcases')
     if os.path.isdir(testcases_path):
         inputs = SortedSet([f.path for f in os.scandir(testcases_path) if f.is_file() and '_inp.txt' in f.name],

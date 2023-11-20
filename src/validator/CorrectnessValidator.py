@@ -1,5 +1,7 @@
 import os
 import subprocess
+from random import sample
+from typing import List
 
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
@@ -14,6 +16,7 @@ class CorrectnessValidator(Validator):
     def __init__(self, llm: LanguageModel):
         super().__init__(llm)
         self.program_to_results = {}
+        self.program_to_testcases = {}
 
     def type(self) -> str:
         return 'correctness'
@@ -28,14 +31,20 @@ class CorrectnessValidator(Validator):
         self.program_to_results[program_path] = (correct, incorrect)
 
         problem_path = os.path.dirname(program_path)
-        testcases = get_testcases(problem_path)
+        testcases: List = get_testcases(problem_path)
+
+        validation_test_cases = sample(testcases, len(testcases)//2)
+        test_test_cases = [t for t in testcases if t not in validation_test_cases]
+
+        self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
 
         fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
         for program in fixed_programs:
-            self.validate_file(program, program_path, testcases)
+            self.validate_file(program, program_path)
 
-    def validate_file(self, file_path, program_path, testcases):
+    def validate_file(self, file_path, program_path):
         correct, incorrect = self.program_to_results[program_path]
+        _ , testcases = self.program_to_testcases[program_path]
 
         correct_program = True
         for testcase in testcases:
