@@ -10,11 +10,11 @@ from src.validator.fixes.Replace import Replace
 
 
 class Fix:
-    def __init__(self, lineno: int, text: str):
+    def __init__(self, lineno: int, text: str, check):
         self.lineno: int = lineno
         self.syntax_error: str = ''
         matches, hint, typ = self.check_grammar(text)
-        if not matches:
+        if check and not matches:
             raise InvalidFixError(hint)
         self.text: str = text
         self.typ: FixType = typ

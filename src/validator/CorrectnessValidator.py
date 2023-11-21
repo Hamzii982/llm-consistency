@@ -44,7 +44,7 @@ class CorrectnessValidator(Validator):
 
     def validate_file(self, file_path, program_path):
         correct, incorrect = self.program_to_results[program_path]
-        _ , testcases = self.program_to_testcases[program_path]
+        _, testcases = self.program_to_testcases[program_path]
 
         correct_program = True
         for testcase in testcases:

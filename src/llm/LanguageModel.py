@@ -59,7 +59,8 @@ class LanguageModel:
         delete_file(tmp)
         return solution, conversation
 
-    def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix] | None:
+    def answer_fixes(self, conversation: List, solution_class: str, check_fixes: bool, counter: int = 0) -> \
+            List[Fix] | None:
         if counter == 0:  # how many times we already tried to get a valid fix
             conversation.append({'role': 'assistant', 'content': solution_class})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
@@ -83,7 +84,7 @@ class LanguageModel:
             prompt_too_many_fixes = 'There are more fixes than program lines!' + \
                                     '\n Can you provide the correct list of fixes?'
             conversation.append({'role': 'user', 'content': prompt_too_many_fixes })
-            return self.answer_fixes(conversation, solution_class, counter + 1)
+            return self.answer_fixes(conversation, solution_class, check_fixes, counter + 1)
 
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
@@ -92,20 +93,20 @@ class LanguageModel:
             lineno = int(matched.group(1))
             text = matched.group(2).lstrip()
             try:
-                fix = Fix(lineno, text)
+                fix = Fix(lineno, text, check=check_fixes)
                 fixes.append(fix)
             except InvalidFixError as e:
                 print('Invalid fix: ' + gpt_fix + ' ' + e.hint)
                 prompt_incorrect_fix = 'The fix \"' + gpt_fix + '\" does not follow the grammar!\n' + e.hint + \
                                                                 '\n Can you provide the correct list of fixes?'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
-                return self.answer_fixes(conversation, solution_class, counter + 1)
+                return self.answer_fixes(conversation, solution_class, check_fixes, counter + 1)
 
         return fixes
 
-    def answer(self, problem: str, program_file: str) -> (str, List[Fix] | None):
+    def answer(self, problem: str, program_file: str, check_fixes: bool) -> (str, List[Fix] | None):
         solution_class, conversation = self.answer_fixed_program(problem, program_file)
-        fixes = self.answer_fixes(conversation, solution_class)
+        fixes = self.answer_fixes(conversation, solution_class, check_fixes)
         return solution_class, fixes
 
     def cache_results(self, program_path: str, program: str, fixes: List[Fix] | None):
