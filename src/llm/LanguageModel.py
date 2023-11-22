@@ -17,12 +17,13 @@ from src.validator.fixes.Fix import Fix
 
 class LanguageModel:
 
-    def __init__(self, model: str, max_attempts: int = 5):
+    def __init__(self, model: str, incremental_prompting=False, max_attempts: int = 5):
         self.model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
-        self.max_attempts = max_attempts
+        self.incremental_prompting = incremental_prompting
+        self.max_grammar_attempts = max_attempts
 
     def __ask(self, conversation: List):
         waiting_time: int = 20
@@ -65,7 +66,7 @@ class LanguageModel:
             conversation.append({'role': 'assistant', 'content': solution_class})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
 
-        if counter == self.max_attempts:
+        if counter == self.max_grammar_attempts:
             return None
 
         gpt_fixes = self.__ask(conversation)
