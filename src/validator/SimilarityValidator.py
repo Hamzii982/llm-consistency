@@ -1,7 +1,9 @@
 import os
 
+from Levenshtein import distance
+
 from src.llm.LanguageModel import LanguageModel
-from src.utils.ValidatorUtils import get_fixed_program_path, get_buggy_program_path
+from src.utils.ValidatorUtils import get_fixed_program_path, get_buggy_program_path, as_comment
 from src.validator.Validator import Validator
 from src.validator.statistics.SimilarityStatistics import SimilarityStatistics
 
@@ -15,12 +17,22 @@ class SimilarityValidator(Validator):
         print('Checking the edit distance of the LLM fixes for the program: ' + program_path)
 
         buggy_program_path = get_buggy_program_path(program_path)
-        fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
-        for program in fixed_programs:
-            self.validate_file(program, buggy_program_path)
+        with open(buggy_program_path, 'r') as buggy_program_file:
+            buggy_program: str = buggy_program_file.read()
+            fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
+            for program in fixed_programs:
+                self.validate_file(program, buggy_program)
 
-    def validate_file(self, file_path, buggy_program_path):
-        pass
+    @staticmethod
+    def validate_file(current_program_path, buggy_program):
+        with open(current_program_path, 'r+') as current_program_file:
+            current_program: str = current_program_file.read()
+            if '# Edit distance' not in current_program:
+                print('Computing the edit distance for the program: ' + current_program_path)
+                index_cached_result = current_program.index('# Result cached on:')
+                current_program = current_program[:index_cached_result]
+                edit_distance = distance(current_program, buggy_program)
+                current_program_file.write(as_comment('Edit distance: ' + str(edit_distance)))
 
     def type(self) -> str:
         return 'similarity'
