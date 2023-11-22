@@ -3,7 +3,7 @@ import os
 from Levenshtein import distance
 
 from src.llm.LanguageModel import LanguageModel
-from src.utils.ValidatorUtils import get_fixed_program_path, get_buggy_program_path, as_comment
+from src.utils.ValidatorUtils import get_fixed_program_path, get_buggy_program_path, as_comment, get_edit_distance
 from src.validator.Validator import Validator
 from src.validator.statistics.SimilarityStatistics import SimilarityStatistics
 
@@ -39,7 +39,10 @@ class SimilarityValidator(Validator):
 
     def statistics_for_program(self, problem_path, program_path) -> SimilarityStatistics:
         stats = SimilarityStatistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
-        stats.tested_programs = len([get_fixed_program_path(program_path, self.llm.model)])
+        fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
+        stats.tested_programs = len(fixed_programs)
+        for program in fixed_programs:
+            stats.edit_distances.append(get_edit_distance(program))
         return stats
 
     def summary(self, statistics: [SimilarityStatistics]) -> SimilarityStatistics:

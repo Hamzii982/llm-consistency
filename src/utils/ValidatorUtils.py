@@ -62,6 +62,13 @@ def delete_cached_results(model: str):
             delete_file(get_fixes_path(program, model))
 
 
+def get_edit_distance(file_path: str) -> int:
+    with open(file_path, 'r') as current_file:
+        current_program: str = current_file.read()
+        matched = re.search(r"# Edit distance: (\d+)", current_program)
+        return int(matched.group(1))
+
+
 def count_results(program: str, folder_name: str, model: str, contained=None, not_contained=None) -> int:
     folder = os.path.join(program, folder_name)
     if os.path.isdir(folder):
