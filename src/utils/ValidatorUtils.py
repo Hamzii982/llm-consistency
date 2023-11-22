@@ -139,13 +139,13 @@ def get_fixes_path(program_path: str, model: str) -> str:
     return os.path.join(program_path, model + '_' + 'fixes.txt')
 
 
-def get_fixes(fixes_str: str) -> List[Fix]:
+def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
     fixes = []
     for fix in fixes_str.split('\n'):
         matched = re.search(r"Line (\d+):(.*)", fix)
         lineno = int(matched.group(1))
         text = matched.group(2).lstrip()
-        fixes.append(Fix(lineno, text))
+        fixes.append(Fix(lineno, text, check))
 
     return fixes
 

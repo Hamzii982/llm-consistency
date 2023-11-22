@@ -17,12 +17,13 @@ from src.validator.fixes.Fix import Fix
 
 class LanguageModel:
 
-    def __init__(self, model: str, incremental_prompting=False, max_attempts: int = 5):
+    def __init__(self, model: str, incremental_prompting=False, check_fixes=True, max_attempts: int = 5):
         self.model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
         self.incremental_prompting = incremental_prompting
+        self.check_fixes = check_fixes
         self.max_grammar_attempts = max_attempts
 
     def __ask(self, conversation: List):
@@ -60,8 +61,7 @@ class LanguageModel:
         delete_file(tmp)
         return solution, conversation
 
-    def answer_fixes(self, conversation: List, solution_class: str, check_fixes: bool, counter: int = 0) -> \
-            List[Fix] | None:
+    def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix] | None:
         if counter == 0:  # how many times we already tried to get a valid fix
             conversation.append({'role': 'assistant', 'content': solution_class})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
@@ -84,8 +84,8 @@ class LanguageModel:
         if len(gpt_fixes_lines) > len(program_lines):
             prompt_too_many_fixes = 'There are more fixes than program lines!' + \
                                     '\n Can you provide the correct list of fixes?'
-            conversation.append({'role': 'user', 'content': prompt_too_many_fixes })
-            return self.answer_fixes(conversation, solution_class, check_fixes, counter + 1)
+            conversation.append({'role': 'user', 'content': prompt_too_many_fixes})
+            return self.answer_fixes(conversation, solution_class, counter + 1)
 
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
@@ -94,20 +94,20 @@ class LanguageModel:
             lineno = int(matched.group(1))
             text = matched.group(2).lstrip()
             try:
-                fix = Fix(lineno, text, check=check_fixes)
+                fix = Fix(lineno, text, check=self.check_fixes)
                 fixes.append(fix)
             except InvalidFixError as e:
                 print('Invalid fix: ' + gpt_fix + ' ' + e.hint)
                 prompt_incorrect_fix = 'The fix \"' + gpt_fix + '\" does not follow the grammar!\n' + e.hint + \
                                                                 '\n Can you provide the correct list of fixes?'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
-                return self.answer_fixes(conversation, solution_class, check_fixes, counter + 1)
+                return self.answer_fixes(conversation, solution_class, counter + 1)
 
         return fixes
 
-    def answer(self, problem: str, program_file: str, check_fixes: bool) -> (str, List[Fix] | None):
+    def answer(self, problem: str, program_file: str) -> (str, List[Fix] | None):
         solution_class, conversation = self.answer_fixed_program(problem, program_file)
-        fixes = self.answer_fixes(conversation, solution_class, check_fixes)
+        fixes = self.answer_fixes(conversation, solution_class)
         return solution_class, fixes
 
     def cache_results(self, program_path: str, program: str, fixes: List[Fix] | None):
@@ -161,7 +161,7 @@ class LanguageModel:
         fixes_file_content = self.get_result_file_content(fixes_path)
         if fixes_file_content is None:
             return None
-        return get_fixes(fixes_file_content)
+        return get_fixes(fixes_file_content, self.check_fixes)
 
     def get_cached_results(self, program_path: str) -> (str | None, List[Fix] | None):
         fixed_solution_class = self.get_cached_program(program_path)

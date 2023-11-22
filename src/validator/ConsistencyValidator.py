@@ -14,18 +14,16 @@ from src.validator.Validator import Validator
 class ConsistencyValidator(Validator):
 
     def __init__(self, llm: LanguageModel, transformation: Transformation, max_times=1, max_variants=2,
-                 incremental=False, check_fixes=True):
+                 incremental=False):
         super().__init__(llm)
         self.tran = transformation
         self.max_times = max_times
         self.max_variants = max_variants
-        self.incremental = incremental
-        self.check_fixes = check_fixes
 
         self.program_to_results = {}
 
     def validate_fixes(self, program_path, initial_fixes, initial_program, variant, conv, mutated_program, expl=''):
-        mutated_fixes = self.llm.answer_fixes(conv, mutated_program, self.check_fixes)
+        mutated_fixes = self.llm.answer_fixes(conv, mutated_program)
         initial_fixes_str = as_string(initial_fixes)
         expected_fixes = self.tran.apply_to_fixes(initial_fixes, variant)
         expected_fixes_str = as_string(expected_fixes)
@@ -77,12 +75,12 @@ class ConsistencyValidator(Validator):
 
         initial_program, initial_fixes = self.llm.get_cached_results(program_path)
         if initial_program is None and initial_fixes is None:  # there are no cached results
-            initial_program, initial_fixes = self.llm.answer(problem_path, buggy_program_path, self.check_fixes)
+            initial_program, initial_fixes = self.llm.answer(problem_path, buggy_program_path)
             self.llm.cache_results(program_path, initial_program, initial_fixes)
 
         elif initial_program is not None and initial_fixes is None:  # there are no cached fixes
             conv = self.llm.conversation_prompt_repair(problem_path, buggy_program_path)
-            initial_fixes = self.llm.answer_fixes(conv, initial_program, self.check_fixes)
+            initial_fixes = self.llm.answer_fixes(conv, initial_program)
             self.llm.cache_fixes(program_path, initial_fixes)
 
         counter = 0

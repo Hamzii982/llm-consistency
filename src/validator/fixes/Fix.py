@@ -10,7 +10,7 @@ from src.validator.fixes.Replace import Replace
 
 
 class Fix:
-    def __init__(self, lineno: int, text: str, check):
+    def __init__(self, lineno: int, text: str, check: bool):
         self.lineno: int = lineno
         self.syntax_error: str = ''
         matches, hint, typ = self.check_grammar(text)
