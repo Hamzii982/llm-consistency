@@ -131,6 +131,10 @@ def get_fixed_program_path(program_path: str, model: str) -> str:
     return os.path.join(program_path, model + '_' + 'fixed.py')
 
 
+def get_buggy_program_path(program_path: str) -> str:
+    return os.path.join(program_path, 'buggy.py')
+
+
 def get_fixes_path(program_path: str, model: str) -> str:
     return os.path.join(program_path, model + '_' + 'fixes.txt')
 

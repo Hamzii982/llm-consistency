@@ -1,7 +1,7 @@
 import os
 
 from src.llm.LanguageModel import LanguageModel
-from src.utils.ValidatorUtils import get_fixed_program_path
+from src.utils.ValidatorUtils import get_fixed_program_path, get_buggy_program_path
 from src.validator.Validator import Validator
 from src.validator.statistics.SimilarityStatistics import SimilarityStatistics
 
@@ -10,6 +10,17 @@ class SimilarityValidator(Validator):
 
     def __init__(self, llm: LanguageModel):
         super().__init__(llm)
+
+    def validate_program(self, program_path: str):
+        print('Checking the edit distance of the LLM fixes for the program: ' + program_path)
+
+        buggy_program_path = get_buggy_program_path(program_path)
+        fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
+        for program in fixed_programs:
+            self.validate_file(program, buggy_program_path)
+
+    def validate_file(self, file_path, buggy_program_path):
+        pass
 
     def type(self) -> str:
         return 'similarity'

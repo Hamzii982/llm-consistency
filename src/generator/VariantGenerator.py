@@ -4,6 +4,7 @@ from typing import List
 from src.generator.transformations.Transformation import Transformation
 from src.utils.FileUtils import create_folder
 from src.utils.GeneratorUtils import delete_variants
+from src.utils.ValidatorUtils import get_buggy_program_path
 
 
 class VariantGenerator:
@@ -15,7 +16,7 @@ class VariantGenerator:
         variants = os.path.join(program, 'variants')
         create_folder(variants)
         for transformation in self.transformations:
-            transformation.apply(variants, os.path.join(program, 'buggy.py'))
+            transformation.apply(variants, get_buggy_program_path(program))
         os.system('black -q ' + variants)  # format the generated files
         return len([variant for variant in os.listdir(variants)])
 
