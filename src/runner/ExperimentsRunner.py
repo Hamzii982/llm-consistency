@@ -29,21 +29,22 @@ class ExperimentsRunner:
         buggy_program_path = os.path.join(program_path, 'buggy.py')
         problem_path = os.path.dirname(program_path)
 
-        initial_program, initial_fixes = self.get_cached_results(program_path)
-        if initial_program is None and initial_fixes is None:  # there are no cached results
-            initial_program, initial_fixes = self.settings.llm.answer(problem_path, buggy_program_path)
-            self.cache_results(program_path, initial_program, initial_fixes)
-
-        elif initial_program is not None and initial_fixes is None:  # there are no cached fixes
-            conv = self.settings.llm.conversation_prompt_repair(problem_path, buggy_program_path)
-            initial_fixes = self.settings.llm.answer_fixes(conv, initial_program)
-            self.cache_fixes(program_path, initial_fixes)
+        self.fixed_program_and_fixes(program_path, problem_path, buggy_program_path)
 
         for variant in variants:
             print('Current variant: ' + variant)
+            self.fixed_program_and_fixes(program_path, problem_path, variant)
 
-            mutated_program, mutated_fixes = self.settings.llm.answer(problem_path, variant)
-            self.cache_results(program_path, mutated_program, mutated_fixes)
+    def fixed_program_and_fixes(self, program_path: str, problem_path: str, buggy_program_path: str):
+        program, fixes = self.get_cached_results(program_path)
+        if program is None and fixes is None:  # there are no cached results
+            program, fixes = self.settings.llm.answer(problem_path, buggy_program_path)
+            self.cache_results(program_path, program, fixes)
+
+        elif program is not None and fixes is None:  # there are no cached fixes
+            conv = self.settings.llm.conversation_prompt_repair(problem_path, buggy_program_path)
+            fixes = self.settings.llm.answer_fixes(conv, program)
+            self.cache_fixes(program_path, fixes)
 
     def get_cached_program(self, program_path: str) -> str | None:
         fixed_program_path = get_fixed_program_path(program_path, self.settings)
