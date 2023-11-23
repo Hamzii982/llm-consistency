@@ -3,9 +3,8 @@ import time
 from typing import List
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import write_and_format, create_folder, get_result_file_content
-from src.utils.ValidatorUtils import get_variants, count_all_results, get_fixed_program_path, get_fixes_path, \
-    get_fixes, as_comment, as_string
+from src.utils.FileUtils import write_and_format, create_folder, get_result_file_content, get_variants, \
+    get_fixed_program_path, get_fixes_path, get_fixes, as_comment, as_string
 from src.fixes.Fix import Fix
 
 
@@ -26,10 +25,6 @@ class ExperimentsRunner:
         create_folder(cached)
 
         variants = get_variants(program_path)
-
-        if count_all_results(program_path, self.settings.llm.model) == len(variants):
-            print('Already considered all the variants')
-            return
 
         buggy_program_path = os.path.join(program_path, 'buggy.py')
         problem_path = os.path.dirname(program_path)

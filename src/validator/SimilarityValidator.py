@@ -3,7 +3,8 @@ import os
 from Levenshtein import distance
 
 from src.runner.Settings import Settings
-from src.utils.ValidatorUtils import get_fixed_program_path, get_buggy_program_path, as_comment, get_edit_distance
+from src.utils.FileUtils import get_fixed_program_path, as_comment
+from src.utils.ValidatorUtils import get_buggy_program_path, get_edit_distance
 from src.validator.Validator import Validator
 from src.validator.statistics.SimilarityStatistics import SimilarityStatistics
 
