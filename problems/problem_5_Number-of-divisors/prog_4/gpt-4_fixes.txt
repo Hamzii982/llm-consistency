@@ -1,4 +1,0 @@
-Line 4: remove if N != 6:
-Line 10: change if N / i > i into if N / i != i
-
-# Result cached on: 19/09/2023 - 10:58:15 GMT

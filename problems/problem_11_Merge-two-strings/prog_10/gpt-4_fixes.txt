@@ -1,4 +1,0 @@
-Line 7: change "S1[len(S1) - len(S2) + 1 :]" into "S1[len(S2) :]"
-Line 9: change "S2[len(S2) - len(S1) + 1 :]" into "S2[len(S1) :]"
-
-# Result cached on: 19/09/2023 - 10:10:04 GMT

@@ -1,3 +1,0 @@
-Line 7: replace "return B" with "return A if B == 0 else B"
-
-# Result cached on: 19/09/2023 - 18:02:57 GMT
