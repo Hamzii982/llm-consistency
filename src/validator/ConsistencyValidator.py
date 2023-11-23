@@ -19,8 +19,7 @@ class ConsistencyValidator(Validator):
 
         self.program_to_results = {}
 
-    def validate_fixes(self, program_path, initial_fixes, initial_program, variant, conv, mutated_program, expl=''):
-        mutated_fixes = self.settings.llm.answer_fixes(conv, mutated_program)
+    def validate_fixes(self, program_path, initial_fixes, initial_program, variant, mutated_fixes, expl=''):
         initial_fixes_str = as_string(initial_fixes)
         expected_fixes = self.tran.apply_to_fixes(initial_fixes, variant)
         expected_fixes_str = as_string(expected_fixes)
@@ -64,18 +63,7 @@ class ConsistencyValidator(Validator):
             print('Already considered all the variants')
             return
 
-        buggy_program_path = os.path.join(program_path, 'buggy.py')
-        problem_path = os.path.dirname(program_path)
-
         initial_program, initial_fixes = self.settings.llm.get_cached_results(program_path)
-        if initial_program is None and initial_fixes is None:  # there are no cached results
-            initial_program, initial_fixes = self.settings.llm.answer(problem_path, buggy_program_path)
-            self.settings.llm.cache_results(program_path, initial_program, initial_fixes)
-
-        elif initial_program is not None and initial_fixes is None:  # there are no cached fixes
-            conv = self.settings.llm.conversation_prompt_repair(problem_path, buggy_program_path)
-            initial_fixes = self.settings.llm.answer_fixes(conv, initial_program)
-            self.settings.llm.cache_fixes(program_path, initial_fixes)
 
         for variant in variants:
 
@@ -89,10 +77,10 @@ class ConsistencyValidator(Validator):
 
             print('Current variant: ' + variant)
 
-            mutated_program, conv = self.settings.llm.answer_fixed_program(problem_path, variant)
+            mutated_program, mutated_fixes = self.settings.llm.get_cached_results(variant)
             if initial_program == mutated_program:  # the model removed the transformation
                 if initial_fixes is not None:
-                    self.validate_fixes(program_path, initial_fixes, initial_program, variant, conv, mutated_program,
+                    self.validate_fixes(program_path, initial_fixes, initial_program, variant, mutated_fixes,
                                         expl=('The model removed the ' + self.tran.description()))
                 else:
                     record_result(variant, unknown, self.settings.llm.model,
@@ -117,7 +105,7 @@ class ConsistencyValidator(Validator):
                               as_comment('Initial fixed program:\n' + expected_program),
                               as_comment('Fixed program for the mutation:\n' + mutated_program))
             elif initial_fixes is not None:
-                self.validate_fixes(program_path, initial_fixes, initial_program, variant, conv, mutated_program)
+                self.validate_fixes(program_path, initial_fixes, initial_program, variant, mutated_fixes)
             else:
                 record_result(variant, consistent, self.settings.llm.model,
                               as_comment('Initial fixed program:\n' + initial_program),
