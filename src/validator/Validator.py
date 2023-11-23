@@ -16,7 +16,7 @@ class Validator(ABC):
                 self.validate_program(program)
 
     def collect_statistics(self):
-        with open('statistics' + '_' + self.type() + '_' + self.settings.llm.model + '.csv', 'w') as csv_file:
+        with open('statistics' + '_' + self.type() + '_' + str(self.settings) + '.csv', 'w') as csv_file:
             writer = csv.writer(csv_file)
             first = True
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
