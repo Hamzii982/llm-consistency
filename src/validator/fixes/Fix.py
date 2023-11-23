@@ -6,6 +6,7 @@ from src.validator.fixes.Add import Add
 from src.validator.fixes.FixType import FixType
 from src.validator.fixes.Change import Change
 from src.validator.fixes.Move import Move
+from src.validator.fixes.Remove import Remove
 from src.validator.fixes.Replace import Replace
 
 
@@ -193,7 +194,7 @@ class Fix:
         if removal.startswith('#'):  # comment
             return False, 'comments should not be removed', None
         if self.is_valid_statement(removal):
-            return True, ''
+            return True, '', Remove(removal)
         return False, 'after remove should follow a valid Python statement', None
 
     def check_grammar(self, llm_fix: str) -> (bool, str, FixType | None):

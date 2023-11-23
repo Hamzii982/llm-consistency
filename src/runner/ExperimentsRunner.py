@@ -37,7 +37,7 @@ class ExperimentsRunner:
         initial_program, initial_fixes = self.get_cached_results(program_path)
         if initial_program is None and initial_fixes is None:  # there are no cached results
             initial_program, initial_fixes = self.settings.llm.answer(problem_path, buggy_program_path)
-            self.settings.llm.cache_results(program_path, initial_program, initial_fixes)
+            self.cache_results(program_path, initial_program, initial_fixes)
 
         elif initial_program is not None and initial_fixes is None:  # there are no cached fixes
             conv = self.settings.llm.conversation_prompt_repair(problem_path, buggy_program_path)
