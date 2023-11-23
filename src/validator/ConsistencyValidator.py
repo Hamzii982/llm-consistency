@@ -12,7 +12,7 @@ from src.validator.Validator import Validator
 
 class ConsistencyValidator(Validator):
 
-    def __init__(self, settings: Settings, transformation: Transformation, max_times=1, incremental=False):
+    def __init__(self, settings: Settings, transformation: Transformation, max_times=1):
         super().__init__(settings)
         self.tran = transformation
         self.max_times = max_times

@@ -8,7 +8,7 @@ from src.validator.fixes.Fix import Fix
 class MockLanguageModel(LanguageModel):
 
     def __init__(self, model):
-        super().__init__(model)
+        super().__init__(model, False, True, 5)
         self.cached_fixes = None
 
     def answer_fixed_program(self, problem: str, program_file: str) -> (str, List):
