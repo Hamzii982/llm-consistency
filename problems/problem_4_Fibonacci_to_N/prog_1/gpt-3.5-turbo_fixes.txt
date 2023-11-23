@@ -1,8 +1,0 @@
-Line 9: remove "for _ in range(t):"
-Line 11: remove "ob = Solution()"
-Line 12: remove "ans = ob.nFibonacci(N)"
-Line 13: remove "for i in ans:"
-Line 14: remove "print(i, end=" ")"
-Line 15: remove "print()"
-
-# Result cached on: 19/09/2023 - 18:47:55 GMT

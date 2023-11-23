@@ -18,15 +18,16 @@ def main():
 
     llm: LanguageModel = LanguageModel('gpt-3.5-turbo')
     consistency_validator: ConsistencyValidator = ConsistencyValidator(llm, InsertPrint(), max_variants=5)
+    consistency_validator.delete_results()
     #consistency_validator.validate_all()
     #consistency_validator.collect_statistics()
     correctness_validator: CorrectnessValidator = CorrectnessValidator(llm)
-    #correctness_validator.delete_results()
+    correctness_validator.delete_results()
     #correctness_validator.validate_all()
     #correctness_validator.collect_statistics()
     similarity_validator: SimilarityValidator = SimilarityValidator(llm)
-    similarity_validator.validate_all()
-    similarity_validator.collect_statistics()
+    #similarity_validator.validate_all()
+    #similarity_validator.collect_statistics()
 
 
 if __name__ == '__main__':
