@@ -3,9 +3,9 @@ import time
 from typing import List
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import write_and_format
+from src.utils.FileUtils import write_and_format, create_folder, get_result_file_content
 from src.utils.ValidatorUtils import get_variants, count_all_results, get_fixed_program_path, get_fixes_path, \
-    get_fixes, get_result_file_content, as_comment, as_string
+    get_fixes, as_comment, as_string
 from src.validator.fixes.Fix import Fix
 
 
@@ -21,6 +21,9 @@ class ExperimentsRunner:
 
     def run_program(self, program_path: str):
         print('Asking the LLM to fix the program: ' + program_path)
+
+        cached = os.path.join(program_path, 'cached')
+        create_folder(cached)
 
         variants = get_variants(program_path)
 

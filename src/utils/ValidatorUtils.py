@@ -136,7 +136,7 @@ def as_string(fixes: List[Fix]) -> str:
 
 
 def get_fixed_program_path(program_path: str, settings: Settings) -> str:
-    return os.path.join(program_path, str(settings) + '_' + 'fixed.py')
+    return os.path.join(program_path, 'cached', str(settings) + '_' + 'fixed.py')
 
 
 def get_buggy_program_path(program_path: str) -> str:
@@ -144,7 +144,7 @@ def get_buggy_program_path(program_path: str) -> str:
 
 
 def get_fixes_path(program_path: str, settings: Settings) -> str:
-    return os.path.join(program_path, str(settings) + '_' + 'fixes.txt')
+    return os.path.join(program_path, 'cached', str(settings) + '_' + 'fixes.txt')
 
 
 def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
@@ -178,21 +178,3 @@ def valid_file(file, contained: List[str], not_contained: List[str]) -> bool:
             if file_content.find(a_string) != -1:
                 return False
     return True
-
-
-def get_result_file_content(path: str) -> str | None:
-    if os.path.isfile(path):
-        with open(path, 'r') as cached_result:
-            file_content = cached_result.read()
-            try:
-                if '# Driver Code Starts' in file_content:
-                    index_driver_code = file_content.index('# Driver Code Starts')
-                    return file_content[:index_driver_code]
-                if 'if __name__ == "__main__":' in file_content:
-                    index_main = file_content.index('if __name__ == "__main__":')
-                    return file_content[:index_main]
-                index = file_content.index('\n\n# Result cached on:')
-                return file_content[:index]
-            except ValueError:
-                return file_content
-    return None
