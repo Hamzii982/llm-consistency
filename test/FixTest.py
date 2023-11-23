@@ -3,7 +3,7 @@ from unittest import TestCase
 
 from src.llm.InvalidFixError import InvalidFixError
 from src.utils.ValidatorUtils import same_fixes
-from src.validator.fixes.Fix import Fix
+from src.fixes.Fix import Fix
 
 
 class FixTest(TestCase):

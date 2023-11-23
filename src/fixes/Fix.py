@@ -2,12 +2,12 @@ import ast
 from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name
 
 from src.llm.InvalidFixError import InvalidFixError
-from src.validator.fixes.Add import Add
-from src.validator.fixes.FixType import FixType
-from src.validator.fixes.Change import Change
-from src.validator.fixes.Move import Move
-from src.validator.fixes.Remove import Remove
-from src.validator.fixes.Replace import Replace
+from src.fixes.Add import Add
+from src.fixes.FixType import FixType
+from src.fixes.Change import Change
+from src.fixes.Move import Move
+from src.fixes.Remove import Remove
+from src.fixes.Replace import Replace
 
 
 class Fix:

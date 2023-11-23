@@ -15,7 +15,7 @@ from src.utils.GeneratorUtils import get_parameters, get_functions, get_node, ge
     get_indentation_level, get_end_scope
 from src.utils.ParentTransformer import ParentTransformer
 from src.utils.ValidatorUtils import as_comment
-from src.validator.fixes.Fix import Fix
+from src.fixes.Fix import Fix
 
 
 class InsertPrint(Transformation):

@@ -1,7 +1,7 @@
 api_key
 src/generator/__pycache__/
 src/validator/__pycache__/
-src/validator/fixes/__pycache__/
+src/fixes/__pycache__/
 src/validator/statistics/__pycache__/
 src/utils/__pycache__/
 src/llm/__pycache__/

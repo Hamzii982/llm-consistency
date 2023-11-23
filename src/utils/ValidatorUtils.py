@@ -8,7 +8,7 @@ from sortedcontainers import SortedSet
 
 from src.runner.Settings import Settings
 from src.utils.FileUtils import delete_file, delete_folder
-from src.validator.fixes.Fix import Fix
+from src.fixes.Fix import Fix
 
 
 def record_result(file: str, folder: str, model: str, expected_output: str, actual_output='', explanation=''):

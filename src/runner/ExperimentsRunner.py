@@ -6,7 +6,7 @@ from src.runner.Settings import Settings
 from src.utils.FileUtils import write_and_format, create_folder, get_result_file_content
 from src.utils.ValidatorUtils import get_variants, count_all_results, get_fixed_program_path, get_fixes_path, \
     get_fixes, as_comment, as_string
-from src.validator.fixes.Fix import Fix
+from src.fixes.Fix import Fix
 
 
 class ExperimentsRunner:

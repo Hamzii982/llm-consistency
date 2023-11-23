@@ -27,15 +27,18 @@ def get_result_file_content(path: str) -> str | None:
     if os.path.isfile(path):
         with open(path, 'r') as cached_result:
             file_content = cached_result.read()
-            try:
-                if '# Driver Code Starts' in file_content:
-                    index_driver_code = file_content.index('# Driver Code Starts')
-                    return file_content[:index_driver_code]
-                if 'if __name__ == "__main__":' in file_content:
-                    index_main = file_content.index('if __name__ == "__main__":')
-                    return file_content[:index_main]
-                index = file_content.index('\n\n# Result cached on:')
+            index = index_driver_code(file_content)
+            if index != -1:
                 return file_content[:index]
-            except ValueError:
-                return file_content
+            index = file_content.find('\n\n# Result cached on:')
+            if index != -1:
+                return file_content[:index]
+            return file_content
     return None
+
+
+def index_driver_code(file_content: str) -> int:
+    index = file_content.find('# Driver Code Starts')
+    if index != -1:
+        return index
+    return file_content.find('if __name__ == "__main__":')

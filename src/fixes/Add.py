@@ -1,4 +1,4 @@
-from src.validator.fixes.FixType import FixType
+from src.fixes.FixType import FixType
 
 
 class Add(FixType):
