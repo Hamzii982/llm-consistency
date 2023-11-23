@@ -1,5 +1,6 @@
 import os
 import subprocess
+from math import floor
 from random import sample
 from typing import List
 
@@ -13,10 +14,13 @@ from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
 
 class CorrectnessValidator(Validator):
 
-    def __init__(self, llm: LanguageModel):
+    def __init__(self, llm: LanguageModel, percentage_for_validation=0.0):
         super().__init__(llm)
         self.program_to_results = {}
         self.program_to_testcases = {}
+        # the percentage of test cases that should be used for validation (i.e., are given to the LLM if the validation
+        # fails (the rest are used for the final evaluation)
+        self.percentage_for_validation = percentage_for_validation
 
     def type(self) -> str:
         return 'correctness'
@@ -33,7 +37,7 @@ class CorrectnessValidator(Validator):
         problem_path = os.path.dirname(program_path)
         testcases: List = get_testcases(problem_path)
 
-        validation_test_cases = sample(testcases, len(testcases)//2)
+        validation_test_cases = sample(testcases, floor(len(testcases) * self.percentage_for_validation))
         test_test_cases = [t for t in testcases if t not in validation_test_cases]
 
         self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
@@ -88,7 +92,7 @@ class CorrectnessValidator(Validator):
         stats = CorrectnessStatistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
         stats.tested_programs = len([get_fixed_program_path(program_path, self.llm.model)])
         testcases: List = get_testcases(problem_path)
-        stats.testcases = len(testcases) - len(testcases)//2
+        stats.testcases = len(testcases) - floor(len(testcases) * self.percentage_for_validation)
         stats.correct = count_results(program_path, 'correct', self.llm.model)
         stats.incorrect = count_results(program_path, 'incorrect', self.llm.model)
         assert(stats.tested_programs == stats.correct + stats.incorrect)
