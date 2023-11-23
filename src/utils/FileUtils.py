@@ -15,3 +15,9 @@ def delete_folder(folder_path):
 def delete_file(file_path):
     if os.path.exists(file_path) and os.path.isfile(file_path):
         os.remove(file_path)
+
+
+def write_and_format(program_path: str, program: str):
+    with open(program_path, 'w') as cached_program:
+        cached_program.write(program)
+    os.system('black -q ' + program_path)  # format the cached file

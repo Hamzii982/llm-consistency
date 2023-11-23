@@ -6,6 +6,7 @@ from typing import List
 
 from sortedcontainers import SortedSet
 
+from src.runner.Settings import Settings
 from src.utils.FileUtils import delete_file, delete_folder
 from src.validator.fixes.Fix import Fix
 
@@ -55,11 +56,11 @@ def delete_results_for_model(folder_name: str, model: str):
                     delete_folder(folder)
 
 
-def delete_cached_results(model: str):
+def delete_cached_results(settings: Settings):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-            delete_file(get_fixed_program_path(program, model))
-            delete_file(get_fixes_path(program, model))
+            delete_file(get_fixed_program_path(program, settings))
+            delete_file(get_fixes_path(program, settings))
 
 
 def get_edit_distance(file_path: str) -> int:
@@ -134,16 +135,16 @@ def as_string(fixes: List[Fix]) -> str:
     return '\n'.join([str(fix) for fix in fixes])
 
 
-def get_fixed_program_path(program_path: str, model: str) -> str:
-    return os.path.join(program_path, model + '_' + 'fixed.py')
+def get_fixed_program_path(program_path: str, settings: Settings) -> str:
+    return os.path.join(program_path, str(settings) + '_' + 'fixed.py')
 
 
 def get_buggy_program_path(program_path: str) -> str:
     return os.path.join(program_path, 'buggy.py')
 
 
-def get_fixes_path(program_path: str, model: str) -> str:
-    return os.path.join(program_path, model + '_' + 'fixes.txt')
+def get_fixes_path(program_path: str, settings: Settings) -> str:
+    return os.path.join(program_path, str(settings) + '_' + 'fixes.txt')
 
 
 def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
@@ -177,3 +178,21 @@ def valid_file(file, contained: List[str], not_contained: List[str]) -> bool:
             if file_content.find(a_string) != -1:
                 return False
     return True
+
+
+def get_result_file_content(path: str) -> str | None:
+    if os.path.isfile(path):
+        with open(path, 'r') as cached_result:
+            file_content = cached_result.read()
+            try:
+                if '# Driver Code Starts' in file_content:
+                    index_driver_code = file_content.index('# Driver Code Starts')
+                    return file_content[:index_driver_code]
+                if 'if __name__ == "__main__":' in file_content:
+                    index_main = file_content.index('if __name__ == "__main__":')
+                    return file_content[:index_main]
+                index = file_content.index('\n\n# Result cached on:')
+                return file_content[:index]
+            except ValueError:
+                return file_content
+    return None
