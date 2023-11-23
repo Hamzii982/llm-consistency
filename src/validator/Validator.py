@@ -2,13 +2,13 @@ import csv
 import os
 
 from abc import ABC
-from src.llm.LanguageModel import LanguageModel
+from src.runner.Settings import Settings
 from src.validator.statistics.ConsistencyStatistics import Statistics
 
 
 class Validator(ABC):
-    def __init__(self,  llm: LanguageModel):
-        self.llm = llm
+    def __init__(self, settings: Settings):
+        self.settings = settings
 
     def validate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
@@ -16,7 +16,7 @@ class Validator(ABC):
                 self.validate_program(program)
 
     def collect_statistics(self):
-        with open('statistics' + '_' + self.type() + '_' + self.llm.model + '.csv', 'w') as csv_file:
+        with open('statistics' + '_' + self.type() + '_' + self.settings.llm.model + '.csv', 'w') as csv_file:
             writer = csv.writer(csv_file)
             first = True
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:

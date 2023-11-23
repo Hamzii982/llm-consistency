@@ -4,7 +4,7 @@ from math import floor
 from random import sample
 from typing import List
 
-from src.llm.LanguageModel import LanguageModel
+from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder
 from src.utils.ValidatorUtils import get_testcases, record_result, count_results, as_comment, \
     delete_results_for_model, get_fixed_program_path
@@ -14,8 +14,8 @@ from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
 
 class CorrectnessValidator(Validator):
 
-    def __init__(self, llm: LanguageModel, percentage_for_validation=0.0):
-        super().__init__(llm)
+    def __init__(self, settings: Settings, percentage_for_validation=0.0):
+        super().__init__(settings)
         self.program_to_results = {}
         self.program_to_testcases = {}
         # the percentage of test cases that should be used for validation (i.e., are given to the LLM if the validation
@@ -42,7 +42,7 @@ class CorrectnessValidator(Validator):
 
         self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
 
-        fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
+        fixed_programs = [get_fixed_program_path(program_path, self.settings.llm.model)]
         for program in fixed_programs:
             self.validate_file(program, program_path)
 
@@ -64,37 +64,38 @@ class CorrectnessValidator(Validator):
                         # get just the last printed value
                         actual_output = output.decode('utf-8').split('\n')[-2].strip()
                         if actual_output != expected_output:
-                            record_result(file_path, incorrect, self.llm.model,
+                            record_result(file_path, incorrect, self.settings.llm.model,
                                           as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                           as_comment('Actual output:\n' + actual_output))
                             correct_program = False
                             break
                     except subprocess.TimeoutExpired:
-                        record_result(file_path, incorrect, self.llm.model,
+                        record_result(file_path, incorrect, self.settings.llm.model,
                                       as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                       as_comment('Actual output: None \n'), explanation='timeout')
                         correct_program = False
                         break
                     except subprocess.CalledProcessError as e:
-                        record_result(file_path, incorrect, self.llm.model,
+                        record_result(file_path, incorrect, self.settings.llm.model,
                                       as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                       as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
                         correct_program = False
                         break
         if correct_program:
-            record_result(file_path, correct, self.llm.model, as_comment('Same output for all test cases'))
+            record_result(file_path, correct, self.settings.llm.model, as_comment('Same output for all test cases'))
 
     def delete_results(self):
-        delete_results_for_model('correct', self.llm.model)
-        delete_results_for_model('incorrect', self.llm.model)
+        delete_results_for_model('correct', self.settings.llm.model)
+        delete_results_for_model('incorrect', self.settings.llm.model)
 
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
-        stats = CorrectnessStatistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
-        stats.tested_programs = len([get_fixed_program_path(program_path, self.llm.model)])
+        stats = CorrectnessStatistics(self.settings.llm.model, os.path.basename(problem_path),
+                                      os.path.basename(program_path))
+        stats.tested_programs = len([get_fixed_program_path(program_path, self.settings.llm.model)])
         testcases: List = get_testcases(problem_path)
         stats.testcases = len(testcases) - floor(len(testcases) * self.percentage_for_validation)
-        stats.correct = count_results(program_path, 'correct', self.llm.model)
-        stats.incorrect = count_results(program_path, 'incorrect', self.llm.model)
+        stats.correct = count_results(program_path, 'correct', self.settings.llm.model)
+        stats.incorrect = count_results(program_path, 'incorrect', self.settings.llm.model)
         assert(stats.tested_programs == stats.correct + stats.incorrect)
         return stats
 

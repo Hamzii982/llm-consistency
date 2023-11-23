@@ -2,7 +2,7 @@ import os
 
 from Levenshtein import distance
 
-from src.llm.LanguageModel import LanguageModel
+from src.runner.Settings import Settings
 from src.utils.ValidatorUtils import get_fixed_program_path, get_buggy_program_path, as_comment, get_edit_distance
 from src.validator.Validator import Validator
 from src.validator.statistics.SimilarityStatistics import SimilarityStatistics
@@ -10,8 +10,8 @@ from src.validator.statistics.SimilarityStatistics import SimilarityStatistics
 
 class SimilarityValidator(Validator):
 
-    def __init__(self, llm: LanguageModel):
-        super().__init__(llm)
+    def __init__(self, settings: Settings):
+        super().__init__(settings)
 
     def validate_program(self, program_path: str):
         print('Checking the edit distance of the LLM fixes for the program: ' + program_path)
@@ -19,7 +19,7 @@ class SimilarityValidator(Validator):
         buggy_program_path = get_buggy_program_path(program_path)
         with open(buggy_program_path, 'r') as buggy_program_file:
             buggy_program: str = buggy_program_file.read()
-            fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
+            fixed_programs = [get_fixed_program_path(program_path, self.settings.llm.model)]
             for program in fixed_programs:
                 self.validate_file(program, buggy_program)
 
@@ -38,8 +38,9 @@ class SimilarityValidator(Validator):
         return 'similarity'
 
     def statistics_for_program(self, problem_path, program_path) -> SimilarityStatistics:
-        stats = SimilarityStatistics(self.llm.model, os.path.basename(problem_path), os.path.basename(program_path))
-        fixed_programs = [get_fixed_program_path(program_path, self.llm.model)]
+        stats = SimilarityStatistics(self.settings.llm.model, os.path.basename(problem_path),
+                                     os.path.basename(program_path))
+        fixed_programs = [get_fixed_program_path(program_path, self.settings.llm.model)]
         stats.tested_programs = len(fixed_programs)
         for program in fixed_programs:
             stats.edit_distances.append(get_edit_distance(program))

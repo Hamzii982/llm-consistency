@@ -4,6 +4,7 @@ from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
 from src.llm.LanguageModel import LanguageModel
 from src.llm.MockLanguageModel import MockLanguageModel
+from src.runner.Settings import Settings
 from src.validator.ConsistencyValidator import ConsistencyValidator
 from src.validator.CorrectnessValidator import CorrectnessValidator
 from src.validator.SimilarityValidator import SimilarityValidator
@@ -16,16 +17,16 @@ def main():
     #generator.delete_all()
     #generator.generate_all()
 
-    llm: LanguageModel = LanguageModel('gpt-3.5-turbo')
-    consistency_validator: ConsistencyValidator = ConsistencyValidator(llm, InsertPrint())
+    settings: Settings = Settings(LanguageModel('gpt-3.5-turbo'))
+    consistency_validator: ConsistencyValidator = ConsistencyValidator(settings, InsertPrint())
     consistency_validator.delete_results()
     #consistency_validator.validate_all()
     #consistency_validator.collect_statistics()
-    correctness_validator: CorrectnessValidator = CorrectnessValidator(llm)
+    correctness_validator: CorrectnessValidator = CorrectnessValidator(settings)
     correctness_validator.delete_results()
     #correctness_validator.validate_all()
     #correctness_validator.collect_statistics()
-    similarity_validator: SimilarityValidator = SimilarityValidator(llm)
+    similarity_validator: SimilarityValidator = SimilarityValidator(settings)
     #similarity_validator.validate_all()
     #similarity_validator.collect_statistics()
 
