@@ -17,7 +17,7 @@ def main():
     #generator.generate_all()
 
     llm: LanguageModel = LanguageModel('gpt-3.5-turbo')
-    consistency_validator: ConsistencyValidator = ConsistencyValidator(llm, InsertPrint(), max_variants=5)
+    consistency_validator: ConsistencyValidator = ConsistencyValidator(llm, InsertPrint())
     consistency_validator.delete_results()
     #consistency_validator.validate_all()
     #consistency_validator.collect_statistics()

@@ -4,21 +4,18 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.utils.FileUtils import create_folder
-from src.utils.ValidatorUtils import record_result, as_comment, delete_results_for_model, count_known_results, \
-    already_validated, get_variants, already_unknown, as_string, same_fixes, count_results, \
-    count_all_results, delete_cached_results
+from src.utils.ValidatorUtils import record_result, as_comment, delete_results_for_model, already_validated, \
+    get_variants, already_unknown, as_string, same_fixes, count_results, count_all_results, delete_cached_results
 from src.validator.statistics.ConsistencyStatistics import ConsistencyStatistics
 from src.validator.Validator import Validator
 
 
 class ConsistencyValidator(Validator):
 
-    def __init__(self, llm: LanguageModel, transformation: Transformation, max_times=1, max_variants=2,
-                 incremental=False):
+    def __init__(self, llm: LanguageModel, transformation: Transformation, max_times=1, incremental=False):
         super().__init__(llm)
         self.tran = transformation
         self.max_times = max_times
-        self.max_variants = max_variants
 
         self.program_to_results = {}
 
@@ -60,10 +57,6 @@ class ConsistencyValidator(Validator):
 
         self.program_to_results[program_path] = (consistent, inconsistent, unknown)
 
-        if count_known_results(program_path, self.llm.model) >= self.max_variants:
-            print('Already checked the consistency of at least %d variants' % self.max_variants)
-            return
-
         variants = get_variants(program_path)
 
         if count_all_results(program_path, self.llm.model) == len(variants):
@@ -83,15 +76,9 @@ class ConsistencyValidator(Validator):
             initial_fixes = self.llm.answer_fixes(conv, initial_program)
             self.llm.cache_fixes(program_path, initial_fixes)
 
-        counter = 0
         for variant in variants:
 
-            if counter == self.max_variants:
-                print('Already checked the consistency of %d variants' % self.max_variants)
-                return
-
             if already_validated(variant, self.llm.model) >= self.max_times:
-                counter += 1
                 print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
                 continue
 
@@ -103,7 +90,6 @@ class ConsistencyValidator(Validator):
 
             mutated_program, conv = self.llm.answer_fixed_program(problem_path, variant)
             if initial_program == mutated_program:  # the model removed the transformation
-                counter += 1
                 if initial_fixes is not None:
                     self.validate_fixes(program_path, initial_fixes, initial_program, variant, conv, mutated_program,
                                         expl=('The model removed the ' + self.tran.description()))
@@ -125,7 +111,6 @@ class ConsistencyValidator(Validator):
                 print('Cannot apply the transformation on the initial fixed program!')
                 continue
 
-            counter += 1
             if expected_program != mutated_program:  # inconsistent programs
                 record_result(variant, inconsistent, self.llm.model,
                               as_comment('Initial fixed program:\n' + expected_program),
