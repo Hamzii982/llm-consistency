@@ -5,6 +5,7 @@ src/validator/fixes/__pycache__/
 src/validator/statistics/__pycache__/
 src/utils/__pycache__/
 src/llm/__pycache__/
+src/runner/__pycache__/
 src/generator/transformations/__pycache__/
 test/__pycache__/
 .DS_Store
