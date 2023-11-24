@@ -13,12 +13,14 @@ from src.fixes.Replace import Replace
 class Fix:
     def __init__(self, lineno: int, text: str, check: bool):
         self.lineno: int = lineno
-        self.syntax_error: str = ''
-        matches, hint, typ = self.check_grammar(text)
-        if check and not matches:
-            raise InvalidFixError(hint)
+        if check:
+            self.syntax_error: str = ''
+            matches, hint, typ = self.check_grammar(text)
+            self.typ: FixType | None = typ
+            if not matches:
+                raise InvalidFixError(hint)
         self.text: str = text
-        self.typ: FixType = typ
+        self.typ: FixType | None = None
 
     def __str__(self):
         return 'Line ' + str(self.lineno) + ': ' + self.text

@@ -37,7 +37,7 @@ class ConsistencyValidator(Validator):
 
         mutated_fixes_str = as_string(mutated_fixes)
 
-        if not same_fixes(expected_fixes, mutated_fixes):  # inconsistent fixes
+        if not same_fixes(expected_fixes, mutated_fixes, self.settings.check_fixes):  # inconsistent fixes
             record_result(variant, inconsistent, self.settings,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str),
                           as_comment('Set of fixes for the mutation:\n' + mutated_fixes_str), explanation=expl)
