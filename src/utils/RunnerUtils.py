@@ -4,7 +4,7 @@ from typing import List
 
 from src.fixes.Fix import Fix
 from src.runner.Settings import Settings
-from src.utils.FileUtils import delete_file, index_driver_code, basename_without_extension
+from src.utils.FileUtils import delete_file, index_driver_code, basename_without_extension, get_result_file_content
 from src.utils.ValidatorUtils import get_buggy_program_path
 
 
@@ -17,6 +17,25 @@ def get_test_driver(program_path: str) -> str:
 
 def get_fixed_program_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:
     return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixed.py')
+
+
+def get_cached_program(program_path: str, settings: Settings, buggy_program_name: str) -> str | None:
+    fixed_program_path = get_fixed_program_path(program_path, settings, buggy_program_name)
+    return get_result_file_content(fixed_program_path)
+
+
+def get_cached_fixes(program_path: str, settings: Settings, buggy_program_name: str) -> List[Fix] | None:
+    fixes_path = get_fixes_path(program_path, settings, buggy_program_name)
+    fixes_file_content = get_result_file_content(fixes_path)
+    if fixes_file_content is None:
+        return None
+    return get_fixes(fixes_file_content, settings.check_fixes)
+
+
+def get_cached_results(program_path: str, settings: Settings, buggy_program_name: str) -> (str | None, List[Fix] | None):
+    fixed_solution_class = get_cached_program(program_path, settings, buggy_program_name)
+    fixes = get_cached_fixes(program_path, settings, buggy_program_name)
+    return fixed_solution_class, fixes
 
 
 def delete_cached_results(settings: Settings):

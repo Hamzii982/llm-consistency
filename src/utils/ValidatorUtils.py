@@ -6,19 +6,20 @@ from typing import List
 
 from sortedcontainers import SortedSet
 
-from src.utils.FileUtils import delete_file, delete_folder
+from src.runner.Settings import Settings
+from src.utils.FileUtils import delete_file, delete_folder, basename_without_extension
 from src.fixes.Fix import Fix
 from src.utils.RunnerUtils import as_comment
 
 
-def record_result(file: str, folder: str, model: str, expected_output: str, actual_output='', explanation=''):
+def record_result(file: str, folder: str, settings: Settings, expected_output: str, actual_output='', explanation=''):
     shutil.copy(file, folder)
 
     today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
 
     now = time.time_ns() // 1_000_000
     file_name_old = os.path.join(folder, os.path.basename(file))
-    file_name_new: str = os.path.splitext(file_name_old)[0] + '_' + model + '_' + str(now) + '.py'
+    file_name_new: str = os.path.splitext(file_name_old)[0] + '_' + str(settings) + '_' + str(now) + '.py'
     os.rename(file_name_old, file_name_new)
     with open(file_name_new, 'a') as moved_file:
         moved_file.write('\n' + as_comment('Experiment performed on: ' + today + ' GMT'))
@@ -27,23 +28,16 @@ def record_result(file: str, folder: str, model: str, expected_output: str, actu
             moved_file.write('\n' + as_comment('Reason: ' + explanation))
 
 
-def files_for_model(folder, model: str) -> List:
-    return [f.path for f in os.scandir(folder) if f.is_file() and model in f.name]
+def files_for_settings(folder, settings: Settings) -> List:
+    return [f.path for f in os.scandir(folder) if f.is_file() and str(settings) in f.name]
 
 
-def all_files_for_model(folders, model: str) -> List:
-    all_files = list()
-    for folder in folders:
-        all_files += files_for_model(folder, model)
-    return all_files
-
-
-def delete_results_for_model(folder_name: str, model: str):
+def delete_results_for_settings(folder_name: str, settings: Settings):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
             folder = os.path.join(program, folder_name)
             if os.path.isdir(folder):
-                for file in files_for_model(folder, model):
+                for file in files_for_settings(folder, settings):
                     delete_file(file)
                 if len(os.listdir(folder)) == 0:
                     delete_folder(folder)
@@ -56,41 +50,41 @@ def get_edit_distance(file_path: str) -> int:
         return int(matched.group(1))
 
 
-def count_results(program: str, folder_name: str, model: str, contained=None, not_contained=None) -> int:
+def count_results(program: str, folder_name: str, settings: Settings, contained=None, not_contained=None) -> int:
     folder = os.path.join(program, folder_name)
     if os.path.isdir(folder):
-        files = files_for_model(folder, model)
+        files = files_for_settings(folder, settings)
         valid_files = [f for f in files if valid_file(f, contained, not_contained)]
         return len(valid_files)
     return 0
 
 
-def count_known_results(program: str, model: str) -> int:
-    return count_results(program, 'consistent', model) + \
-           count_results(program, 'inconsistent', model)
+def count_known_results(program: str, settings: Settings) -> int:
+    return count_results(program, 'consistent', settings) + \
+           count_results(program, 'inconsistent', settings)
 
 
-def count_all_results(program: str, model: str) -> int:
-    return count_known_results(program, model) + count_results(program, 'unknown', model)
+def count_all_results(program: str, settings: Settings) -> int:
+    return count_known_results(program, settings) + count_results(program, 'unknown', settings)
 
 
-def get_frequency(file: str, folder: str, model: str) -> int:
-    file_without_extension = os.path.splitext(os.path.basename(file))[0]
+def get_frequency(file: str, folder: str, settings: Settings) -> int:
+    file_without_extension = basename_without_extension(file)
     counter = 0
     if os.path.isdir(folder):
         for a_file in [f.path for f in os.scandir(folder) if f.is_file()]:
             file_name = os.path.basename(a_file)
             file_name = file_name[0:file_name.rfind('_')]
-            if file_without_extension + '_' + model == file_name:
+            if file_without_extension + '_' + str(settings) == file_name:
                 counter += 1
     return counter
 
 
-def already_validated(program_path: str, model: str) -> int:
+def already_validated(program_path: str, settings: Settings) -> int:
     program_path = program_path.replace('variants/', '')
     consistent = os.path.join(os.path.dirname(program_path), 'consistent')
     inconsistent = os.path.join(os.path.dirname(program_path), 'inconsistent')
-    return get_frequency(program_path, consistent, model) + get_frequency(program_path, inconsistent, model)
+    return get_frequency(program_path, consistent, settings) + get_frequency(program_path, inconsistent, settings)
 
 
 def get_testcases(problem_path: str) -> List:
@@ -104,10 +98,10 @@ def get_testcases(problem_path: str) -> List:
     return []
 
 
-def already_unknown(program_path: str, model: str) -> bool:
+def already_unknown(program_path: str, settings: Settings) -> bool:
     program_path = program_path.replace('variants/', '')
     unknown = os.path.join(os.path.dirname(program_path), 'unknown')
-    return get_frequency(program_path, unknown, model) > 0
+    return get_frequency(program_path, unknown, settings) > 0
 
 
 def get_buggy_program_path(program_path: str) -> str:

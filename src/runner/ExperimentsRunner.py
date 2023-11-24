@@ -3,9 +3,9 @@ import time
 from typing import List
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import write_and_format, create_folder, get_result_file_content, basename_without_extension
-from src.utils.RunnerUtils import get_variants, get_fixed_program_path, get_fixes_path, get_fixes, as_comment, \
-    as_string, get_test_driver, index_driver_code
+from src.utils.FileUtils import write_and_format, create_folder, basename_without_extension
+from src.utils.RunnerUtils import get_variants, get_fixed_program_path, get_fixes_path, as_comment, as_string, \
+    get_test_driver, index_driver_code, get_cached_results
 from src.fixes.Fix import Fix
 
 
@@ -39,7 +39,7 @@ class ExperimentsRunner:
 
     def fixed_program_and_fixes(self, program_path: str, problem_path: str, buggy_program_path: str, test_driver: str):
         buggy_program_name = basename_without_extension(buggy_program_path)
-        program, fixes = self.get_cached_results(program_path, buggy_program_name)
+        program, fixes = get_cached_results(program_path, self.settings, buggy_program_name)
         if program is None and fixes is None:  # there are no cached results
             program, fixes = self.settings.llm.answer(problem_path, buggy_program_path)
             if index_driver_code(program) == -1:
@@ -50,22 +50,6 @@ class ExperimentsRunner:
             conv = self.settings.llm.conversation_prompt_repair(problem_path, buggy_program_path)
             fixes = self.settings.llm.answer_fixes(conv, program)
             self.cache_fixes(program_path, fixes, buggy_program_name)
-
-    def get_cached_program(self, program_path: str, buggy_program_name: str) -> str | None:
-        fixed_program_path = get_fixed_program_path(program_path, self.settings, buggy_program_name)
-        return get_result_file_content(fixed_program_path)
-
-    def get_cached_fixes(self, program_path: str, buggy_program_name: str) -> List[Fix] | None:
-        fixes_path = get_fixes_path(program_path, self.settings, buggy_program_name)
-        fixes_file_content = get_result_file_content(fixes_path)
-        if fixes_file_content is None:
-            return None
-        return get_fixes(fixes_file_content, self.settings.check_fixes)
-
-    def get_cached_results(self, program_path: str, buggy_program_name: str) -> (str | None, List[Fix] | None):
-        fixed_solution_class = self.get_cached_program(program_path, buggy_program_name)
-        fixes = self.get_cached_fixes(program_path, buggy_program_name)
-        return fixed_solution_class, fixes
 
     def cache_results(self, program_path: str, program: str, fixes: List[Fix] | None, buggy_program_name: str):
         self.cache_program(program_path, program, buggy_program_name)

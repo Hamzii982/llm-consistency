@@ -24,8 +24,7 @@ def write_and_format(program_path: str, program: str):
 
 
 def basename_without_extension(file_path: str) -> str:
-    basename: str = os.path.basename(file_path)
-    return basename[:basename.rindex('.')]
+    return os.path.splitext(os.path.basename(file_path))[0]
 
 
 def get_result_file_content(path: str) -> str | None:

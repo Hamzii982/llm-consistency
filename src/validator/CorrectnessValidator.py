@@ -7,7 +7,7 @@ from typing import List
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_fixed_program_path, as_comment
-from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_model, \
+from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings, \
     get_buggy_program_path
 from src.validator.Validator import Validator
 from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
@@ -67,37 +67,37 @@ class CorrectnessValidator(Validator):
                         # get just the last printed value
                         actual_output = output.decode('utf-8').split('\n')[-2].strip()
                         if actual_output != expected_output:
-                            record_result(file_path, incorrect, self.settings.llm.model,
+                            record_result(file_path, incorrect, self.settings,
                                           as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                           as_comment('Actual output:\n' + actual_output))
                             correct_program = False
                             break
                     except subprocess.TimeoutExpired:
-                        record_result(file_path, incorrect, self.settings.llm.model,
+                        record_result(file_path, incorrect, self.settings,
                                       as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                       as_comment('Actual output: None \n'), explanation='timeout')
                         correct_program = False
                         break
                     except subprocess.CalledProcessError as e:
-                        record_result(file_path, incorrect, self.settings.llm.model,
+                        record_result(file_path, incorrect, self.settings,
                                       as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                       as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
                         correct_program = False
                         break
         if correct_program:
-            record_result(file_path, correct, self.settings.llm.model, as_comment('Same output for all test cases'))
+            record_result(file_path, correct, self.settings, as_comment('Same output for all test cases'))
 
     def delete_results(self):
-        delete_results_for_model('correct', self.settings.llm.model)
-        delete_results_for_model('incorrect', self.settings.llm.model)
+        delete_results_for_settings('correct', self.settings)
+        delete_results_for_settings('incorrect', self.settings)
 
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
         stats = CorrectnessStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
         stats.tested_programs = 1
         testcases: List = get_testcases(problem_path)
         stats.testcases = len(testcases) - floor(len(testcases) * self.percentage_for_validation)
-        stats.correct = count_results(program_path, 'correct', self.settings.llm.model)
-        stats.incorrect = count_results(program_path, 'incorrect', self.settings.llm.model)
+        stats.correct = count_results(program_path, 'correct', self.settings)
+        stats.incorrect = count_results(program_path, 'incorrect', self.settings)
         assert(stats.tested_programs == stats.correct + stats.incorrect)
         return stats
 

@@ -3,10 +3,10 @@ import os
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.FileUtils import create_folder
-from src.utils.RunnerUtils import get_variants, as_string, as_comment, delete_cached_results
-from src.utils.ValidatorUtils import record_result, delete_results_for_model, already_validated, already_unknown, \
-    same_fixes, count_results, count_all_results
+from src.utils.FileUtils import create_folder, basename_without_extension
+from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results
+from src.utils.ValidatorUtils import record_result, delete_results_for_settings, already_validated, already_unknown, \
+    same_fixes, count_results, count_all_results, get_buggy_program_path
 from src.validator.statistics.ConsistencyStatistics import ConsistencyStatistics
 from src.validator.Validator import Validator
 
@@ -28,7 +28,7 @@ class ConsistencyValidator(Validator):
         consistent, inconsistent, unknown = self.program_to_results[program_path]
 
         if mutated_fixes is None:
-            record_result(variant, unknown, self.settings.llm.model,
+            record_result(variant, unknown, self.settings,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str),
                           as_comment('Set of fixes for the mutation:\n' + 'none'),
                           explanation=(expl + '\nThe fixes for the mutated program are invalid and cannot be compared '
@@ -38,11 +38,11 @@ class ConsistencyValidator(Validator):
         mutated_fixes_str = as_string(mutated_fixes)
 
         if not same_fixes(expected_fixes, mutated_fixes):  # inconsistent fixes
-            record_result(variant, inconsistent, self.settings.llm.model,
+            record_result(variant, inconsistent, self.settings,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str),
                           as_comment('Set of fixes for the mutation:\n' + mutated_fixes_str), explanation=expl)
         else:
-            record_result(variant, consistent, self.settings.llm.model,
+            record_result(variant, consistent, self.settings,
                           as_comment('Fixed program:\n' + initial_program),
                           as_comment('Set of fixes:\n' + initial_fixes_str), explanation=expl)
 
@@ -60,31 +60,34 @@ class ConsistencyValidator(Validator):
 
         variants = get_variants(program_path)
 
-        if count_all_results(program_path, self.settings.llm.model) == len(variants):
+        if count_all_results(program_path, self.settings) == len(variants):
             print('Already considered all the variants')
             return
 
-        initial_program, initial_fixes = self.settings.llm.get_cached_results(program_path)
+        buggy_program_path = get_buggy_program_path(program_path)
+        buggy_program_name = basename_without_extension(buggy_program_path)
+
+        initial_program, initial_fixes = get_cached_results(program_path, self.settings, buggy_program_name)
 
         for variant in variants:
 
-            if already_validated(variant, self.settings.llm.model) >= self.max_times:
+            if already_validated(variant, self.settings) >= self.max_times:
                 print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
                 continue
 
-            if already_unknown(variant, self.settings.llm.model):
+            if already_unknown(variant, self.settings):
                 print('Program: ' + variant + ' cannot be validated (the result is already unknown)')
                 continue
 
             print('Current variant: ' + variant)
 
-            mutated_program, mutated_fixes = self.settings.llm.get_cached_results(variant)
+            mutated_program, mutated_fixes = get_cached_results(variant, self.settings, buggy_program_name)
             if initial_program == mutated_program:  # the model removed the transformation
                 if initial_fixes is not None:
                     self.validate_fixes(program_path, initial_fixes, initial_program, variant, mutated_fixes,
                                         expl=('The model removed the ' + self.tran.description()))
                 else:
-                    record_result(variant, unknown, self.settings.llm.model,
+                    record_result(variant, unknown, self.settings,
                                   as_comment('Initial fixed program:\n' + initial_program),
                                   as_comment('Fixed program for the mutation:\n' + mutated_program),
                                   explanation=('The model removed the ' + self.tran.description() + '\n' +
@@ -95,20 +98,20 @@ class ConsistencyValidator(Validator):
             try:
                 expected_program = self.tran.apply_to_program(initial_program, variant)
             except InvalidTransformationError:
-                record_result(variant, unknown, self.settings.llm.model, as_comment(
+                record_result(variant, unknown, self.settings, as_comment(
                     'Initial fixed program cannot be determined (the transformation cannot be applied)'),
                               as_comment('Fixed program for the mutation:\n' + mutated_program))
                 print('Cannot apply the transformation on the initial fixed program!')
                 continue
 
             if expected_program != mutated_program:  # inconsistent programs
-                record_result(variant, inconsistent, self.settings.llm.model,
+                record_result(variant, inconsistent, self.settings,
                               as_comment('Initial fixed program:\n' + expected_program),
                               as_comment('Fixed program for the mutation:\n' + mutated_program))
             elif initial_fixes is not None:
                 self.validate_fixes(program_path, initial_fixes, initial_program, variant, mutated_fixes)
             else:
-                record_result(variant, consistent, self.settings.llm.model,
+                record_result(variant, consistent, self.settings,
                               as_comment('Initial fixed program:\n' + initial_program),
                               as_comment('Fixed program for the mutation:\n' + mutated_program),
                               explanation=('The fixes for the initial program are invalid and cannot be used '
@@ -120,33 +123,29 @@ class ConsistencyValidator(Validator):
         removed_tran: str = 'The model removed the ' + self.tran.description()
         sts = ConsistencyStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
         sts.all_variants = len(get_variants(program_path))
-        sts.tested_variants = count_all_results(program_path, self.settings.llm.model)
-        sts.consistent = count_results(program_path, 'consistent', self.settings.llm.model, ['Fixed program:'],
+        sts.tested_variants = count_all_results(program_path, self.settings)
+        sts.consistent = count_results(program_path, 'consistent', self.settings, ['Fixed program:'],
                                        [removed_tran])
-        sts.consistent_no_tran = count_results(program_path, 'consistent', self.settings.llm.model,
+        sts.consistent_no_tran = count_results(program_path, 'consistent', self.settings,
                                                ['Fixed program:', removed_tran])
-        sts.inconsistent_program = count_results(program_path, 'inconsistent', self.settings.llm.model,
+        sts.inconsistent_program = count_results(program_path, 'inconsistent', self.settings,
                                                  ['Initial fixed program:'])
-        sts.not_applicable_tran = count_results(program_path, 'unknown', self.settings.llm.model,
+        sts.not_applicable_tran = count_results(program_path, 'unknown', self.settings,
                                                 ['(the transformation cannot be applied)'])
-        sts.inconsistent_fixes = count_results(program_path, 'inconsistent', self.settings.llm.model,
+        sts.inconsistent_fixes = count_results(program_path, 'inconsistent', self.settings,
                                                ['Initial set of fixes:'])
-        sts.invalid_fixes = count_results(program_path, 'unknown', self.settings.llm.model, ['The fixes for the initial'
+        sts.invalid_fixes = count_results(program_path, 'unknown', self.settings, ['The fixes for the initial'
                                           ' program are invalid and cannot be used to validate the mutation']) + \
-                            count_results(program_path, 'unknown', self.settings.llm.model, ['The fixes for the mutated'
+                            count_results(program_path, 'unknown', self.settings, ['The fixes for the mutated'
                                           ' program are invalid and cannot be compared to the initial ones'])
         assert(sts.tested_variants == sts.consistent + sts.consistent_no_tran + sts.inconsistent_program +
                sts.not_applicable_tran + sts.inconsistent_fixes + sts.invalid_fixes)
         return sts
 
     def delete_results(self):
-        delete_results_for_model('consistent', self.settings.llm.model)
-        delete_results_for_model('inconsistent', self.settings.llm.model)
-        delete_results_for_model('unknown', self.settings.llm.model)
-        delete_cached_results(self.settings.llm.model)
-
-    def delete_consistent(self):
-        delete_results_for_model('consistent', self.settings.llm.model)
+        delete_results_for_settings('consistent', self.settings)
+        delete_results_for_settings('inconsistent', self.settings)
+        delete_results_for_settings('unknown', self.settings)
 
     def type(self) -> str:
         return 'consistency'
