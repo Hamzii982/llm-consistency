@@ -4,7 +4,8 @@ from typing import List
 
 from src.fixes.Fix import Fix
 from src.runner.Settings import Settings
-from src.utils.FileUtils import delete_file, index_driver_code
+from src.utils.FileUtils import delete_file, index_driver_code, basename_without_extension
+from src.utils.ValidatorUtils import get_buggy_program_path
 
 
 def get_test_driver(program_path: str) -> str:
@@ -21,8 +22,10 @@ def get_fixed_program_path(program_path: str, settings: Settings, buggy_program_
 def delete_cached_results(settings: Settings):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-            delete_file(get_fixed_program_path(program, settings))
-            delete_file(get_fixes_path(program, settings))
+            buggy_program_path = get_buggy_program_path(program)
+            buggy_program_name = basename_without_extension(buggy_program_path)
+            delete_file(get_fixed_program_path(program, settings, buggy_program_name))
+            delete_file(get_fixes_path(program, settings, buggy_program_name))
 
 
 def get_fixes_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:
