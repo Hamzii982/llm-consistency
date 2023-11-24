@@ -89,9 +89,14 @@ class LanguageModel:
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
             if not matched:
-                raise InvalidFixError
-            lineno = int(matched.group(1))
-            text = matched.group(2).lstrip()
+                if self.__check_fixes:
+                    raise InvalidFixError
+                else:
+                    lineno = -1  # default, to mark an error
+                    text = gpt_fix
+            else:
+                lineno = int(matched.group(1))
+                text = matched.group(2).lstrip()
             try:
                 fix = Fix(lineno, text, check=self.__check_fixes)
                 fixes.append(fix)
