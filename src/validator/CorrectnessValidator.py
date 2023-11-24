@@ -5,7 +5,8 @@ from random import sample
 from typing import List
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import create_folder, get_fixed_program_path, as_comment
+from src.utils.FileUtils import create_folder
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment
 from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_model
 from src.validator.Validator import Validator
 from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics

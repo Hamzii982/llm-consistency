@@ -6,8 +6,9 @@ from typing import List
 
 from sortedcontainers import SortedSet
 
-from src.utils.FileUtils import delete_file, delete_folder, as_comment
+from src.utils.FileUtils import delete_file, delete_folder
 from src.fixes.Fix import Fix
+from src.utils.RunnerUtils import as_comment
 
 
 def record_result(file: str, folder: str, model: str, expected_output: str, actual_output='', explanation=''):

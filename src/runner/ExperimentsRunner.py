@@ -3,8 +3,9 @@ import time
 from typing import List
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import write_and_format, create_folder, get_result_file_content, get_variants, \
-    get_fixed_program_path, get_fixes_path, get_fixes, as_comment, as_string, get_test_driver, index_driver_code
+from src.utils.FileUtils import write_and_format, create_folder, get_result_file_content
+from src.utils.RunnerUtils import get_variants, get_fixed_program_path, get_fixes_path, get_fixes, as_comment, \
+    as_string, get_test_driver, index_driver_code
 from src.fixes.Fix import Fix
 
 

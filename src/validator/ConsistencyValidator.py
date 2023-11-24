@@ -3,7 +3,8 @@ import os
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.FileUtils import create_folder, get_variants, as_string, as_comment, delete_cached_results
+from src.utils.FileUtils import create_folder
+from src.utils.RunnerUtils import get_variants, as_string, as_comment, delete_cached_results
 from src.utils.ValidatorUtils import record_result, delete_results_for_model, already_validated, already_unknown, \
     same_fixes, count_results, count_all_results
 from src.validator.statistics.ConsistencyStatistics import ConsistencyStatistics
