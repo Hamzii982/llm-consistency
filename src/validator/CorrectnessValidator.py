@@ -5,9 +5,10 @@ from random import sample
 from typing import List
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import create_folder
+from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_fixed_program_path, as_comment
-from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_model
+from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_model, \
+    get_buggy_program_path
 from src.validator.Validator import Validator
 from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
 
@@ -35,16 +36,18 @@ class CorrectnessValidator(Validator):
         self.program_to_results[program_path] = (correct, incorrect)
 
         problem_path = os.path.dirname(program_path)
+        buggy_program_path = get_buggy_program_path(program_path)
+        buggy_program_name = basename_without_extension(buggy_program_path)
+
         testcases: List = get_testcases(problem_path)
 
         validation_test_cases = sample(testcases, floor(len(testcases) * self.percentage_for_validation))
         test_test_cases = [t for t in testcases if t not in validation_test_cases]
 
         self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
-
-        fixed_programs = [get_fixed_program_path(program_path, self.settings.llm.model)]
-        for program in fixed_programs:
-            self.validate_file(program, program_path)
+        # validate the fixed program
+        fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
+        self.validate_file(fixed_program, program_path)
 
     def validate_file(self, file_path, program_path):
         correct, incorrect = self.program_to_results[program_path]
@@ -91,7 +94,7 @@ class CorrectnessValidator(Validator):
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
         stats = CorrectnessStatistics(self.settings.llm.model, os.path.basename(problem_path),
                                       os.path.basename(program_path))
-        stats.tested_programs = len([get_fixed_program_path(program_path, self.settings.llm.model)])
+        stats.tested_programs = 1
         testcases: List = get_testcases(problem_path)
         stats.testcases = len(testcases) - floor(len(testcases) * self.percentage_for_validation)
         stats.correct = count_results(program_path, 'correct', self.settings.llm.model)
