@@ -45,4 +45,7 @@ def index_driver_code(file_content: str) -> int:
     index = file_content.find('# Driver Code Starts')
     if index != -1:
         return index
-    return file_content.find('if __name__ == "__main__":')
+    index = file_content.find('if __name__ == "__main__":')
+    if index != -1:
+        return index
+    return file_content.find('if __name__ == \'__main__\':')
