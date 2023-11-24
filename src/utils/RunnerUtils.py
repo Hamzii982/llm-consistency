@@ -14,8 +14,8 @@ def get_test_driver(program_path: str) -> str:
         return file_content[index:]
 
 
-def get_fixed_program_path(program_path: str, settings: Settings) -> str:
-    return os.path.join(program_path, 'cached', str(settings) + '_' + 'fixed.py')
+def get_fixed_program_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:
+    return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixed.py')
 
 
 def delete_cached_results(settings: Settings):
@@ -25,8 +25,8 @@ def delete_cached_results(settings: Settings):
             delete_file(get_fixes_path(program, settings))
 
 
-def get_fixes_path(program_path: str, settings: Settings) -> str:
-    return os.path.join(program_path, 'cached', str(settings) + '_' + 'fixes.txt')
+def get_fixes_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:
+    return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixes.txt')
 
 
 def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
