@@ -3,14 +3,14 @@ from src.llm.LanguageModel import LanguageModel
 
 class Settings:
 
-    def __init__(self, model: str, incremental_prompting=False, check_fixes=False, max_attempts=0):
+    def __init__(self, model: str, incremental_prompting=False, check_fixes=False, max_attempts=1):
         self.llm_model: str = model
         self.incremental_prompting: bool = incremental_prompting
         self.check_fixes: bool = check_fixes
         if self.check_fixes:
             self.max_attempts: int = max_attempts
         else:
-            self.max_attempts: int = 0
+            self.max_attempts: int = 1
         self.llm: LanguageModel = LanguageModel(self.llm_model, self.incremental_prompting,
                                                 self.check_fixes, self.max_attempts)
 
