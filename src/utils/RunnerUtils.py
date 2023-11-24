@@ -54,7 +54,7 @@ def get_fixes_path(program_path: str, settings: Settings, buggy_program_name: st
 def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
     fixes = []
     for fix in fixes_str.split('\n'):
-        matched = re.search(r"Line (\d+):(.*)", fix)
+        matched = re.search(r"Line (-?\d+):(.*)", fix)
         lineno = int(matched.group(1))
         text = matched.group(2).lstrip()
         fixes.append(Fix(lineno, text, check))
