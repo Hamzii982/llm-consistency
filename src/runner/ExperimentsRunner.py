@@ -53,6 +53,8 @@ class ExperimentsRunner:
             conv = self.settings.llm.conversation_prompt_repair(problem_path, buggy_program_path)
             fixes = self.settings.llm.answer_fixes(conv, program)
             self.cache_fixes(program_path, fixes, buggy_program_name)
+        else:
+            print('Results already cached')
 
     def cache_results(self, program_path: str, program: str, fixes: List[Fix] | None, buggy_program_name: str):
         self.cache_program(program_path, program, buggy_program_name)
