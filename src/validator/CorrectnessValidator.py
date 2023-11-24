@@ -92,8 +92,7 @@ class CorrectnessValidator(Validator):
         delete_results_for_model('incorrect', self.settings.llm.model)
 
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
-        stats = CorrectnessStatistics(self.settings.llm.model, os.path.basename(problem_path),
-                                      os.path.basename(program_path))
+        stats = CorrectnessStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
         stats.tested_programs = 1
         testcases: List = get_testcases(problem_path)
         stats.testcases = len(testcases) - floor(len(testcases) * self.percentage_for_validation)
@@ -103,7 +102,7 @@ class CorrectnessValidator(Validator):
         return stats
 
     def summary(self, statistics: [CorrectnessStatistics]) -> CorrectnessStatistics:
-        summary_stats = CorrectnessStatistics(statistics[0].model, statistics[0].problem)
+        summary_stats = CorrectnessStatistics(statistics[0].settings, statistics[0].problem)
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
         summary_stats.testcases = sum([s.testcases for s in statistics])
         summary_stats.correct = sum([s.correct for s in statistics])

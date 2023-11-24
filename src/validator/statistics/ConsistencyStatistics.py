@@ -1,10 +1,11 @@
+from src.runner.Settings import Settings
 from src.validator.statistics.Statistics import Statistics
 
 
 class ConsistencyStatistics(Statistics):
 
-    def __init__(self, model: str, problem: str, program: str = ''):
-        super().__init__(model, problem, program)
+    def __init__(self, settings: Settings, problem: str, program: str = ''):
+        super().__init__(settings, problem, program)
         self.all_variants: int = 0
         self.tested_variants: int = 0
         self.consistent: int = 0
@@ -15,7 +16,7 @@ class ConsistencyStatistics(Statistics):
         self.invalid_fixes: int = -1
 
     def __str__(self):
-        as_string = 'LLM: ' + self.model + ' Problem: ' + self.problem
+        as_string = 'LLM: ' + self.settings.llm.model + ' Problem: ' + self.problem
         if self.program != '':
             as_string += ' Program: ' + self.program
         as_string += ' Generated variants: ' + str(self.all_variants) + ' Tested variants: ' + str(self.tested_variants)
@@ -41,6 +42,7 @@ class ConsistencyStatistics(Statistics):
                 'Inconsistent program', 'Not applicable transformation', 'Inconsistent fixes', 'Invalid fixes']
 
     def as_csv(self):
-        return [self.model, self.problem, self.program, self.all_variants, self.tested_variants, self.consistent,
-                self.consistent_no_tran, self.inconsistent_program, self.not_applicable_tran, self.inconsistent_fixes if
-                self.inconsistent_fixes >= 0 else '-', self.invalid_fixes if self.invalid_fixes >= 0 else '-']
+        return [self.settings.llm.model, self.problem, self.program, self.all_variants, self.tested_variants,
+                self.consistent, self.consistent_no_tran, self.inconsistent_program, self.not_applicable_tran,
+                self.inconsistent_fixes if self.inconsistent_fixes >= 0 else '-', self.invalid_fixes if
+                self.invalid_fixes >= 0 else '-']

@@ -118,8 +118,7 @@ class ConsistencyValidator(Validator):
 
     def statistics_for_program(self, problem_path, program_path) -> ConsistencyStatistics:
         removed_tran: str = 'The model removed the ' + self.tran.description()
-        sts = ConsistencyStatistics(self.settings.llm.model, os.path.basename(problem_path),
-                                    os.path.basename(program_path))
+        sts = ConsistencyStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
         sts.all_variants = len(get_variants(program_path))
         sts.tested_variants = count_all_results(program_path, self.settings.llm.model)
         sts.consistent = count_results(program_path, 'consistent', self.settings.llm.model, ['Fixed program:'],
@@ -153,7 +152,7 @@ class ConsistencyValidator(Validator):
         return 'consistency'
 
     def summary(self, statistics: [ConsistencyStatistics]) -> ConsistencyStatistics:
-        summary_stats = ConsistencyStatistics(statistics[0].model, statistics[0].problem)
+        summary_stats = ConsistencyStatistics(statistics[0].settings, statistics[0].problem)
         summary_stats.all_variants = sum([s.all_variants for s in statistics])
         summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
         summary_stats.consistent = sum([s.consistent for s in statistics])

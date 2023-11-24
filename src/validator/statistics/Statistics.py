@@ -1,12 +1,14 @@
 from abc import ABC
 
+from src.runner.Settings import Settings
+
 
 class Statistics(ABC):
 
-    def __init__(self, model: str, problem: str, program: str = ''):
+    def __init__(self, settings: Settings, problem: str, program: str = ''):
+        self.settings = settings
         self.problem: str = problem
         self.program: str = program
-        self.model: str = model
 
     def as_csv(self):
         pass

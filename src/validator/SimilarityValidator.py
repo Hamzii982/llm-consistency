@@ -40,8 +40,7 @@ class SimilarityValidator(Validator):
         return 'similarity'
 
     def statistics_for_program(self, problem_path, program_path) -> SimilarityStatistics:
-        stats = SimilarityStatistics(self.settings.llm.model, os.path.basename(problem_path),
-                                     os.path.basename(program_path))
+        stats = SimilarityStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
         stats.tested_programs = 1
         buggy_program_path = get_buggy_program_path(program_path)
         buggy_program_name = basename_without_extension(buggy_program_path)
@@ -50,7 +49,7 @@ class SimilarityValidator(Validator):
         return stats
 
     def summary(self, statistics: [SimilarityStatistics]) -> SimilarityStatistics:
-        summary_stats = SimilarityStatistics(statistics[0].model, statistics[0].problem)
+        summary_stats = SimilarityStatistics(statistics[0].settings, statistics[0].problem)
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
         for s in statistics:
             summary_stats.edit_distances += s.edit_distances
