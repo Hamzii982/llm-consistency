@@ -17,20 +17,20 @@ from src.fixes.Fix import Fix
 class LanguageModel:
 
     def __init__(self, model: str, incremental_prompting: bool, check_fixes: bool, max_attempts: int):
-        self.model = model
+        self.__model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
-        self.incremental_prompting = incremental_prompting
-        self.check_fixes = check_fixes
-        self.max_grammar_attempts = max_attempts
+        self.__incremental_prompting = incremental_prompting
+        self.__check_fixes = check_fixes
+        self.__max_grammar_attempts = max_attempts
 
     def __ask(self, conversation: List):
         waiting_time: int = 20
         while True:
             try:
                 answer: ChatCompletion = openai.ChatCompletion.create(
-                    model=self.model,
+                    model=self.__model,
                     messages=conversation,
                     temperature=0
                 )
@@ -65,7 +65,7 @@ class LanguageModel:
             conversation.append({'role': 'assistant', 'content': solution_class})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
 
-        if counter == self.max_grammar_attempts:
+        if counter == self.__max_grammar_attempts:
             return None
 
         gpt_fixes = self.__ask(conversation)
@@ -74,8 +74,8 @@ class LanguageModel:
             print(gpt_fixes)
             return None
 
-        gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]  # remove additional text (sometimes the LLM apologizes for
-                                                         # making mistakes :) )
+        # remove additional text (sometimes the LLM apologizes for making mistakes :) )
+        gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]
 
         fixes = []
         gpt_fixes_lines = gpt_fixes.split('\n')
@@ -93,7 +93,7 @@ class LanguageModel:
             lineno = int(matched.group(1))
             text = matched.group(2).lstrip()
             try:
-                fix = Fix(lineno, text, check=self.check_fixes)
+                fix = Fix(lineno, text, check=self.__check_fixes)
                 fixes.append(fix)
             except InvalidFixError as e:
                 print('Invalid fix: ' + gpt_fix + ' ' + e.hint)

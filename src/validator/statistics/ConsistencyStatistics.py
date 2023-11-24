@@ -16,9 +16,7 @@ class ConsistencyStatistics(Statistics):
         self.invalid_fixes: int = -1
 
     def __str__(self):
-        as_string = 'LLM: ' + self.settings.llm.model + ' Problem: ' + self.problem
-        if self.program != '':
-            as_string += ' Program: ' + self.program
+        as_string = self.settings_info()
         as_string += ' Generated variants: ' + str(self.all_variants) + ' Tested variants: ' + str(self.tested_variants)
         as_string += ' Consistent program & fixes: ' + str(self.consistent)
         as_string += ' Consistent program & fixes (removed transformation): ' + str(self.consistent_no_tran)
@@ -37,12 +35,14 @@ class ConsistencyStatistics(Statistics):
         return as_string
 
     def csv_header(self):
-        return ['LLM', 'Problem', 'Program', 'Generated variants', 'Tested variants',
-                'Consistent program & fixes', 'Consistent program & fixes (removed transformation)',
-                'Inconsistent program', 'Not applicable transformation', 'Inconsistent fixes', 'Invalid fixes']
+        return ['LLM', 'Incremental prompting', 'Check fixes', 'Max attempts', 'Problem', 'Program',
+                'Generated variants', 'Tested variants', 'Consistent program & fixes', 'Consistent program & fixes '
+                '(removed transformation)', 'Inconsistent program', 'Not applicable transformation',
+                'Inconsistent fixes', 'Invalid fixes']
 
     def as_csv(self):
-        return [self.settings.llm.model, self.problem, self.program, self.all_variants, self.tested_variants,
+        return [self.settings.llm_model, self.settings.incremental_prompting, self.settings.check_fixes,
+                self.settings.max_attempts, self.problem, self.program, self.all_variants, self.tested_variants,
                 self.consistent, self.consistent_no_tran, self.inconsistent_program, self.not_applicable_tran,
                 self.inconsistent_fixes if self.inconsistent_fixes >= 0 else '-', self.invalid_fixes if
                 self.invalid_fixes >= 0 else '-']

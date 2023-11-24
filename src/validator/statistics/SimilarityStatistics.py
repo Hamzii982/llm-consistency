@@ -22,9 +22,7 @@ class SimilarityStatistics(Statistics):
 
     def __str__(self):
         self.compute()
-        as_string = 'LLM: ' + self.settings.llm.model + ' Problem: ' + self.problem
-        if self.program != '':
-            as_string += ' Program: ' + self.program
+        as_string = self.settings_info()
         as_string += ' Tested fixed programs: ' + str(self.tested_programs)
         as_string += ' Min edit distance: ' + str(self.__min_distance)
         as_string += ' Max edit distance: ' + str(self.__max_distance)
@@ -32,10 +30,11 @@ class SimilarityStatistics(Statistics):
         return as_string
 
     def csv_header(self):
-        return ['LLM', 'Problem', 'Program', 'Tested fixed programs', 'Min edit distance', 'Max edit distance',
-                'Average edit distance']
+        return ['LLM', 'Incremental prompting', 'Check fixes', 'Max attempts', 'Problem', 'Program',
+                'Tested fixed programs', 'Min edit distance', 'Max edit distance', 'Average edit distance']
 
     def as_csv(self):
         self.compute()
-        return [self.settings.llm.model, self.problem, self.program, self.tested_programs, self.__min_distance,
+        return [self.settings.llm_model, self.settings.incremental_prompting, self.settings.check_fixes,
+                self.settings.max_attempts, self.problem, self.program, self.tested_programs, self.__min_distance,
                 self.__max_distance, self.__average_distance]

@@ -12,9 +12,7 @@ class CorrectnessStatistics(Statistics):
         self.incorrect: int = 0
 
     def __str__(self):
-        as_string = 'LLM: ' + self.settings.llm.model + ' Problem: ' + self.problem
-        if self.program != '':
-            as_string += ' Program: ' + self.program
+        as_string = self.settings_info()
         as_string += ' Tested fixed programs: ' + str(self.tested_programs)
         as_string += ' Testcases: ' + str(self.testcases)
         as_string += ' Correct fixed programs: ' + str(self.correct)
@@ -22,9 +20,10 @@ class CorrectnessStatistics(Statistics):
         return as_string
 
     def csv_header(self):
-        return ['LLM', 'Problem', 'Program', 'Tested fixed programs', 'Testcases', 'Correct fixed programs',
-                'Incorrect fixed programs']
+        return ['LLM', 'Incremental prompting', 'Check fixes', 'Max attempts', 'Problem', 'Program',
+                'Tested fixed programs', 'Testcases', 'Correct fixed programs', 'Incorrect fixed programs']
 
     def as_csv(self):
-        return [self.settings.llm.model, self.problem, self.program, self.tested_programs, self.testcases,
+        return [self.settings.llm_model, self.settings.incremental_prompting, self.settings.check_fixes,
+                self.settings.max_attempts, self.problem, self.program, self.tested_programs, self.testcases,
                 self.correct, self.incorrect]
