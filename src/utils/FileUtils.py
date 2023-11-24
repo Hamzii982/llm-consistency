@@ -49,6 +49,13 @@ def index_driver_code(file_content: str) -> int:
     return file_content.find('if __name__ == "__main__":')
 
 
+def get_test_driver(program_path: str) -> str:
+    with open(program_path, 'r') as file:
+        file_content = file.read()
+        index = index_driver_code(file_content)
+        return file_content[index:]
+
+
 def get_fixed_program_path(program_path: str, settings: Settings) -> str:
     return os.path.join(program_path, 'cached', str(settings) + '_' + 'fixed.py')
 

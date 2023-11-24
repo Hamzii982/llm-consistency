@@ -4,7 +4,7 @@ from typing import List
 
 from src.runner.Settings import Settings
 from src.utils.FileUtils import write_and_format, create_folder, get_result_file_content, get_variants, \
-    get_fixed_program_path, get_fixes_path, get_fixes, as_comment, as_string
+    get_fixed_program_path, get_fixes_path, get_fixes, as_comment, as_string, get_test_driver, index_driver_code
 from src.fixes.Fix import Fix
 
 
@@ -27,18 +27,21 @@ class ExperimentsRunner:
         variants = get_variants(program_path)
 
         buggy_program_path = os.path.join(program_path, 'buggy.py')
+        test_driver = get_test_driver(buggy_program_path)
         problem_path = os.path.dirname(program_path)
 
-        self.fixed_program_and_fixes(program_path, problem_path, buggy_program_path)
+        self.fixed_program_and_fixes(program_path, problem_path, buggy_program_path, test_driver)
 
         for variant in variants:
             print('Current variant: ' + variant)
-            self.fixed_program_and_fixes(program_path, problem_path, variant)
+            self.fixed_program_and_fixes(program_path, problem_path, variant, test_driver)
 
-    def fixed_program_and_fixes(self, program_path: str, problem_path: str, buggy_program_path: str):
+    def fixed_program_and_fixes(self, program_path: str, problem_path: str, buggy_program_path: str, test_driver: str):
         program, fixes = self.get_cached_results(program_path)
         if program is None and fixes is None:  # there are no cached results
             program, fixes = self.settings.llm.answer(problem_path, buggy_program_path)
+            if index_driver_code(program) == -1:
+                program += '\n\n' + test_driver
             self.cache_results(program_path, program, fixes)
 
         elif program is not None and fixes is None:  # there are no cached fixes
