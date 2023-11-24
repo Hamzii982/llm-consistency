@@ -4,9 +4,9 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
-from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results
+from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_path
 from src.utils.ValidatorUtils import record_result, delete_results_for_settings, already_validated, already_unknown, \
-    same_fixes, count_results, count_all_results, get_buggy_program_path
+    same_fixes, count_results, count_all_results
 from src.validator.statistics.ConsistencyStatistics import ConsistencyStatistics
 from src.validator.Validator import Validator
 

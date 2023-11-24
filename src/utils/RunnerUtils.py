@@ -5,7 +5,6 @@ from typing import List
 from src.fixes.Fix import Fix
 from src.runner.Settings import Settings
 from src.utils.FileUtils import delete_file, index_driver_code, basename_without_extension, get_result_file_content
-from src.utils.ValidatorUtils import get_buggy_program_path
 
 
 def get_test_driver(program_path: str) -> str:
@@ -60,6 +59,10 @@ def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
         fixes.append(Fix(lineno, text, check))
 
     return fixes
+
+
+def get_buggy_program_path(program_path: str) -> str:
+    return os.path.join(program_path, 'buggy.py')
 
 
 def get_variants(program_path: str):

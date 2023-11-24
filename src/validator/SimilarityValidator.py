@@ -4,8 +4,8 @@ from Levenshtein import distance
 
 from src.runner.Settings import Settings
 from src.utils.FileUtils import basename_without_extension
-from src.utils.RunnerUtils import get_fixed_program_path, as_comment
-from src.utils.ValidatorUtils import get_buggy_program_path, get_edit_distance
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path
+from src.utils.ValidatorUtils import get_edit_distance
 from src.validator.Validator import Validator
 from src.validator.statistics.SimilarityStatistics import SimilarityStatistics
 

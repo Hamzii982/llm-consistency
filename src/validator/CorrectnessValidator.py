@@ -6,9 +6,8 @@ from typing import List
 
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
-from src.utils.RunnerUtils import get_fixed_program_path, as_comment
-from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings, \
-    get_buggy_program_path
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path
+from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings
 from src.validator.Validator import Validator
 from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
 

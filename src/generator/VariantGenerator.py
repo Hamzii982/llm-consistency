@@ -4,7 +4,7 @@ from typing import List
 from src.generator.transformations.Transformation import Transformation
 from src.utils.FileUtils import create_folder
 from src.utils.GeneratorUtils import delete_variants
-from src.utils.ValidatorUtils import get_buggy_program_path
+from src.utils.RunnerUtils import get_buggy_program_path
 
 
 class VariantGenerator:

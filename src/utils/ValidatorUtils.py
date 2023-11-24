@@ -104,10 +104,6 @@ def already_unknown(program_path: str, settings: Settings) -> bool:
     return get_frequency(program_path, unknown, settings) > 0
 
 
-def get_buggy_program_path(program_path: str) -> str:
-    return os.path.join(program_path, 'buggy.py')
-
-
 def same_fixes(fixes1: List[Fix], fixes2: List[Fix]) -> bool:
     if len(fixes1) != len(fixes2):
         return False
