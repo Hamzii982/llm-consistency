@@ -16,7 +16,8 @@ def main():
     #generator.delete_all()
     #generator.generate_all()
 
-    settings: Settings = Settings('gpt-3.5-turbo')
+    settings: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
+                                  check_fixes=False, max_attempts=0)
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
     runner.run_all()

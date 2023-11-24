@@ -43,7 +43,7 @@ class ExperimentsRunner:
         if program is None and fixes is None:  # there are no cached results
             program, fixes = self.settings.llm.answer(problem_path, buggy_program_path)
             if index_driver_code(program) == -1:
-                program += '\n\n' + test_driver
+                program += '\n\n\n' + test_driver
             self.cache_results(program_path, program, fixes, buggy_program_name)
 
         elif program is not None and fixes is None:  # there are no cached fixes

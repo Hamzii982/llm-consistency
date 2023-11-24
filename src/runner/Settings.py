@@ -3,7 +3,7 @@ from src.llm.LanguageModel import LanguageModel
 
 class Settings:
 
-    def __init__(self, model: str, incremental_prompting=False, check_fixes=True, max_attempts: int = 5):
+    def __init__(self, model: str, incremental_prompting=False, check_fixes=False, max_attempts=0):
         self.llm_model: str = model
         self.incremental_prompting: bool = incremental_prompting
         self.check_fixes: bool = check_fixes
