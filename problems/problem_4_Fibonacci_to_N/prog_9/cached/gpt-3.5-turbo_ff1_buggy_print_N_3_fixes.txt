@@ -1,0 +1,7 @@
+Line 10: remove print(N)
+Line 12: change if N == 1 into elif N == 1
+Line 14: add else before ans.append(0)
+Line 15: add else before a = 1
+Line 16: add else before b = 1
+
+# Result cached on: 25/11/2023 - 21:59:05 GMT

@@ -1,0 +1,6 @@
+Line 13: change "a = 1" into "a = 0"
+Line 14: change "b = 1" into "b = 1"
+Line 15: change "c = a + b" into "c = a + b"
+Line 16: remove "print(c)"
+
+# Result cached on: 25/11/2023 - 22:00:27 GMT

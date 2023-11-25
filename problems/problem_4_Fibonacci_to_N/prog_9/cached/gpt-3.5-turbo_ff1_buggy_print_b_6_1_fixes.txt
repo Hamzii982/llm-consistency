@@ -1,0 +1,3 @@
+Line 15: change print(b) into an empty line
+
+# Result cached on: 25/11/2023 - 22:03:42 GMT
