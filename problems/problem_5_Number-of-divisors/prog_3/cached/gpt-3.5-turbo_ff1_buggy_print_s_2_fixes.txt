@@ -1,0 +1,4 @@
+Line 7: remove print(s)
+Line 17: add "return c" after the for loop
+
+# Result cached on: 25/11/2023 - 19:31:18 GMT
