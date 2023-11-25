@@ -1,0 +1,7 @@
+Line 5: remove print(b)
+Line 23: remove input() and strip() from map() function
+Line 24: remove int() from input() function
+Line 25: remove _ from for loop
+Line 26: remove ob = Solution()
+
+# Result cached on: 24/11/2023 - 16:42:18 GMT

@@ -1,0 +1,13 @@
+Line 16: remove print(b)
+Line 21: remove elif a < b:
+Line 22: remove v = ""
+Line 23: remove w = b - a
+Line 24: remove r = S2[:a]
+Line 25: remove t = S1
+Line 26: remove d = [(i, j) for i, j in zip(r, t)]
+Line 27: remove for i in d:
+Line 28: remove for j in i:
+Line 29: remove v += j
+Line 30: remove return v + S2[-w:]
+
+# Result cached on: 24/11/2023 - 21:03:39 GMT

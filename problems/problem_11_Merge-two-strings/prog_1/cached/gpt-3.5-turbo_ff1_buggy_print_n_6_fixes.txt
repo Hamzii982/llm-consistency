@@ -1,0 +1,5 @@
+Line 9: remove print(n)
+Line 15: remove ob = Solution()
+Line 16: remove print(ob.merge(S1, S2))
+
+# Result cached on: 24/11/2023 - 21:55:40 GMT
