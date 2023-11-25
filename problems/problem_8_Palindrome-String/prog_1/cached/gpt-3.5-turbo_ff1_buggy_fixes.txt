@@ -1,0 +1,6 @@
+Line 6: change j = len(S) to j = len(S) - 1
+Line 9: change if S[i] == S[j] to if S[i] != S[j]
+Line 10: move i += 1 inside the else block
+Line 11: move j -= 1 inside the else block
+
+# Result cached on: 25/11/2023 - 21:01:09 GMT

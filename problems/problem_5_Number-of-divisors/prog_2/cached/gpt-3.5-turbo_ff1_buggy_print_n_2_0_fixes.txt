@@ -1,0 +1,5 @@
+Line 6: remove print(n)
+Line 8: change range(1, n + 1) into range(1, int(n**0.5) + 1)
+Line 9: add if i != n // i and n // i % 3 == 0: before c += 1
+
+# Result cached on: 25/11/2023 - 19:52:19 GMT

@@ -1,0 +1,4 @@
+Line 4: remove print(ans)
+Line 19: remove "elif i != N // i and"
+
+# Result cached on: 25/11/2023 - 20:01:18 GMT
