@@ -3,8 +3,8 @@ import os
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.FileUtils import create_folder, basename_without_extension
-from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_path
+from src.utils.FileUtils import create_folder
+from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name
 from src.utils.ValidatorUtils import record_result, delete_results_for_settings, already_validated, already_unknown, \
     same_fixes, count_results, count_all_results
 from src.validator.statistics.ConsistencyStatistics import ConsistencyStatistics
@@ -64,8 +64,7 @@ class ConsistencyValidator(Validator):
             print('Already considered all the variants')
             return
 
-        buggy_program_path = get_buggy_program_path(program_path)
-        buggy_program_name = basename_without_extension(buggy_program_path)
+        buggy_program_name = get_buggy_program_name(program_path)
 
         initial_program, initial_fixes = get_cached_results(program_path, self.settings, buggy_program_name)
 

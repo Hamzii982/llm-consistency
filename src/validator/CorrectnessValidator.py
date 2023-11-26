@@ -6,7 +6,7 @@ from typing import List
 
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
-from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path, get_variants
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_variants, get_buggy_program_name
 from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings
 from src.validator.Validator import Validator
 from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
@@ -35,8 +35,7 @@ class CorrectnessValidator(Validator):
         self.program_to_results[program_path] = (correct, incorrect)
 
         problem_path = os.path.dirname(program_path)
-        buggy_program_path = get_buggy_program_path(program_path)
-        buggy_program_name = basename_without_extension(buggy_program_path)
+        buggy_program_name = get_buggy_program_name(program_path)
 
         testcases: List = get_testcases(problem_path)
 
@@ -98,7 +97,8 @@ class CorrectnessValidator(Validator):
 
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
         stats = CorrectnessStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
-        stats.tested_programs = 1
+        stats.tested_variants = len(get_variants(program_path))
+        stats.tested_programs = 1 + stats.tested_variants
         testcases: List = get_testcases(problem_path)
         stats.testcases = len(testcases) - floor(len(testcases) * self.percentage_for_validation)
         stats.correct = count_results(program_path, 'correct', self.settings)
@@ -109,7 +109,10 @@ class CorrectnessValidator(Validator):
     def summary(self, statistics: [CorrectnessStatistics]) -> CorrectnessStatistics:
         summary_stats = CorrectnessStatistics(statistics[0].settings, statistics[0].problem)
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
+        summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
         summary_stats.testcases = sum([s.testcases for s in statistics])
         summary_stats.correct = sum([s.correct for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
+        summary_stats.correct_fixed_program = sum([s.correct_fixed_program for s in statistics])
+        summary_stats.incorrect_fixed_program = sum([s.incorrect_fixed_program for s in statistics])
         return summary_stats

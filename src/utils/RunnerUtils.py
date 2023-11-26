@@ -18,6 +18,11 @@ def get_fixed_program_path(program_path: str, settings: Settings, buggy_program_
     return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixed.py')
 
 
+def get_buggy_program_name(program_path: str) -> str:
+    buggy_program_path = get_buggy_program_path(program_path)
+    return basename_without_extension(buggy_program_path)
+
+
 def get_cached_program(program_path: str, settings: Settings, buggy_program_name: str) -> str | None:
     fixed_program_path = get_fixed_program_path(program_path, settings, buggy_program_name)
     return get_result_file_content(fixed_program_path)
