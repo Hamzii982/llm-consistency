@@ -12,16 +12,13 @@ from src.fixes.Fix import Fix
 from src.utils.RunnerUtils import as_comment
 
 
-def record_result(file: str, folder: str, settings: Settings, expected_output: str, actual_output='', explanation=''):
+def record_result(file: str, folder: str, expected_output: str, actual_output='', explanation=''):
     shutil.copy(file, folder)
 
     today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
 
-    now = time.time_ns() // 1_000_000
-    file_name_old = os.path.join(folder, os.path.basename(file))
-    file_name_new: str = os.path.splitext(file_name_old)[0] + '_' + str(settings) + '_' + str(now) + '.py'
-    os.rename(file_name_old, file_name_new)
-    with open(file_name_new, 'a') as moved_file:
+    file_name = os.path.join(folder, os.path.basename(file))
+    with open(file_name, 'a') as moved_file:
         moved_file.write('\n' + as_comment('Experiment performed on: ' + today + ' GMT'))
         moved_file.write('\n' + expected_output + '\n' + actual_output)
         if explanation != '':

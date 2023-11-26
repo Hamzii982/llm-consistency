@@ -72,25 +72,25 @@ class CorrectnessValidator(Validator):
                         # get just the last printed value
                         actual_output = output.decode('utf-8').split('\n')[-2].strip()
                         if actual_output != expected_output:
-                            record_result(file_path, incorrect, self.settings,
+                            record_result(file_path, incorrect,
                                           as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                           as_comment('Actual output:\n' + actual_output))
                             correct_program = False
                             break
                     except subprocess.TimeoutExpired:
-                        record_result(file_path, incorrect, self.settings,
+                        record_result(file_path, incorrect,
                                       as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                       as_comment('Actual output: None \n'), explanation='timeout')
                         correct_program = False
                         break
                     except subprocess.CalledProcessError as e:
-                        record_result(file_path, incorrect, self.settings,
+                        record_result(file_path, incorrect,
                                       as_comment('Expected output for ' + test_input + ':\n' + expected_output),
                                       as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
                         correct_program = False
                         break
         if correct_program:
-            record_result(file_path, correct, self.settings, as_comment('Same output for all test cases'))
+            record_result(file_path, correct, as_comment('Same output for all test cases'))
 
     def delete_results(self):
         delete_results_for_settings('correct', self.settings)

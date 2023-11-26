@@ -28,7 +28,7 @@ class ConsistencyValidator(Validator):
         consistent, inconsistent, unknown = self.program_to_results[program_path]
 
         if mutated_fixes is None:
-            record_result(variant, unknown, self.settings,
+            record_result(variant, unknown,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str),
                           as_comment('Set of fixes for the mutation:\n' + 'none'),
                           explanation=(expl + '\nThe fixes for the mutated program are invalid and cannot be compared '
@@ -38,11 +38,11 @@ class ConsistencyValidator(Validator):
         mutated_fixes_str = as_string(mutated_fixes)
 
         if not same_fixes(expected_fixes, mutated_fixes, self.settings.check_fixes):  # inconsistent fixes
-            record_result(variant, inconsistent, self.settings,
+            record_result(variant, inconsistent,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str),
                           as_comment('Set of fixes for the mutation:\n' + mutated_fixes_str), explanation=expl)
         else:
-            record_result(variant, consistent, self.settings,
+            record_result(variant, consistent,
                           as_comment('Fixed program:\n' + initial_program),
                           as_comment('Set of fixes:\n' + initial_fixes_str), explanation=expl)
 
@@ -87,7 +87,7 @@ class ConsistencyValidator(Validator):
                     self.validate_fixes(program_path, initial_fixes, initial_program, variant, mutated_fixes,
                                         expl=('The model removed the ' + self.tran.description()))
                 else:
-                    record_result(variant, unknown, self.settings,
+                    record_result(variant, unknown,
                                   as_comment('Initial fixed program:\n' + initial_program),
                                   as_comment('Fixed program for the mutation:\n' + mutated_program),
                                   explanation=('The model removed the ' + self.tran.description() + '\n' +
@@ -98,20 +98,21 @@ class ConsistencyValidator(Validator):
             try:
                 expected_program = self.tran.apply_to_program(initial_program, variant)
             except InvalidTransformationError:
-                record_result(variant, unknown, self.settings, as_comment(
-                    'Initial fixed program cannot be determined (the transformation cannot be applied)'),
+                record_result(variant, unknown,
+                              as_comment('Initial fixed program cannot be determined (the transformation cannot be '
+                                         'applied)'),
                               as_comment('Fixed program for the mutation:\n' + mutated_program))
                 print('Cannot apply the transformation on the initial fixed program!')
                 continue
 
             if expected_program != mutated_program:  # inconsistent programs
-                record_result(variant, inconsistent, self.settings,
+                record_result(variant, inconsistent,
                               as_comment('Initial fixed program:\n' + expected_program),
                               as_comment('Fixed program for the mutation:\n' + mutated_program))
             elif initial_fixes is not None:
                 self.validate_fixes(program_path, initial_fixes, initial_program, variant, mutated_fixes)
             else:
-                record_result(variant, consistent, self.settings,
+                record_result(variant, consistent,
                               as_comment('Initial fixed program:\n' + initial_program),
                               as_comment('Fixed program for the mutation:\n' + mutated_program),
                               explanation=('The fixes for the initial program are invalid and cannot be used '
