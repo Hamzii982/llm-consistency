@@ -3,7 +3,7 @@ import os
 
 from abc import ABC
 from src.runner.Settings import Settings
-from src.validator.statistics.ConsistencyStatistics import Statistics
+from src.validator.statistical_results.ConsistencyStatistics import Statistics
 
 
 class Validator(ABC):
@@ -16,7 +16,7 @@ class Validator(ABC):
                 self.validate_program(program)
 
     def collect_statistics(self):
-        with open('statistics' + '_' + self.type() + '_' + str(self.settings) + '.csv', 'w') as csv_file:
+        with open('statistical_results' + '_' + self.type() + '_' + str(self.settings) + '.csv', 'w') as csv_file:
             writer = csv.writer(csv_file)
             first = True
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:

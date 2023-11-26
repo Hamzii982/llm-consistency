@@ -1,5 +1,5 @@
 from src.runner.Settings import Settings
-from src.validator.statistics.Statistics import Statistics
+from src.validator.statistical_results.Statistics import Statistics
 
 
 class CorrectnessStatistics(Statistics):

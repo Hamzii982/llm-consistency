@@ -9,7 +9,7 @@ from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_variants, get_buggy_program_name
 from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings
 from src.validator.Validator import Validator
-from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
+from src.validator.statistical_results.CorrectnessStatistics import CorrectnessStatistics
 
 
 class CorrectnessValidator(Validator):
