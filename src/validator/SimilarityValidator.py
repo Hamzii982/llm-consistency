@@ -19,29 +19,31 @@ class SimilarityValidator(Validator):
     def validate_program(self, program_path: str):
         print('Checking the edit distance of the LLM fixes for the program: ' + program_path)
 
+        # validate the fixed program
         buggy_program_path = get_buggy_program_path(program_path)
-        with open(buggy_program_path, 'r') as buggy_program_file:
-            buggy_program: str = buggy_program_file.read()
-            fixed_program = get_fixed_program_path(program_path, self.settings, basename_without_extension(buggy_program_path))
-            self.validate_file(fixed_program, buggy_program)
+        self.validate_file(program_path, self.settings, buggy_program_path)
 
+        # validate the fixed mutated programs
         variants = get_variants(program_path)
         for variant in variants:
-            with open(variant, 'r') as variant_file:
-                buggy_variant: str = variant_file.read()
-                fixed_variant = get_fixed_program_path(program_path, self.settings, basename_without_extension(variant))
-                self.validate_file(fixed_variant, buggy_variant)
+            self.validate_file(program_path, self.settings, variant)
 
     @staticmethod
-    def validate_file(current_program_path, buggy_program):
-        with open(current_program_path, 'r+') as current_program_file:
-            current_program: str = current_program_file.read()
-            if '# Edit distance' not in current_program:
-                print('Computing the edit distance for the program: ' + current_program_path)
-                index_cached_result = current_program.index('# Result cached on:')
-                current_program = current_program[:index_cached_result]
-                edit_distance = distance(current_program, buggy_program)
-                current_program_file.write(as_comment('Edit distance: ' + str(edit_distance)))
+    def validate_file(program_path, settings, buggy_program_path):
+        fixed_program_path = get_fixed_program_path(program_path, settings,
+                                                    basename_without_extension(buggy_program_path))
+        with open(buggy_program_path, 'r') as buggy_program_file:
+            buggy_program: str = buggy_program_file.read()
+            if '# Mutations:' in buggy_program:
+                buggy_program = buggy_program[:buggy_program.index('# Mutations:')]
+            with open(fixed_program_path, 'r+') as fixed_program_file:
+                fixed_program: str = fixed_program_file.read()
+                if '# Edit distance' not in fixed_program:
+                    print('Computing the edit distance for the program: ' + fixed_program_path)
+                    index_cached_result = fixed_program.index('# Result cached on:')
+                    fixed_program = fixed_program[:index_cached_result]
+                    edit_distance = distance(fixed_program, buggy_program)
+                    fixed_program_file.write(as_comment('Edit distance: ' + str(edit_distance)))
 
     def type(self) -> str:
         return 'similarity'

@@ -28,10 +28,10 @@ def main():
     #consistency_validator.collect_statistics()
     correctness_validator: CorrectnessValidator = CorrectnessValidator(settings)
     #correctness_validator.delete_results()
-    correctness_validator.validate_all()
+    #correctness_validator.validate_all()
     #correctness_validator.collect_statistics()
     similarity_validator: SimilarityValidator = SimilarityValidator(settings)
-    #similarity_validator.validate_all()
+    similarity_validator.validate_all()
     #similarity_validator.collect_statistics()
 
 

@@ -48,6 +48,7 @@ class CorrectnessValidator(Validator):
         fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
         self.validate_file(fixed_program, program_path)
 
+        # validate the fixed mutated programs
         variants = get_variants(program_path)
         for variant in variants:
             fixed_variant = get_fixed_program_path(program_path, self.settings, basename_without_extension(variant))
