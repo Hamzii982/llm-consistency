@@ -6,7 +6,7 @@ from typing import List
 
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
-from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path, get_variants
 from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings
 from src.validator.Validator import Validator
 from src.validator.statistics.CorrectnessStatistics import CorrectnessStatistics
@@ -44,9 +44,15 @@ class CorrectnessValidator(Validator):
         test_test_cases = [t for t in testcases if t not in validation_test_cases]
 
         self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
+
         # validate the fixed program
         fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
         self.validate_file(fixed_program, program_path)
+
+        variants = get_variants(program_path)
+        for variant in variants:
+            fixed_variant = get_fixed_program_path(program_path, self.settings, basename_without_extension(variant))
+            self.validate_file(fixed_variant, program_path)
 
     def validate_file(self, file_path, program_path):
         correct, incorrect = self.program_to_results[program_path]

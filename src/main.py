@@ -20,7 +20,7 @@ def main():
                                   check_fixes=False, max_attempts=1)
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
-    runner.run_all()
+    #runner.run_all()
 
     consistency_validator: ConsistencyValidator = ConsistencyValidator(settings, InsertPrint())
     #consistency_validator.delete_results()
@@ -28,8 +28,8 @@ def main():
     #consistency_validator.collect_statistics()
     correctness_validator: CorrectnessValidator = CorrectnessValidator(settings)
     #correctness_validator.delete_results()
-    #correctness_validator.validate_all()
-    #correctness_validator.collect_statistics()
+    correctness_validator.validate_all()
+    correctness_validator.collect_statistics()
     similarity_validator: SimilarityValidator = SimilarityValidator(settings)
     #similarity_validator.validate_all()
     #similarity_validator.collect_statistics()
