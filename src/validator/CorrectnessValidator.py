@@ -104,6 +104,16 @@ class CorrectnessValidator(Validator):
         stats.testcases = len(testcases) - floor(len(testcases) * self.percentage_for_validation)
         stats.correct = count_results(program_path, 'correct', self.settings)
         stats.incorrect = count_results(program_path, 'incorrect', self.settings)
+
+        correct_folder = os.path.join(program_path, 'correct')
+        incorrect_folder = os.path.join(program_path, 'incorrect')
+        buggy_program_name = get_buggy_program_name(program_path)
+        fixed_program_name = os.path.basename(get_fixed_program_path(program_path, self.settings, buggy_program_name))
+        if fixed_program_name in os.listdir(correct_folder):
+            stats.correct_fixed_program = 1
+        elif fixed_program_name in os.listdir(incorrect_folder):
+            stats.incorrect_fixed_program = 1
+
         assert(stats.tested_programs == stats.correct + stats.incorrect)
         return stats
 
