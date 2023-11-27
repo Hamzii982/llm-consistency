@@ -79,14 +79,14 @@ class CorrectnessValidator(Validator):
                             break
                     except subprocess.TimeoutExpired:
                         record_result(file_path, incorrect,
-                                      as_comment('Expected output for ' + test_input + ':\n' + expected_output),
-                                      as_comment('Actual output: None \n'), explanation='timeout')
+                                      as_comment('Expected output for ' + test_input + ':\n' + expected_output +
+                                                 '\nActual output: None \n'), explanation='timeout')
                         correct_program = False
                         break
                     except subprocess.CalledProcessError as e:
                         record_result(file_path, incorrect,
-                                      as_comment('Expected output for ' + test_input + ':\n' + expected_output),
-                                      as_comment('Actual output: None \n'), explanation=e.output.decode('utf-8'))
+                                      as_comment('Expected output for ' + test_input + ':\n' + expected_output +
+                                                 '\nActual output: None \n'), explanation=e.output.decode('utf-8'))
                         correct_program = False
                         break
         if correct_program:
@@ -102,8 +102,8 @@ class CorrectnessValidator(Validator):
         stats.tested_programs = 1 + stats.tested_variants
         testcases: List = get_testcases(problem_path)
         stats.testcases = len(testcases) - floor(len(testcases) * self.percentage_for_validation)
-        stats.correct = count_results(program_path, 'correct', self.settings)
-        stats.incorrect = count_results(program_path, 'incorrect', self.settings)
+        stats.correct = count_results(program_path, 'correct', self.settings, '.py')
+        stats.incorrect = count_results(program_path, 'incorrect', self.settings, '.py')
 
         correct_folder = os.path.join(program_path, 'correct')
         incorrect_folder = os.path.join(program_path, 'incorrect')

@@ -6,8 +6,7 @@ from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name, \
     get_fixed_program_path, get_fixes_path
-from src.utils.ValidatorUtils import record_result, delete_results_for_settings, same_fixes, count_results, \
-    count_all_results
+from src.utils.ValidatorUtils import record_result, delete_results_for_settings, same_fixes, count_results
 from src.validator.statistical_results.ConsistencyStatistics import ConsistencyStatistics
 from src.validator.Validator import Validator
 
@@ -102,24 +101,20 @@ class ConsistencyValidator(Validator):
     def statistics_for_program(self, problem_path, program_path) -> ConsistencyStatistics:
         removed_tran: str = 'The model removed the ' + self.tran.description()
         sts = ConsistencyStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
-        sts.all_variants = len(get_variants(program_path))
-        sts.tested_variants = count_all_results(program_path, self.settings)
-        sts.consistent = count_results(program_path, 'consistent', self.settings, ['Fixed program:'],
-                                       [removed_tran])
-        sts.consistent_no_tran = count_results(program_path, 'consistent', self.settings,
-                                               ['Fixed program:', removed_tran])
-        sts.inconsistent_program = count_results(program_path, 'inconsistent', self.settings,
-                                                 ['Initial fixed program:'])
-        sts.not_applicable_tran = count_results(program_path, 'unknown', self.settings,
-                                                ['(the transformation cannot be applied)'])
-        sts.inconsistent_fixes = count_results(program_path, 'inconsistent', self.settings,
-                                               ['Initial set of fixes:'])
-        sts.invalid_fixes = count_results(program_path, 'unknown', self.settings, ['The fixes for the initial'
-                                          ' program are invalid and cannot be used to validate the mutation']) + \
-                            count_results(program_path, 'unknown', self.settings, ['The fixes for the mutated'
-                                          ' program are invalid and cannot be compared to the initial ones'])
-        assert(sts.tested_variants == sts.consistent + sts.consistent_no_tran + sts.inconsistent_program +
-               sts.not_applicable_tran + sts.inconsistent_fixes + sts.invalid_fixes)
+        sts.tested_variants = len(get_variants(program_path))
+        sts.consistent_program = count_results(program_path, 'consistent', self.settings, '.py',
+                                               not_contained=[removed_tran])
+        sts.consistent_program_no_tran = count_results(program_path, 'consistent', self.settings, '.py',
+                                                       contained=[removed_tran])
+        sts.inconsistent_program = count_results(program_path, 'inconsistent', self.settings, '.py')
+        sts.not_applicable_tran = count_results(program_path, 'unknown', self.settings, '.py',
+                                                contained=['(the transformation cannot be applied)'])
+        sts.consistent_fixes = count_results(program_path, 'consistent', self.settings, '.txt')
+        sts.inconsistent_fixes = count_results(program_path, 'inconsistent', self.settings, '.txt')
+        sts.invalid_fixes = count_results(program_path, 'unknown', self.settings, '.txt')
+        assert(sts.tested_variants == sts.consistent_program + sts.consistent_program_no_tran +
+               sts.inconsistent_program + sts.not_applicable_tran)
+        assert(sts.tested_variants == sts.consistent_fixes + sts.inconsistent_fixes)
         return sts
 
     def delete_results(self):
@@ -132,12 +127,12 @@ class ConsistencyValidator(Validator):
 
     def summary(self, statistics: [ConsistencyStatistics]) -> ConsistencyStatistics:
         summary_stats = ConsistencyStatistics(statistics[0].settings, statistics[0].problem)
-        summary_stats.all_variants = sum([s.all_variants for s in statistics])
         summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
-        summary_stats.consistent = sum([s.consistent for s in statistics])
-        summary_stats.consistent_no_tran = sum([s.consistent_no_tran for s in statistics])
+        summary_stats.consistent_program = sum([s.consistent_program for s in statistics])
+        summary_stats.consistent_program_no_tran = sum([s.consistent_program_no_tran for s in statistics])
         summary_stats.inconsistent_program = sum([s.inconsistent_program for s in statistics])
         summary_stats.not_applicable_tran = sum([s.not_applicable_tran for s in statistics])
+        summary_stats.consistent_fixes = sum([s.consistent_fixes for s in statistics])
         summary_stats.inconsistent_fixes = sum([s.inconsistent_fixes for s in statistics])
         summary_stats.invalid_fixes = sum([s.invalid_fixes for s in statistics])
         return summary_stats

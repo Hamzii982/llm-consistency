@@ -47,22 +47,14 @@ def get_edit_distance(file_path: str) -> int:
         return int(matched.group(1))
 
 
-def count_results(program: str, folder_name: str, settings: Settings, contained=None, not_contained=None) -> int:
+def count_results(program: str, folder_name: str, settings: Settings, extension: str, contained=None,
+                  not_contained=None) -> int:
     folder = os.path.join(program, folder_name)
     if os.path.isdir(folder):
         files = files_for_settings(folder, settings)
-        valid_files = [f for f in files if valid_file(f, contained, not_contained)]
+        valid_files = [f for f in files if valid_file(f, extension, contained, not_contained)]
         return len(valid_files)
     return 0
-
-
-def count_known_results(program: str, settings: Settings) -> int:
-    return count_results(program, 'consistent', settings) + \
-           count_results(program, 'inconsistent', settings)
-
-
-def count_all_results(program: str, settings: Settings) -> int:
-    return count_known_results(program, settings) + count_results(program, 'unknown', settings)
 
 
 def get_frequency(file: str, folder: str, settings: Settings) -> int:
@@ -104,7 +96,9 @@ def same_fixes(fixes1: List[Fix], fixes2: List[Fix], check_fixes: bool) -> bool:
     return True
 
 
-def valid_file(file, contained: List[str], not_contained: List[str]) -> bool:
+def valid_file(file, extension: str, contained: List[str], not_contained: List[str]) -> bool:
+    if not file.endswith(extension):
+        return False
     file_content = open(file, 'r').read()
     if contained:
         for a_string in contained:
