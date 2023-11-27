@@ -95,12 +95,6 @@ def get_testcases(problem_path: str) -> List:
     return []
 
 
-def already_unknown(program_path: str, settings: Settings) -> bool:
-    program_path = program_path.replace('variants/', '')
-    unknown = os.path.join(os.path.dirname(program_path), 'unknown')
-    return get_frequency(program_path, unknown, settings) > 0
-
-
 def same_fixes(fixes1: List[Fix], fixes2: List[Fix], check_fixes: bool) -> bool:
     if len(fixes1) != len(fixes2):
         return False

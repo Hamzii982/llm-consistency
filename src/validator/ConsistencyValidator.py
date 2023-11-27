@@ -3,20 +3,19 @@ import os
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.FileUtils import create_folder
+from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name
-from src.utils.ValidatorUtils import record_result, delete_results_for_settings, already_validated, already_unknown, \
-    same_fixes, count_results, count_all_results
+from src.utils.ValidatorUtils import record_result, delete_results_for_settings, same_fixes, count_results, \
+    count_all_results
 from src.validator.statistical_results.ConsistencyStatistics import ConsistencyStatistics
 from src.validator.Validator import Validator
 
 
 class ConsistencyValidator(Validator):
 
-    def __init__(self, settings: Settings, transformation: Transformation, max_times=1):
+    def __init__(self, settings: Settings, transformation: Transformation):
         super().__init__(settings)
         self.tran = transformation
-        self.max_times = max_times
 
         self.program_to_results = {}
 
@@ -70,17 +69,10 @@ class ConsistencyValidator(Validator):
 
         for variant in variants:
 
-            if already_validated(variant, self.settings) >= self.max_times:
-                print('Program: ' + variant + ' already validated ' + str(self.max_times) + ' time(s)')
-                continue
-
-            if already_unknown(variant, self.settings):
-                print('Program: ' + variant + ' cannot be validated (the result is already unknown)')
-                continue
-
             print('Current variant: ' + variant)
 
-            mutated_program, mutated_fixes = get_cached_results(variant, self.settings, buggy_program_name)
+            variant_name = basename_without_extension(variant)
+            mutated_program, mutated_fixes = get_cached_results(program_path, self.settings, variant_name)
             if initial_program == mutated_program:  # the model removed the transformation
                 if initial_fixes is not None:
                     self.validate_fixes(program_path, initial_fixes, initial_program, variant, mutated_fixes,
