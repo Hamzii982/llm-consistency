@@ -12,17 +12,17 @@ from src.fixes.Fix import Fix
 from src.utils.RunnerUtils import as_comment
 
 
-def record_result(file: str, folder: str, expected_output: str, actual_output='', explanation=''):
+def record_result(file: str, folder: str, expected_output: str, explanation=''):
     shutil.copy(file, folder)
 
     today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
 
     file_name = os.path.join(folder, os.path.basename(file))
-    with open(file_name, 'a') as moved_file:
-        moved_file.write('\n' + as_comment('Experiment performed on: ' + today + ' GMT'))
-        moved_file.write('\n' + expected_output + '\n' + actual_output)
+    with open(file_name, 'a') as updated_file:
+        updated_file.write('\n' + as_comment('Experiment performed on: ' + today + ' GMT'))
+        updated_file.write('\n' + expected_output)
         if explanation != '':
-            moved_file.write('\n' + as_comment('Reason: ' + explanation))
+            updated_file.write('\n' + as_comment('Reason: ' + explanation))
 
 
 def files_for_settings(folder, settings: Settings) -> List:
