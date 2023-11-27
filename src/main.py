@@ -31,8 +31,8 @@ def main():
     #correctness_validator.validate_all()
     #correctness_validator.collect_statistics()
     similarity_validator: SimilarityValidator = SimilarityValidator(settings)
-    similarity_validator.validate_all()
-    #similarity_validator.collect_statistics()
+    #similarity_validator.validate_all()
+    similarity_validator.collect_statistics()
 
 
 if __name__ == '__main__':

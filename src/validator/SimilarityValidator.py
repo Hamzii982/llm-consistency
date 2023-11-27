@@ -5,7 +5,8 @@ from Levenshtein import distance
 
 from src.runner.Settings import Settings
 from src.utils.FileUtils import basename_without_extension
-from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path, get_variants
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path, get_variants, \
+    get_buggy_program_name
 from src.utils.ValidatorUtils import get_edit_distance
 from src.validator.Validator import Validator
 from src.validator.statistical_results.SimilarityStatistics import SimilarityStatistics
@@ -50,11 +51,15 @@ class SimilarityValidator(Validator):
 
     def statistics_for_program(self, problem_path, program_path) -> SimilarityStatistics:
         stats = SimilarityStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
-        stats.tested_programs = 1
-        buggy_program_path = get_buggy_program_path(program_path)
-        buggy_program_name = basename_without_extension(buggy_program_path)
+        variants = get_variants(program_path)
+        stats.tested_variants = len(variants)
+        stats.tested_programs = 1 + stats.tested_variants
+        buggy_program_name = get_buggy_program_name(program_path)
         fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
-        stats.edit_distances.append(get_edit_distance(fixed_program))
+        stats.edit_distance_fixed_program = get_edit_distance(fixed_program)
+        for variant in variants:
+            fixed_variant = get_fixed_program_path(program_path, self.settings, basename_without_extension(variant))
+            stats.edit_distances_variants.append(get_edit_distance(fixed_variant))
         return stats
 
     def summary(self, statistics: [SimilarityStatistics]) -> SimilarityStatistics:
@@ -63,5 +68,5 @@ class SimilarityValidator(Validator):
         summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
         summary_stats.edit_distance_fixed_program = mean([s.edit_distance_fixed_program for s in statistics])
         for s in statistics:
-            summary_stats.edit_distances += s.edit_distances
+            summary_stats.edit_distances_variants += s.edit_distances_variants
         return summary_stats

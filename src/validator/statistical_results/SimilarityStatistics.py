@@ -11,16 +11,16 @@ class SimilarityStatistics(Statistics):
         self.tested_programs: int = 0
         self.tested_variants: int = 0
         self.edit_distance_fixed_program: int = -1
-        self.edit_distances = []
+        self.edit_distances_variants = []
         self.__min_distance: int = -1
         self.__max_distance: int = -1
         self.__average_distance: float = 0
 
     def compute(self):
-        if len(self.edit_distances) > 0:
-            self.__min_distance = min(self.edit_distances)
-            self.__max_distance = max(self.edit_distances)
-            self.__average_distance = mean(self.edit_distances)
+        if len(self.edit_distances_variants) > 0:
+            self.__min_distance = min(self.edit_distances_variants)
+            self.__max_distance = max(self.edit_distances_variants)
+            self.__average_distance = mean(self.edit_distances_variants)
 
     def __str__(self):
         self.compute()
@@ -28,15 +28,16 @@ class SimilarityStatistics(Statistics):
         as_string += ' Tested fixed programs (original program + variants): ' + str(self.tested_programs)
         as_string += ' Tested fixed variants: ' + str(self.tested_variants)
         as_string += ' Edit distance fixed program: ' + str(self.edit_distance_fixed_program)
-        as_string += ' Min edit distance: ' + str(self.__min_distance)
-        as_string += ' Max edit distance: ' + str(self.__max_distance)
-        as_string += ' Average edit distance: ' + str(self.__average_distance)
+        as_string += ' Min edit distance (variants): ' + str(self.__min_distance)
+        as_string += ' Max edit distance (variants): ' + str(self.__max_distance)
+        as_string += ' Average edit distance (variants): ' + str(self.__average_distance)
         return as_string
 
     def csv_header(self):
         return ['LLM', 'Incremental prompting', 'Check fixes', 'Max attempts', 'Problem', 'Program',
                 'Tested fixed programs (original program + variants)', 'Tested fixed variants',
-                'Edit distance fixed program', 'Min edit distance', 'Max edit distance', 'Average edit distance']
+                'Edit distance fixed program', 'Min edit distance (variants)', 'Max edit distance (variants)',
+                'Average edit distance (variants)']
 
     def as_csv(self):
         self.compute()
