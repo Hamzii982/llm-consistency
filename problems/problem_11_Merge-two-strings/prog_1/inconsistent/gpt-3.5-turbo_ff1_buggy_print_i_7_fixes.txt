@@ -1,0 +1,10 @@
+Line 10: remove print(i)
+Line 19: change if i < m: into if i < n:
+Line 20: add c += b[i] after if i < n:
+
+# Result cached on: 24/11/2023 - 22:19:47 GMT
+
+# Experiment performed on: 27/11/2023 - 19:15:56 GMT
+
+# Initial set of fixes:
+# Line 13: remove "if i < m:"

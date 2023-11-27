@@ -1,0 +1,11 @@
+Line 7: remove print(c)
+Line 14: remove strip() from input().strip().split()
+Line 15: remove ob = Solution()
+Line 16: remove print(ob.merge(S1, S2))
+
+# Result cached on: 25/11/2023 - 02:22:07 GMT
+
+# Experiment performed on: 27/11/2023 - 19:15:56 GMT
+
+# Initial set of fixes:
+# Line 13: remove "if i < m:"

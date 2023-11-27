@@ -1,0 +1,9 @@
+Line 5: remove print(N)
+Line 14: change elif i != N // i and N // i % 3 == 0 into if i != N // i and N // i % 3 == 0
+
+# Result cached on: 25/11/2023 - 19:58:08 GMT
+
+# Experiment performed on: 27/11/2023 - 19:15:56 GMT
+
+# Initial set of fixes:
+# Line 11: remove elif i != N // i and N // i % 3 == 0:

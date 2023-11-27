@@ -1,0 +1,14 @@
+Line 17: change a = 1 into a = 0
+
+# Result cached on: 25/11/2023 - 22:08:12 GMT
+
+# Experiment performed on: 27/11/2023 - 19:15:56 GMT
+
+# Initial set of fixes:
+# Line 8: change "if N == 1:" into "elif N == 1:"
+# Line 14: add "else:"
+# Line 15: add "ans.append(0)"
+# Line 16: add "ans.append(1)"
+# Line 18: add "a = 0"
+# Line 19: add "b = 1"
+# Line 20: add "c = a + b"

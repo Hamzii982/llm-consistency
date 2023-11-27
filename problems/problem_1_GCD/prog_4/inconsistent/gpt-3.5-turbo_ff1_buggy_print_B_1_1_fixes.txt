@@ -1,0 +1,10 @@
+Line 7: remove print(B)
+
+# Result cached on: 25/11/2023 - 21:27:36 GMT
+
+# Experiment performed on: 27/11/2023 - 19:15:56 GMT
+
+# Initial set of fixes:
+# Line 6: change "if A > B:" into "if A == 0:"
+# Line 8: replace "A, B = B, A" with "return B"
+# Line 9: add "return self.gcd(B % A, A)" after line 7

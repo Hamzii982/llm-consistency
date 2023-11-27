@@ -1,0 +1,11 @@
+Line 8: change range(len(S)) into range(len(S) // 2)
+Line 10: remove print(S)
+
+# Result cached on: 25/11/2023 - 21:08:55 GMT
+
+# Experiment performed on: 27/11/2023 - 19:15:56 GMT
+
+# Initial set of fixes:
+# Line 5: change range(len(S)) into range(len(S) // 2)
+# Line 6: change -i - 1 into -i - 1
+# Line 11: remove 

@@ -1,0 +1,13 @@
+Line 13: remove print(a)
+
+# Result cached on: 26/11/2023 - 07:03:05 GMT
+
+# Experiment performed on: 27/11/2023 - 19:15:56 GMT
+
+# Initial set of fixes:
+# Line 9: remove c = 0
+# Line 10: change range(1, n + 1) into range(1, n)
+# Line 18: remove ob = Solution()
+# Line 19: remove ans = ob.nFibonacci(N)
+# Line 20: change for i in ans: into for i in k:
+# Line 21: remove print()

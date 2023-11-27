@@ -1,0 +1,11 @@
+Line 8: change j = len(S) to j = len(S) - 1
+
+# Result cached on: 25/11/2023 - 21:02:18 GMT
+
+# Experiment performed on: 27/11/2023 - 19:15:56 GMT
+
+# Initial set of fixes:
+# Line 6: change j = len(S) to j = len(S) - 1
+# Line 10: change if S[i] == S[j] to if S[i] != S[j]
+# Line 11: move i += 1 inside the else block
+# Line 12: move j -= 1 inside the else block
