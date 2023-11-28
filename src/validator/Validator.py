@@ -47,3 +47,6 @@ class Validator(ABC):
 
     def delete_results(self):
         pass
+
+    def rename_results(self, new_settings: Settings):
+        pass

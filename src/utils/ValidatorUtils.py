@@ -9,7 +9,7 @@ from sortedcontainers import SortedSet
 from src.runner.Settings import Settings
 from src.utils.FileUtils import delete_file, delete_folder, basename_without_extension
 from src.fixes.Fix import Fix
-from src.utils.RunnerUtils import as_comment
+from src.utils.RunnerUtils import as_comment, files_for_settings
 
 
 def record_result(file: str, folder: str, expected_output: str, explanation=''):
@@ -23,10 +23,6 @@ def record_result(file: str, folder: str, expected_output: str, explanation=''):
         updated_file.write('\n' + expected_output)
         if explanation != '':
             updated_file.write('\n' + as_comment('Reason: ' + explanation))
-
-
-def files_for_settings(folder, settings: Settings) -> List:
-    return [f.path for f in os.scandir(folder) if f.is_file() and str(settings) in f.name]
 
 
 def delete_results_for_settings(folder_name: str, settings: Settings):

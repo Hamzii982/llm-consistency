@@ -5,7 +5,7 @@ from typing import List
 from src.runner.Settings import Settings
 from src.utils.FileUtils import write_and_format, create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_variants, get_fixed_program_path, get_fixes_path, as_comment, as_string, \
-    get_test_driver, index_driver_code, get_cached_results
+    get_test_driver, index_driver_code, get_cached_results, rename_results_for_settings
 from src.fixes.Fix import Fix
 
 
@@ -73,3 +73,6 @@ class ExperimentsRunner:
                 cached_fixes.write(as_string(fixes))
                 today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
                 cached_fixes.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))
+
+    def rename_cached_results(self, new_settings: Settings):
+        rename_results_for_settings('cached', self.settings, new_settings)

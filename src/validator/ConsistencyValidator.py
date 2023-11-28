@@ -5,7 +5,7 @@ from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name, \
-    get_fixed_program_path, get_fixes_path
+    get_fixed_program_path, get_fixes_path, rename_results_for_settings
 from src.utils.ValidatorUtils import record_result, delete_results_for_settings, same_fixes, count_results
 from src.validator.statistical_results.ConsistencyStatistics import ConsistencyStatistics
 from src.validator.Validator import Validator
@@ -121,6 +121,11 @@ class ConsistencyValidator(Validator):
         delete_results_for_settings('consistent', self.settings)
         delete_results_for_settings('inconsistent', self.settings)
         delete_results_for_settings('unknown', self.settings)
+
+    def rename_results(self, new_settings: Settings):
+        rename_results_for_settings('consistent', self.settings, new_settings)
+        rename_results_for_settings('inconsistent', self.settings, new_settings)
+        rename_results_for_settings('unknown', self.settings, new_settings)
 
     def type(self) -> str:
         return 'consistency'

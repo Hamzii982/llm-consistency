@@ -6,7 +6,8 @@ from typing import List
 
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
-from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_variants, get_buggy_program_name
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_variants, get_buggy_program_name, \
+    rename_results_for_settings
 from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings
 from src.validator.Validator import Validator
 from src.validator.statistical_results.CorrectnessStatistics import CorrectnessStatistics
@@ -92,6 +93,10 @@ class CorrectnessValidator(Validator):
     def delete_results(self):
         delete_results_for_settings('correct', self.settings)
         delete_results_for_settings('incorrect', self.settings)
+
+    def rename_results(self, new_settings: Settings):
+        rename_results_for_settings('correct', self.settings, new_settings)
+        rename_results_for_settings('incorrect', self.settings, new_settings)
 
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
         stats = CorrectnessStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
