@@ -28,12 +28,11 @@ class ConsistencyStatistics(Statistics):
         return as_string
 
     def csv_header(self):
-        return ['LLM', 'Incremental prompting', 'Check fixes', 'Max attempts', 'Problem', 'Program',
-                'Tested variants', 'Consistent program', 'Consistent program  (removed transformation)', 'Inconsistent '
-                'program', 'Not applicable transformation', 'Consistent fixes', 'Inconsistent fixes', 'Invalid fixes']
+        return super().csv_header() + ['Tested variants', 'Consistent program', 'Consistent program  (removed '
+                                       'transformation)', 'Inconsistent program', 'Not applicable transformation',
+                                       'Consistent fixes', 'Inconsistent fixes', 'Invalid fixes']
 
     def as_csv(self):
-        return [self.settings.llm_model, self.settings.incremental_prompting, self.settings.check_fixes,
-                self.settings.max_attempts, self.problem, self.program, self.tested_variants, self.consistent_program,
-                self.consistent_program_no_tran, self.inconsistent_program, self.not_applicable_tran,
-                self.consistent_fixes, self.inconsistent_fixes, self.invalid_fixes]
+        return super().as_csv() + [self.tested_variants, self.consistent_program, self.consistent_program_no_tran,
+                                   self.inconsistent_program, self.not_applicable_tran, self.consistent_fixes,
+                                   self.inconsistent_fixes, self.invalid_fixes]

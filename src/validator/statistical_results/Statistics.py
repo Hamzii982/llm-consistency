@@ -12,16 +12,21 @@ class Statistics(ABC):
 
     def settings_info(self) -> str:
         as_string = 'LLM: ' + self.settings.llm_model + \
-                    ' Incremental prompting: ' + self.settings.incremental_prompting + \
-                    ' Check fixes: ' + self.settings.check_fixes + \
-                    ' Max attempts: ' + self.settings.max_attempts + \
+                    ' Incremental prompting: ' + str(self.settings.incremental_prompting) + \
+                    ' Check fixed program: ' + str(self.settings.check_fixed_program) + \
+                    ' Percentage of testcases used for validation: ' + str(self.settings.percentage_for_validation) + \
+                    ' Check fixes: ' + str(self.settings.check_fixes) + \
+                    ' Max attempts: ' + str(self.settings.max_attempts) + \
                     ' Problem: ' + self.problem
         if self.program != '':
             as_string += ' Program: ' + self.program
         return as_string
 
-    def as_csv(self):
-        pass
-
     def csv_header(self):
-        pass
+        return ['LLM', 'Incremental prompting', 'Check fixed program', 'Percentage of testcases for validation',
+                'Check fixes', 'Max attempts', 'Problem', 'Program']
+
+    def as_csv(self):
+        return [self.settings.llm_model, self.settings.incremental_prompting, self.settings.check_fixed_program,
+                self.settings.percentage_for_validation, self.settings.check_fixes, self.settings.max_attempts,
+                self.problem, self.program]

@@ -1,11 +1,21 @@
+from math import floor
+
 from src.llm.LanguageModel import LanguageModel
 
 
 class Settings:
 
-    def __init__(self, model: str, incremental_prompting=False, check_fixes=False, max_attempts=1):
+    def __init__(self, model: str, incremental_prompting=False, check_fixed_program=False,
+                 percentage_for_validation=0.0, check_fixes=False, max_attempts=1):
         self.llm_model: str = model
         self.incremental_prompting: bool = incremental_prompting
+        self.check_fixed_program = check_fixed_program
+        if self.check_fixed_program:
+            # the percentage of test cases that should be used for validation (i.e., are given to the LLM if the
+            # correctness validation of the fixed program fails (the rest are used for the final evaluation)
+            self.percentage_for_validation: float = percentage_for_validation
+        else:
+            self.percentage_for_validation = 0.0
         self.check_fixes: bool = check_fixes
         if self.check_fixes:
             self.max_attempts: int = max_attempts
@@ -20,6 +30,11 @@ class Settings:
             as_string += 't'
         else:
             as_string += 'f'
+        if self.check_fixed_program:
+            as_string += 't'
+        else:
+            as_string += 'f'
+        as_string += str(floor(self.percentage_for_validation * 100))
         if self.check_fixes:
             as_string += 't'
         else:

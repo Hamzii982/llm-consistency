@@ -34,13 +34,11 @@ class SimilarityStatistics(Statistics):
         return as_string
 
     def csv_header(self):
-        return ['LLM', 'Incremental prompting', 'Check fixes', 'Max attempts', 'Problem', 'Program',
-                'Tested fixed programs (original program + variants)', 'Tested fixed variants',
-                'Edit distance fixed program', 'Min edit distance (variants)', 'Max edit distance (variants)',
-                'Average edit distance (variants)']
+        return super().csv_header() + ['Tested fixed programs (original program + variants)', 'Tested fixed variants',
+                                       'Edit distance fixed program', 'Min edit distance (variants)', 'Max edit '
+                                       'distance (variants)', 'Average edit distance (variants)']
 
     def as_csv(self):
         self.compute()
-        return [self.settings.llm_model, self.settings.incremental_prompting, self.settings.check_fixes,
-                self.settings.max_attempts, self.problem, self.program, self.tested_programs, self.tested_variants,
-                self.edit_distance_fixed_program, self.__min_distance, self.__max_distance, self.__average_distance]
+        return super().as_csv() + [self.tested_programs, self.tested_variants, self.edit_distance_fixed_program,
+                                   self.__min_distance, self.__max_distance, self.__average_distance]

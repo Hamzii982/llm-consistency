@@ -14,13 +14,10 @@ from src.validator.statistical_results.CorrectnessStatistics import CorrectnessS
 
 class CorrectnessValidator(Validator):
 
-    def __init__(self, settings: Settings, percentage_for_validation=0.0):
+    def __init__(self, settings: Settings):
         super().__init__(settings)
         self.program_to_results = {}
         self.program_to_testcases = {}
-        # the percentage of test cases that should be used for validation (i.e., are given to the LLM if the validation
-        # fails (the rest are used for the final evaluation)
-        self.percentage_for_validation = percentage_for_validation
 
     def type(self) -> str:
         return 'correctness'
@@ -39,7 +36,7 @@ class CorrectnessValidator(Validator):
 
         testcases: List = get_testcases(problem_path)
 
-        validation_test_cases = sample(testcases, floor(len(testcases) * self.percentage_for_validation))
+        validation_test_cases = sample(testcases, floor(len(testcases) * self.settings.percentage_for_validation))
         test_test_cases = [t for t in testcases if t not in validation_test_cases]
 
         self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
@@ -101,7 +98,7 @@ class CorrectnessValidator(Validator):
         stats.tested_variants = len(get_variants(program_path))
         stats.tested_programs = 1 + stats.tested_variants
         testcases: List = get_testcases(problem_path)
-        stats.testcases = len(testcases) - floor(len(testcases) * self.percentage_for_validation)
+        stats.testcases = len(testcases) - floor(len(testcases) * self.settings.percentage_for_validation)
         stats.correct = count_results(program_path, 'correct', self.settings, '.py')
         stats.incorrect = count_results(program_path, 'incorrect', self.settings, '.py')
 

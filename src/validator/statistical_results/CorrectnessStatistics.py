@@ -28,13 +28,13 @@ class CorrectnessStatistics(Statistics):
         return as_string
 
     def csv_header(self):
-        return ['LLM', 'Incremental prompting', 'Check fixes', 'Max attempts', 'Problem', 'Program',
-                'Tested fixed programs (original program + variants)', 'Tested fixed variants', 'Testcases',
-                'Correct fixed programs', 'Incorrect fixed programs', 'Correct fixed original program',
-                'Incorrect fixed programs',  'Correct fixed variants', 'Incorrect fixed variants']
+        return super().csv_header() + ['Tested fixed programs (original program + variants)', 'Tested fixed variants',
+                                       'Testcases', 'Correct fixed programs', 'Incorrect fixed programs', 'Correct '
+                                       'fixed original program', 'Incorrect fixed programs',  'Correct fixed variants',
+                                       'Incorrect fixed variants']
 
     def as_csv(self):
-        return [self.settings.llm_model, self.settings.incremental_prompting, self.settings.check_fixes,
-                self.settings.max_attempts, self.problem, self.program, self.tested_programs, self.tested_variants,
-                self.testcases, self.correct, self.incorrect, self.correct_fixed_program, self.incorrect_fixed_program,
-                self.correct - self.correct_fixed_program, self.incorrect - self.incorrect_fixed_program]
+        return super().as_csv() + [self.tested_programs, self.tested_variants, self.testcases, self.correct,
+                                   self.incorrect, self.correct_fixed_program, self.incorrect_fixed_program,
+                                   self.correct - self.correct_fixed_program,
+                                   self.incorrect - self.incorrect_fixed_program]
