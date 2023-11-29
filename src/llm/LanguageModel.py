@@ -79,12 +79,6 @@ class LanguageModel:
 
         fixes = []
         gpt_fixes_lines = gpt_fixes.split('\n')
-        program_lines = solution_class.split('\n')
-        if len(gpt_fixes_lines) > len(program_lines):
-            prompt_too_many_fixes = 'There are more fixes than program lines!' + \
-                                    '\n Can you provide the correct list of fixes?'
-            conversation.append({'role': 'user', 'content': prompt_too_many_fixes})
-            return self.answer_fixes(conversation, solution_class, counter + 1)
 
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)

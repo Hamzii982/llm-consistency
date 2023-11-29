@@ -71,8 +71,8 @@ class CorrectnessValidator(Validator):
                         actual_output = output.decode('utf-8').split('\n')[-2].strip()
                         if actual_output != expected_output:
                             record_result(file_path, incorrect,
-                                          as_comment('Expected output for ' + test_input + ':\n' + expected_output),
-                                          as_comment('Actual output:\n' + actual_output))
+                                          as_comment('Expected output for ' + test_input + ':\n' + expected_output +
+                                                     '\nActual output:\n' + actual_output))
                             correct_program = False
                             break
                     except subprocess.TimeoutExpired:
