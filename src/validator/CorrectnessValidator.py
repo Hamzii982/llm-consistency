@@ -1,4 +1,5 @@
 import os
+import random
 import subprocess
 from math import floor
 from random import sample
@@ -37,6 +38,7 @@ class CorrectnessValidator(Validator):
 
         testcases: List = get_testcases(problem_path)
 
+        random.seed(self.settings.random_seed)
         validation_test_cases = sample(testcases, floor(len(testcases) * self.settings.percentage_for_validation))
         test_test_cases = [t for t in testcases if t not in validation_test_cases]
 

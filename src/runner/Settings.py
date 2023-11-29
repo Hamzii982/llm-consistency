@@ -6,7 +6,7 @@ from src.llm.LanguageModel import LanguageModel
 class Settings:
 
     def __init__(self, model: str, incremental_prompting=False, check_fixed_program=False,
-                 percentage_for_validation=0.0, check_fixes=False, max_attempts=1):
+                 percentage_for_validation=0.0, check_fixes=False, max_attempts=1, random_seed=42):
         self.llm_model: str = model
         self.incremental_prompting: bool = incremental_prompting
         self.check_fixed_program = check_fixed_program
@@ -21,6 +21,7 @@ class Settings:
             self.max_attempts: int = max_attempts
         else:
             self.max_attempts: int = 1
+        self.random_seed = random_seed  # used for deterministically sampling the testcases
         self.llm: LanguageModel = LanguageModel(self.llm_model, self.incremental_prompting,
                                                 self.check_fixes, self.max_attempts)
 
