@@ -18,31 +18,39 @@ class CorrectnessValidator(Validator):
 
     def __init__(self, settings: Settings):
         super().__init__(settings)
+        random.seed(self.settings.random_seed)
+
         self.program_to_results = {}
         self.program_to_testcases = {}
+
+        for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+            for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
+                self.create_results_folders(program)
+                self.split_test_cases(program)
+
+    def create_results_folders(self, program_path: str):
+        correct = os.path.join(program_path, 'correct')
+        incorrect = os.path.join(program_path, 'incorrect')
+        create_folder(correct)
+        create_folder(incorrect)
+        self.program_to_results[program_path] = (correct, incorrect)
+
+    def split_test_cases(self, program_path: str):
+        problem_path = os.path.dirname(program_path)
+        testcases: List = get_testcases(problem_path)
+
+        validation_test_cases = sample(testcases, floor(len(testcases) * self.settings.percentage_for_validation))
+        test_test_cases = [t for t in testcases if t not in validation_test_cases]
+
+        self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
 
     def type(self) -> str:
         return 'correctness'
 
     def validate_program(self, program_path: str):
         print('Checking the correctness of the LLM fixes for the program: ' + program_path)
-        correct = os.path.join(program_path, 'correct')
-        incorrect = os.path.join(program_path, 'incorrect')
-        create_folder(correct)
-        create_folder(incorrect)
 
-        self.program_to_results[program_path] = (correct, incorrect)
-
-        problem_path = os.path.dirname(program_path)
         buggy_program_name = get_buggy_program_name(program_path)
-
-        testcases: List = get_testcases(problem_path)
-
-        random.seed(self.settings.random_seed)
-        validation_test_cases = sample(testcases, floor(len(testcases) * self.settings.percentage_for_validation))
-        test_test_cases = [t for t in testcases if t not in validation_test_cases]
-
-        self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
 
         # validate the fixed program
         fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
@@ -106,11 +114,11 @@ class CorrectnessValidator(Validator):
         stats.tested_programs = 1 + stats.tested_variants
         testcases: List = get_testcases(problem_path)
         stats.testcases = len(testcases) - floor(len(testcases) * self.settings.percentage_for_validation)
-        stats.correct = count_results(program_path, 'correct', self.settings, '.py')
-        stats.incorrect = count_results(program_path, 'incorrect', self.settings, '.py')
 
-        correct_folder = os.path.join(program_path, 'correct')
-        incorrect_folder = os.path.join(program_path, 'incorrect')
+        correct_folder, incorrect_folder = self.program_to_results[program_path]
+        stats.correct = count_results(correct_folder, self.settings, '.py')
+        stats.incorrect = count_results(incorrect_folder, self.settings, '.py')
+
         buggy_program_name = get_buggy_program_name(program_path)
         fixed_program_name = os.path.basename(get_fixed_program_path(program_path, self.settings, buggy_program_name))
         if fixed_program_name in os.listdir(correct_folder):

@@ -23,7 +23,7 @@ class LanguageModel:
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
         self.__incremental_prompting = incremental_prompting
         self.__check_fixes = check_fixes
-        self.__max_grammar_attempts = max_attempts
+        self.__max_attempts = max_attempts
 
     def __ask(self, conversation: List):
         waiting_time: int = 20
@@ -49,7 +49,7 @@ class LanguageModel:
 
         return [{'role': 'user', 'content': prompt_repair}]
 
-    def answer_fixed_program(self, problem: str, program_file: str) -> (str, List):
+    def answer_fixed_program(self, problem: str, program_file: str, counter: int = 0) -> (str, List):
         conversation: List = self.conversation_prompt_repair(problem, program_file)
         gpt_fixed_program = self.__ask(conversation)
 
@@ -65,7 +65,7 @@ class LanguageModel:
             conversation.append({'role': 'assistant', 'content': solution_class})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
 
-        if counter == self.__max_grammar_attempts:
+        if counter == self.__max_attempts:
             return None
 
         gpt_fixes = self.__ask(conversation)

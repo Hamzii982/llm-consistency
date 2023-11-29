@@ -19,6 +19,20 @@ class ConsistencyValidator(Validator):
 
         self.program_to_results = {}
 
+        for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+            for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
+                self.create_results_folders(program)
+
+    def create_results_folders(self, program_path: str):
+        consistent = os.path.join(program_path, 'consistent')
+        inconsistent = os.path.join(program_path, 'inconsistent')
+        unknown = os.path.join(program_path, 'unknown')
+        create_folder(consistent)
+        create_folder(inconsistent)
+        create_folder(unknown)
+
+        self.program_to_results[program_path] = (consistent, inconsistent, unknown)
+
     def validate_fixes(self, program_path, initial_fixes, variant, mutated_fixes, expl=''):
         consistent, inconsistent, unknown = self.program_to_results[program_path]
 
@@ -51,19 +65,12 @@ class ConsistencyValidator(Validator):
     def validate_program(self, program_path: str):
         print('Checking the consistency of the LLM fixes for the program: ' + program_path)
 
-        consistent = os.path.join(program_path, 'consistent')
-        inconsistent = os.path.join(program_path, 'inconsistent')
-        unknown = os.path.join(program_path, 'unknown')
-        create_folder(consistent)
-        create_folder(inconsistent)
-        create_folder(unknown)
-
-        self.program_to_results[program_path] = (consistent, inconsistent, unknown)
-
         variants = get_variants(program_path)
 
         buggy_program_name = get_buggy_program_name(program_path)
         initial_program, initial_fixes = get_cached_results(program_path, self.settings, buggy_program_name)
+
+        consistent, inconsistent, unknown = self.program_to_results[program_path]
 
         for variant in variants:
 
@@ -102,16 +109,16 @@ class ConsistencyValidator(Validator):
         removed_tran: str = 'The model removed the ' + self.tran.description()
         sts = ConsistencyStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
         sts.tested_variants = len(get_variants(program_path))
-        sts.consistent_program = count_results(program_path, 'consistent', self.settings, '.py',
-                                               not_contained=[removed_tran])
-        sts.consistent_program_no_tran = count_results(program_path, 'consistent', self.settings, '.py',
-                                                       contained=[removed_tran])
-        sts.inconsistent_program = count_results(program_path, 'inconsistent', self.settings, '.py')
-        sts.not_applicable_tran = count_results(program_path, 'unknown', self.settings, '.py',
+
+        consistent, inconsistent, unknown = self.program_to_results[program_path]
+        sts.consistent_program = count_results(consistent, self.settings, '.py', not_contained=[removed_tran])
+        sts.consistent_program_no_tran = count_results(consistent, self.settings, '.py', contained=[removed_tran])
+        sts.inconsistent_program = count_results(inconsistent, self.settings, '.py')
+        sts.not_applicable_tran = count_results(unknown, self.settings, '.py',
                                                 contained=['(the transformation cannot be applied)'])
-        sts.consistent_fixes = count_results(program_path, 'consistent', self.settings, '.txt')
-        sts.inconsistent_fixes = count_results(program_path, 'inconsistent', self.settings, '.txt')
-        sts.invalid_fixes = count_results(program_path, 'unknown', self.settings, '.txt')
+        sts.consistent_fixes = count_results(consistent, self.settings, '.txt')
+        sts.inconsistent_fixes = count_results(inconsistent, self.settings, '.txt')
+        sts.invalid_fixes = count_results(unknown, self.settings, '.txt')
         assert(sts.tested_variants == sts.consistent_program + sts.consistent_program_no_tran +
                sts.inconsistent_program + sts.not_applicable_tran)
         assert(sts.tested_variants == sts.consistent_fixes + sts.inconsistent_fixes)

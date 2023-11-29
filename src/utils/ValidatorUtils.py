@@ -43,14 +43,10 @@ def get_edit_distance(file_path: str) -> int:
         return int(matched.group(1))
 
 
-def count_results(program: str, folder_name: str, settings: Settings, extension: str, contained=None,
-                  not_contained=None) -> int:
-    folder = os.path.join(program, folder_name)
-    if os.path.isdir(folder):
-        files = files_for_settings(folder, settings)
-        valid_files = [f for f in files if valid_file(f, extension, contained, not_contained)]
-        return len(valid_files)
-    return 0
+def count_results(folder: str, settings: Settings, extension: str, contained=None, not_contained=None) -> int:
+    files = files_for_settings(folder, settings)
+    valid_files = [f for f in files if valid_file(f, extension, contained, not_contained)]
+    return len(valid_files)
 
 
 def get_frequency(file: str, folder: str, settings: Settings) -> int:
