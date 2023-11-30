@@ -63,9 +63,9 @@ class CorrectnessChecker(Checker):
             self.check_file(fixed_program, program_path, test_testcases)
 
         # validate the fixed mutated programs
-        fixed_variants = get_fixed_variants(program_path, results_folders)
+        fixed_variants = get_fixed_variants(program_path, self.settings)
         for fixed_variant in fixed_variants:
-            if os.path.exists(fixed_variant) and not already_validated(fixed_variant, self.settings):
+            if os.path.exists(fixed_variant) and not already_validated(fixed_variant, results_folders):
                 self.check_file(fixed_variant, program_path, test_testcases)
 
     @staticmethod

@@ -29,7 +29,7 @@ def main():
 
     correctness_checker: CorrectnessChecker = CorrectnessChecker(settings)
     #correctness_checker.delete_results()
-    correctness_checker.check_all()
+    #correctness_checker.check_all()
     correctness_checker.collect_statistics()
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings)
