@@ -1,7 +1,5 @@
 from math import floor
 
-from src.llm.LanguageModel import LanguageModel
-
 
 class Settings:
 
@@ -22,8 +20,6 @@ class Settings:
         else:
             self.max_attempts: int = 1
         self.random_seed = random_seed  # used for deterministically sampling the testcases
-        self.llm: LanguageModel = LanguageModel(self.llm_model, self.incremental_prompting, self.check_fixed_program,
-                                                self.check_fixes, self.max_attempts)
 
     def __str__(self):
         as_string = self.llm_model + '_'

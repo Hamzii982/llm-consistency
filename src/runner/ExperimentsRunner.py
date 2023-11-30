@@ -2,6 +2,7 @@ import os
 import time
 from typing import List
 
+from src.llm.LanguageModel import LanguageModel
 from src.runner.Settings import Settings
 from src.utils.FileUtils import write_and_format, create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_variants, get_fixed_program_path, get_fixes_path, as_comment, as_string, \
@@ -13,6 +14,9 @@ class ExperimentsRunner:
 
     def __init__(self, settings: Settings):
         self.settings = settings
+        self.llm = LanguageModel(self.settings.llm_model, self.settings.incremental_prompting,
+                                 self.settings.check_fixed_program, self.settings.check_fixes,
+                                 self.settings.max_attempts)
 
     def run_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
@@ -41,7 +45,7 @@ class ExperimentsRunner:
         buggy_program_name = basename_without_extension(buggy_program_path)
         program, fixes = get_cached_results(program_path, self.settings, buggy_program_name)
         if program is None and fixes is None:  # there are no cached results
-            program, fixes = self.settings.llm.answer(problem_path, buggy_program_path)
+            program, fixes = self.llm.answer(problem_path, buggy_program_path)
             if index_driver_code(program) == -1:
                 if program.endswith('\n'):
                     program += '\n\n' + test_driver
@@ -50,8 +54,8 @@ class ExperimentsRunner:
             self.cache_results(program_path, program, fixes, buggy_program_name)
 
         elif program is not None and fixes is None:  # there are no cached fixes
-            conv = self.settings.llm.conversation_prompt_repair(problem_path, buggy_program_path)
-            fixes = self.settings.llm.answer_fixes(conv, program)
+            conv = self.llm.conversation_prompt_repair(problem_path, buggy_program_path)
+            fixes = self.llm.answer_fixes(conv, program)
             self.cache_fixes(program_path, fixes, buggy_program_name)
         else:
             print('Results already cached')
