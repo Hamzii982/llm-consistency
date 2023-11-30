@@ -8,6 +8,8 @@ import openai
 from openai import ChatCompletion
 from openai.error import RateLimitError, ServiceUnavailableError, Timeout, APIError
 
+from src.checker.CorrectnessResult import CorrectnessResult
+from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content
@@ -53,16 +55,32 @@ class LanguageModel:
 
         return [{'role': 'user', 'content': prompt_repair}]
 
-    def answer_fixed_program(self, problem: str, program_file: str, counter: int = 0) -> (str, List):
-        conversation: List = self.conversation_prompt_repair(problem, program_file)
+    def answer_fixed_program(self, conversation: List, program_file: str, counter: int = 1) -> (str, List):
         gpt_fixed_program = self.__ask(conversation)
 
         program_path = os.path.dirname(program_file)
         tmp = os.path.join(program_path, 'tmp.py')
         write_and_format(tmp, ast.unparse(ast.parse(gpt_fixed_program)))
-        if self.__check_fixed_program:
-            self.__checker.check_file(tmp, program_path)
         solution = get_result_file_content(tmp)
+
+        if self.__check_fixed_program:
+            validation_test_cases, test_testcases = self.__checker.program_to_testcases[program_path]
+            result: CorrectnessResult = self.__checker.validate_file(tmp, validation_test_cases)
+            if result.status is CorrectnessStatus.INCORRECT and counter < self.__max_attempts:
+                delete_file(tmp)
+                if result.explanation != '':
+                    actual_output = result.explanation
+                else:
+                    actual_output = result.actual_output
+                print('Incorrect program: \n' + solution + '\n expected output: ' + result.expected_output +
+                      '\n actual output: ' + actual_output)
+                prompt_incorrect_program = 'The program \"' + solution + '\" is incorrect!\n' + \
+                                           'For the inputs ' + result.test_input + ' the expected output is ' + \
+                                           result.expected_output + ' but the actual output is ' + actual_output + \
+                                           ' after 2s'
+                prompt_incorrect_program += '\n Can you provide the correct program?'
+                conversation.append({'role': 'user', 'content': prompt_incorrect_program})
+                return self.answer_fixed_program(conversation, program_file, counter + 1)
         delete_file(tmp)
         return solution, conversation
 
@@ -110,6 +128,7 @@ class LanguageModel:
         return fixes
 
     def answer(self, problem: str, program_file: str) -> (str, List[Fix] | None):
-        solution_class, conversation = self.answer_fixed_program(problem, program_file)
+        conversation: List = self.conversation_prompt_repair(problem, program_file)
+        solution_class, conversation = self.answer_fixed_program(conversation, program_file)
         fixes = self.answer_fixes(conversation, solution_class)
         return solution_class, fixes

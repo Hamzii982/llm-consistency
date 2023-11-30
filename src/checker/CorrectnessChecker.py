@@ -66,7 +66,7 @@ class CorrectnessChecker(Checker):
             self.check_file(fixed_variant, program_path, test_testcases)
 
     @staticmethod
-    def validate_file(file_path, testcases) -> CorrectnessResult:
+    def validate_file(file_path: str, testcases: List) -> CorrectnessResult:
         for testcase in testcases:
             test_input_path, test_output_path = testcase
             test_input = os.path.basename(test_input_path)
