@@ -78,7 +78,8 @@ class CorrectnessChecker(Checker):
                         output = subprocess.check_output(['python3', file_path], stdin=test_input_file,
                                                          stderr=subprocess.STDOUT, timeout=2)
                         # get just the last printed value
-                        actual_output = output.decode('utf-8').split('\n')[-2].strip()
+                        split_output = output.decode('utf-8').split('\n')
+                        actual_output = split_output[-2].strip()
                         if actual_output != expected_output:
                             return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output)
                     except subprocess.TimeoutExpired:
