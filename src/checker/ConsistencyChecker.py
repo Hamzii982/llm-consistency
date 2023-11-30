@@ -6,7 +6,7 @@ from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name, \
     get_fixed_program_path, get_fixes_path, rename_results_for_settings
-from src.utils.ValidatorUtils import record_result, delete_results_for_settings, same_fixes, count_results
+from src.utils.CheckerUtils import record_result, delete_results_for_settings, same_fixes, count_results
 from src.checker.statistical_results.ConsistencyStatistics import ConsistencyStatistics
 from src.checker.Checker import Checker
 

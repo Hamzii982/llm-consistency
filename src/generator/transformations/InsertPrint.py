@@ -14,7 +14,7 @@ from src.generator.transformations.UnsupportedTransformationError import Unsuppo
 from src.utils.GeneratorUtils import get_parameters, get_functions, get_node, get_local_variables, \
     get_indentation_level, get_end_scope
 from src.utils.ParentTransformer import ParentTransformer
-from src.utils.ValidatorUtils import as_comment
+from src.utils.CheckerUtils import as_comment
 from src.fixes.Fix import Fix
 
 

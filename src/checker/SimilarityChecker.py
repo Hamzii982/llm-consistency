@@ -7,7 +7,7 @@ from src.runner.Settings import Settings
 from src.utils.FileUtils import basename_without_extension
 from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path, get_variants, \
     get_buggy_program_name
-from src.utils.ValidatorUtils import get_edit_distance
+from src.utils.CheckerUtils import get_edit_distance
 from src.checker.Checker import Checker
 from src.checker.statistical_results.SimilarityStatistics import SimilarityStatistics
 

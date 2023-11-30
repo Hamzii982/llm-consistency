@@ -2,7 +2,7 @@ import unittest
 from unittest import TestCase
 
 from src.llm.InvalidFixError import InvalidFixError
-from src.utils.ValidatorUtils import same_fixes
+from src.utils.CheckerUtils import same_fixes
 from src.fixes.Fix import Fix
 
 

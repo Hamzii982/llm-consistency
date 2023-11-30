@@ -11,7 +11,7 @@ from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder
 from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
     rename_results_for_settings
-from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings, \
+from src.utils.CheckerUtils import get_testcases, record_result, count_results, delete_results_for_settings, \
     already_validated
 from src.checker.Checker import Checker
 from src.checker.statistical_results.CorrectnessStatistics import CorrectnessStatistics
