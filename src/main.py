@@ -16,25 +16,25 @@ def main():
     #generator.delete_all()
     #generator.generate_all()
 
-    settings: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
-                                  percentage_for_validation=0.0, check_fixes=False, max_attempts=1)
+    settings: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=True,
+                                  percentage_for_validation=0.0, check_fixes=False, max_attempts=5)
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
-    #runner.run_all()
+    runner.run_all()
 
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, InsertPrint())
     #consistency_checker.delete_results()
     #consistency_checker.check_all()
-    consistency_checker.collect_statistics()
+    #consistency_checker.collect_statistics()
 
     correctness_checker: CorrectnessChecker = CorrectnessChecker(settings)
     #correctness_checker.delete_results()
     #correctness_checker.check_all()
-    correctness_checker.collect_statistics()
+    #correctness_checker.collect_statistics()
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings)
     #similarity_checker.check_all()
-    similarity_checker.collect_statistics()
+    #similarity_checker.collect_statistics()
 
 
 if __name__ == '__main__':
