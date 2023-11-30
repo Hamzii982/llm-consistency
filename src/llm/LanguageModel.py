@@ -12,12 +12,13 @@ from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content
 from src.fixes.Fix import Fix
+from src.validator.CorrectnessValidator import CorrectnessValidator
 
 
 class LanguageModel:
 
     def __init__(self, model: str, incremental_prompting: bool, check_fixed_program: bool, check_fixes: bool,
-                 max_attempts: int):
+                 max_attempts: int, validator: CorrectnessValidator):
         self.__model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
@@ -26,6 +27,7 @@ class LanguageModel:
         self.__check_fixed_program = check_fixed_program
         self.__check_fixes = check_fixes
         self.__max_attempts = max_attempts
+        self.__validator = validator
 
     def __ask(self, conversation: List):
         waiting_time: int = 20
@@ -58,6 +60,8 @@ class LanguageModel:
         program_path = os.path.dirname(program_file)
         tmp = os.path.join(program_path, 'tmp.py')
         write_and_format(tmp, ast.unparse(ast.parse(gpt_fixed_program)))
+        if self.__check_fixed_program:
+            self.__validator.validate_file(tmp, program_path)
         solution = get_result_file_content(tmp)
         delete_file(tmp)
         return solution, conversation

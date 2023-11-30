@@ -70,7 +70,7 @@ class CorrectnessValidator(Validator):
         for testcase in testcases:
             test_input_path, test_output_path = testcase
             test_input = os.path.basename(test_input_path)
-            print('Checking ' + file_path + ' on ' + test_input)
+            print('Validating ' + file_path + ' on ' + test_input)
             with open(test_input_path, 'r') as test_input_file:
                 with open(test_output_path, 'r') as output_file:
                     expected_output: str = output_file.read().strip()

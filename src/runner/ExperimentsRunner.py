@@ -8,6 +8,7 @@ from src.utils.FileUtils import write_and_format, create_folder, basename_withou
 from src.utils.RunnerUtils import get_variants, get_fixed_program_path, get_fixes_path, as_comment, as_string, \
     get_test_driver, index_driver_code, get_cached_results, rename_results_for_settings
 from src.fixes.Fix import Fix
+from src.validator.CorrectnessValidator import CorrectnessValidator
 
 
 class ExperimentsRunner:
@@ -16,7 +17,7 @@ class ExperimentsRunner:
         self.settings = settings
         self.llm = LanguageModel(self.settings.llm_model, self.settings.incremental_prompting,
                                  self.settings.check_fixed_program, self.settings.check_fixes,
-                                 self.settings.max_attempts)
+                                 self.settings.max_attempts, CorrectnessValidator(self.settings))
 
     def run_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
