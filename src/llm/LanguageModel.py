@@ -77,11 +77,11 @@ class LanguageModel:
                     actual_output = result.actual_output
                 print('Incorrect program: \n' + fixed_program + '\n expected output: ' + result.expected_output +
                       '\n actual output: ' + actual_output)
-                prompt_incorrect_program = 'The program \n' + fixed_program + ' is incorrect!\n' + \
-                                           'For the inputs ' + result.test_input + ' the expected output is ' + \
+                prompt_incorrect_program = 'The program \n' + fixed_program + 'is incorrect!\n' + \
+                                           'For the inputs\n' + result.test_inputs + '\nthe expected output is ' + \
                                            result.expected_output + ' but the actual output is ' + actual_output + \
                                            ' after 2s'
-                prompt_incorrect_program += '\n Can you provide the correct program?'
+                prompt_incorrect_program += '\nCan you provide the correct program?'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_program})
                 return self.answer_fixed_program(program_path, conversation, program_file, test_driver, counter + 1)
         delete_file(tmp)

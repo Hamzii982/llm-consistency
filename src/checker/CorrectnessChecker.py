@@ -82,13 +82,13 @@ class CorrectnessChecker(Checker):
                         actual_output = split_output[-2].strip()
                         if actual_output != expected_output:
                             return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output,
-                                                     test_input)
+                                                     test_input_path)
                     except subprocess.TimeoutExpired:
-                        return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output,
-                                                 test_input, explanation='timeout')
+                        return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, '',
+                                                 test_input_path, explanation='timeout')
                     except subprocess.CalledProcessError as e:
-                        return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output,
-                                                 test_input, explanation=e.output.decode('utf-8'))
+                        return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, '',
+                                                 test_input_path, explanation=e.output.decode('utf-8'))
         return CorrectnessResult(CorrectnessStatus.CORRECT)
 
     def check_file(self, file_path, program_path, testcases):
@@ -97,7 +97,8 @@ class CorrectnessChecker(Checker):
         result = self.validate_file(file_path, testcases)
 
         if result.status is CorrectnessStatus.INCORRECT:
-            record_result(file_path, incorrect, as_comment('Expected output for ' + result.test_input + ':\n' +
+            test_input = os.path.basename(result.test_input_path)
+            record_result(file_path, incorrect, as_comment('Expected output for ' + test_input + ':\n' +
                                                            result.expected_output + '\nActual output:\n' +
                                                            result.actual_output), explanation=result.explanation)
         else:
