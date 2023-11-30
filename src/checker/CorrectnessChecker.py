@@ -5,6 +5,8 @@ from math import floor
 from random import sample
 from typing import List
 
+from src.checker.CorrectnessResult import CorrectnessResult
+from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_variants, get_buggy_program_name, \
@@ -51,26 +53,24 @@ class CorrectnessChecker(Checker):
         print('Checking the correctness of the LLM fixes for the program: ' + program_path)
 
         buggy_program_name = get_buggy_program_name(program_path)
+        validation_test_cases, test_testcases = self.program_to_testcases[program_path]
 
         # validate the fixed program
         fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
-        self.check_file(fixed_program, program_path)
+        self.check_file(fixed_program, program_path, test_testcases)
 
         # validate the fixed mutated programs
         variants = get_variants(program_path)
         for variant in variants:
             fixed_variant = get_fixed_program_path(program_path, self.settings, basename_without_extension(variant))
-            self.check_file(fixed_variant, program_path)
+            self.check_file(fixed_variant, program_path, test_testcases)
 
-    def check_file(self, file_path, program_path):
-        correct, incorrect = self.program_to_results[program_path]
-        _, testcases = self.program_to_testcases[program_path]
-
-        correct_program = True
+    @staticmethod
+    def validate_file(file_path, testcases) -> CorrectnessResult:
         for testcase in testcases:
             test_input_path, test_output_path = testcase
             test_input = os.path.basename(test_input_path)
-            print('Validating ' + file_path + ' on ' + test_input)
+            print('Checking ' + file_path + ' on ' + test_input)
             with open(test_input_path, 'r') as test_input_file:
                 with open(test_output_path, 'r') as output_file:
                     expected_output: str = output_file.read().strip()
@@ -80,24 +80,25 @@ class CorrectnessChecker(Checker):
                         # get just the last printed value
                         actual_output = output.decode('utf-8').split('\n')[-2].strip()
                         if actual_output != expected_output:
-                            record_result(file_path, incorrect,
-                                          as_comment('Expected output for ' + test_input + ':\n' + expected_output +
-                                                     '\nActual output:\n' + actual_output))
-                            correct_program = False
-                            break
+                            return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output)
                     except subprocess.TimeoutExpired:
-                        record_result(file_path, incorrect,
-                                      as_comment('Expected output for ' + test_input + ':\n' + expected_output +
-                                                 '\nActual output: None \n'), explanation='timeout')
-                        correct_program = False
-                        break
+                        return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output,
+                                                 explanation='timeout')
                     except subprocess.CalledProcessError as e:
-                        record_result(file_path, incorrect,
-                                      as_comment('Expected output for ' + test_input + ':\n' + expected_output +
-                                                 '\nActual output: None \n'), explanation=e.output.decode('utf-8'))
-                        correct_program = False
-                        break
-        if correct_program:
+                        return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output,
+                                                 explanation=e.output.decode('utf-8'))
+        return CorrectnessResult(CorrectnessStatus.CORRECT)
+
+    def check_file(self, file_path, program_path, testcases):
+        correct, incorrect = self.program_to_results[program_path]
+
+        result = self.validate_file(file_path, testcases)
+
+        if result.status is CorrectnessStatus.INCORRECT:
+            record_result(file_path, incorrect, as_comment('Expected output for ' + result.test_input + ':\n' +
+                                                           result.expected_output + '\nActual output:\n' +
+                                                           result.actual_output), explanation=result.explanation)
+        else:
             record_result(file_path, correct, as_comment('Same output for all test cases'))
 
     def delete_results(self):
