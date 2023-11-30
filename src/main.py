@@ -4,9 +4,9 @@ from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
 from src.runner.ExperimentsRunner import ExperimentsRunner
 from src.runner.Settings import Settings
-from src.validator.ConsistencyValidator import ConsistencyValidator
-from src.validator.CorrectnessValidator import CorrectnessValidator
-from src.validator.SimilarityValidator import SimilarityValidator
+from src.checker.ConsistencyChecker import ConsistencyChecker
+from src.checker.CorrectnessChecker import CorrectnessChecker
+from src.checker.SimilarityChecker import SimilarityChecker
 
 openai.api_key_path = 'api_key'
 
@@ -22,19 +22,19 @@ def main():
     runner: ExperimentsRunner = ExperimentsRunner(settings)
     #runner.run_all()
 
-    consistency_validator: ConsistencyValidator = ConsistencyValidator(settings, InsertPrint())
-    #consistency_validator.delete_results()
-    #consistency_validator.validate_all()
-    consistency_validator.collect_statistics()
+    consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, InsertPrint())
+    #consistency_checker.delete_results()
+    #consistency_checker.check_all()
+    consistency_checker.collect_statistics()
 
-    correctness_validator: CorrectnessValidator = CorrectnessValidator(settings)
-    #correctness_validator.delete_results()
-    #correctness_validator.validate_all()
-    correctness_validator.collect_statistics()
+    correctness_checker: CorrectnessChecker = CorrectnessChecker(settings)
+    #correctness_checker.delete_results()
+    #correctness_checker.check_all()
+    correctness_checker.collect_statistics()
 
-    similarity_validator: SimilarityValidator = SimilarityValidator(settings)
-    #similarity_validator.validate_all()
-    similarity_validator.collect_statistics()
+    similarity_checker: SimilarityChecker = SimilarityChecker(settings)
+    #similarity_checker.check_all()
+    similarity_checker.collect_statistics()
 
 
 if __name__ == '__main__':

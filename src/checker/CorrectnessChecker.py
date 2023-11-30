@@ -10,11 +10,11 @@ from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_variants, get_buggy_program_name, \
     rename_results_for_settings
 from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings
-from src.validator.Validator import Validator
-from src.validator.statistical_results.CorrectnessStatistics import CorrectnessStatistics
+from src.checker.Checker import Checker
+from src.checker.statistical_results.CorrectnessStatistics import CorrectnessStatistics
 
 
-class CorrectnessValidator(Validator):
+class CorrectnessChecker(Checker):
 
     def __init__(self, settings: Settings):
         super().__init__(settings)
@@ -47,22 +47,22 @@ class CorrectnessValidator(Validator):
     def type(self) -> str:
         return 'correctness'
 
-    def validate_program(self, program_path: str):
+    def check_program(self, program_path: str):
         print('Checking the correctness of the LLM fixes for the program: ' + program_path)
 
         buggy_program_name = get_buggy_program_name(program_path)
 
         # validate the fixed program
         fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
-        self.validate_file(fixed_program, program_path)
+        self.check_file(fixed_program, program_path)
 
         # validate the fixed mutated programs
         variants = get_variants(program_path)
         for variant in variants:
             fixed_variant = get_fixed_program_path(program_path, self.settings, basename_without_extension(variant))
-            self.validate_file(fixed_variant, program_path)
+            self.check_file(fixed_variant, program_path)
 
-    def validate_file(self, file_path, program_path):
+    def check_file(self, file_path, program_path):
         correct, incorrect = self.program_to_results[program_path]
         _, testcases = self.program_to_testcases[program_path]
 

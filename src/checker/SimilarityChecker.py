@@ -8,29 +8,29 @@ from src.utils.FileUtils import basename_without_extension
 from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path, get_variants, \
     get_buggy_program_name
 from src.utils.ValidatorUtils import get_edit_distance
-from src.validator.Validator import Validator
-from src.validator.statistical_results.SimilarityStatistics import SimilarityStatistics
+from src.checker.Checker import Checker
+from src.checker.statistical_results.SimilarityStatistics import SimilarityStatistics
 
 
-class SimilarityValidator(Validator):
+class SimilarityChecker(Checker):
 
     def __init__(self, settings: Settings):
         super().__init__(settings)
 
-    def validate_program(self, program_path: str):
+    def check_program(self, program_path: str):
         print('Checking the edit distance of the LLM fixes for the program: ' + program_path)
 
         # validate the fixed program
         buggy_program_path = get_buggy_program_path(program_path)
-        self.validate_file(program_path, self.settings, buggy_program_path)
+        self.check_file(program_path, self.settings, buggy_program_path)
 
         # validate the fixed mutated programs
         variants = get_variants(program_path)
         for variant in variants:
-            self.validate_file(program_path, self.settings, variant)
+            self.check_file(program_path, self.settings, variant)
 
     @staticmethod
-    def validate_file(program_path, settings, buggy_program_path):
+    def check_file(program_path, settings, buggy_program_path):
         fixed_program_path = get_fixed_program_path(program_path, settings,
                                                     basename_without_extension(buggy_program_path))
         with open(buggy_program_path, 'r') as buggy_program_file:

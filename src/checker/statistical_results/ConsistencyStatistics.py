@@ -1,5 +1,5 @@
 from src.runner.Settings import Settings
-from src.validator.statistical_results.Statistics import Statistics
+from src.checker.statistical_results.Statistics import Statistics
 
 
 class ConsistencyStatistics(Statistics):
