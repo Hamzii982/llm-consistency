@@ -49,15 +49,6 @@ def get_cached_results(program_path: str, settings: Settings, buggy_program_name
     return fixed_solution_class, fixes
 
 
-def delete_cached_results(settings: Settings):
-    for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-            buggy_program_path = get_buggy_program_path(program)
-            buggy_program_name = basename_without_extension(buggy_program_path)
-            delete_file(get_fixed_program_path(program, settings, buggy_program_name))
-            delete_file(get_fixes_path(program, settings, buggy_program_name))
-
-
 def get_fixes_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:
     return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixes.txt')
 
@@ -101,7 +92,7 @@ def files_for_settings(folder, settings: Settings) -> List:
 
 def rename_results_for_settings(folder_name: str, old_settings: Settings, new_settings: Settings):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+        for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
             folder = os.path.join(program, folder_name)
             if os.path.isdir(folder):
                 for file in files_for_settings(folder, old_settings):
