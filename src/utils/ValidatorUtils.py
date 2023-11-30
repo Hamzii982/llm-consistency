@@ -7,7 +7,7 @@ from typing import List
 from sortedcontainers import SortedSet
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import delete_file, delete_folder, basename_without_extension
+from src.utils.FileUtils import delete_file, delete_folder
 from src.fixes.Fix import Fix
 from src.utils.RunnerUtils import as_comment, files_for_settings
 
@@ -49,23 +49,12 @@ def count_results(folder: str, settings: Settings, extension: str, contained=Non
     return len(valid_files)
 
 
-def get_frequency(file: str, folder: str, settings: Settings) -> int:
-    file_without_extension = basename_without_extension(file)
-    counter = 0
-    if os.path.isdir(folder):
-        for a_file in [f.path for f in os.scandir(folder) if f.is_file()]:
-            file_name = os.path.basename(a_file)
-            file_name = file_name[0:file_name.rfind('_')]
-            if file_without_extension + '_' + str(settings) == file_name:
-                counter += 1
-    return counter
-
-
-def already_validated(program_path: str, settings: Settings) -> int:
-    program_path = program_path.replace('variants/', '')
-    consistent = os.path.join(os.path.dirname(program_path), 'consistent')
-    inconsistent = os.path.join(os.path.dirname(program_path), 'inconsistent')
-    return get_frequency(program_path, consistent, settings) + get_frequency(program_path, inconsistent, settings)
+def already_validated(program_path: str, folders) -> bool:
+    program_name = os.path.basename(program_path)
+    for folder in folders:
+        if program_name in os.listdir(folder):
+            return True
+    return False
 
 
 def get_testcases(problem_path: str) -> List:
