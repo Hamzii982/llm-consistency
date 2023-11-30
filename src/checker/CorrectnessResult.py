@@ -14,4 +14,8 @@ class CorrectnessResult:
         if self.status is CorrectnessStatus.CORRECT:
             return 'correct'
         else:
-            return 'incorrect'
+            as_string = 'incorrect [expected: ' + self.expected_output + ', actual: ' + self.actual_output + \
+                        ' for the input: ' + self.test_input + ']'
+            if self.explanation != '':
+                as_string += ' due to: ' + self.explanation
+            return as_string

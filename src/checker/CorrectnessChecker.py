@@ -81,13 +81,14 @@ class CorrectnessChecker(Checker):
                         split_output = output.decode('utf-8').split('\n')
                         actual_output = split_output[-2].strip()
                         if actual_output != expected_output:
-                            return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output)
+                            return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output,
+                                                     test_input)
                     except subprocess.TimeoutExpired:
                         return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output,
-                                                 explanation='timeout')
+                                                 test_input, explanation='timeout')
                     except subprocess.CalledProcessError as e:
                         return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, actual_output,
-                                                 explanation=e.output.decode('utf-8'))
+                                                 test_input, explanation=e.output.decode('utf-8'))
         return CorrectnessResult(CorrectnessStatus.CORRECT)
 
     def check_file(self, file_path, program_path, testcases):
