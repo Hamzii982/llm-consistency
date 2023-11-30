@@ -42,7 +42,15 @@ class CorrectnessChecker(Checker):
         problem_path = os.path.dirname(program_path)
         testcases: List = get_testcases(problem_path)
 
-        validation_test_cases = sample(testcases, floor(len(testcases) * self.settings.percentage_for_validation))
+        possible_validation_testcases = []
+
+        for testcase in testcases:
+            input_file, _ = testcase
+            if len(max(open(input_file, 'r'), key=len)) < 1000:  # to avoid too long failed inputs given to the LLM
+                possible_validation_testcases.append(testcase)
+
+        validation_test_cases = sample(possible_validation_testcases,
+                                       floor(len(testcases) * self.settings.percentage_for_validation))
         test_test_cases = [t for t in testcases if t not in validation_test_cases]
 
         self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
