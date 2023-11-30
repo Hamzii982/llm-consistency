@@ -16,12 +16,14 @@ from src.fixes.Fix import Fix
 
 class LanguageModel:
 
-    def __init__(self, model: str, incremental_prompting: bool, check_fixes: bool, max_attempts: int):
+    def __init__(self, model: str, incremental_prompting: bool, check_fixed_program: bool, check_fixes: bool,
+                 max_attempts: int):
         self.__model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
         self.__incremental_prompting = incremental_prompting
+        self.__check_fixed_program = check_fixed_program
         self.__check_fixes = check_fixes
         self.__max_attempts = max_attempts
 

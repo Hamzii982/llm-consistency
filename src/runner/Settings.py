@@ -17,12 +17,12 @@ class Settings:
         else:
             self.percentage_for_validation = 0.0
         self.check_fixes: bool = check_fixes
-        if self.check_fixes:
+        if self.check_fixed_program or self.check_fixes:
             self.max_attempts: int = max_attempts
         else:
             self.max_attempts: int = 1
         self.random_seed = random_seed  # used for deterministically sampling the testcases
-        self.llm: LanguageModel = LanguageModel(self.llm_model, self.incremental_prompting,
+        self.llm: LanguageModel = LanguageModel(self.llm_model, self.incremental_prompting, self.check_fixed_program,
                                                 self.check_fixes, self.max_attempts)
 
     def __str__(self):
