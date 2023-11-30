@@ -19,6 +19,11 @@ def get_fixed_program_path(program_path: str, settings: Settings, buggy_program_
     return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixed.py')
 
 
+def get_fixed_variants(program_path: str, settings: Settings) -> List:
+    variants = get_variants(program_path)
+    return [get_fixed_program_path(program_path, settings, basename_without_extension(variant)) for variant in variants]
+
+
 def get_buggy_program_name(program_path: str) -> str:
     buggy_program_path = get_buggy_program_path(program_path)
     return basename_without_extension(buggy_program_path)

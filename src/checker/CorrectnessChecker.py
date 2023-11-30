@@ -8,8 +8,8 @@ from typing import List
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.runner.Settings import Settings
-from src.utils.FileUtils import create_folder, basename_without_extension
-from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_variants, get_buggy_program_name, \
+from src.utils.FileUtils import create_folder
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
     rename_results_for_settings
 from src.utils.ValidatorUtils import get_testcases, record_result, count_results, delete_results_for_settings
 from src.checker.Checker import Checker
@@ -61,9 +61,8 @@ class CorrectnessChecker(Checker):
             self.check_file(fixed_program, program_path, test_testcases)
 
         # validate the fixed mutated programs
-        variants = get_variants(program_path)
-        for variant in variants:
-            fixed_variant = get_fixed_program_path(program_path, self.settings, basename_without_extension(variant))
+        fixed_variants = get_fixed_variants(program_path, self.settings)
+        for fixed_variant in fixed_variants:
             if os.path.exists(fixed_variant):
                 self.check_file(fixed_variant, program_path, test_testcases)
 
@@ -116,12 +115,24 @@ class CorrectnessChecker(Checker):
 
     def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
         stats = CorrectnessStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
-        stats.tested_variants = len(get_variants(program_path))
-        stats.tested_programs = 1 + stats.tested_variants
+
+        correct_folder, incorrect_folder = self.program_to_results[program_path]
+
+        fixed_variants = [os.path.basename(variant) for variant in get_fixed_variants(program_path, self.settings)]
+        correct_files = os.listdir(correct_folder)
+        incorrect_files = os.listdir(incorrect_folder)
+        stats.tested_variants = len([fixed_variant for fixed_variant in fixed_variants if fixed_variant in correct_files
+                                     or fixed_variant in incorrect_files])
+
+        stats.tested_programs = stats.tested_variants
+        fixed_program = get_fixed_program_path(program_path, self.settings, get_buggy_program_name(program_path))
+        fixed_program_name = os.path.basename(fixed_program)
+        if fixed_program_name in correct_files or fixed_program_name in incorrect_files:
+            stats.tested_programs += 1
+
         testcases: List = get_testcases(problem_path)
         stats.testcases = len(testcases) - floor(len(testcases) * self.settings.percentage_for_validation)
 
-        correct_folder, incorrect_folder = self.program_to_results[program_path]
         stats.correct = count_results(correct_folder, self.settings, '.py')
         stats.incorrect = count_results(incorrect_folder, self.settings, '.py')
 
