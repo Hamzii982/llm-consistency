@@ -30,12 +30,12 @@ def main():
 
     correctness_checker: CorrectnessChecker = CorrectnessChecker(settings)
     #correctness_checker.delete_results()
-    correctness_checker.check_all()
-    correctness_checker.collect_statistics()
+    #correctness_checker.check_all()
+    #correctness_checker.collect_statistics()
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings)
-    #similarity_checker.check_all()
-    #similarity_checker.collect_statistics()
+    similarity_checker.check_all()
+    similarity_checker.collect_statistics()
 
 
 if __name__ == '__main__':
