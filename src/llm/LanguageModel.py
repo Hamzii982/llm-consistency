@@ -57,12 +57,17 @@ class LanguageModel:
 
     def answer_fixed_program(self, program_path: str, conversation: List, program_file: str, test_driver: str,
                              counter: int = 1) -> (str, List):
-        gpt_fixed_program = self.__ask(conversation)
+        gpt_fixed_program: str = self.__ask(conversation)
 
-        tmp = os.path.join(program_path, 'tmp.py')
+        # remove additional text (sometimes the LLM apologizes for making mistakes :) )
+        gpt_fixed_program = gpt_fixed_program[gpt_fixed_program.index('class Solution:'):]
+        gpt_fixed_program = gpt_fixed_program.replace('```', '')
+
         program = ast.unparse(ast.parse(gpt_fixed_program))
         if index_driver_code(program) == -1:
             program += '\n\n\n' + test_driver
+
+        tmp = os.path.join(program_path, 'tmp.py')
         write_and_format(tmp, program)
         fixed_program = get_result_file_content(tmp)
 
@@ -81,7 +86,7 @@ class LanguageModel:
                                            'For the inputs\n' + result.test_inputs + '\nthe expected output is ' + \
                                            result.expected_output + ' but the actual output is ' + actual_output + \
                                            ' after 2s'
-                prompt_incorrect_program += '\nCan you provide the correct program?'
+                prompt_incorrect_program += '\nCan you provide the correct program? Do not comment, do not explain.'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_program})
                 return self.answer_fixed_program(program_path, conversation, program_file, test_driver, counter + 1)
         delete_file(tmp)
