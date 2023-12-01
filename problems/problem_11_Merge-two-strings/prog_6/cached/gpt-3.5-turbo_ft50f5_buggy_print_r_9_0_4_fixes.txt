@@ -1,0 +1,3 @@
+Line 20: change "print(r)" into "print(S1[:b])"
+
+# Result cached on: 01/12/2023 - 14:32:19 GMT

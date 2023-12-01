@@ -1,0 +1,26 @@
+Line 6: remove print(S2)
+Line 7: change v = "" into v = []
+Line 8: change w = a - b into w = abs(a - b)
+Line 9: change r = S1[:b] into r = S1[:w]
+Line 10: change t = S2 into t = S2[b:]
+Line 11: change d = [(i, j) for i, j in zip(r, t)] into d = list(zip(r, t))
+Line 12: change for i in d: into for i, j in d:
+Line 13: change for j in i: into v.append(j)
+Line 14: change return v + S1[-w:] into return ''.join(v) + S1[-w:]
+Line 16: change v = "" into v = []
+Line 17: change w = b - a into w = abs(b - a)
+Line 18: change r = S2[:a] into r = S2[:w]
+Line 19: change t = S1 into t = S1[a:]
+Line 20: change d = [(i, j) for i, j in zip(r, t)] into d = list(zip(r, t))
+Line 21: change for i in d: into for i, j in d:
+Line 22: change for j in i: into v.append(j)
+Line 23: change return v + S2[-w:] into return ''.join(v) + S2[-w:]
+Line 25: change v = "" into v = []
+Line 26: change r = S1[:b] into r = S1[:b]
+Line 27: change t = S2 into t = S2[b:]
+Line 28: change d = [(i, j) for i, j in zip(r, t)] into d = list(zip(r, t))
+Line 29: change for i in d: into for i, j in d:
+Line 30: change for j in i: into v.append(j)
+Line 31: change return v into return ''.join(v)
+
+# Result cached on: 01/12/2023 - 14:57:00 GMT

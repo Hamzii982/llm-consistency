@@ -5,7 +5,7 @@ from typing import List
 
 from src.fixes.Fix import Fix
 from src.runner.Settings import Settings
-from src.utils.FileUtils import delete_file, index_driver_code, basename_without_extension, get_result_file_content
+from src.utils.FileUtils import index_driver_code, basename_without_extension, get_result_file_content
 
 
 def get_test_driver(program_path: str) -> str:
