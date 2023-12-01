@@ -98,8 +98,9 @@ class CorrectnessChecker(Checker):
                         return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, '',
                                                  test_input_path, explanation='timeout')
                     except subprocess.CalledProcessError as e:
-                        return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, '',
-                                                 test_input_path, explanation=e.output.decode('utf-8'))
+                        error_message = e.output.decode('utf-8')
+                        return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, '', test_input_path,
+                                                 explanation=error_message)
         return CorrectnessResult(CorrectnessStatus.CORRECT)
 
     def check_file(self, file_path, program_path, testcases):

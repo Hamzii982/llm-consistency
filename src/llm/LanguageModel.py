@@ -76,17 +76,21 @@ class LanguageModel:
             result: CorrectnessResult = self.__checker.validate_file(tmp, validation_test_cases)
             if result.status is CorrectnessStatus.INCORRECT and counter < self.__max_attempts:
                 delete_file(tmp)
-                if result.explanation != '':
-                    actual_output = result.explanation
-                else:
-                    actual_output = result.actual_output
+                conversation.append({'role': 'assistant', 'content': fixed_program})
                 print('Incorrect program: \n' + fixed_program + '\nexpected output: ' + result.expected_output +
-                      '\nactual output: ' + actual_output)
-                prompt_incorrect_program = 'The program \n' + fixed_program + 'is incorrect!\n' + \
-                                           'For the inputs\n' + result.test_inputs + '\nthe expected output is ' + \
-                                           result.expected_output + ' but the actual output is ' + actual_output + \
-                                           ' after 2s'
-                prompt_incorrect_program += '\nCan you provide the correct program? Do not comment, do not explain.'
+                      '\nactual output: ' + result.actual_output + '\nexplanation: ' + result.explanation)
+                prompt_incorrect_program = 'The program your provided above is incorrect!\n'
+                if result.explanation is '':
+                    prompt_incorrect_program += 'For the inputs\n' + result.test_inputs + '\nthe expected output is ' +\
+                                                result.expected_output + ' but your program outputs ' + \
+                                                result.actual_output
+                elif result.explanation is 'timeout':
+                    prompt_incorrect_program += 'For the inputs\n' + result.test_inputs + '\nyour program does not ' \
+                                                'terminate within 2s'
+                else:
+                    prompt_incorrect_program += result.explanation
+                prompt_incorrect_program += '\nCan you provide the correct fixed program? ' \
+                                            'Do not comment, do not explain.'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_program})
                 return self.answer_fixed_program(program_path, conversation, program_file, test_driver, counter + 1)
         delete_file(tmp)
