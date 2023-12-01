@@ -1,0 +1,6 @@
+Line 13: remove print(i)
+Line 15: change v += j into v += j[0]
+Line 23: change v += j into v += j[0]
+Line 31: change v += j into v += j[0]
+
+# Result cached on: 01/12/2023 - 08:29:54 GMT
