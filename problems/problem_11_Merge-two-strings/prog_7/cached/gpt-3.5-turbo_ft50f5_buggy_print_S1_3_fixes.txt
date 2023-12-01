@@ -1,5 +1,0 @@
-Line 16: remove print(S1)
-Line 19: change ans = ans + S1[-(p - n) :] into ans += S1[n:]
-Line 21: change ans = ans + S2[-(m - n) :] into ans += S2[n:]
-
-# Result cached on: 30/11/2023 - 22:10:06 GMT

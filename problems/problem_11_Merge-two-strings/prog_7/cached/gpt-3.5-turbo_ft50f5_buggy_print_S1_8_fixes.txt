@@ -1,3 +1,0 @@
-Line 17: remove print(S1)
-
-# Result cached on: 30/11/2023 - 23:43:48 GMT

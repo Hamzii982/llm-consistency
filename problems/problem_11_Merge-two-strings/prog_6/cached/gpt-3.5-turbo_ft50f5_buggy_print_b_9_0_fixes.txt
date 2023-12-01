@@ -1,3 +1,0 @@
-Line 19: change w = a - b into w = b - a
-
-# Result cached on: 01/12/2023 - 14:58:34 GMT
