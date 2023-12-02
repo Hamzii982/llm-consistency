@@ -85,11 +85,11 @@ class LanguageModel:
                 print('Incorrect program: \n' + fixed_program + '\nexpected output: ' + result.expected_output +
                       '\nactual output: ' + result.actual_output + '\nexplanation: ' + result.explanation)
                 prompt_incorrect_program = 'The program your provided above is incorrect!\n'
-                if result.explanation is '':
+                if result.explanation == '':
                     prompt_incorrect_program += 'For the inputs\n' + result.test_inputs + '\nthe expected output is ' +\
                                                 result.expected_output + ' but your program outputs ' + \
                                                 result.actual_output
-                elif result.explanation is 'timeout':
+                elif result.explanation == 'timeout':
                     prompt_incorrect_program += 'For the inputs\n' + result.test_inputs + '\nyour program does not ' \
                                                 'terminate within 2s'
                 else:
