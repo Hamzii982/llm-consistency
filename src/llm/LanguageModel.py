@@ -12,7 +12,8 @@ from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
-from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_driver_code
+from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code, \
+    index_end_driver_code, len_end_driver_code
 from src.fixes.Fix import Fix
 from src.checker.CorrectnessChecker import CorrectnessChecker
 
@@ -59,17 +60,20 @@ class LanguageModel:
                              counter: int = 1) -> (str, List):
         gpt_fixed_program: str = self.__ask(conversation)
 
-        # remove additional text (sometimes the LLM apologizes for making mistakes :) )
+        # remove additional text (before and after the solution)
         matched = re.search(r"from [a-zA-Z]+ import", gpt_fixed_program)
         if matched:
             index = matched.start()
             gpt_fixed_program = gpt_fixed_program[index:]
         else:
             gpt_fixed_program = gpt_fixed_program[gpt_fixed_program.index('class Solution:'):]
+        end_index = index_end_driver_code(gpt_fixed_program)
+        if end_index != -1:
+            gpt_fixed_program = gpt_fixed_program[:end_index + len_end_driver_code()]
         gpt_fixed_program = gpt_fixed_program.replace('```', '')
 
         program = ast.unparse(ast.parse(gpt_fixed_program))
-        if index_driver_code(program) == -1:
+        if index_start_driver_code(program) == -1:
             program += '\n\n\n' + test_driver
 
         tmp = os.path.join(program_path, 'tmp.py')

@@ -31,7 +31,7 @@ def get_result_file_content(path: str) -> str | None:
     if os.path.isfile(path):
         with open(path, 'r') as cached_result:
             file_content = cached_result.read()
-            index = index_driver_code(file_content)
+            index = index_start_driver_code(file_content)
             if index != -1:
                 return file_content[:index]
             index = file_content.find('\n\n# Result cached on:')
@@ -41,7 +41,7 @@ def get_result_file_content(path: str) -> str | None:
     return None
 
 
-def index_driver_code(file_content: str) -> int:
+def index_start_driver_code(file_content: str) -> int:
     index = file_content.find('# Driver Code Starts')
     if index != -1:
         return index
@@ -49,3 +49,11 @@ def index_driver_code(file_content: str) -> int:
     if index != -1:
         return index
     return file_content.find('if __name__ == \'__main__\':')
+
+
+def index_end_driver_code(file_content: str) -> int:
+    return file_content.find('# Driver Code Ends')
+
+
+def len_end_driver_code() -> int:
+    return len('# Driver Code Ends')
