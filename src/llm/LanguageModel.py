@@ -60,7 +60,12 @@ class LanguageModel:
         gpt_fixed_program: str = self.__ask(conversation)
 
         # remove additional text (sometimes the LLM apologizes for making mistakes :) )
-        gpt_fixed_program = gpt_fixed_program[gpt_fixed_program.index('class Solution:'):]
+        matched = re.search(r"from [a-zA-Z]+ import", gpt_fixed_program)
+        if matched:
+            index = matched.start()
+            gpt_fixed_program = gpt_fixed_program[index:]
+        else:
+            gpt_fixed_program = gpt_fixed_program[gpt_fixed_program.index('class Solution:'):]
         gpt_fixed_program = gpt_fixed_program.replace('```', '')
 
         program = ast.unparse(ast.parse(gpt_fixed_program))

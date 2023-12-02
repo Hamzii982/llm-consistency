@@ -38,7 +38,9 @@ class ExperimentsRunner:
 
         self.fixed_program_and_fixes(program_path, problem_path, buggy_program_path, test_driver)
 
-        for variant in variants:
+        for i, variant in enumerate(variants):
+            if i == 10:
+                return
             print('Current variant: ' + variant)
             self.fixed_program_and_fixes(program_path, problem_path, variant, test_driver)
 

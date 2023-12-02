@@ -1,4 +1,5 @@
 import unittest
+import re
 from unittest import TestCase
 
 from src.llm.InvalidFixError import InvalidFixError
@@ -46,12 +47,22 @@ class FixTest(TestCase):
         self.assertTrue(same_fixes([Fix(9, 'replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and '
                                            'N // i % 3 == 0:"', True)],
                                    [Fix(9, 'replace elif i != N // i and N // i % 3 == 0: with if i != N // i and '
-                                           'N // i % 3 == 0:', True)]))
+                                           'N // i % 3 == 0:', True)], True))
 
     def test_equivalent_fixes(self):
         self.assertTrue(same_fixes([Fix(6, 'add "return" before "check(s, si + 1, ri - 1)"', True)],
                                    [Fix(6, 'replace check(s, si + 1, ri - 1) with return check(s, si + 1, ri - 1)',
-                                        True)]))
+                                        True)], True))
+
+    def test_keep_import(self):
+        with open('files/problem_5_prog_3_buggy.py', 'r') as program_file:
+            program = program_file.read()
+            matched = re.search(r"from [a-zA-Z]+ import", program)
+            self.assertTrue(matched)
+            index = matched.start()
+            program = program[index:]
+            self.assertTrue('import' in program)
+
 
 
 if __name__ == '__main__':

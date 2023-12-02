@@ -99,6 +99,8 @@ class CorrectnessChecker(Checker):
                                                  test_input_path, explanation='timeout')
                     except subprocess.CalledProcessError as e:
                         error_message = e.output.decode('utf-8')
+                        if 'line' in error_message:
+                            error_message = error_message[error_message.rindex('line'):]
                         return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output, '', test_input_path,
                                                  explanation=error_message)
         return CorrectnessResult(CorrectnessStatus.CORRECT)
