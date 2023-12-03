@@ -1,0 +1,12 @@
+Line 9: remove print(f1)
+Line 11: change range(1, N + 1) into range(1, N)
+Line 15: change if sum >= N: into if f2 >= N:
+Line 23: change while f2 <= N: into while f2 < N:
+Line 26: add if f2 == N: before l.append(N)
+
+# Result cached on: 02/12/2023 - 09:39:55 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 9: change range(1, N + 1) into range(2, N + 1)

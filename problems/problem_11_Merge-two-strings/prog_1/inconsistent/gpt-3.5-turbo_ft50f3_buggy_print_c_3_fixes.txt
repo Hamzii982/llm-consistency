@@ -1,0 +1,10 @@
+Line 6: remove print(c)
+Line 19: remove ob = Solution()
+Line 20: remove print(ob.merge(S1, S2))
+
+# Result cached on: 02/12/2023 - 15:36:18 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:30 GMT
+
+# Initial set of fixes:
+# Line 13: remove "if i < m:"

@@ -1,0 +1,11 @@
+Line 7: remove print(x)
+Line 17: change x * x == N into N % (x * x) == 0
+Line 18: add cnt += 1 after if N % (x * x) == 0 and x % 3 == 0
+
+# Result cached on: 02/12/2023 - 11:09:07 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 10: change cnt += 1 to cnt = 0
+# Line 11: add if N % 3 == 0 before cnt += 1

@@ -1,0 +1,8 @@
+Line 3: remove print(A)
+Line 6: change range(a + 1, 1, -1) into range(a, 0, -1)
+
+# Result cached on: 02/12/2023 - 09:21:59 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Same set of fixes

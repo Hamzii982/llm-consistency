@@ -1,0 +1,10 @@
+Line 19: change r to S1[:b]
+Line 21: change t to S2
+Line 23: change v + S1[-w:] to v + S2[-w:]
+
+# Result cached on: 03/12/2023 - 11:06:21 GMT
+
+# Experiment performed on: 03/12/2023 - 12:26:50 GMT
+
+# Initial set of fixes:
+# Line 33: replace v + S2[-w:] with v + S2[-w:] + S1[-w:]

@@ -1,0 +1,16 @@
+Line 10: remove print(N)
+Line 17: change c <= N to c < N
+Line 23: add if c == N: after while loop
+Line 24: add ans.append(c) inside if statement
+
+# Result cached on: 02/12/2023 - 11:54:50 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 9: add "elif N == 2:" after "elif N == 1:"
+# Line 11: add "ans.append(1)" after "ans.append(0)"
+# Line 15: change "a = 0" into "a = 1"
+# Line 16: change "b = 1" into "b = 2"
+# Line 17: change "c = a + b" into "c = b + a"
+# Line 18: change "while c <= N:" into "while c < N:"

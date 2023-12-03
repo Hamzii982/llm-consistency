@@ -1,0 +1,9 @@
+Line 9: remove print(S1)
+
+# Result cached on: 01/12/2023 - 22:08:02 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 7: remove " + 1" after "len(S2)"
+# Line 10: remove " + 1" after "len(S1)"

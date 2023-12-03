@@ -1,0 +1,13 @@
+Line 5: remove print(S1)
+Line 11: remove "strip()"
+Line 12: change "S1, S2" into "S1 S2"
+Line 14: remove "ob = Solution()"
+Line 15: remove "ob."
+
+# Result cached on: 01/12/2023 - 22:06:47 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 8: remove " + 1" after "len(S2)"
+# Line 10: remove " + 1" after "len(S1)"

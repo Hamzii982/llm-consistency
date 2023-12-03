@@ -1,0 +1,9 @@
+Line 9: change "if N % i == 0 and i % 3 == 0:" into "if N % i == 0:"
+Line 11: remove "print(N)"
+
+# Result cached on: 02/12/2023 - 08:16:16 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 10: change "return" to "return c"

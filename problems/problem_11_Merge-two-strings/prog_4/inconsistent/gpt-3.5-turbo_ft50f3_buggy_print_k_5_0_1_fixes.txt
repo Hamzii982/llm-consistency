@@ -1,0 +1,11 @@
+Line 11: remove print(k)
+Line 17: add "else" before "a += c[i]"
+Line 29: remove "print(ob.merge(S1, S2))"
+
+# Result cached on: 02/12/2023 - 18:38:24 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 15: change "if i != j:" into "if i <= j:"
+# Line 31: change "return a" into "return a[::-1] if len(S1) > len(S2) else a"

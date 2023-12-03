@@ -1,0 +1,9 @@
+Line 6: remove print(S1)
+Line 43: add S2[-w:] after S1[-w:]
+
+# Result cached on: 03/12/2023 - 11:29:27 GMT
+
+# Experiment performed on: 03/12/2023 - 12:26:50 GMT
+
+# Initial set of fixes:
+# Line 33: replace v + S2[-w:] with v + S2[-w:] + S1[-w:]

@@ -1,0 +1,7 @@
+Line 12: add A.append(n1) before the for loop
+
+# Result cached on: 02/12/2023 - 17:42:04 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Same set of fixes

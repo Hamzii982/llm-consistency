@@ -1,0 +1,9 @@
+Line 4: remove print(arr)
+Line 11: change range(2, N + 1) into range(2, N + 2)
+
+# Result cached on: 02/12/2023 - 12:01:40 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 7: change arr[-1] + arr[-2] into arr[-2] + arr[-1]

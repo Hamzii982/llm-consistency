@@ -1,0 +1,11 @@
+Line 29: change v += j to v += j[0]
+Line 34: change v += j to v += j[0]
+Line 39: change v += j to v += j[0]
+Line 44: change v += j to v += j[0]
+
+# Result cached on: 02/12/2023 - 11:01:17 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:30 GMT
+
+# Initial set of fixes:
+# Line 33: replace v + S2[-w:] with v + S2[-w:] + S1[-w:]

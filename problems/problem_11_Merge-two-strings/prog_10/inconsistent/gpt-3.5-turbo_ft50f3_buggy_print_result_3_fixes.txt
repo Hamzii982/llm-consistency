@@ -1,0 +1,11 @@
+Line 10: remove print(result)
+Line 14: replace S1[len(S1) - len(S2) + 1 :] with S1[len(S2):]
+Line 16: replace S2[len(S2) - len(S1) + 1 :] with S2[len(S1):]
+
+# Result cached on: 01/12/2023 - 22:06:33 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 7: remove " + 1" after "len(S2)"
+# Line 9: remove " + 1" after "len(S1)"

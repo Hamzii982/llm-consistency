@@ -1,0 +1,12 @@
+Line 4: remove c = S1 + S2[::-1]
+Line 7: remove tis = len(min([S1, S2]))
+Line 9: change range(0, tis) into range(tis)
+Line 17: remove print(c)
+
+# Result cached on: 02/12/2023 - 11:05:22 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 14: change "if i != j:" into "if i <= j:"
+# Line 31: change "return a" into "return a[::-1] if len(S1) > len(S2) else a"

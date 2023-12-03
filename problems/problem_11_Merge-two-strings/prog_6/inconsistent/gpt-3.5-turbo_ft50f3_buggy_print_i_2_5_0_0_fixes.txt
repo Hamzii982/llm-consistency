@@ -1,0 +1,14 @@
+Line 13: change S1[:b] to S1[:a]
+Line 14: change S2 to S2[b:]
+Line 15: change [(i, j) for i, j in zip(r, t)] to [(i, j) for i, j in zip(r, t[b:])]
+Line 16: change for i in d: to for i, j in d:
+Line 17: change for j in i: to for j in i:
+Line 18: change v += j to v += j[0]
+Line 19: change return v + S1[-w:] to return v + S1[-w:][0]
+
+# Result cached on: 02/12/2023 - 11:03:24 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:30 GMT
+
+# Initial set of fixes:
+# Line 33: replace v + S2[-w:] with v + S2[-w:] + S1[-w:]

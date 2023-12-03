@@ -1,0 +1,13 @@
+Line 8: remove print(c)
+Line 10: change range(1, n + 1) into range(2, n + 1)
+Line 16: change if c <= n: into if c < n:
+Line 19: add if n in k: before k.append(n)
+
+# Result cached on: 03/12/2023 - 08:57:35 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 10: change range(1, n + 1) into range(1, n)
+# Line 13: change <= into <
+# Line 18: remove the line "print()"

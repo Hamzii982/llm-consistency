@@ -1,0 +1,11 @@
+Line 8: remove print(sum)
+Line 10: change range(1, N + 1) into range(1, N)
+Line 15: change if N in l: into if N >= 2:
+Line 17: remove l.append(N)
+
+# Result cached on: 02/12/2023 - 17:42:52 GMT
+
+# Experiment performed on: 03/12/2023 - 10:11:31 GMT
+
+# Initial set of fixes:
+# Line 9: change range(1, N + 1) into range(2, N + 1)
