@@ -141,8 +141,10 @@ class LanguageModel:
                 fixes.append(fix)
             except InvalidFixError as e:
                 print('Invalid fix: ' + gpt_fix + ' ' + e.hint)
-                prompt_incorrect_fix = 'The fix \"' + gpt_fix + '\" does not follow the grammar!\n' + e.hint + \
-                                                                '\n Can you provide the correct list of fixes?'
+                conversation.append({'role': 'assistant', 'content': gpt_fix})
+                prompt_incorrect_fix = 'The fix you provided above does not follow the grammar!\n' + e.hint + \
+                                       '\nCan you provide the correct list of fixes according to the grammar? Do not ' \
+                                       'comment, do not explain.'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
                 return self.answer_fixes(conversation, solution_class, counter + 1)
 
