@@ -1,0 +1,18 @@
+class Solution:
+    def isPalindrome(self, S):
+        return check(S, 0, len(S) - 1)
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    T = int(input())
+    for i in range(T):
+        S = input()
+        ob = Solution()
+        answer = ob.isPalindrome(S)
+        print(answer)
+# Driver Code Ends
+
+
+# Result cached on: 02/12/2023 - 09:05:23 GMT
+# Edit distance: 129

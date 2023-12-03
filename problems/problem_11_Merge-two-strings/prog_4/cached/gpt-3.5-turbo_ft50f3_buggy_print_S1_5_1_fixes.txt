@@ -1,0 +1,4 @@
+Line 4: remove [::-1]
+Line 12: remove print(S1)
+
+# Result cached on: 03/12/2023 - 08:29:11 GMT

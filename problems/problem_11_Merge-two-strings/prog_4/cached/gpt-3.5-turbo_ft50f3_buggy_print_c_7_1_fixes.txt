@@ -1,0 +1,14 @@
+Line 4: remove "+ S2[::-1]"
+Line 8: change "tis = len(min([S1, S2]))" into "tis = min(len(S1), len(S2))"
+Line 10: remove "for k in range(0, tis):"
+Line 11: remove "if i != j:"
+Line 12: remove "a += c[i]"
+Line 13: remove "a += c[j]"
+Line 14: remove "i += 1"
+Line 15: remove "j -= 1"
+Line 17: remove "if len(S1) > len(S2):"
+Line 18: remove "a = a + S1[tis:]"
+Line 19: remove "else:"
+Line 20: remove "a = a + S2[tis:]"
+
+# Result cached on: 02/12/2023 - 18:38:58 GMT

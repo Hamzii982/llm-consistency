@@ -1,0 +1,3 @@
+Line 10: add A.append(0) before A.append(1)
+
+# Result cached on: 02/12/2023 - 23:04:22 GMT

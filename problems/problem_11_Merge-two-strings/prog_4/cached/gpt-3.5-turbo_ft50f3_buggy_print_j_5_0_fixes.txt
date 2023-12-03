@@ -1,0 +1,4 @@
+Line 9: remove print(j)
+Line 23: change a[::-1] into a
+
+# Result cached on: 02/12/2023 - 18:37:17 GMT

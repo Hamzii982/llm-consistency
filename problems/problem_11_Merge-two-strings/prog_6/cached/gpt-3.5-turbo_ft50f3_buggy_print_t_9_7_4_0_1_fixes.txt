@@ -1,0 +1,7 @@
+Line 17: change r = S1[:b] into r = S1[:a]
+Line 18: change t = S2 into t = S2[b:]
+Line 19: change d = [(i, j) for i, j in zip(r, t)] into d = [(i, j) for i, j in zip(t, r)]
+Line 20: change for i in d: into for i, j in d:
+Line 21: change for j in i: into v += j
+
+# Result cached on: 02/12/2023 - 18:32:16 GMT

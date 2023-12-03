@@ -1,0 +1,6 @@
+Line 4: remove if len(S) % 2 != 0:
+Line 6: change range(len(S)) into range(len(S) // 2)
+Line 7: remove print(S)
+Line 9: change return 0 into return 1
+
+# Result cached on: 02/12/2023 - 09:04:30 GMT

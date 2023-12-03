@@ -1,0 +1,4 @@
+Line 9: change cnt += 1 to cnt = 0
+Line 10: add if N % 3 == 0 before cnt += 1
+
+# Result cached on: 01/12/2023 - 22:08:28 GMT

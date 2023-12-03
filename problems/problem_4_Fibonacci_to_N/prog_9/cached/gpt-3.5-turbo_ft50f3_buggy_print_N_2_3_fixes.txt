@@ -1,0 +1,7 @@
+Line 10: remove print(N)
+Line 19: change a = 1 to a = 0
+Line 23: change c = a + b to c = b
+Line 24: add if N in ans: before return ans
+Line 26: add else: before return ans[:-1]
+
+# Result cached on: 02/12/2023 - 23:02:50 GMT

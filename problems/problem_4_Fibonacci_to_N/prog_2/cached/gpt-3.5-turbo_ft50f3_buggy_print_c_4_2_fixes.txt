@@ -1,0 +1,5 @@
+Line 10: remove print(c)
+Line 11: change range(1, n + 1) into range(2, n + 1)
+Line 15: change if c <= n: into if c < n:
+
+# Result cached on: 02/12/2023 - 09:43:36 GMT

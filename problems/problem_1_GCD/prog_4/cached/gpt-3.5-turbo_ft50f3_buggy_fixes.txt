@@ -1,0 +1,6 @@
+Line 5: change "if A > B:" into "if A == 0:"
+Line 6: replace "A, B = B, A" with "return B"
+Line 7: remove "while B % A:"
+Line 8: add "return self.gcd(B % A, A)" after line 6
+
+# Result cached on: 02/12/2023 - 09:18:50 GMT

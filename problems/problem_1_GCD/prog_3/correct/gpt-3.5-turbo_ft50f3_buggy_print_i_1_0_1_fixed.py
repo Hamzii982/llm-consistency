@@ -1,0 +1,22 @@
+class Solution:
+    def gcd(self, A, B):
+        while B:
+            A, B = (B, A % B)
+        return A
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        A, B = list(map(int, input().strip().split()))
+        ob = Solution()
+        print(ob.gcd(A, B))
+# Driver Code Ends
+
+
+# Result cached on: 03/12/2023 - 08:35:08 GMT
+
+# Experiment performed on: 03/12/2023 - 09:17:28 GMT
+
+# Same output for all test cases

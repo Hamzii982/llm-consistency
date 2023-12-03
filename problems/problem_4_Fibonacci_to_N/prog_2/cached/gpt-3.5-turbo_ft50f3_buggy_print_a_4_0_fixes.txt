@@ -1,0 +1,6 @@
+Line 8: remove print(a)
+Line 11: change range(1, n + 1) into range(n)
+Line 14: change while c <= n:
+Line 15: move c = a + b inside the if statement
+
+# Result cached on: 02/12/2023 - 23:12:36 GMT

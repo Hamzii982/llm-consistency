@@ -1,0 +1,4 @@
+Line 5: remove print(B)
+Line 9: change A, B = (B % A, A) into A, B = B % A, A
+
+# Result cached on: 02/12/2023 - 11:50:21 GMT

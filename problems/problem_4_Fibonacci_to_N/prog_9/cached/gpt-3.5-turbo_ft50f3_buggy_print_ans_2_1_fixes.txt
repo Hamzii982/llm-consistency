@@ -1,0 +1,3 @@
+Line 8: add print(ans) before ans.append(1)
+
+# Result cached on: 02/12/2023 - 23:02:22 GMT

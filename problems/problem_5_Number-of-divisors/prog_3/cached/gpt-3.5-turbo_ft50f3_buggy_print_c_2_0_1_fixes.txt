@@ -1,0 +1,4 @@
+Line 10: change i % 3 == 0 into i % 3 == 0 and N % i == 0
+Line 14: add if N % i == 0 before if i != N // i and N // i % 3 == 0
+
+# Result cached on: 02/12/2023 - 11:22:37 GMT

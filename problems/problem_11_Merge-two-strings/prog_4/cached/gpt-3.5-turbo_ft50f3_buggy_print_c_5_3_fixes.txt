@@ -1,0 +1,4 @@
+Line 4: remove c = S1 + S2[::-1]
+Line 7: remove print(c)
+
+# Result cached on: 02/12/2023 - 15:37:35 GMT

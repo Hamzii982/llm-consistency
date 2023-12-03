@@ -1,0 +1,6 @@
+Line 11: add a = 0 before b = 1
+Line 17: change c = a + b into c = b
+Line 18: add if N in ans: before return ans
+Line 19: add ans.append(N) before return ans
+
+# Result cached on: 02/12/2023 - 23:02:05 GMT

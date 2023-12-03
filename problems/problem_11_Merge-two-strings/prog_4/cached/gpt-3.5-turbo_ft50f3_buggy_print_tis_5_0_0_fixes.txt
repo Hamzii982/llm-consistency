@@ -1,0 +1,4 @@
+Line 10: remove print(tis)
+Line 23: change a[::-1] into a
+
+# Result cached on: 03/12/2023 - 08:33:09 GMT

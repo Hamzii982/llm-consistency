@@ -1,0 +1,3 @@
+Line 14: replace rev == S with S == list(reversed(S))
+
+# Result cached on: 02/12/2023 - 20:04:47 GMT

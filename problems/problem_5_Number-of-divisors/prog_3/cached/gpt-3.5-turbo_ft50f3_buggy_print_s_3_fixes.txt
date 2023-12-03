@@ -1,0 +1,4 @@
+Line 9: change i % 3 == 0 into i % 3 == 0 and i != 0
+Line 12: remove print(s)
+
+# Result cached on: 02/12/2023 - 16:33:48 GMT

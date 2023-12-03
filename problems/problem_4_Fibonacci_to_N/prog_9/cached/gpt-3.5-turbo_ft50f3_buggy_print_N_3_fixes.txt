@@ -1,0 +1,6 @@
+Line 10: remove print(N)
+Line 17: change c <= N to c < N
+Line 23: add if c == N: after while loop
+Line 24: add ans.append(c) inside if statement
+
+# Result cached on: 02/12/2023 - 11:54:50 GMT

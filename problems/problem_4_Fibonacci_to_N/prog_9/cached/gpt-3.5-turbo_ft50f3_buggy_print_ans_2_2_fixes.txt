@@ -1,0 +1,7 @@
+Line 9: remove print(ans)
+Line 14: change a = 1 to a = 0
+Line 19: add ans.append(1) after ans.append(0)
+Line 23: change while c <= N to while c < N
+Line 26: change return ans to return ans
+
+# Result cached on: 02/12/2023 - 11:54:39 GMT

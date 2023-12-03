@@ -1,0 +1,5 @@
+Line 6: change S2[::-1] into S2[::-1][::-1]
+Line 17: change a = a + S1[tis:] into a = a + S1[tis:][::-1]
+Line 19: change a = a + S2[tis:] into a = a + S2[tis:][::-1]
+
+# Result cached on: 03/12/2023 - 08:27:44 GMT

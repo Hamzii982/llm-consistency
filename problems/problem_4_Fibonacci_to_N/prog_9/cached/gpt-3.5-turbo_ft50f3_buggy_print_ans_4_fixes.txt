@@ -1,0 +1,5 @@
+Line 11: change N == 1 to elif N == 1
+Line 16: change c <= N to c < N
+Line 18: add if c == N: ans.append(c)
+
+# Result cached on: 02/12/2023 - 23:01:21 GMT

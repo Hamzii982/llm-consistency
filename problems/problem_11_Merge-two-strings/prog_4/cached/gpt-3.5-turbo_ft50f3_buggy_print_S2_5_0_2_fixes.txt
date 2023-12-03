@@ -1,0 +1,17 @@
+Line 6: remove c = S1 + S2[::-1]
+Line 7: remove i = 0
+Line 8: remove j = len(c) - 1
+Line 9: remove tis = len(min([S1, S2]))
+Line 10: remove for k in range(0, tis):
+Line 11: remove if i != j:
+Line 12: remove a += c[i]
+Line 13: remove a += c[j]
+Line 14: remove i += 1
+Line 15: remove j -= 1
+Line 16: remove if len(S1) > len(S2):
+Line 17: remove a = a + S1[tis:]
+Line 18: remove else:
+Line 19: remove a = a + S2[tis:]
+Line 20: remove return a[::-1]
+
+# Result cached on: 02/12/2023 - 11:06:02 GMT

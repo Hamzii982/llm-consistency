@@ -1,0 +1,5 @@
+Line 10: remove print(m)
+Line 19: change "if i < m:" into "if i < n:"
+Line 20: add "c += b[i]" after line 19
+
+# Result cached on: 03/12/2023 - 06:02:23 GMT

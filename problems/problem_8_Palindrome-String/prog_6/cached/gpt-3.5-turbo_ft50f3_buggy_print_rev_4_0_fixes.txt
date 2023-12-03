@@ -1,0 +1,3 @@
+Line 17: remove print(rev)
+
+# Result cached on: 02/12/2023 - 11:36:26 GMT

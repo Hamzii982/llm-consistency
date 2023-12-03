@@ -1,0 +1,4 @@
+Line 7: remove print(f2)
+Line 9: change range(1, N + 1) into range(2, N + 1)
+
+# Result cached on: 02/12/2023 - 17:43:02 GMT

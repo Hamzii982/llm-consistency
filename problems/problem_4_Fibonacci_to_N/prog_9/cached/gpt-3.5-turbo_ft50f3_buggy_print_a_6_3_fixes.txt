@@ -1,0 +1,8 @@
+Line 17: change a = 1 to a = 0
+Line 18: change b = 1 to b = 1
+Line 19: change c = a + b to c = a + b
+Line 21: change while c <= N: to while c < N:
+Line 23: add if N in ans: before return ans
+Line 25: add ans.append(N) before return ans
+
+# Result cached on: 03/12/2023 - 08:37:08 GMT

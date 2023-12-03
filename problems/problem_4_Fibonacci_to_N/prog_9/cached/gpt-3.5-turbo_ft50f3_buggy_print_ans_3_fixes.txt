@@ -1,0 +1,6 @@
+Line 10: add "elif N == 1:"
+Line 17: change "while c <= N:" into "while c < N:"
+Line 19: add "if c == N:"
+Line 21: remove "print(ans)"
+
+# Result cached on: 02/12/2023 - 17:39:58 GMT

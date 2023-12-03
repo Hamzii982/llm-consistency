@@ -1,0 +1,5 @@
+Line 9: change N + 1 into N
+Line 14: change <= into <
+Line 19: add if f2 == N before l.append(N)
+
+# Result cached on: 02/12/2023 - 09:38:52 GMT

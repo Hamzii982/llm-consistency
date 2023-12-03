@@ -1,0 +1,4 @@
+Line 6: change "l = []" into "c = 0"
+Line 7: remove "l"
+
+# Result cached on: 02/12/2023 - 08:17:17 GMT

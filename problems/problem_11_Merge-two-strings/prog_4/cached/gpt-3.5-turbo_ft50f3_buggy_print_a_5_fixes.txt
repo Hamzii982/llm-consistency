@@ -1,0 +1,4 @@
+Line 8: remove print(a)
+Line 17: change a = a[::-1] into return a[::-1]
+
+# Result cached on: 02/12/2023 - 11:05:45 GMT

@@ -1,0 +1,3 @@
+Line 10: add A.append(n2) after A.append(n1)
+
+# Result cached on: 02/12/2023 - 23:05:07 GMT

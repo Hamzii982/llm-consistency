@@ -1,0 +1,4 @@
+Line 8: change j to len(S) - 1
+Line 17: change True if len(S) > 1 else False to True if len(S) <= 1 else False
+
+# Result cached on: 02/12/2023 - 16:37:37 GMT

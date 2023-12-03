@@ -1,0 +1,7 @@
+Line 20: change r to S1[:b]
+Line 21: change t to S2
+Line 22: change d to [(i, j) for i, j in zip(r, t)]
+Line 23: change v += j to v += i
+Line 25: change v + S1[-w:] to v + S2[-w:]
+
+# Result cached on: 02/12/2023 - 23:31:41 GMT

@@ -1,0 +1,7 @@
+Line 5: remove print(b)
+Line 19: remove v = ""
+Line 23: remove v = ""
+Line 27: remove v = ""
+Line 31: remove v = ""
+
+# Result cached on: 02/12/2023 - 15:32:24 GMT

@@ -1,0 +1,4 @@
+Line 12: add k.append(c) after if c <= n:
+Line 17: change return k to return k
+
+# Result cached on: 02/12/2023 - 12:04:05 GMT

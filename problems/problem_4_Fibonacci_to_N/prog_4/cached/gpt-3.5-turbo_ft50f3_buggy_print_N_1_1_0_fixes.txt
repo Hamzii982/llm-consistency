@@ -1,0 +1,6 @@
+Line 8: remove print(N)
+Line 10: change range(2, N + 1) into range(2, N)
+Line 11: change arr[i - 1] + arr[i - 2] <= N into arr[i - 1] + arr[i - 2] < N
+Line 12: add arr.append(N) after arr.append(arr[i - 1] + arr[i - 2])
+
+# Result cached on: 02/12/2023 - 09:41:42 GMT

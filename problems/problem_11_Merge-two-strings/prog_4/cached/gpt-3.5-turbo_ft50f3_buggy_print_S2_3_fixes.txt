@@ -1,0 +1,13 @@
+Line 4: remove print(S2)
+Line 6: remove c = S1 + S2[::-1]
+Line 10: change tis = len(min([S1, S2])) into tis = min(len(S1), len(S2))
+Line 11: change range(0, tis) into range(tis)
+Line 13: remove if i != j:
+Line 14: change a += c[i] into a += c[i] + c[j]
+Line 15: remove a += c[j]
+Line 19: remove if len(S1) > len(S2):
+Line 20: remove a = a + S1[tis:]
+Line 21: remove else:
+Line 22: remove a = a + S2[tis:]
+
+# Result cached on: 03/12/2023 - 08:32:44 GMT

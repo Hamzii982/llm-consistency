@@ -1,0 +1,5 @@
+Line 6: remove print(f1)
+Line 11: change range(1, N + 1) into range(1, N)
+Line 14: add if sum > N: break after sum = f1 + f2
+
+# Result cached on: 02/12/2023 - 17:44:05 GMT

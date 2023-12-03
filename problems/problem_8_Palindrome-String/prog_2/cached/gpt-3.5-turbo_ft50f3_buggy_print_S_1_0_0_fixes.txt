@@ -1,0 +1,5 @@
+Line 4: change "if len(S) % 2 != 0:" into "if len(S) % 2 == 0:"
+Line 7: remove "print(S)"
+Line 8: change "return 0" into "return 1"
+
+# Result cached on: 02/12/2023 - 09:04:38 GMT

@@ -1,0 +1,3 @@
+Line 14: add "if N % 3 == 0:" before "c += 1"
+
+# Result cached on: 02/12/2023 - 11:22:55 GMT

@@ -1,0 +1,6 @@
+Line 14: remove print(c)
+Line 23: change a = 1 into a = 0
+Line 26: change while c <= N: into while c < N:
+Line 28: add if N not in ans: before ans.pop()
+
+# Result cached on: 02/12/2023 - 11:55:00 GMT

@@ -1,0 +1,5 @@
+Line 9: add A.append(1) after A.append(0)
+Line 14: add A.append(n1) after n2 = n
+Line 15: add A.append(n2) after n2 = n
+
+# Result cached on: 02/12/2023 - 09:37:31 GMT
