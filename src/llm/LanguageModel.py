@@ -88,7 +88,7 @@ class LanguageModel:
                 conversation.append({'role': 'assistant', 'content': fixed_program})
                 print('Incorrect program: \n' + fixed_program + '\nexpected output: ' + result.expected_output +
                       '\nactual output: ' + result.actual_output + '\nexplanation: ' + result.explanation)
-                prompt_incorrect_program = 'The program your provided above is incorrect!\n'
+                prompt_incorrect_program = 'The program you provided above is incorrect!\n'
                 if result.explanation == '':
                     prompt_incorrect_program += 'For the inputs\n' + result.test_inputs + '\nthe expected output is ' +\
                                                 result.expected_output + ' but your program outputs ' + \

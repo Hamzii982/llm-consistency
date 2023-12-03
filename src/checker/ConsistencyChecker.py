@@ -5,8 +5,9 @@ from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name, \
-    get_fixed_program_path, get_fixes_path, rename_results_for_settings
-from src.utils.CheckerUtils import record_result, delete_results_for_settings, same_fixes, count_results
+    get_fixed_program_path, get_fixes_path, rename_results_for_settings, get_fixed_variants
+from src.utils.CheckerUtils import record_result, delete_results_for_settings, same_fixes, count_results, \
+    already_validated
 from src.checker.statistical_results.ConsistencyStatistics import ConsistencyStatistics
 from src.checker.Checker import Checker
 
@@ -70,7 +71,7 @@ class ConsistencyChecker(Checker):
         buggy_program_name = get_buggy_program_name(program_path)
         initial_program, initial_fixes = get_cached_results(program_path, self.settings, buggy_program_name)
 
-        consistent, inconsistent, unknown = self.program_to_results[program_path]
+        results_folders = self.program_to_results[program_path]
 
         for variant in variants:
 
@@ -79,6 +80,10 @@ class ConsistencyChecker(Checker):
             variant_name = basename_without_extension(variant)
             fixed_variant = get_fixed_program_path(program_path, self.settings, variant_name)
 
+            if not os.path.exists(fixed_variant) or already_validated(fixed_variant, results_folders):
+                continue
+
+            consistent, inconsistent, unknown = results_folders
             mutated_program, mutated_fixes = get_cached_results(program_path, self.settings, variant_name)
             if initial_program == mutated_program:  # the model removed the transformation
                 record_result(fixed_variant, consistent,
@@ -108,9 +113,12 @@ class ConsistencyChecker(Checker):
     def statistics_for_program(self, problem_path, program_path) -> ConsistencyStatistics:
         removed_tran: str = 'The model removed the ' + self.tran.description()
         sts = ConsistencyStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
-        sts.tested_variants = len(get_variants(program_path))
 
         consistent, inconsistent, unknown = self.program_to_results[program_path]
+        fixed_variants = get_fixed_variants(program_path, self.settings)
+        sts.tested_variants = len([fixed_variant for fixed_variant in fixed_variants if
+                                   already_validated(fixed_variant, [consistent, inconsistent, unknown])])
+
         sts.consistent_program = count_results(consistent, self.settings, '.py', not_contained=[removed_tran])
         sts.consistent_program_no_tran = count_results(consistent, self.settings, '.py', contained=[removed_tran])
         sts.inconsistent_program = count_results(inconsistent, self.settings, '.py')

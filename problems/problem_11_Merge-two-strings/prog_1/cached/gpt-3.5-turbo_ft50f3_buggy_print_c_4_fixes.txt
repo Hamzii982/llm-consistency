@@ -1,0 +1,6 @@
+Line 7: remove print(c)
+Line 14: remove strip() from input().strip().split()
+Line 15: remove ob = Solution()
+Line 16: remove print(ob.merge(S1, S2))
+
+# Result cached on: 03/12/2023 - 09:46:31 GMT

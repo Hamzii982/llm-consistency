@@ -1,0 +1,5 @@
+Line 7: remove print(c)
+Line 9: change S2[::-1] into S2
+Line 25: change return a[::-1] into return a
+
+# Result cached on: 03/12/2023 - 09:50:40 GMT
