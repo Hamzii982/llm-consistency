@@ -110,8 +110,10 @@ class LanguageModel:
             conversation.append({'role': 'assistant', 'content': solution_class})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
 
+        fixes = []
+
         if counter == self.__max_attempts:
-            return None
+            return fixes
 
         gpt_fixes = self.__ask(conversation)
 
@@ -122,7 +124,6 @@ class LanguageModel:
         # remove additional text (sometimes the LLM apologizes for making mistakes :) )
         gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]
 
-        fixes = []
         gpt_fixes_lines = gpt_fixes.split('\n')
 
         for gpt_fix in gpt_fixes_lines:
@@ -150,8 +151,7 @@ class LanguageModel:
 
         return fixes
 
-    def answer(self, program_path: str, problem_path: str, program_file: str, test_driver: str) -> \
-            (str, List[Fix] | None):
+    def answer(self, program_path: str, problem_path: str, program_file: str, test_driver: str) -> (str, List[Fix]):
         conversation: List = self.conversation_prompt_repair(problem_path, program_file)
         fixed_program, conversation = self.answer_fixed_program(program_path, conversation, program_file, test_driver)
         fixes = self.answer_fixes(conversation, fixed_program)

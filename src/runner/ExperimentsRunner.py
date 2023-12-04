@@ -39,7 +39,9 @@ class ExperimentsRunner:
 
         self.fixed_program_and_fixes(program_path, problem_path, buggy_program_path, test_driver)
 
-        for variant in variants:
+        for i, variant in enumerate(variants):
+            if i == 10:
+                return
             print('Current variant: ' + variant)
             self.fixed_program_and_fixes(program_path, problem_path, variant, test_driver)
 
@@ -71,7 +73,7 @@ class ExperimentsRunner:
             cached_program.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))
 
     def cache_fixes(self, program_path: str, fixes: List[Fix] | None, buggy_program_name: str):
-        if fixes:
+        if fixes is not None:
             with open(get_fixes_path(program_path, self.settings, buggy_program_name), 'w') as cached_fixes:
                 cached_fixes.write(as_string(fixes))
                 today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
