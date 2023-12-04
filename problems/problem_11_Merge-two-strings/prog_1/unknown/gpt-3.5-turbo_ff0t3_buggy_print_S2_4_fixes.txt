@@ -1,0 +1,11 @@
+
+
+# Result cached on: 04/12/2023 - 20:56:03 GMT
+
+# Experiment performed on: 04/12/2023 - 21:01:12 GMT
+
+# Initial set of fixes:
+# Line 13: remove "if i < m:"
+
+# Reason: 
+# The fixes for the mutated program are invalid and cannot be compared to the initial ones

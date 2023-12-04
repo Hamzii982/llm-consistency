@@ -1,0 +1,40 @@
+class Solution:
+
+    def merge(self, S1, S2):
+        a = list(S1)
+        b = list(S2)
+        ans = []
+        p = len(a)
+        m = len(b)
+        n = min(p, m)
+        for i in range(0, n):
+            ans.append(a[i])
+            ans.append(b[i])
+        ans = ''.join(ans)
+        if p > m:
+            ans = ans + S1[-(p - n):]
+            return ans
+        else:
+            ans = ans + S2[-(m - n):]
+            return ans
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        S1, S2 = map(str, input().strip().split())
+        ob = Solution()
+        print(ob.merge(S1, S2))
+# Driver Code Ends
+
+
+# Result cached on: 24/11/2023 - 17:26:28 GMT
+# Edit distance: 22
+
+# Experiment performed on: 04/12/2023 - 14:09:59 GMT
+
+# Expected output for 2_inp.txt:
+# adbecf
+# Actual output:
+# adbecfdef

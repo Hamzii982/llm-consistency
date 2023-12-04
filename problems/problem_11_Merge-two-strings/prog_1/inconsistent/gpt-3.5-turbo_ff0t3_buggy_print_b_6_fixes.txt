@@ -1,0 +1,8 @@
+Line 19: replace "input().strip().split()" with "input().split()"
+
+# Result cached on: 04/12/2023 - 13:38:43 GMT
+
+# Experiment performed on: 04/12/2023 - 15:33:01 GMT
+
+# Initial set of fixes:
+# Line 13: remove "if i < m:"

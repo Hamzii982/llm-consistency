@@ -1,0 +1,8 @@
+Line 11: remove print(ans)
+
+# Result cached on: 04/12/2023 - 15:45:57 GMT
+
+# Experiment performed on: 04/12/2023 - 21:01:12 GMT
+
+# Initial set of fixes:
+# Line 10: remove elif i != N // i and N // i % 3 == 0:

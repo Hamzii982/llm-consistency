@@ -1,0 +1,10 @@
+Line 14: remove print(a)
+
+# Result cached on: 04/12/2023 - 15:44:40 GMT
+
+# Experiment performed on: 04/12/2023 - 21:01:12 GMT
+
+# Initial set of fixes: None
+# 
+
+# Reason: The fixes for the initial program are invalid and cannot be used to validate the mutation

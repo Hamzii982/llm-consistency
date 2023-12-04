@@ -1,0 +1,3 @@
+Line 7: change range(len(S)) into range(len(S) // 2)
+
+# Result cached on: 04/12/2023 - 13:54:29 GMT

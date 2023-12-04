@@ -1,0 +1,4 @@
+Line 14: replace range(1, A) with range(1, A+1)
+Line 8: add print(l) after if A >= B:
+
+# Result cached on: 04/12/2023 - 15:47:25 GMT

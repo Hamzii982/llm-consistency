@@ -1,0 +1,4 @@
+Line 4: remove print(S)
+Line 9: change range(len(S)) into range(len(S) // 2)
+
+# Result cached on: 04/12/2023 - 13:54:25 GMT

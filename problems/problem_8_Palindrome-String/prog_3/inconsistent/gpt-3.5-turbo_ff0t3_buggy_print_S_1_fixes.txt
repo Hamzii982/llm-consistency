@@ -1,0 +1,8 @@
+Line 6: change S[i] == S[len(S) - i - 1] into S[i] != S[len(S) - i - 1]
+
+# Result cached on: 04/12/2023 - 13:54:16 GMT
+
+# Experiment performed on: 04/12/2023 - 15:33:01 GMT
+
+# Initial set of fixes:
+# Line 4: change int(1) into int(0)
