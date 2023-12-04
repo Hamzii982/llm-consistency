@@ -55,6 +55,9 @@ def get_fixes_path(program_path: str, settings: Settings, buggy_program_name: st
 
 def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
     fixes = []
+    if len(fixes_str) == 0:
+        return fixes
+    
     for fix in fixes_str.split('\n'):
         matched = re.search(r"Line (-?\d+):(.*)", fix)
         lineno = int(matched.group(1))
