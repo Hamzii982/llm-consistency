@@ -40,7 +40,7 @@ class ConsistencyChecker(Checker):
         variant_name = basename_without_extension(variant)
         fixes_file = get_fixes_path(program_path, self.settings, variant_name)
 
-        if initial_fixes is None:
+        if len(initial_fixes) == 0:
             record_result(fixes_file, unknown,
                           as_comment('Initial set of fixes: None\n'),
                           explanation=('The fixes for the initial program are invalid and cannot be used to '
@@ -50,7 +50,7 @@ class ConsistencyChecker(Checker):
         expected_fixes = self.tran.apply_to_fixes(initial_fixes, variant)
         expected_fixes_str = as_string(expected_fixes)
 
-        if mutated_fixes is None:
+        if len(mutated_fixes) == 0:
             record_result(fixes_file, unknown,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str),
                           explanation=(expl + '\nThe fixes for the mutated program are invalid and cannot be compared '
@@ -79,8 +79,10 @@ class ConsistencyChecker(Checker):
 
             variant_name = basename_without_extension(variant)
             fixed_variant = get_fixed_program_path(program_path, self.settings, variant_name)
+            fixes_path = get_fixes_path(program_path, self.settings, variant_name)
 
-            if not os.path.exists(fixed_variant) or already_validated(fixed_variant, results_folders):
+            if not os.path.exists(fixed_variant) or not os.path.exists(fixes_path) or \
+                    already_validated(fixed_variant, results_folders):
                 continue
 
             consistent, inconsistent, unknown = results_folders
@@ -129,7 +131,7 @@ class ConsistencyChecker(Checker):
         sts.invalid_fixes = count_results(unknown, self.settings, '.txt')
         assert(sts.tested_variants == sts.consistent_program + sts.consistent_program_no_tran +
                sts.inconsistent_program + sts.not_applicable_tran)
-        assert(sts.tested_variants == sts.consistent_fixes + sts.inconsistent_fixes)
+        assert(sts.tested_variants == sts.consistent_fixes + sts.inconsistent_fixes + sts.invalid_fixes)
         return sts
 
     def delete_results(self):
