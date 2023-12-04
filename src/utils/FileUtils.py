@@ -27,13 +27,14 @@ def basename_without_extension(file_path: str) -> str:
     return os.path.splitext(os.path.basename(file_path))[0]
 
 
-def get_result_file_content(path: str) -> str | None:
+def get_result_file_content(path: str, fixes=False) -> str | None:
     if os.path.isfile(path):
         with open(path, 'r') as cached_result:
             file_content = cached_result.read()
-            index = index_start_driver_code(file_content)
-            if index != -1:
-                return file_content[:index]
+            if not fixes:  # the drive code has to be removed only from the program
+                index = index_start_driver_code(file_content)
+                if index != -1:
+                    return file_content[:index]
             index = file_content.find('\n\n# Result cached on:')
             if index != -1:
                 return file_content[:index]
