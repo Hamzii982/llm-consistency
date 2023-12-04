@@ -19,8 +19,9 @@ class Fix:
             self.typ: FixType | None = typ
             if not matches:
                 raise InvalidFixError(hint)
+        else:
+            self.typ: FixType | None = None
         self.text: str = text
-        self.typ: FixType | None = None
 
     def __str__(self):
         return 'Line ' + str(self.lineno) + ': ' + self.text
