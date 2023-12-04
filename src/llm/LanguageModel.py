@@ -130,7 +130,13 @@ class LanguageModel:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
             if not matched:
                 if self.__check_fixes:
-                    raise InvalidFixError
+                    print('Invalid fix: ' + gpt_fix)
+                    conversation.append({'role': 'assistant', 'content': gpt_fix})
+                    prompt_incorrect_fix = 'The fix you provided above does not follow the expected format: ' \
+                                           '"Line" <program line number>":" <fix>' + '\nCan you provide the correct ' \
+                                           'list of fixes according to this format? Do not comment, do not explain.'
+                    conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
+                    return self.answer_fixes(conversation, solution_class, counter + 1)
                 else:
                     lineno = -1  # default, to mark an error
                     text = gpt_fix
