@@ -1,0 +1,12 @@
+Line 14: change 1 into 0
+Line 15: change 1 into 1
+Line 16: change 1 into 0
+Line 17: change a + b into 0 + 1
+Line 18: change a + b into 1 + 0
+
+# Result cached on: 04/12/2023 - 21:27:46 GMT
+
+# Experiment performed on: 05/12/2023 - 07:04:54 GMT
+
+# Initial set of fixes:
+# Line 8: replace "if N == 1:" with "elif N == 1:"

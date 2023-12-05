@@ -1,0 +1,11 @@
+Line 23: remove "if __name__ == "__main__":"
+Line 24: remove "t = int(input())"
+Line 25: remove "for _ in range(t):"
+Line 26: remove "N = int(input())"
+Line 27: remove "ob = Solution()"
+Line 28: remove "ans = ob.nFibonacci(N)"
+Line 29: remove "for i in ans:"
+Line 30: remove "print(i, end=" ")"
+Line 31: remove "print()"
+
+# Result cached on: 04/12/2023 - 21:28:13 GMT
