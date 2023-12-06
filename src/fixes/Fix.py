@@ -68,9 +68,8 @@ class Fix:
         except SyntaxError as e:
             self.syntax_error = e.msg
             return False
-        except IndexError:  # this is just for debugging
-            print(stmt)
-            raise IndexError
+        except IndexError:
+            return False
         if isinstance(stmt_node, Return):
             return True
         if isinstance(stmt_node, Assign) or isinstance(stmt_node, AugAssign):
