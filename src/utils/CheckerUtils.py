@@ -30,7 +30,7 @@ def delete_results_for_settings(folder_name: str, settings: Settings):
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
             folder = os.path.join(program, folder_name)
             if os.path.isdir(folder):
-                for file in files_for_settings(folder, settings):
+                for file in files_for_settings(folder, settings, ['.py', '.txt']):
                     delete_file(file)
                 if len(os.listdir(folder)) == 0:
                     delete_folder(folder)
@@ -44,8 +44,8 @@ def get_edit_distance(file_path: str) -> int:
 
 
 def count_results(folder: str, settings: Settings, extension: str, contained=None, not_contained=None) -> int:
-    files = files_for_settings(folder, settings)
-    valid_files = [f for f in files if valid_file(f, extension, contained, not_contained)]
+    files = files_for_settings(folder, settings, [extension])
+    valid_files = [f for f in files if valid_file(f, contained, not_contained)]
     return len(valid_files)
 
 
@@ -77,9 +77,7 @@ def same_fixes(fixes1: List[Fix], fixes2: List[Fix], check_fixes: bool) -> bool:
     return True
 
 
-def valid_file(file, extension: str, contained: List[str], not_contained: List[str]) -> bool:
-    if not file.endswith(extension):
-        return False
+def valid_file(file, contained: List[str], not_contained: List[str]) -> bool:
     file_content = open(file, 'r').read()
     if contained:
         for a_string in contained:

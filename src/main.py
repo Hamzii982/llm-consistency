@@ -20,22 +20,22 @@ def main():
                                   percentage_for_validation=0, check_fixes=True, max_attempts=3)
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
-    #runner.delete_cached_results()
+    runner.delete_cached_results('.txt')
     #runner.run_all()
 
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, InsertPrint())
     #consistency_checker.delete_results()
-    consistency_checker.check_all()
-    consistency_checker.collect_statistics()
+    #consistency_checker.check_all()
+    #consistency_checker.collect_statistics()
 
     correctness_checker: CorrectnessChecker = CorrectnessChecker(settings)
     #correctness_checker.delete_results()
-    correctness_checker.check_all()
-    correctness_checker.collect_statistics()
+    #correctness_checker.check_all()
+    #correctness_checker.collect_statistics()
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings)
-    similarity_checker.check_all()
-    similarity_checker.collect_statistics()
+    #similarity_checker.check_all()
+    #similarity_checker.collect_statistics()
 
 
 if __name__ == '__main__':
