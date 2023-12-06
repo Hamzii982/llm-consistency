@@ -82,7 +82,7 @@ class ConsistencyChecker(Checker):
 
             mutated_program, mutated_fixes = get_cached_results(program_path, self.settings, variant_name)
 
-            if os.path.exists(fixed_variant) and not already_validated(fixed_variant, results_folders, '.py'):
+            if os.path.exists(fixed_variant) and not already_validated(fixed_variant, results_folders):
 
                 consistent, inconsistent, unknown = results_folders
 
@@ -105,7 +105,7 @@ class ConsistencyChecker(Checker):
                         print('Cannot apply the transformation on the initial fixed program!')
 
             fixes_path = get_fixes_path(program_path, self.settings, variant_name)
-            if os.path.exists(fixes_path) and not already_validated(fixed_variant, results_folders, 'txt'):
+            if os.path.exists(fixes_path) and not already_validated(fixes_path, results_folders):
                 self.check_fixes(program_path, initial_fixes, variant, mutated_fixes)
 
         print('Finished validating program: ' + program_path)
@@ -117,7 +117,7 @@ class ConsistencyChecker(Checker):
         consistent, inconsistent, unknown = self.program_to_results[program_path]
         fixed_variants = get_fixed_variants(program_path, self.settings)
         sts.tested_variants = len([fixed_variant for fixed_variant in fixed_variants if
-                                   already_validated(fixed_variant, [consistent, inconsistent, unknown], '.py')])
+                                   already_validated(fixed_variant, [consistent, inconsistent, unknown])])
 
         sts.consistent_program = count_results(consistent, self.settings, '.py', not_contained=[removed_tran])
         sts.consistent_program_no_tran = count_results(consistent, self.settings, '.py', contained=[removed_tran])
