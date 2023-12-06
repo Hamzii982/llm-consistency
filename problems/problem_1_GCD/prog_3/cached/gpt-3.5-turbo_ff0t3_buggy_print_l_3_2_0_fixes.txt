@@ -1,0 +1,4 @@
+Line 7: replace range(1, A) with range(1, A + 1)
+Line 19: remove print(l)
+
+# Result cached on: 05/12/2023 - 13:48:44 GMT

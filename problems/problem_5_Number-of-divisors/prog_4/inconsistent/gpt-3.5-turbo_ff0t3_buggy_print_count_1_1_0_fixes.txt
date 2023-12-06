@@ -1,0 +1,9 @@
+Line 7: remove print(count)
+
+# Result cached on: 05/12/2023 - 13:48:08 GMT
+
+# Experiment performed on: 05/12/2023 - 13:50:14 GMT
+
+# Initial set of fixes:
+# Line 11: remove else statement
+# Line 15: change (N / i) % 3 == 0 into N % (i * 3) == 0

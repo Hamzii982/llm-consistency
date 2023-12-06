@@ -1,0 +1,10 @@
+Line 14: replace "if i != j:" with "if i <= j:"
+
+# Result cached on: 05/12/2023 - 13:46:49 GMT
+
+# Experiment performed on: 05/12/2023 - 13:50:14 GMT
+
+# Initial set of fixes: None
+# 
+
+# Reason: The fixes for the initial program are invalid and cannot be used to validate the mutation

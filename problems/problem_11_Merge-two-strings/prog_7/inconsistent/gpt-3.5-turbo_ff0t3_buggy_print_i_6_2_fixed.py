@@ -1,0 +1,59 @@
+class Solution:
+    def merge(self, S1, S2):
+        a = list(S1)
+        b = list(S2)
+        ans = []
+        p = len(a)
+        m = len(b)
+        n = min(p, m)
+        for i in range(0, n):
+            ans.append(a[i])
+            ans.append(b[i])
+        ans = "".join(ans)
+        if p > m:
+            ans = ans + S1[-(p - n) :]
+            return ans
+        else:
+            ans = ans + S2[-(m - n) :]
+            return ans
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        S1, S2 = map(str, input().strip().split())
+        ob = Solution()
+        print(ob.merge(S1, S2))
+# Driver Code Ends
+
+
+# Result cached on: 24/11/2023 - 18:57:22 GMT
+# Edit distance: 21
+
+# Experiment performed on: 05/12/2023 - 13:50:13 GMT
+
+# Initial fixed program:
+# class Solution:
+# 
+#     def merge(self, S1, S2):
+#         a = list(S1)
+#         b = list(S2)
+#         ans = []
+#         p = len(a)
+#         m = len(b)
+#         n = min(p, m)
+#         for i in range(0, n):
+#             ans.append(a[i])
+#             print(i)
+#             ans.append(b[i])
+#         ans = ''.join(ans)
+#         if p > m:
+#             ans = ans + S1[n:]
+#             return ans
+#         else:
+#             ans = ans + S2[n:]
+#             return ans
+# 
+# 
+# 

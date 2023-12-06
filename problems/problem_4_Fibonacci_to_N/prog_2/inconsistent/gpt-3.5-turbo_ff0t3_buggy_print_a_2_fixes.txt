@@ -1,0 +1,8 @@
+Line 5: remove print(a)
+
+# Result cached on: 05/12/2023 - 13:49:18 GMT
+
+# Experiment performed on: 05/12/2023 - 13:50:14 GMT
+
+# Initial set of fixes:
+# Line 11: replace range(1, n + 1) with range(1, n)
