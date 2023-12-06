@@ -67,13 +67,13 @@ class CorrectnessChecker(Checker):
 
         # validate the fixed program
         fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
-        if os.path.exists(fixed_program) and not already_validated(fixed_program, results_folders):
+        if os.path.exists(fixed_program) and not already_validated(fixed_program, results_folders, '.py'):
             self.check_file(fixed_program, program_path, test_testcases)
 
         # validate the fixed mutated programs
         fixed_variants = get_fixed_variants(program_path, self.settings)
         for fixed_variant in fixed_variants:
-            if os.path.exists(fixed_variant) and not already_validated(fixed_variant, results_folders):
+            if os.path.exists(fixed_variant) and not already_validated(fixed_variant, results_folders, '.py'):
                 self.check_file(fixed_variant, program_path, test_testcases)
 
     @staticmethod
@@ -133,11 +133,11 @@ class CorrectnessChecker(Checker):
 
         fixed_variants = get_fixed_variants(program_path, self.settings)
         stats.tested_variants = len([fixed_variant for fixed_variant in fixed_variants if
-                                     already_validated(fixed_variant, [correct_folder, incorrect_folder])])
+                                     already_validated(fixed_variant, [correct_folder, incorrect_folder], '.py')])
 
         stats.tested_programs = stats.tested_variants
         fixed_program = get_fixed_program_path(program_path, self.settings, get_buggy_program_name(program_path))
-        if already_validated(fixed_program, [correct_folder, incorrect_folder]):
+        if already_validated(fixed_program, [correct_folder, incorrect_folder], '.py'):
             stats.tested_programs += 1
 
         testcases: List = get_testcases(problem_path)

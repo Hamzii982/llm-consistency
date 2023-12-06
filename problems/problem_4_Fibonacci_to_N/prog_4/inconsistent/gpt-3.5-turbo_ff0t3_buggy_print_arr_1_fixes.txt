@@ -2,7 +2,7 @@ Line 4: remove print(arr)
 
 # Result cached on: 04/12/2023 - 15:50:00 GMT
 
-# Experiment performed on: 04/12/2023 - 21:01:12 GMT
+# Experiment performed on: 06/12/2023 - 09:29:50 GMT
 
 # Initial set of fixes:
 # Line 10: replace "return arr" with "return arr if N in arr else arr[:-1]"

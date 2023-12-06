@@ -49,10 +49,11 @@ def count_results(folder: str, settings: Settings, extension: str, contained=Non
     return len(valid_files)
 
 
-def already_validated(program_path: str, folders) -> bool:
+def already_validated(program_path: str, folders, extension: str) -> bool:
     program_name = os.path.basename(program_path)
     for folder in folders:
-        if program_name in os.listdir(folder):
+        files_with_extension = [file for file in os.listdir(folder) if file.endswith(extension)]
+        if program_name in files_with_extension:
             return True
     return False
 

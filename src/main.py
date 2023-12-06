@@ -21,11 +21,11 @@ def main():
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
     #runner.delete_cached_results()
-    runner.run_all()
+    #runner.run_all()
 
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, InsertPrint())
     #consistency_checker.delete_results()
-    #consistency_checker.check_all()
+    consistency_checker.check_all()
     #consistency_checker.collect_statistics()
 
     correctness_checker: CorrectnessChecker = CorrectnessChecker(settings)
