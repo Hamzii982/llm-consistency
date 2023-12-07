@@ -26,6 +26,7 @@ class LanguageModel:
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
+        self.prompt_grammar = PromptGenerator([os.path.join('prompts', 'grammar')]).get_prompt()
         self.__incremental_prompting = incremental_prompting
         self.__check_fixed_program = check_fixed_program
         self.__check_fixes = check_fixes
@@ -149,9 +150,9 @@ class LanguageModel:
             except InvalidFixError as e:
                 print('Invalid fix: ' + gpt_fix + ' ' + e.hint)
                 conversation.append({'role': 'assistant', 'content': gpt_fix})
-                prompt_incorrect_fix = 'The fix you provided above does not follow the grammar!\n' + e.hint + \
-                                       '\nCan you provide the correct list of fixes according to the grammar? Do not ' \
-                                       'comment, do not explain.'
+                prompt_incorrect_fix = 'The fix you provided above does not follow the expected grammar:\n' + e.hint + \
+                                       '\nCan you provide the correct list of fixes according to the grammar:\n' + \
+                                       self.prompt_grammar + 'Do not comment, do not explain.'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
                 return self.answer_fixes(conversation, solution_class, counter + 1)
 

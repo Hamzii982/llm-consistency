@@ -1,3 +1,0 @@
-Line 15: replace "a = 1" with "a = 0"
-
-# Result cached on: 04/12/2023 - 15:48:53 GMT

@@ -1,3 +1,0 @@
-Line 23: remove print(v)
-
-# Result cached on: 04/12/2023 - 15:44:10 GMT

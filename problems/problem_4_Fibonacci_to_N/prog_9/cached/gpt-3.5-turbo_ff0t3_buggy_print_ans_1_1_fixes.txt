@@ -1,5 +1,0 @@
-Line 6: remove print(ans)
-Line 9: remove print()
-Line 14: remove print(i, end=" ")
-
-# Result cached on: 04/12/2023 - 15:48:51 GMT

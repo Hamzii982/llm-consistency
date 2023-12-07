@@ -1,3 +1,0 @@
-Line 8: remove print(tis)
-
-# Result cached on: 05/12/2023 - 13:46:51 GMT

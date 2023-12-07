@@ -1,3 +1,0 @@
-Line 34: remove "if __name__ == "__main__":"
-
-# Result cached on: 05/12/2023 - 13:46:30 GMT

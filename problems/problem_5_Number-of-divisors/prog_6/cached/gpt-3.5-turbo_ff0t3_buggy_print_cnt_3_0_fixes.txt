@@ -1,3 +1,0 @@
-Line 8: remove print(cnt)
-
-# Result cached on: 04/12/2023 - 15:45:08 GMT

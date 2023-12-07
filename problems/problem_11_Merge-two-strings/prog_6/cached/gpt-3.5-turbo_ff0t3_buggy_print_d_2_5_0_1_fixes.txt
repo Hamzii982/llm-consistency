@@ -1,3 +1,0 @@
-Line 14: add print(d) after v += j
-
-# Result cached on: 05/12/2023 - 11:46:49 GMT

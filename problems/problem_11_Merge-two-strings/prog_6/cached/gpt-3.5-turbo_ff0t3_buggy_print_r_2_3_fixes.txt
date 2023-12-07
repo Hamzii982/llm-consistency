@@ -1,3 +1,0 @@
-Line 9: add print(r) before t = S2
-
-# Result cached on: 05/12/2023 - 13:52:39 GMT

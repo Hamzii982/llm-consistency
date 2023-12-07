@@ -1,4 +1,0 @@
-Line 13: remove print(ans)
-Line 19: remove ans = "".join(ans)
-
-# Result cached on: 04/12/2023 - 19:59:25 GMT
