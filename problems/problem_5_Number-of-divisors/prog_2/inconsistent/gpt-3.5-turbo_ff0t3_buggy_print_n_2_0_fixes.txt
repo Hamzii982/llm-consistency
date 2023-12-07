@@ -1,8 +1,0 @@
-Line 8: replace range(1, n + 1) with range(1, int(n**0.5) + 1)
-
-# Result cached on: 04/12/2023 - 13:53:09 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:50 GMT
-
-# Initial set of fixes:
-# Line 7: replace "l = []" with "c = 0"

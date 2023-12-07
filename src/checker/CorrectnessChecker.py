@@ -118,9 +118,9 @@ class CorrectnessChecker(Checker):
         else:
             record_result(file_path, correct, as_comment('Same output for all test cases'))
 
-    def delete_results(self):
-        delete_results_for_settings('correct', self.settings)
-        delete_results_for_settings('incorrect', self.settings)
+    def delete_results(self, extensions: [str]):
+        delete_results_for_settings('correct', self.settings, extensions)
+        delete_results_for_settings('incorrect', self.settings, extensions)
 
     def rename_results(self, new_settings: Settings):
         rename_results_for_settings('correct', self.settings, new_settings)

@@ -1,8 +1,0 @@
-Line 5: remove "print(N)"
-
-# Result cached on: 04/12/2023 - 13:53:16 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:50 GMT
-
-# Initial set of fixes:
-# Line 11: remove elif i != N // i and N // i % 3 == 0:

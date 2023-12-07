@@ -1,8 +1,0 @@
-Line 4: remove print(i)
-
-# Result cached on: 04/12/2023 - 13:54:13 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:50 GMT
-
-# Initial set of fixes:
-# Line 5: change int(1) into int(0)

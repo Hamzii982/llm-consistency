@@ -1,8 +1,0 @@
-Line 13: remove print(n)
-
-# Result cached on: 04/12/2023 - 19:59:37 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:48 GMT
-
-# Initial set of fixes:
-# Line 18: replace ans = ans + S1[-(p - n) :] with ans = ans + S1[n:]

@@ -1,8 +1,0 @@
-Line 11: remove print(k)
-
-# Result cached on: 04/12/2023 - 21:29:06 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:50 GMT
-
-# Initial set of fixes:
-# Line 10: replace range(1, n + 1) with range(1, n)

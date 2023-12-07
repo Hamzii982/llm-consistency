@@ -1,8 +1,0 @@
-Line 14: replace "a = 1" with "a = 0"
-
-# Result cached on: 05/12/2023 - 13:48:59 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:50 GMT
-
-# Initial set of fixes:
-# Line 9: replace "if N == 1:" with "elif N == 1:"

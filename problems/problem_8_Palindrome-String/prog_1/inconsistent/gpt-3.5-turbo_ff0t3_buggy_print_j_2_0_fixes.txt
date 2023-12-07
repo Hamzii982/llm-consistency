@@ -1,8 +1,0 @@
-Line 6: replace j = len(S) with j = len(S) - 1
-
-# Result cached on: 04/12/2023 - 13:54:04 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:50 GMT
-
-# Initial set of fixes:
-# Line 7: replace j = len(S) with j = len(S) - 1

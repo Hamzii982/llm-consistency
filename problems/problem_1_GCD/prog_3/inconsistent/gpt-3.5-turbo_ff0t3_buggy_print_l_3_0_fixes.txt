@@ -1,9 +1,0 @@
-Line 13: remove print(l)
-
-# Result cached on: 04/12/2023 - 15:47:33 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:50 GMT
-
-# Initial set of fixes:
-# Line 7: replace range(1, A) with range(1, A+1)
-# Line 16: replace range(1, B) with range(1, B+1)

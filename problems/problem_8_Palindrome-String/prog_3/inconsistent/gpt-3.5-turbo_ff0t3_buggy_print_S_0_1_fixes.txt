@@ -1,9 +1,0 @@
-Line 6: change int(1) into int(0)
-Line 8: change int(0) into int(1)
-
-# Result cached on: 04/12/2023 - 13:54:12 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:50 GMT
-
-# Initial set of fixes:
-# Line 4: change int(1) into int(0)

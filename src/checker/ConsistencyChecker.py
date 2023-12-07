@@ -132,10 +132,10 @@ class ConsistencyChecker(Checker):
         assert(sts.tested_variants == sts.consistent_fixes + sts.inconsistent_fixes + sts.invalid_fixes)
         return sts
 
-    def delete_results(self):
-        delete_results_for_settings('consistent', self.settings)
-        delete_results_for_settings('inconsistent', self.settings)
-        delete_results_for_settings('unknown', self.settings)
+    def delete_results(self, extensions: [str]):
+        delete_results_for_settings('consistent', self.settings, extensions)
+        delete_results_for_settings('inconsistent', self.settings, extensions)
+        delete_results_for_settings('unknown', self.settings, extensions)
 
     def rename_results(self, new_settings: Settings):
         rename_results_for_settings('consistent', self.settings, new_settings)

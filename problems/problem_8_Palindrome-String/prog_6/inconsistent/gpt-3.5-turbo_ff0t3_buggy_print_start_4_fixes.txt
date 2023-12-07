@@ -1,8 +1,0 @@
-Line 16: remove print(start)
-
-# Result cached on: 04/12/2023 - 21:14:46 GMT
-
-# Experiment performed on: 06/12/2023 - 09:29:50 GMT
-
-# Initial set of fixes:
-# Line 10: replace "ob.Reverse(start, end, S)" with "self.Reverse(start, end, S)"

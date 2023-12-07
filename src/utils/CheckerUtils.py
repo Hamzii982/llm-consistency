@@ -25,12 +25,12 @@ def record_result(file: str, folder: str, expected_output: str, explanation=''):
             updated_file.write('\n' + as_comment('Reason: ' + explanation))
 
 
-def delete_results_for_settings(folder_name: str, settings: Settings):
+def delete_results_for_settings(folder_name: str, settings: Settings, extensions: [str]):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
             folder = os.path.join(program, folder_name)
             if os.path.isdir(folder):
-                for file in files_for_settings(folder, settings, ['.py', '.txt']):
+                for file in files_for_settings(folder, settings, extensions):
                     delete_file(file)
                 if len(os.listdir(folder)) == 0:
                     delete_folder(folder)
