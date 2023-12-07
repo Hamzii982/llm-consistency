@@ -1,0 +1,5 @@
+Line 9: remove print(S1)
+Line 14: change S2[len(S2) - len(S1) + 1 :] into S2[len(S1):]
+Line 15: add result += S1 after else
+
+# Result cached on: 07/12/2023 - 09:46:02 GMT

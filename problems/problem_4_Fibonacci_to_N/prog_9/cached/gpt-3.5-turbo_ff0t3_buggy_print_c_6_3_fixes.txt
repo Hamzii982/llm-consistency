@@ -1,0 +1,4 @@
+Line 17: replace "a = 1" with "a = 0"
+Line 19: remove "print(c)"
+
+# Result cached on: 07/12/2023 - 10:18:50 GMT

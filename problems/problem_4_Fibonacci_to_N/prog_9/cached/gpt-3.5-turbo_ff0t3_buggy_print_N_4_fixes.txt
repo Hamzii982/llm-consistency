@@ -1,0 +1,6 @@
+Line 11: change 1 into 0
+Line 12: add ans.append(1) before ans.append(1)
+Line 14: change 1 into 0
+Line 15: change 1 into 1
+
+# Result cached on: 07/12/2023 - 10:18:46 GMT

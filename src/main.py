@@ -20,7 +20,7 @@ def main():
                                   percentage_for_validation=0, check_fixes=True, max_attempts=3)
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
-    runner.delete_cached_results('.txt')
+    #runner.delete_cached_results('.txt')
     #runner.run_all()
 
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, InsertPrint())

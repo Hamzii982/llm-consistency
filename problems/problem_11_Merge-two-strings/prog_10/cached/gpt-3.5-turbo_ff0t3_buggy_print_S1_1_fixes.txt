@@ -1,0 +1,3 @@
+Line 14: change S1[len(S1) - len(S2) + 1 :] into S1[len(S2):]
+
+# Result cached on: 07/12/2023 - 09:47:18 GMT
