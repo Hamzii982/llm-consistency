@@ -144,7 +144,7 @@ class InsertPrint(Transformation):
         except (IndentationError, SyntaxError):
             raise InvalidTransformationError
 
-    def apply_to_fixes(self, fixes: List[Fix], variant: str, explanation: str = '') -> List[Fix]:
+    def apply_to_fixes(self, fixes: List[Fix], variant: str, explanation) -> List[Fix]:
         if self.description() in explanation:  # the model removed the transformation, so the fixes remain the same
             return fixes
         line, _, _ = self.get_changes(variant)

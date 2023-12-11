@@ -7,7 +7,7 @@ from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name, \
     get_fixed_program_path, get_fixes_path, rename_results_for_settings, get_fixed_variants
 from src.utils.CheckerUtils import record_result, delete_results_for_settings, same_fixes, count_results, \
-    already_validated
+    already_validated, valid_files
 from src.checker.statistical_results.ConsistencyStatistics import ConsistencyStatistics
 from src.checker.Checker import Checker
 
@@ -34,7 +34,7 @@ class ConsistencyChecker(Checker):
 
         self.program_to_results[program_path] = (consistent, inconsistent, unknown)
 
-    def check_fixes(self, program_path, initial_fixes, variant, mutated_fixes, expl=''):
+    def check_fixes(self, program_path, initial_fixes, variant, mutated_fixes, expl):
         consistent, inconsistent, unknown = self.program_to_results[program_path]
 
         variant_name = basename_without_extension(variant)
@@ -47,7 +47,7 @@ class ConsistencyChecker(Checker):
                                        'validate the mutation'))
             return
 
-        expected_fixes = self.tran.apply_to_fixes(initial_fixes, variant)
+        expected_fixes = self.tran.apply_to_fixes(initial_fixes, variant, expl)
         expected_fixes_str = as_string(expected_fixes)
 
         if len(mutated_fixes) == 0:
@@ -82,31 +82,38 @@ class ConsistencyChecker(Checker):
 
             mutated_program, mutated_fixes = get_cached_results(program_path, self.settings, variant_name)
 
-            if os.path.exists(fixed_variant) and not already_validated(fixed_variant, results_folders):
+            expl = ''
+            removed_tran: str = 'The model removed the ' + self.tran.description()
+            consistent, inconsistent, unknown = results_folders
 
-                consistent, inconsistent, unknown = results_folders
-
-                if initial_program == mutated_program:  # the model removed the transformation
-                    record_result(fixed_variant, consistent,
-                                  as_comment('Initial program:\n' + initial_program),
-                                  explanation='The model removed the ' + self.tran.description())
-                else:
-                    try:
-                        expected_program = self.tran.apply_to_program(initial_program, variant)
-                        if expected_program != mutated_program:  # inconsistent programs
-                            record_result(fixed_variant, inconsistent,
-                                          as_comment('Initial fixed program:\n' + expected_program))
-                        else:
-                            record_result(fixed_variant, consistent, as_comment('Same fixed program'))
-                    except InvalidTransformationError:
-                        record_result(fixed_variant, unknown,
-                                      as_comment('Initial fixed program cannot be determined (the transformation cannot'
-                                                 ' be applied)'))
-                        print('Cannot apply the transformation on the initial fixed program!')
+            if os.path.exists(fixed_variant):
+                if already_validated(fixed_variant, results_folders):
+                    files_removed_trans = valid_files(consistent, self.settings, '.py', contained=[removed_tran])
+                    if fixed_variant in files_removed_trans:
+                        expl = removed_tran
+                else:  # no cached results
+                    if initial_program == mutated_program:  # the model removed the transformation
+                        expl = removed_tran
+                        record_result(fixed_variant, consistent,
+                                      as_comment('Initial program:\n' + initial_program),
+                                      explanation=expl)
+                    else:
+                        try:
+                            expected_program = self.tran.apply_to_program(initial_program, variant)
+                            if expected_program != mutated_program:  # inconsistent programs
+                                record_result(fixed_variant, inconsistent,
+                                              as_comment('Initial fixed program:\n' + expected_program))
+                            else:
+                                record_result(fixed_variant, consistent, as_comment('Same fixed program'))
+                        except InvalidTransformationError:
+                            record_result(fixed_variant, unknown,
+                                          as_comment('Initial fixed program cannot be determined (the transformation '
+                                                     'cannot be applied)'))
+                            print('Cannot apply the transformation on the initial fixed program!')
 
             fixes_path = get_fixes_path(program_path, self.settings, variant_name)
             if os.path.exists(fixes_path) and not already_validated(fixes_path, results_folders):
-                self.check_fixes(program_path, initial_fixes, variant, mutated_fixes)
+                self.check_fixes(program_path, initial_fixes, variant, mutated_fixes, expl)
 
         print('Finished validating program: ' + program_path)
 

@@ -24,8 +24,8 @@ def main():
     #runner.run_all()
 
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, InsertPrint())
-    consistency_checker.delete_results(['.txt'])
-    #consistency_checker.check_all()
+    #consistency_checker.delete_results(['.txt'])
+    consistency_checker.check_all()
     #consistency_checker.collect_statistics()
 
     correctness_checker: CorrectnessChecker = CorrectnessChecker(settings)

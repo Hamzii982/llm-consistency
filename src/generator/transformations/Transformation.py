@@ -28,7 +28,7 @@ class Transformation(ABC):
         pass
 
     @abstractmethod
-    def apply_to_fixes(self, fixes: List[Fix], variant: str, explanation: str = '') -> List[Fix]:
+    def apply_to_fixes(self, fixes: List[Fix], variant: str, explanation: str) -> List[Fix]:
         pass
 
     @staticmethod
