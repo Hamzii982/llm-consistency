@@ -20,22 +20,17 @@ from src.fixes.Fix import Fix
 
 class InsertPrint(Transformation):
 
-    def __init__(self):
-        self.program_ast = None  # will be set in apply
-        self.node_with_parents = None  # will be set in apply (to keep track of variables' scopes)
-        self.current_fun = None  # will be set in apply (to keep track of the current function)
-
     def name(self):
         return 'print'
 
     def description(self) -> str:
         return 'inserted print statements'
 
-    def insert_at_index(self, node, var_name, index, lineno, folder, file, orelse=False):
+    def insert_at_index(self, program_ast, node, var_name, index, lineno, folder, file, orelse=False):
         print_stmt: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
                                            args=[Name(id=var_name, ctx=Load())], keywords=[]))
 
-        program_ast_copy = copy.deepcopy(self.program_ast)
+        program_ast_copy = copy.deepcopy(program_ast)
         node_copy = get_node(program_ast_copy, node)
         if not orelse:
             node_copy.body.insert(index, print_stmt)
@@ -62,56 +57,59 @@ class InsertPrint(Transformation):
                 return self.exit_on_all_branches(last_if_stmt) and self.exit_on_all_branches(last_else_stmt)
         return False
 
-    def is_within_scope(self, local_var: Name, stmt: Expr or None) -> bool:
+    @staticmethod
+    def is_within_scope(node_with_parents, local_var: Name, stmt: Expr or None) -> bool:
         if local_var.lineno < stmt.lineno:  # defined before usage
             if local_var.col_offset <= stmt.col_offset:  # defined within this or the outers scope
-                parent = get_node(self.node_with_parents, local_var).parent
+                parent = get_node(node_with_parents, local_var).parent
                 if get_end_scope(parent) >= stmt.lineno:  # still in scope
                     return True
         return False
 
-    def insert_all(self, start_node, body, var, folder, file, orelse=False, local_var=None):
+    def insert_all(self, program_ast, node_with_parents, start_node, body, var, folder, file, orelse=False,
+                   local_var=None):
         stmt = None
         index = 0
         for index, stmt in enumerate(body):
-            if local_var is None or self.is_within_scope(local_var, stmt):
-                self.insert_at_index(start_node, var, index, stmt.lineno, folder, file, orelse=orelse)
+            if local_var is None or self.is_within_scope(node_with_parents, local_var, stmt):
+                self.insert_at_index(program_ast, start_node, var, index, stmt.lineno, folder, file, orelse=orelse)
             if isinstance(stmt, For) or isinstance(stmt, While):
-                self.insert_all(stmt, stmt.body, var, folder, file + str(index) + '_', local_var=local_var)
+                self.insert_all(program_ast, node_with_parents, stmt, stmt.body, var, folder,
+                                file + str(index) + '_', local_var=local_var)
             elif isinstance(stmt, If):
-                self.insert_all(stmt, stmt.body, var, folder, file + str(index) + '_', orelse=orelse,
-                                local_var=local_var)
+                self.insert_all(program_ast, node_with_parents, stmt, stmt.body, var, folder,
+                                file + str(index) + '_', orelse=orelse, local_var=local_var)
                 if len(stmt.orelse) > 0:
                     index += len(stmt.body)
-                    self.insert_all(stmt, stmt.orelse, var, folder, file + str(index) + '_',
-                                    orelse=True, local_var=local_var)
+                    self.insert_all(program_ast, node_with_parents, stmt, stmt.orelse, var, folder,
+                                    file + str(index) + '_', orelse=True, local_var=local_var)
         if self.is_exit_statement(stmt):
             return
         if self.exit_on_all_branches(stmt):
             return
-        if local_var is None or (local_var is not None and self.is_within_scope(local_var, stmt)):
+        if local_var is None or (local_var is not None and self.is_within_scope(node_with_parents, local_var, stmt)):
             index += 1
-            self.insert_at_index(start_node, var, index, stmt.end_lineno + 1, folder, file)
+            self.insert_at_index(program_ast, start_node, var, index, stmt.end_lineno + 1, folder, file)
 
-    def insert_print(self, fun, var_name: str, folder: str, local_var: Name = None):
+    def insert_print(self, program_ast, node_with_parents, fun, var_name: str, folder: str, local_var: Name = None):
         file_name = 'buggy_print_' + var_name + '_'
         if local_var is not None:
-            self.insert_all(fun, fun.body, var_name, folder, file_name, local_var=local_var)
+            self.insert_all(program_ast, node_with_parents, fun, fun.body, var_name, folder, file_name,
+                            local_var=local_var)
         else:
-            self.insert_all(fun, fun.body, var_name, folder, file_name)
+            self.insert_all(program_ast, node_with_parents, fun, fun.body, var_name, folder, file_name)
 
     def apply(self, variants_folder: str, program_path: str):
-        self.program_ast = ast.parse(open(program_path, 'r').read())
-        self.node_with_parents = ParentTransformer().visit(self.program_ast)
-        functions = get_functions(self.program_ast)  # user-defined methods
+        program_ast = ast.parse(open(program_path, 'r').read())
+        node_with_parents = ParentTransformer().visit(program_ast)
+        functions = get_functions(program_ast)  # user-defined methods
         for fun in functions:
-            self.current_fun = fun
             parameters: SortedSet[str] = get_parameters(fun)
             for param in parameters:
-                self.insert_print(fun, param, variants_folder)
+                self.insert_print(program_ast, node_with_parents, fun, param, variants_folder)
             local_variables: SortedSet[Name] = get_local_variables(fun)
             for var in local_variables:
-                self.insert_print(fun, var.id, variants_folder, local_var=var)
+                self.insert_print(program_ast, node_with_parents, fun, var.id, variants_folder, local_var=var)
 
     def apply_to_program(self, initial_program: str, variant: str):
         line, column, change = self.get_changes(variant)
