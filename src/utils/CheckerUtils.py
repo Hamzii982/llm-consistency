@@ -71,7 +71,7 @@ def same_fixes(fixes1: List[Fix], fixes2: List[Fix], check_fixes: bool) -> bool:
     return True
 
 
-def valid_files(folder: str, settings: Settings, extension: str, contained=None, not_contained=None) -> List[str]:
+def get_files(folder: str, settings: Settings, extension: str, contained=None, not_contained=None) -> List[str]:
     files = files_for_settings(folder, settings, [extension])
     return [os.path.basename(f) for f in files if valid_file(f, contained, not_contained)]
 
@@ -90,4 +90,4 @@ def valid_file(file, contained: List[str], not_contained: List[str]) -> bool:
 
 
 def count_results(folder: str, settings: Settings, extension: str, contained=None, not_contained=None) -> int:
-    return len(valid_files(folder, settings, extension, contained, not_contained))
+    return len(get_files(folder, settings, extension, contained, not_contained))

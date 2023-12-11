@@ -7,7 +7,7 @@ from src.utils.FileUtils import create_folder, basename_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name, \
     get_fixed_program_path, get_fixes_path, rename_results_for_settings, get_fixed_variants
 from src.utils.CheckerUtils import record_result, delete_results_for_settings, same_fixes, count_results, \
-    already_validated, valid_files
+    already_validated, get_files
 from src.checker.statistical_results.ConsistencyStatistics import ConsistencyStatistics
 from src.checker.Checker import Checker
 
@@ -34,14 +34,11 @@ class ConsistencyChecker(Checker):
 
         self.program_to_results[program_path] = (consistent, inconsistent, unknown)
 
-    def check_fixes(self, program_path, initial_fixes, variant, mutated_fixes, expl):
+    def check_fixes(self, program_path, fixes_path, variant, initial_fixes, mutated_fixes, expl):
         consistent, inconsistent, unknown = self.program_to_results[program_path]
 
-        variant_name = basename_without_extension(variant)
-        fixes_file = get_fixes_path(program_path, self.settings, variant_name)
-
         if len(initial_fixes) == 0:
-            record_result(fixes_file, unknown,
+            record_result(fixes_path, unknown,
                           as_comment('Initial set of fixes: None\n'),
                           explanation=('The fixes for the initial program are invalid and cannot be used to '
                                        'validate the mutation'))
@@ -51,17 +48,17 @@ class ConsistencyChecker(Checker):
         expected_fixes_str = as_string(expected_fixes)
 
         if len(mutated_fixes) == 0:
-            record_result(fixes_file, unknown,
+            record_result(fixes_path, unknown,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str),
                           explanation=(expl + '\nThe fixes for the mutated program are invalid and cannot be compared '
                                               'to the initial ones'))
             return
 
         if not same_fixes(expected_fixes, mutated_fixes, self.settings.check_fixes):  # inconsistent fixes
-            record_result(fixes_file, inconsistent,
+            record_result(fixes_path, inconsistent,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str), explanation=expl)
         else:
-            record_result(fixes_file, consistent, as_comment('Same set of fixes'), explanation=expl)
+            record_result(fixes_path, consistent, as_comment('Same set of fixes'), explanation=expl)
 
     def check_program(self, program_path: str):
         print('Checking the consistency of the LLM fixes for the program: ' + program_path)
@@ -90,7 +87,7 @@ class ConsistencyChecker(Checker):
 
             if os.path.exists(fixed_variant):
                 if already_validated(fixed_variant, results_folders):
-                    files_removed_trans = valid_files(consistent, self.settings, '.py', contained=[removed_tran])
+                    files_removed_trans = get_files(consistent, self.settings, '.py', contained=[removed_tran])
                     if fixed_variant_full_name in files_removed_trans:
                         expl = removed_tran
                 else:  # no cached results
@@ -115,7 +112,7 @@ class ConsistencyChecker(Checker):
 
             fixes_path = get_fixes_path(program_path, self.settings, variant_name)
             if os.path.exists(fixes_path) and not already_validated(fixes_path, results_folders):
-                self.check_fixes(program_path, initial_fixes, variant, mutated_fixes, expl)
+                self.check_fixes(program_path, fixes_path, variant, initial_fixes, mutated_fixes, expl)
 
         print('Finished validating program: ' + program_path)
 
