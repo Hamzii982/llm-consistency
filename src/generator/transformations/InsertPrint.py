@@ -27,7 +27,8 @@ class InsertPrint(Transformation):
     def description(self) -> str:
         return 'inserted print statements'
 
-    def insert_at_index(self, program_ast, node, var_name, index, lineno, orelse=False) -> Print:
+    @staticmethod
+    def insert_at_index(program_ast, node, var_name, index, lineno, orelse=False) -> Print:
         print_stmt: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
                                            args=[Name(id=var_name, ctx=Load())], keywords=[]))
 
@@ -40,11 +41,7 @@ class InsertPrint(Transformation):
         # column numbers start at 1, there are 4 spaces per indentation level
         colno = 1 + 4 * get_indentation_level(program_ast_copy, print_stmt)
 
-        return Print(program_ast_copy, ast.unparse(print_stmt), lineno, colno)
-
-        #self.to_file(os.path.join(folder, file + str(index) + '.py'), program_ast_copy,
-        #             as_comment('Line ' + str(lineno) + ', column ' + str(colno) + ': inserted ' +
-        #             ast.unparse(print_stmt)))
+        return Print(ast.unparse(print_stmt), lineno, colno, program_ast_copy)
 
     @staticmethod
     def is_exit_statement(stmt):
@@ -151,12 +148,12 @@ class InsertPrint(Transformation):
         except (IndentationError, SyntaxError):
             raise InvalidTransformationError
 
-    def apply_to_fixes(self, fixes: List[Fix], variant: str, explanation) -> List[Fix]:
+    def apply_to_initial_fixes(self, fixes: List[Fix], variant: str, explanation) -> List[Fix]:
         if self.description() in explanation:  # the model removed the transformation, so the fixes remain the same
             return fixes
-        line, _, _ = self.get_changes(variant)
+        inserted_print: Print = self.get_changes(variant)
         fixes_copy = copy.deepcopy(fixes)
         for fix in fixes_copy:
-            if line <= fix.lineno:
+            if inserted_print.lineno <= fix.lineno:
                 fix.lineno += 1
         return fixes_copy

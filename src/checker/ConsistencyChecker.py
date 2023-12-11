@@ -44,7 +44,7 @@ class ConsistencyChecker(Checker):
                                        'validate the mutation'))
             return
 
-        expected_fixes = self.tran.apply_to_fixes(initial_fixes, variant, expl)
+        expected_fixes = self.tran.apply_to_initial_fixes(initial_fixes, variant, expl)
         expected_fixes_str = as_string(expected_fixes)
 
         if len(mutated_fixes) == 0:
