@@ -73,7 +73,7 @@ def same_fixes(fixes1: List[Fix], fixes2: List[Fix], check_fixes: bool) -> bool:
 
 def valid_files(folder: str, settings: Settings, extension: str, contained=None, not_contained=None) -> List[str]:
     files = files_for_settings(folder, settings, [extension])
-    return [f for f in files if valid_file(f, contained, not_contained)]
+    return [os.path.basename(f) for f in files if valid_file(f, contained, not_contained)]
 
 
 def valid_file(file, contained: List[str], not_contained: List[str]) -> bool:

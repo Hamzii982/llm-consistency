@@ -86,10 +86,12 @@ class ConsistencyChecker(Checker):
             removed_tran: str = 'The model removed the ' + self.tran.description()
             consistent, inconsistent, unknown = results_folders
 
+            fixed_variant_full_name = str(self.settings) + '_' + variant_name + '_fixed.py'
+
             if os.path.exists(fixed_variant):
                 if already_validated(fixed_variant, results_folders):
                     files_removed_trans = valid_files(consistent, self.settings, '.py', contained=[removed_tran])
-                    if fixed_variant in files_removed_trans:
+                    if fixed_variant_full_name in files_removed_trans:
                         expl = removed_tran
                 else:  # no cached results
                     if initial_program == mutated_program:  # the model removed the transformation
