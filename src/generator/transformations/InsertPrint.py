@@ -9,6 +9,7 @@ from typing import List
 from sortedcontainers import SortedSet
 
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
+from src.generator.transformations.Print import Print
 from src.generator.transformations.Transformation import Transformation
 from src.generator.transformations.UnsupportedTransformationError import UnsupportedTransformationError
 from src.utils.GeneratorUtils import get_parameters, get_functions, get_node, get_local_variables, \
@@ -26,7 +27,7 @@ class InsertPrint(Transformation):
     def description(self) -> str:
         return 'inserted print statements'
 
-    def insert_at_index(self, program_ast, node, var_name, index, lineno, folder, file, orelse=False):
+    def insert_at_index(self, program_ast, node, var_name, index, lineno, orelse=False) -> Print:
         print_stmt: Expr = Expr(value=Call(func=Name(id='print', ctx=Load()),
                                            args=[Name(id=var_name, ctx=Load())], keywords=[]))
 
@@ -39,9 +40,11 @@ class InsertPrint(Transformation):
         # column numbers start at 1, there are 4 spaces per indentation level
         colno = 1 + 4 * get_indentation_level(program_ast_copy, print_stmt)
 
-        self.to_file(os.path.join(folder, file + str(index) + '.py'), program_ast_copy,
-                     as_comment('Line ' + str(lineno) + ', column ' + str(colno) + ': inserted ' +
-                     ast.unparse(print_stmt)))
+        return Print(program_ast_copy, ast.unparse(print_stmt), lineno, colno)
+
+        #self.to_file(os.path.join(folder, file + str(index) + '.py'), program_ast_copy,
+        #             as_comment('Line ' + str(lineno) + ', column ' + str(colno) + ': inserted ' +
+        #             ast.unparse(print_stmt)))
 
     @staticmethod
     def is_exit_statement(stmt):
@@ -72,7 +75,10 @@ class InsertPrint(Transformation):
         index = 0
         for index, stmt in enumerate(body):
             if local_var is None or self.is_within_scope(node_with_parents, local_var, stmt):
-                self.insert_at_index(program_ast, start_node, var, index, stmt.lineno, folder, file, orelse=orelse)
+                inserted_print = self.insert_at_index(program_ast, start_node, var, index, stmt.lineno, orelse=orelse)
+                self.to_file(os.path.join(folder, file + str(index) + '.py'), inserted_print.program_ast,
+                             as_comment('Line ' + str(inserted_print.lineno) + ', column ' + str(inserted_print.colno) +
+                                        ': inserted ' + inserted_print.stmt))
             if isinstance(stmt, For) or isinstance(stmt, While):
                 self.insert_all(program_ast, node_with_parents, stmt, stmt.body, var, folder,
                                 file + str(index) + '_', local_var=local_var)
@@ -89,7 +95,10 @@ class InsertPrint(Transformation):
             return
         if local_var is None or (local_var is not None and self.is_within_scope(node_with_parents, local_var, stmt)):
             index += 1
-            self.insert_at_index(program_ast, start_node, var, index, stmt.end_lineno + 1, folder, file)
+            inserted_print = self.insert_at_index(program_ast, start_node, var, index, stmt.end_lineno + 1)
+            self.to_file(os.path.join(folder, file + str(index) + '.py'), inserted_print.program_ast,
+                         as_comment('Line ' + str(inserted_print.lineno) + ', column ' + str(inserted_print.colno) +
+                                    ': inserted ' + inserted_print.stmt))
 
     def insert_print(self, program_ast, node_with_parents, fun, var_name: str, folder: str, local_var: Name = None):
         file_name = 'buggy_print_' + var_name + '_'
