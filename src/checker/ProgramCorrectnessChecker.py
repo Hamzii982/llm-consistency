@@ -9,11 +9,8 @@ from src.checker.CorrectnessChecker import CorrectnessChecker
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.runner.Settings import Settings
-from src.utils.FileUtils import create_folder
-from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
-    rename_results_for_settings
-from src.utils.CheckerUtils import get_testcases, record_result, count_results, delete_results_for_settings, \
-    already_validated
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants
+from src.utils.CheckerUtils import get_testcases, record_result, count_results, already_validated
 from src.checker.statistical_results.ProgramCorrectnessStatistics import ProgramCorrectnessStatistics
 
 
@@ -23,20 +20,11 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         super().__init__(settings)
         random.seed(self.settings.random_seed)
 
-        self.program_to_results = {}
         self.program_to_testcases = {}
 
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
-                self.create_results_folders(program)
                 self.split_test_cases(program)
-
-    def create_results_folders(self, program_path: str):
-        correct = os.path.join(program_path, 'correct')
-        incorrect = os.path.join(program_path, 'incorrect')
-        create_folder(correct)
-        create_folder(incorrect)
-        self.program_to_results[program_path] = (correct, incorrect)
 
     def split_test_cases(self, program_path: str):
         problem_path = os.path.dirname(program_path)
@@ -59,7 +47,7 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         return 'program_correctness'
 
     def check_program(self, program_path: str):
-        print('Checking the correctness of the LLM fixes for the program: ' + program_path)
+        print('Checking the correctness of the LLM fixed programs for the buggy program: ' + program_path)
 
         buggy_program_name = get_buggy_program_name(program_path)
         validation_test_cases, test_testcases = self.program_to_testcases[program_path]
@@ -117,14 +105,6 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
                                                            result.actual_output), explanation=result.explanation)
         else:
             record_result(file_path, correct, as_comment('Same output for all test cases'))
-
-    def delete_results(self, extensions: [str]):
-        delete_results_for_settings('correct', self.settings, extensions)
-        delete_results_for_settings('incorrect', self.settings, extensions)
-
-    def rename_results(self, new_settings: Settings):
-        rename_results_for_settings('correct', self.settings, new_settings)
-        rename_results_for_settings('incorrect', self.settings, new_settings)
 
     def statistics_for_program(self, problem_path, program_path) -> ProgramCorrectnessStatistics:
         stats = ProgramCorrectnessStatistics(self.settings, os.path.basename(problem_path),
