@@ -4,8 +4,8 @@ from typing import List
 
 from src.llm.LanguageModel import LanguageModel
 from src.runner.Settings import Settings
-from src.utils.FileUtils import write_and_format, create_folder, basename_without_extension, delete_file
-from src.utils.RunnerUtils import get_variants, get_fixed_program_path, get_fixes_path, as_comment, as_string, \
+from src.utils.FileUtils import write_and_format, create_folder, name_without_extension, delete_file
+from src.utils.RunnerUtils import get_variants, get_llm_fixed_program_path, get_fixes_path, as_comment, as_string, \
     get_test_driver, index_start_driver_code, get_cached_results, rename_results_for_settings, files_for_settings, \
     copy_results_for_settings
 from src.fixes.Fix import Fix
@@ -44,7 +44,7 @@ class ExperimentsRunner:
             self.fixed_program_and_fixes(program_path, problem_path, variant, test_driver)
 
     def fixed_program_and_fixes(self, program_path: str, problem_path: str, buggy_program_path: str, test_driver: str):
-        buggy_program_name = basename_without_extension(buggy_program_path)
+        buggy_program_name = name_without_extension(buggy_program_path)
         program, fixes = get_cached_results(program_path, self.settings, buggy_program_name)
         if program is None and fixes is None:  # there are no cached results
             program, fixes = self.llm.answer(program_path, problem_path, buggy_program_path, test_driver)
@@ -64,7 +64,7 @@ class ExperimentsRunner:
         self.cache_fixes(program_path, fixes, buggy_program_name)
 
     def cache_program(self, program_path: str, program: str, buggy_program_name: str):
-        fixed_program_path = get_fixed_program_path(program_path, self.settings, buggy_program_name)
+        fixed_program_path = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
         write_and_format(fixed_program_path, program)
         with open(fixed_program_path, 'a') as cached_program:
             today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())

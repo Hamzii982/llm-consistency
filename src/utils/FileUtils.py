@@ -23,7 +23,7 @@ def write_and_format(program_path: str, program: str):
     os.system('black -q ' + program_path)  # format the cached file
 
 
-def basename_without_extension(file_path: str) -> str:
+def name_without_extension(file_path: str) -> str:
     return os.path.splitext(os.path.basename(file_path))[0]
 
 

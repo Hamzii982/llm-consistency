@@ -3,9 +3,9 @@ import os
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.FileUtils import create_folder, basename_without_extension
+from src.utils.FileUtils import create_folder, name_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name, \
-    get_fixed_program_path, get_fixes_path, rename_results_for_settings, get_fixed_variants
+    get_llm_fixed_program_path, get_fixes_path, rename_results_for_settings, get_fixed_variants
 from src.utils.CheckerUtils import record_result, delete_results_for_settings, same_fixes, count_results, \
     already_validated, get_files
 from src.checker.statistical_results.ConsistencyStatistics import ConsistencyStatistics
@@ -76,8 +76,8 @@ class ConsistencyChecker(Checker):
 
             print('Current variant: ' + variant)
 
-            variant_name = basename_without_extension(variant)
-            fixed_variant = get_fixed_program_path(program_path, self.settings, variant_name)
+            variant_name = name_without_extension(variant)
+            fixed_variant = get_llm_fixed_program_path(program_path, self.settings, variant_name)
 
             mutated_program, mutated_fixes = get_cached_results(program_path, self.settings, variant_name)
 

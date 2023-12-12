@@ -4,10 +4,9 @@ from statistics import mean
 from Levenshtein import distance
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import basename_without_extension
-from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_path, get_variants, \
+from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_path, get_variants, \
     get_buggy_program_name, get_fixed_variants
-from src.utils.CheckerUtils import get_edit_distance, already_validated
+from src.utils.CheckerUtils import get_edit_distance, already_validated, get_fixed_program_path
 from src.checker.Checker import Checker
 from src.checker.statistical_results.SimilarityStatistics import SimilarityStatistics
 
@@ -18,35 +17,32 @@ class SimilarityChecker(Checker):
         super().__init__(settings)
 
     def check_program(self, program_path: str):
-        print('Checking the edit distance of the LLM fixes for the program: ' + program_path)
+        print('Computing the edit distance between the LLM fixed program and the reference one for: ' + program_path)
+        fixed_program_path = get_fixed_program_path(program_path)
 
-        # validate the fixed program
+        # validate the LLM fixed program
         buggy_program_path = get_buggy_program_path(program_path)
-        self.check_file(program_path, self.settings, buggy_program_path)
+        self.check_file(fixed_program_path, buggy_program_path)
 
         # validate the fixed mutated programs
         variants = get_variants(program_path)
         for variant in variants:
-            self.check_file(program_path, self.settings, variant)
+            self.check_file(fixed_program_path, variant)
 
     @staticmethod
-    def check_file(program_path, settings, buggy_program_path):
-        buggy_program_name = basename_without_extension(buggy_program_path)
-        fixed_program_path = get_fixed_program_path(program_path, settings, buggy_program_name)
-
-        if os.path.exists(fixed_program_path):
-            with open(buggy_program_path, 'r') as buggy_program_file:
-                buggy_program: str = buggy_program_file.read()
-                if '# Mutations:' in buggy_program:
-                    buggy_program = buggy_program[:buggy_program.index('# Mutations:')]
-                with open(fixed_program_path, 'r+') as fixed_program_file:
-                    fixed_program: str = fixed_program_file.read()
-                    if '# Edit distance' not in fixed_program:
-                        print('Computing the edit distance for the program: ' + fixed_program_path)
-                        index_cached_result = fixed_program.index('# Result cached on:')
-                        fixed_program = fixed_program[:index_cached_result]
-                        edit_distance = distance(fixed_program, buggy_program)
-                        fixed_program_file.write(as_comment('Edit distance: ' + str(edit_distance)))
+    def check_file(fixed_program_path: str, buggy_program_path: str):
+        with open(buggy_program_path, 'r') as buggy_program_file:
+            buggy_program: str = buggy_program_file.read()
+            if '# Mutations:' in buggy_program:
+                buggy_program = buggy_program[:buggy_program.index('# Mutations:')]
+            with open(fixed_program_path, 'r+') as fixed_program_file:
+                fixed_program: str = fixed_program_file.read()
+                if '# Edit distance' not in fixed_program:
+                    print('Computing the edit distance for the program: ' + fixed_program_path)
+                    index_cached_result = fixed_program.index('# Result cached on:')
+                    fixed_program = fixed_program[:index_cached_result]
+                    edit_distance = distance(fixed_program, buggy_program)
+                    fixed_program_file.write(as_comment('Edit distance: ' + str(edit_distance)))
 
     def type(self) -> str:
         return 'similarity'
@@ -59,7 +55,7 @@ class SimilarityChecker(Checker):
         stats.tested_programs = len([fixed_variant for fixed_variant in fixed_variants if
                                      already_validated(fixed_variant, [cached_folder])])
         buggy_program_name = get_buggy_program_name(program_path)
-        fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
+        fixed_program = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
         if already_validated(fixed_program, [cached_folder]):
             stats.tested_programs += 1
             stats.edit_distance_fixed_program = get_edit_distance(fixed_program)

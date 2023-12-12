@@ -5,7 +5,7 @@ from typing import List
 
 from src.fixes.Fix import Fix
 from src.runner.Settings import Settings
-from src.utils.FileUtils import index_start_driver_code, basename_without_extension, get_result_file_content
+from src.utils.FileUtils import index_start_driver_code, name_without_extension, get_result_file_content
 
 
 def get_test_driver(program_path: str) -> str:
@@ -15,22 +15,22 @@ def get_test_driver(program_path: str) -> str:
         return file_content[index:]
 
 
-def get_fixed_program_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:
+def get_llm_fixed_program_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:
     return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixed.py')
 
 
 def get_fixed_variants(program_path: str, settings: Settings) -> List:
     variants = get_variants(program_path)
-    return [get_fixed_program_path(program_path, settings, basename_without_extension(variant)) for variant in variants]
+    return [get_llm_fixed_program_path(program_path, settings, name_without_extension(variant)) for variant in variants]
 
 
 def get_buggy_program_name(program_path: str) -> str:
     buggy_program_path = get_buggy_program_path(program_path)
-    return basename_without_extension(buggy_program_path)
+    return name_without_extension(buggy_program_path)
 
 
 def get_cached_program(program_path: str, settings: Settings, buggy_program_name: str) -> str | None:
-    fixed_program_path = get_fixed_program_path(program_path, settings, buggy_program_name)
+    fixed_program_path = get_llm_fixed_program_path(program_path, settings, buggy_program_name)
     return get_result_file_content(fixed_program_path)
 
 
