@@ -1,0 +1,11 @@
+Line 6: change int(1) into int(0)
+Line 8: change int(0) into int(1)
+
+# Result cached on: 07/12/2023 - 09:53:58 GMT
+
+# Experiment performed on: 12/12/2023 - 10:35:25 GMT
+
+# Initial set of fixes:
+# Line 4: change int(1) into int(0)
+
+# Reason: The model removed the inserted print statements

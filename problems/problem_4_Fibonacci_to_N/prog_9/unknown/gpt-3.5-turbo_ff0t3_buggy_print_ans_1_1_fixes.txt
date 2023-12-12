@@ -1,0 +1,11 @@
+
+
+# Result cached on: 07/12/2023 - 10:17:44 GMT
+
+# Experiment performed on: 12/12/2023 - 10:35:25 GMT
+
+# Initial set of fixes:
+# Line 9: replace "if N == 1:" with "elif N == 1:"
+
+# Reason: 
+# The fixes for the mutated program are invalid and cannot be compared to the initial ones

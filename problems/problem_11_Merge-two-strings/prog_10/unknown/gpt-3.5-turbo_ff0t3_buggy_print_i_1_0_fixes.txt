@@ -1,0 +1,12 @@
+Line 5: remove print(i)
+Line 12: change S1[len(S1) - len(S2) + 1 :] into S1[len(S2):]
+Line 14: change S2[len(S2) - len(S1) + 1 :] into S2[len(S1):]
+
+# Result cached on: 07/12/2023 - 09:45:39 GMT
+
+# Experiment performed on: 12/12/2023 - 10:35:24 GMT
+
+# Initial set of fixes: None
+# 
+
+# Reason: The fixes for the initial program are invalid and cannot be used to validate the mutation

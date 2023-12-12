@@ -32,6 +32,10 @@ class Transformation(ABC):
     def apply_to_initial_fixes(self, fixes: List[Fix], variant: str, explanation: str) -> List[Fix]:
         pass
 
+    @abstractmethod
+    def apply_to_mutated_fixes(self, fixes: List[Fix], variant: str, explanation: str) -> List[Fix]:
+        pass
+
     def get_changes(self, variant_file: str) -> ChangedStatement:
         pass
 

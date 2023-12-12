@@ -1,0 +1,11 @@
+Line 11: replace range(1, A) with range(1, A+1)
+
+# Result cached on: 07/12/2023 - 10:16:04 GMT
+
+# Experiment performed on: 12/12/2023 - 10:35:25 GMT
+
+# Initial set of fixes:
+# Line 7: replace range(1, A) with range(1, A+1)
+# Line 15: replace range(1, B) with range(1, B+1)
+
+# Reason: The model removed the inserted print statements

@@ -1,0 +1,11 @@
+Line 15: remove print(i)
+
+# Result cached on: 07/12/2023 - 09:41:31 GMT
+
+# Experiment performed on: 12/12/2023 - 10:35:24 GMT
+
+# Initial set of fixes:
+# Line 12: remove "if i < m:"
+
+# Reason: The model removed the inserted print statements
+# The fixes for the mutated program are invalid and cannot be compared to the initial ones

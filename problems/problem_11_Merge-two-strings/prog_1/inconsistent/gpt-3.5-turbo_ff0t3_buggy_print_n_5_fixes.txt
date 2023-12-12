@@ -1,0 +1,15 @@
+Line 8: remove print(n)
+Line 16: remove t = int(input())
+Line 17: remove for _ in range(t):
+Line 18: remove S1, S2 = map(str, input().strip().split())
+Line 19: remove ob = Solution()
+Line 20: remove print(ob.merge(S1, S2))
+
+# Result cached on: 07/12/2023 - 09:43:10 GMT
+
+# Experiment performed on: 12/12/2023 - 10:35:24 GMT
+
+# Initial set of fixes:
+# Line 12: remove "if i < m:"
+
+# Reason: The model removed the inserted print statements

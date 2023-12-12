@@ -1,0 +1,11 @@
+Line 6: remove print(si)
+
+# Result cached on: 07/12/2023 - 09:54:32 GMT
+
+# Experiment performed on: 12/12/2023 - 10:35:25 GMT
+
+# Initial set of fixes:
+# Line 6: add return before check(s, si + 1, ri - 1)
+
+# Reason: The model removed the inserted print statements
+# The fixes for the mutated program are invalid and cannot be compared to the initial ones

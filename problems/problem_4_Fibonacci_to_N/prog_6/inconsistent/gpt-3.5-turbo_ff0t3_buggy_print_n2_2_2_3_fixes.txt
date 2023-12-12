@@ -1,0 +1,22 @@
+Line 9: remove print(n2)
+
+# Result cached on: 07/12/2023 - 10:20:09 GMT
+
+# Experiment performed on: 12/12/2023 - 10:35:25 GMT
+
+# Initial set of fixes:
+# Line 9: remove "if N == 0:"
+# Line 10: remove "A.append(0)"
+# Line 11: remove "elif N == 1:"
+# Line 12: remove "A.append(0)"
+# Line 13: remove "A.append(1)"
+# Line 14: remove "else:"
+# Line 15: remove "n1 = 0"
+# Line 16: remove "n2 = 1"
+# Line 17: remove "for i in range(2, N + 1):"
+# Line 18: remove "n = n1 + n2"
+# Line 19: remove "A.append(n)"
+# Line 20: remove "n1 = n2"
+# Line 21: remove "n2 = n"
+
+# Reason: The model removed the inserted print statements

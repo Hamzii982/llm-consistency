@@ -8,6 +8,7 @@ from typing import List
 
 from sortedcontainers import SortedSet
 
+from src.fixes.Remove import Remove
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Print import Print
 from src.generator.transformations.Transformation import Transformation
@@ -149,7 +150,7 @@ class InsertPrint(Transformation):
             raise InvalidTransformationError
 
     def apply_to_initial_fixes(self, fixes: List[Fix], variant: str, explanation) -> List[Fix]:
-        if self.description() in explanation:  # the model removed the transformation, so the fixes remain the same
+        if self.description() in explanation:  # the LLM removed the print, so the fixes remain the same
             return fixes
         inserted_print: Print = self.get_changes(variant)
         fixes_copy = copy.deepcopy(fixes)
@@ -158,7 +159,19 @@ class InsertPrint(Transformation):
                 fix.lineno += 1
         return fixes_copy
 
+    def apply_to_mutated_fixes(self, fixes: List[Fix], variant: str, explanation) -> List[Fix]:
+        if self.description() not in explanation:  # the LLM did not remove the print, so the fixes remain the same
+            return fixes
+        inserted_print: Print = self.get_changes(variant)
+        modified_fixes: List[Fix] = []
+        for fix in fixes:
+            if isinstance(fix.typ, Remove):
+                if fix.typ.stmt == inserted_print.stmt and fix.lineno == inserted_print.lineno:
+                    continue
+            modified_fixes.append(fix)
+        return modified_fixes
+
     def get_changes(self, variant_file: str) -> Print:
         mutation = self.get_mutation(variant_file)
-        matched = re.search(r"# Line (\d+), column (\d+): (.*)", mutation)
+        matched = re.search(r"# Line (\d+), column (\d+): inserted (.*)", mutation)
         return Print(matched.group(3), int(matched.group(1)), int(matched.group(2)))

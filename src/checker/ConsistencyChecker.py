@@ -47,14 +47,16 @@ class ConsistencyChecker(Checker):
         expected_fixes = self.tran.apply_to_initial_fixes(initial_fixes, variant, expl)
         expected_fixes_str = as_string(expected_fixes)
 
-        if len(mutated_fixes) == 0:
+        actual_fixes = self.tran.apply_to_mutated_fixes(mutated_fixes, variant, expl)
+
+        if len(actual_fixes) == 0:
             record_result(fixes_path, unknown,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str),
                           explanation=(expl + '\nThe fixes for the mutated program are invalid and cannot be compared '
                                               'to the initial ones'))
             return
 
-        if not same_fixes(expected_fixes, mutated_fixes, self.settings.check_fixes):  # inconsistent fixes
+        if not same_fixes(expected_fixes, actual_fixes, self.settings.check_fixes):  # inconsistent fixes
             record_result(fixes_path, inconsistent,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str), explanation=expl)
         else:
