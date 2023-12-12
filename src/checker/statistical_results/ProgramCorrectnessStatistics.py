@@ -2,7 +2,7 @@ from src.runner.Settings import Settings
 from src.checker.statistical_results.Statistics import Statistics
 
 
-class CorrectnessStatistics(Statistics):
+class ProgramCorrectnessStatistics(Statistics):
 
     def __init__(self, settings: Settings, problem: str, program: str = ''):
         super().__init__(settings, problem, program)

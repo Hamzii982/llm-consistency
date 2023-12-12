@@ -5,6 +5,7 @@ from math import floor
 from random import sample
 from typing import List
 
+from src.checker.CorrectnessChecker import CorrectnessChecker
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.runner.Settings import Settings
@@ -13,11 +14,10 @@ from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_
     rename_results_for_settings
 from src.utils.CheckerUtils import get_testcases, record_result, count_results, delete_results_for_settings, \
     already_validated
-from src.checker.Checker import Checker
-from src.checker.statistical_results.CorrectnessStatistics import CorrectnessStatistics
+from src.checker.statistical_results.ProgramCorrectnessStatistics import ProgramCorrectnessStatistics
 
 
-class ProgramCorrectnessChecker(Checker):
+class ProgramCorrectnessChecker(CorrectnessChecker):
 
     def __init__(self, settings: Settings):
         super().__init__(settings)
@@ -126,8 +126,9 @@ class ProgramCorrectnessChecker(Checker):
         rename_results_for_settings('correct', self.settings, new_settings)
         rename_results_for_settings('incorrect', self.settings, new_settings)
 
-    def statistics_for_program(self, problem_path, program_path) -> CorrectnessStatistics:
-        stats = CorrectnessStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
+    def statistics_for_program(self, problem_path, program_path) -> ProgramCorrectnessStatistics:
+        stats = ProgramCorrectnessStatistics(self.settings, os.path.basename(problem_path),
+                                             os.path.basename(program_path))
 
         correct_folder, incorrect_folder = self.program_to_results[program_path]
 
@@ -156,8 +157,8 @@ class ProgramCorrectnessChecker(Checker):
         assert(stats.tested_programs == stats.correct + stats.incorrect)
         return stats
 
-    def summary(self, statistics: [CorrectnessStatistics]) -> CorrectnessStatistics:
-        summary_stats = CorrectnessStatistics(statistics[0].settings, statistics[0].problem)
+    def summary(self, statistics: [ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
+        summary_stats = ProgramCorrectnessStatistics(statistics[0].settings, statistics[0].problem)
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
         summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
         summary_stats.testcases = sum([s.testcases for s in statistics])
