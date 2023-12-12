@@ -113,10 +113,8 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         correct_folder, incorrect_folder = self.program_to_results[program_path]
 
         fixed_variants = get_fixed_variants(program_path, self.settings)
-        stats.tested_variants = len([fixed_variant for fixed_variant in fixed_variants if
+        stats.tested_programs = len([fixed_variant for fixed_variant in fixed_variants if
                                      already_validated(fixed_variant, [correct_folder, incorrect_folder])])
-
-        stats.tested_programs = stats.tested_variants
         fixed_program = get_fixed_program_path(program_path, self.settings, get_buggy_program_name(program_path))
         if already_validated(fixed_program, [correct_folder, incorrect_folder]):
             stats.tested_programs += 1
@@ -140,7 +138,6 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
     def summary(self, statistics: [ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
         summary_stats = ProgramCorrectnessStatistics(statistics[0].settings, statistics[0].problem)
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
-        summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
         summary_stats.testcases = sum([s.testcases for s in statistics])
         summary_stats.correct = sum([s.correct for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])

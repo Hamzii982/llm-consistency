@@ -25,17 +25,17 @@ def main():
 
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, InsertPrint())
     #consistency_checker.delete_results(['.txt'])
-    consistency_checker.check_all()
-    #consistency_checker.collect_statistics()
+    #consistency_checker.check_all()
+    consistency_checker.collect_statistics()
 
     correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(settings)
     #correctness_checker.delete_results(['.txt', '.py'])
     #correctness_checker.check_all()
-    #correctness_checker.collect_statistics()
+    correctness_checker.collect_statistics()
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings)
     #similarity_checker.check_all()
-    #similarity_checker.collect_statistics()
+    similarity_checker.collect_statistics()
 
 
 if __name__ == '__main__':

@@ -56,10 +56,8 @@ class SimilarityChecker(Checker):
 
         cached_folder = os.path.join(program_path, 'cached')
         fixed_variants = get_fixed_variants(program_path, self.settings)
-        stats.tested_variants = len([fixed_variant for fixed_variant in fixed_variants if
+        stats.tested_programs = len([fixed_variant for fixed_variant in fixed_variants if
                                      already_validated(fixed_variant, [cached_folder])])
-
-        stats.tested_programs = stats.tested_variants
         buggy_program_name = get_buggy_program_name(program_path)
         fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
         if already_validated(fixed_program, [cached_folder]):
@@ -74,7 +72,6 @@ class SimilarityChecker(Checker):
     def summary(self, statistics: [SimilarityStatistics]) -> SimilarityStatistics:
         summary_stats = SimilarityStatistics(statistics[0].settings, statistics[0].problem)
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
-        summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
         summary_stats.edit_distance_fixed_program = mean([s.edit_distance_fixed_program for s in statistics])
         for s in statistics:
             summary_stats.edit_distances_variants += s.edit_distances_variants
