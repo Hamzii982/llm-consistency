@@ -5,7 +5,7 @@ from src.generator.transformations.InsertPrint import InsertPrint
 from src.runner.ExperimentsRunner import ExperimentsRunner
 from src.runner.Settings import Settings
 from src.checker.ConsistencyChecker import ConsistencyChecker
-from src.checker.CorrectnessChecker import CorrectnessChecker
+from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 from src.checker.SimilarityChecker import SimilarityChecker
 
 openai.api_key_path = 'api_key'
@@ -28,7 +28,7 @@ def main():
     consistency_checker.check_all()
     #consistency_checker.collect_statistics()
 
-    correctness_checker: CorrectnessChecker = CorrectnessChecker(settings)
+    correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(settings)
     #correctness_checker.delete_results(['.txt', '.py'])
     #correctness_checker.check_all()
     #correctness_checker.collect_statistics()

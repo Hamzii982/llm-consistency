@@ -17,7 +17,7 @@ from src.checker.Checker import Checker
 from src.checker.statistical_results.CorrectnessStatistics import CorrectnessStatistics
 
 
-class CorrectnessChecker(Checker):
+class ProgramCorrectnessChecker(Checker):
 
     def __init__(self, settings: Settings):
         super().__init__(settings)
@@ -56,7 +56,7 @@ class CorrectnessChecker(Checker):
         self.program_to_testcases[program_path] = (validation_test_cases, test_test_cases)
 
     def type(self) -> str:
-        return 'correctness'
+        return 'program_correctness'
 
     def check_program(self, program_path: str):
         print('Checking the correctness of the LLM fixes for the program: ' + program_path)

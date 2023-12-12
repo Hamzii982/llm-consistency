@@ -15,13 +15,13 @@ from src.llm.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code, \
     index_end_driver_code, len_end_driver_code
 from src.fixes.Fix import Fix
-from src.checker.CorrectnessChecker import CorrectnessChecker
+from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 
 
 class LanguageModel:
 
     def __init__(self, model: str, incremental_prompting: bool, check_fixed_program: bool, check_fixes: bool,
-                 max_attempts: int, checker: CorrectnessChecker):
+                 max_attempts: int, checker: ProgramCorrectnessChecker):
         self.__model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
