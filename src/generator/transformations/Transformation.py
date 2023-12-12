@@ -5,7 +5,7 @@ from _ast import AST
 from abc import ABC, abstractmethod
 from typing import List
 
-from src.generator.transformations.Print import Print
+from src.generator.transformations.ChangedStatement import ChangedStatement
 from src.utils.GeneratorUtils import get_line_of_main
 from src.fixes.Fix import Fix
 
@@ -32,17 +32,15 @@ class Transformation(ABC):
     def apply_to_initial_fixes(self, fixes: List[Fix], variant: str, explanation: str) -> List[Fix]:
         pass
 
+    def get_changes(self, variant_file: str) -> ChangedStatement:
+        pass
+
     @staticmethod
     def get_mutation(variant_file: str) -> str:
         with open(variant_file, 'r') as variant:
             content = os.linesep.join([line for line in variant.read().splitlines() if line]).split('\n')
             assert (content[-2] == '# Mutations:')
             return content[-1]
-
-    def get_changes(self, variant_file: str) -> Print:
-        mutation = self.get_mutation(variant_file)
-        matched = re.search(r"# Line (\d+), column (\d+): (.*)", mutation)
-        return Print(matched.group(3), int(matched.group(1)), int(matched.group(2)))
 
     @staticmethod
     def to_file(path: str, program_ast: AST, mutation: str):

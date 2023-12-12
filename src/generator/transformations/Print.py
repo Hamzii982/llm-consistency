@@ -1,10 +1,10 @@
 from _ast import AST
 
+from src.generator.transformations.ChangedStatement import ChangedStatement
 
-class Print:
+
+class Print(ChangedStatement):
 
     def __init__(self, stmt: str, lineno: int, colno: int, program_ast: AST | None = None):
-        self.stmt = stmt
-        self.lineno = lineno
-        self.colno = colno
-        self.program_ast = program_ast
+        super().__init__(stmt, lineno, colno, program_ast)
+

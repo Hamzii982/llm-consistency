@@ -157,3 +157,8 @@ class InsertPrint(Transformation):
             if inserted_print.lineno <= fix.lineno:
                 fix.lineno += 1
         return fixes_copy
+
+    def get_changes(self, variant_file: str) -> Print:
+        mutation = self.get_mutation(variant_file)
+        matched = re.search(r"# Line (\d+), column (\d+): (.*)", mutation)
+        return Print(matched.group(3), int(matched.group(1)), int(matched.group(2)))
