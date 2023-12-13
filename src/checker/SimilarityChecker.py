@@ -1,12 +1,12 @@
 import os
+import shutil
 from statistics import mean
 
 from Levenshtein import distance
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import name_without_extension
-from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_path, \
-    get_buggy_program_name, get_fixed_variants
+from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
+    llm_fixed_program_path
 from src.utils.CheckerUtils import get_edit_distance, already_validated, get_fixed_program_path
 from src.checker.Checker import Checker
 from src.checker.statistical_results.SimilarityStatistics import SimilarityStatistics
@@ -25,9 +25,7 @@ class SimilarityChecker(Checker):
             manually_fixed_program: str = buggy_program_file.read()
 
             # validate the LLM fixed program
-            buggy_program_path = get_buggy_program_path(program_path)
-            buggy_program_name = name_without_extension(buggy_program_path)
-            fixed_program_path = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
+            fixed_program_path = llm_fixed_program_path(program_path, self.settings)
             self.check_file(manually_fixed_program, fixed_program_path)
 
             # validate the fixed mutated programs
@@ -50,10 +48,26 @@ class SimilarityChecker(Checker):
     def type(self) -> str:
         return 'similarity'
 
-    def delete_results(self):
+    @staticmethod
+    def remove_edit_distance(program_path: str, file_path: str):
+        tmp = os.path.join(program_path, 'tmp.py')
+        with open(file_path, "r") as input_file:
+            lines = input_file.readlines()
+        with open(tmp, "w") as output_file:
+            for line in lines:
+                if not line.startswith('# Edit distance'):
+                    output_file.write(line)
+        shutil.move(tmp, file_path)
+
+    def delete_results(self, extensions: [str]):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
-                pass
+                fixed_program_path = llm_fixed_program_path(program, self.settings)
+                self.remove_edit_distance(program, fixed_program_path)
+
+                fixed_variants = get_fixed_variants(program, self.settings)
+                for fixed_variant in fixed_variants:
+                    self.remove_edit_distance(program, fixed_variant)
 
     def statistics_for_program(self, problem_path, program_path) -> SimilarityStatistics:
         stats = SimilarityStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))

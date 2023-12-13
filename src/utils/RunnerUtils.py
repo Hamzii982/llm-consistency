@@ -19,6 +19,12 @@ def get_llm_fixed_program_path(program_path: str, settings: Settings, buggy_prog
     return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixed.py')
 
 
+def llm_fixed_program_path(program_path: str, settings: Settings) -> str:
+    buggy_program_path = get_buggy_program_path(program_path)
+    buggy_program_name = name_without_extension(buggy_program_path)
+    return get_llm_fixed_program_path(program_path, settings, buggy_program_name)
+
+
 def get_fixed_variants(program_path: str, settings: Settings) -> List:
     variants = get_variants(program_path)
     return [get_llm_fixed_program_path(program_path, settings, name_without_extension(variant)) for variant in variants]
