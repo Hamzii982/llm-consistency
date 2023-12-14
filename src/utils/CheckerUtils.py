@@ -37,7 +37,7 @@ def delete_results_for_settings(folder_name: str, settings: Settings, extensions
 
 
 def get_fixed_program_path(program_path: str) -> str:
-    return os.path.join(program_path, 'cached', 'fixed.py')
+    return os.path.join(program_path, 'fixed.py')
 
 
 def get_edit_distance(file_path: str) -> int:

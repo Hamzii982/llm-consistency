@@ -4,9 +4,12 @@ from statistics import mean
 
 from Levenshtein import distance
 
+from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
+from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
+from src.utils.FileUtils import name_without_extension
 from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
-    llm_fixed_program_path
+    llm_fixed_program_path, get_variants
 from src.utils.CheckerUtils import get_edit_distance, already_validated, get_fixed_program_path
 from src.checker.Checker import Checker
 from src.checker.statistical_results.SimilarityStatistics import SimilarityStatistics
@@ -14,8 +17,9 @@ from src.checker.statistical_results.SimilarityStatistics import SimilarityStati
 
 class SimilarityChecker(Checker):
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, transformation: Transformation):
         super().__init__(settings)
+        self.tran = transformation
 
     def check_program(self, program_path: str):
         print('Computing the edit distance between the LLM fixed program and the reference one for: ' + program_path)
@@ -29,9 +33,14 @@ class SimilarityChecker(Checker):
             self.check_file(manually_fixed_program, fixed_program_path)
 
             # validate the fixed mutated programs
-            fixed_variants = get_fixed_variants(program_path, self.settings)
-            for fixed_variant in fixed_variants:
-                self.check_file(manually_fixed_program, fixed_variant)
+            variants = get_variants(program_path)
+            for variant in variants:
+                fixed_variant = get_llm_fixed_program_path(program_path, self.settings, name_without_extension(variant))
+                try:
+                    fixed_program = self.tran.apply_to_program(manually_fixed_program, variant)
+                except InvalidTransformationError:
+                    fixed_program = manually_fixed_program
+                self.check_file(fixed_program, fixed_variant)
 
     @staticmethod
     def check_file(manually_fixed_program: str, fixed_program_path: str):

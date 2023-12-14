@@ -119,23 +119,20 @@ class InsertPrint(Transformation):
                 self.insert_print(program_ast, node_with_parents, fun, var.id, variants_folder, local_var=var)
 
     def apply_to_program(self, initial_program: str, variant: str):
-        line, column, change = self.get_changes(variant)
+        inserted_print: Print = self.get_changes(variant)
 
-        matched = re.search(r"inserted (.*)", change)
-        if not matched:
-            raise UnsupportedTransformationError
-        inserted_statement = matched.group(1)
+        inserted_statement = inserted_print.stmt
         if not inserted_statement.startswith(self.name()):
             raise UnsupportedTransformationError
 
         program_lines = initial_program.split('\n')
-        before = '\n'.join(program_lines[:line - 1]) + '\n'
-        after = '\n'.join(program_lines[line - 1:])
+        before = '\n'.join(program_lines[:inserted_print.lineno - 1]) + '\n'
+        after = '\n'.join(program_lines[inserted_print.lineno - 1:])
 
         inserted_last = False
         if len(after) == 0:
             inserted_last = True
-        for i in range(int((column - 1) / 4)):
+        for i in range(int((inserted_print.colno - 1) / 4)):
             inserted_statement = '    ' + inserted_statement
         changed_program = before + inserted_statement + '\n' + after
 
