@@ -20,13 +20,14 @@ from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 
 class LanguageModel:
 
-    def __init__(self, model: str, incremental_prompting: bool, check_fixed_program: bool, check_fixes: bool,
-                 max_attempts: int, checker: ProgramCorrectnessChecker):
+    def __init__(self, model: str, independent_queries: bool, incremental_prompting: bool, check_fixed_program: bool,
+                 check_fixes: bool, max_attempts: int, checker: ProgramCorrectnessChecker):
         self.__model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar'),
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
         self.prompt_grammar = PromptGenerator([os.path.join('prompts', 'grammar')]).get_prompt()
+        self.__independent_queries = independent_queries
         self.__incremental_prompting = incremental_prompting
         self.__check_fixed_program = check_fixed_program
         self.__check_fixes = check_fixes
@@ -37,11 +38,17 @@ class LanguageModel:
         waiting_time: int = 20
         while True:
             try:
-                answer: ChatCompletion = openai.ChatCompletion.create(
-                    model=self.__model,
-                    messages=conversation,
-                    temperature=0
-                )
+                if not self.__independent_queries:
+                    answer: ChatCompletion = openai.ChatCompletion.create(
+                        model=self.__model,
+                        messages=conversation,
+                        temperature=0
+                    )
+                else:
+                    answer: ChatCompletion = openai.ChatCompletion.create(
+                        model=self.__model,
+                        messages=conversation
+                    )
                 break
             except (RateLimitError, ServiceUnavailableError, Timeout, APIError) as e:
                 print(e)

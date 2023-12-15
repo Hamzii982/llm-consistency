@@ -16,9 +16,10 @@ class ExperimentsRunner:
 
     def __init__(self, settings: Settings):
         self.settings = settings
-        self.llm = LanguageModel(self.settings.llm_model, self.settings.incremental_prompting,
-                                 self.settings.check_fixed_program, self.settings.check_fixes,
-                                 self.settings.max_attempts, ProgramCorrectnessChecker(self.settings))
+        self.llm = LanguageModel(self.settings.llm_model, self.settings.independent_queries,
+                                 self.settings.incremental_prompting, self.settings.check_fixed_program,
+                                 self.settings.check_fixes, self.settings.max_attempts,
+                                 ProgramCorrectnessChecker(self.settings))
 
     def run_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
