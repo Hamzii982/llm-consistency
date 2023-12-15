@@ -37,8 +37,8 @@ def main():
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings, transformation)
     #similarity_checker.delete_results([])
-    similarity_checker.check_all()
-    similarity_checker.collect_statistics()
+    #similarity_checker.check_all()
+    #similarity_checker.collect_statistics()
 
 
 if __name__ == '__main__':

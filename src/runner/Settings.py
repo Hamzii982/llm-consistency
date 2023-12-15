@@ -3,9 +3,10 @@ from math import floor
 
 class Settings:
 
-    def __init__(self, model: str, incremental_prompting=False, check_fixed_program=False,
+    def __init__(self, model: str, independent_queries=False, incremental_prompting=False, check_fixed_program=False,
                  percentage_for_validation=0.0, check_fixes=False, max_attempts=1, random_seed=42):
         self.llm_model: str = model
+        self.independent_queries: bool = independent_queries
         self.incremental_prompting: bool = incremental_prompting
         self.check_fixed_program = check_fixed_program
         if self.check_fixed_program:
@@ -16,7 +17,7 @@ class Settings:
         else:
             self.percentage_for_validation = 0.0
         self.check_fixes: bool = check_fixes
-        if self.check_fixed_program or self.check_fixes:
+        if self.independent_queries or self.check_fixed_program or self.check_fixes:
             self.max_attempts: int = max_attempts
         else:
             self.max_attempts: int = 1
@@ -24,6 +25,10 @@ class Settings:
 
     def __str__(self):
         as_string = self.llm_model + '_'
+        if self.independent_queries:
+            as_string += 't'
+        else:
+            as_string += 'f'
         if self.incremental_prompting:
             as_string += 't'
         else:
