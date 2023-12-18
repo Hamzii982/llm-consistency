@@ -1,9 +1,10 @@
-from src.fixes.FixType import FixType
+from src.fixes.Fix import Fix
 
 
-class Replace(FixType):
+class Replace(Fix):
 
-    def __init__(self, stmt1: str, stmt2: str):
+    def __init__(self, lineno: int, text: str, stmt1: str, stmt2: str):
+        super().__init__(lineno, text)
         self.stmt1 = stmt1
         self.keyword = 'with'
         self.stmt2 = stmt2

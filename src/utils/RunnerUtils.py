@@ -4,6 +4,7 @@ import shutil
 from typing import List
 
 from src.fixes.Fix import Fix
+from src.fixes.FixesFactory import FixesFactory
 from src.runner.Settings import Settings
 from src.utils.FileUtils import index_start_driver_code, name_without_extension, get_result_file_content
 
@@ -68,7 +69,7 @@ def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
         matched = re.search(r"Line (-?\d+):(.*)", fix)
         lineno = int(matched.group(1))
         text = matched.group(2).lstrip()
-        fixes.append(Fix(lineno, text, check))
+        fixes.append(FixesFactory().create(lineno, text, check))
 
     return fixes
 

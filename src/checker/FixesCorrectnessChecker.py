@@ -13,6 +13,9 @@ class FixesCorrectnessChecker(CorrectnessChecker):
     def type(self) -> str:
         return 'fixes_correctness'
 
+    def check_program(self, program_path: str):
+        pass
+
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),
                                            os.path.basename(program_path))

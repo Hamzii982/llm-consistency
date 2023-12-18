@@ -10,6 +10,7 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout, APIEr
 
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
+from src.fixes.FixesFactory import FixesFactory
 from src.generator.PromptGenerator import PromptGenerator
 from src.llm.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code, \
@@ -152,7 +153,7 @@ class LanguageModel:
                 lineno = int(matched.group(1))
                 text = matched.group(2).lstrip()
             try:
-                fix = Fix(lineno, text, check=self.__check_fixes)
+                fix: Fix = FixesFactory().create(lineno, text, check=self.__check_fixes)
                 fixes.append(fix)
             except InvalidFixError as e:
                 print('Invalid fix: ' + gpt_fix + ' ' + e.hint)

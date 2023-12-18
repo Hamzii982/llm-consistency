@@ -1,7 +1,8 @@
-from src.fixes.FixType import FixType
+from src.fixes.Fix import Fix
 
 
-class Remove(FixType):
+class Remove(Fix):
 
-    def __init__(self, stmt: str):
+    def __init__(self, lineno: int, text: str, stmt: str):
+        super().__init__(lineno, text)
         self.stmt = stmt
