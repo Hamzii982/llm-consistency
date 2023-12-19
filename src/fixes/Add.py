@@ -17,6 +17,5 @@ class Add(Fix):
         return self.stmt2
 
     def apply_fix(self, changed_line: str) -> str:
-        print('here')
         return changed_line
 

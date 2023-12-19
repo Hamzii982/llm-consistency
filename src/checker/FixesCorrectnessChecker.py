@@ -37,11 +37,12 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         # validate the fixes for the mutated programs
         variants = get_variants(program_path)
         for variant in variants:
-            mutated_fixes_path = get_fixes_path(program_path, self.settings, variant)
+            variant_name = name_without_extension(variant)
+            mutated_fixes_path = get_fixes_path(program_path, self.settings, variant_name)
             if os.path.exists(mutated_fixes_path) and not already_validated(mutated_fixes_path, results_folders):
                 original_variant = get_result_file_content(variant)
                 assert original_variant is not None
-                fixed_variant = get_cached_program(program_path, self.settings, name_without_extension(variant))
+                fixed_variant = get_cached_program(program_path, self.settings, variant_name)
                 self.check_fixes(program_path, mutated_fixes_path, original_variant, fixed_variant)
 
     def check_fixes(self, program_path: str, fixes_path: str, initial_program: str, fixed_program: str):
