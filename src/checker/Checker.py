@@ -13,6 +13,7 @@ class Checker(ABC):
     def check_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
+                self.create_results_folders(program)
                 self.check_program(program)
 
     def collect_statistics(self):
@@ -37,6 +38,9 @@ class Checker(ABC):
         pass
 
     def summary(self, statistics: [Statistics]) -> Statistics:
+        pass
+
+    def create_results_folders(self, program_path: str):
         pass
 
     def check_program(self, program_path: str):

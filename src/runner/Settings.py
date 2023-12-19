@@ -25,10 +25,10 @@ class Settings:
 
     def __str__(self):
         as_string = self.llm_model + '_'
-        if self.independent_queries:
-            as_string += 't'
-        else:
-            as_string += 'f'
+        #if self.independent_queries:
+        #    as_string += 't'
+        #else:
+        #    as_string += 'f'
         if self.incremental_prompting:
             as_string += 't'
         else:

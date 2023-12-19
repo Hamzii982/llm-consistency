@@ -13,10 +13,6 @@ class CorrectnessChecker(Checker):
         super().__init__(settings)
         self.program_to_results = {}
 
-        for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-            for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
-                self.create_results_folders(program)
-
     def create_results_folders(self, program_path: str):
         correct = os.path.join(program_path, 'correct')
         incorrect = os.path.join(program_path, 'incorrect')
