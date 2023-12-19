@@ -27,7 +27,7 @@ class Fix(ABC):
 
         program_lines = program.split('\n')
         number_of_lines = len(program_lines)
-        if changed_line_number > number_of_lines:
+        if changed_line_number >= number_of_lines:
             raise InvalidFixError('the program has only ' + str(number_of_lines) + ' lines')
 
         if changed_line_number == 0:
