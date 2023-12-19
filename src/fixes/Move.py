@@ -10,6 +10,11 @@ class Move(Fix):
         self.keyword = keyword
         self.stmt2 = stmt2
 
-    def apply_to_program(self, program: str) -> str:
-        # TODO: implement
-        return program
+    def invalid_change(self, changed_line: str) -> bool:
+        pass
+
+    def missing_statement(self) -> str:
+        pass
+
+    def apply_fix(self, changed_line: str) -> str:
+        pass
