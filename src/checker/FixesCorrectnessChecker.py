@@ -60,5 +60,13 @@ class FixesCorrectnessChecker(CorrectnessChecker):
 
     def summary(self, statistics: [FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
         summary_stats = FixesCorrectnessStatistics(statistics[0].settings, statistics[0].problem)
-        # TODO: implement
+        summary_stats.tested_fixes = sum([s.tested_fixes for s in statistics])
+        summary_stats.correct = sum([s.correct for s in statistics])
+        summary_stats.correct_no_tran = sum([s.correct_no_tran for s in statistics])
+        summary_stats.incorrect = sum([s.incorrect for s in statistics])
+        summary_stats.invalid = sum([s.invalid for s in statistics])
+        summary_stats.correct_original_fixes = sum([s.correct_original_fixes for s in statistics])
+        summary_stats.correct_no_trans_original_fixes = sum([s.correct_no_trans_original_fixes for s in statistics])
+        summary_stats.incorrect_original_fixes = sum([s.incorrect_original_fixes for s in statistics])
+        summary_stats.invalid_original_fixes = sum([s.invalid_original_fixes for s in statistics])
         return summary_stats
