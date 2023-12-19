@@ -1,5 +1,6 @@
 import openai
 
+from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
 from src.generator.transformations.Transformation import Transformation
@@ -30,10 +31,14 @@ def main():
     #consistency_checker.check_all()
     #consistency_checker.collect_statistics()
 
-    correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(settings)
-    #correctness_checker.delete_results(['.txt', '.py'])
-    #correctness_checker.check_all()
-    #correctness_checker.collect_statistics()
+    program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(settings)
+    #program_correctness_checker.delete_results(['.txt', '.py'])
+    #program_correctness_checker.check_all()
+    #program_correctness_checker.collect_statistics()
+
+    fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(settings)
+    fixes_correctness_checker.check_all()
+    fixes_correctness_checker.collect_statistics()
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings, transformation)
     #similarity_checker.delete_results([])

@@ -43,10 +43,14 @@ def get_cached_program(program_path: str, settings: Settings, buggy_program_name
 
 def get_cached_fixes(program_path: str, settings: Settings, buggy_program_name: str) -> List[Fix] | None:
     fixes_path = get_fixes_path(program_path, settings, buggy_program_name)
+    return get_fixes(fixes_path, settings)
+
+
+def get_fixes(fixes_path: str, settings: Settings) -> List[Fix] | None:
     fixes_file_content = get_result_file_content(fixes_path, fixes=True)
     if fixes_file_content is None:
         return None
-    return get_fixes(fixes_file_content, settings.check_fixes)
+    return get_list_of_fixes(fixes_file_content, settings.check_fixes)
 
 
 def get_cached_results(program_path: str, settings: Settings, buggy_program_name: str) -> \
@@ -60,7 +64,7 @@ def get_fixes_path(program_path: str, settings: Settings, buggy_program_name: st
     return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixes.txt')
 
 
-def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
+def get_list_of_fixes(fixes_str: str, check: bool) -> List[Fix]:
     fixes = []
     if len(fixes_str) == 0:
         return fixes

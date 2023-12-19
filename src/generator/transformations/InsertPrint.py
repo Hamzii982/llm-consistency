@@ -162,8 +162,8 @@ class InsertPrint(Transformation):
         inserted_print: Print = self.get_changes(variant)
         modified_fixes: List[Fix] = []
         for fix in fixes:
-            if isinstance(fix.typ, Remove):
-                if fix.typ.stmt == inserted_print.stmt and fix.lineno == inserted_print.lineno:
+            if isinstance(fix, Remove):
+                if fix.stmt == inserted_print.stmt and fix.lineno == inserted_print.lineno:
                     continue
             modified_fixes.append(fix)
         return modified_fixes
