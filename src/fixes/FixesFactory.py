@@ -5,6 +5,7 @@ from src.fixes.Add import Add
 from src.fixes.Change import Change
 from src.fixes.Fix import Fix
 from src.fixes.FixType import FixType
+from src.fixes.Keyword import Keyword
 from src.fixes.Move import Move
 from src.fixes.Remove import Remove
 from src.fixes.Replace import Replace
@@ -92,28 +93,30 @@ class FixesFactory:
     def check_move(self, lineno: int, fix: str) -> (Fix | None, str):
         move = fix.replace('move ', '')
         try:
-            return self.check_stmts(lineno, fix, FixType.MOVE, move, 'inside',
+            return self.check_stmts(lineno, fix, FixType.MOVE, move, Keyword.INSIDE,
                                     'after move should follow a valid Python statement',
                                     'the position should be a valid Python statement')
         except ValueError:
             try:
-                return self.check_stmts(lineno, fix, FixType.MOVE, move, 'outside',
+                return self.check_stmts(lineno, fix, FixType.MOVE, move, Keyword.OUTSIDE,
                                         'after move should follow a valid Python statement',
                                         'the position should be a valid Python statement')
             except ValueError:
                 try:
-                    return self.check_stmts(lineno, fix, FixType.MOVE, move, 'before', 'after move should follow a '
-                                            'valid Python statement', 'the position should be a valid Python statement')
+                    return self.check_stmts(lineno, fix, FixType.MOVE, move, Keyword.BEFORE,
+                                            'after move should follow a valid Python statement',
+                                            'the position should be a valid Python statement')
                 except ValueError:
                     try:
-                        return self.check_stmts(lineno, fix, FixType.MOVE, move, 'after', 'after move should follow a '
-                                                'valid Python statement',
+                        return self.check_stmts(lineno, fix, FixType.MOVE, move, Keyword.AFTER,
+                                                'after move should follow a valid Python statement',
                                                 'the position should be a valid Python statement')
                     except ValueError:
                         return None, 'maybe add \'before\' or \'after\'?'
 
     @staticmethod
-    def create_fix_with_type(lineno: int, fix: str, typ: FixType, stmt1: str, keyword: str, stmt2: str) -> Fix | None:
+    def create_fix_with_type(lineno: int, fix: str, typ: FixType, stmt1: str, keyword: Keyword, stmt2: str) -> \
+            Fix | None:
         match typ:
             case FixType.ADD:
                 return Add(lineno, fix, stmt1, keyword, stmt2)
@@ -123,15 +126,15 @@ class FixesFactory:
                 return Move(lineno, fix, stmt1, keyword, stmt2)
         return None
 
-    def check_stmts(self, lineno: int, original_fix: str, typ: FixType, fix: str, keyword: str, hint1: str,
+    def check_stmts(self, lineno: int, original_fix: str, typ: FixType, fix: str, keyword: Keyword, hint1: str,
                     hint2: str = '') -> (Fix | None, str):
-        index = fix.index(keyword)
+        index = fix.index(str(keyword))
         stmt1 = fix[:index].rstrip()
         if not self.is_valid_statement(stmt1):
             if self.syntax_error != '':
                 return None, self.syntax_error
             return None, hint1
-        stmt2 = fix[index + len(keyword):].lstrip()
+        stmt2 = fix[index + len(str(keyword)):].lstrip()
         if not self.is_valid_statement(stmt2):
             if self.syntax_error != '':
                 return None, self.syntax_error
@@ -141,19 +144,22 @@ class FixesFactory:
     def check_add(self, lineno: int, fix: str) -> (Fix | None, str):
         addition = fix.replace('add ', '')
         try:
-            return self.check_stmts(lineno, fix, FixType.ADD, addition, 'before', 'after add should follow a valid '
-                                    'Python statement', 'the position should be a valid Python statement')
+            return self.check_stmts(lineno, fix, FixType.ADD, addition, Keyword.BEFORE,
+                                    'after add should follow a valid Python statement',
+                                    'the position should be a valid Python statement')
         except ValueError:
             try:
-                return self.check_stmts(lineno, fix, FixType.ADD, addition, 'after', 'after add should follow a valid '
-                                        'Python statement', 'the position should be a valid Python statement')
+                return self.check_stmts(lineno, fix, FixType.ADD, addition, Keyword.AFTER,
+                                        'after add should follow a valid Python statement',
+                                        'the position should be a valid Python statement')
             except ValueError:
                 return None, 'maybe add \'before\' or \'after\'?'
 
     def check_replace(self, lineno: int, fix: str) -> (Fix | None, str):
         replacement = fix.replace('replace ', '')
         try:
-            return self.check_stmts(lineno, fix, FixType.REPLACE, replacement, 'with', 'maybe use \'change\' instead?')
+            return self.check_stmts(lineno, fix, FixType.REPLACE, replacement, Keyword.WITH,
+                                    'maybe use \'change\' instead?')
         except ValueError:
             return None, 'maybe add \'with\'?'
 
