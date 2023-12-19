@@ -14,4 +14,7 @@ class Remove(Fix):
         return self.stmt
 
     def apply_fix(self, changed_line: str) -> str:
-        return changed_line.replace(self.stmt, '')
+        changed_line = changed_line.replace(self.stmt, '')
+        if changed_line.strip() == '':
+            return ''
+        return changed_line

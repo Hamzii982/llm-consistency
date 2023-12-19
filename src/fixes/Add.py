@@ -18,4 +18,3 @@ class Add(Fix):
 
     def apply_fix(self, changed_line: str) -> str:
         return changed_line
-

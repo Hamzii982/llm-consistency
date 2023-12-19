@@ -60,8 +60,8 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         if fixed_program == actual_fixed_program:
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
         else:
-            record_result(fixes_path, incorrect, as_comment('Fixed program: \n' + fixed_program),
-                          as_comment('Program obtained by applying the fixes: \n' + actual_fixed_program))
+            record_result(fixes_path, incorrect, as_comment('Fixed program: \n' + fixed_program + '\n' +
+                          'Program obtained by applying the fixes: \n' + actual_fixed_program))
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),
