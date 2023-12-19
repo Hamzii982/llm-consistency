@@ -20,7 +20,10 @@ class Replace(Fix):
         if changed_line_number > number_of_lines:
             raise InvalidFixError('the program has only ' + str(number_of_lines) + ' lines')
 
-        before = '\n'.join(program_lines[:changed_line_number - 1]) + '\n'
+        if changed_line_number == 0:
+            before = ''
+        else:
+            before = '\n'.join(program_lines[:changed_line_number - 1]) + '\n'
         changed_line = program_lines[changed_line_number]
         after = '\n'.join(program_lines[changed_line_number + 1:])
 
