@@ -7,9 +7,9 @@ from src.fixes.Fix import Fix
 from src.fixes.InvalidFixError import InvalidFixError
 from src.runner.Settings import Settings
 from src.utils.CheckerUtils import already_validated, record_result
-from src.utils.FileUtils import name_without_extension
+from src.utils.FileUtils import name_without_extension, get_result_file_content
 from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixes_path, get_fixes, get_cached_program, \
-    as_comment
+    as_comment, get_buggy_program_path
 
 
 class FixesCorrectnessChecker(CorrectnessChecker):
@@ -29,28 +29,37 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         # validate the fixes for the original buggy program
         fixes_path = get_fixes_path(program_path, self.settings, buggy_program_name)
         if os.path.exists(fixes_path) and not already_validated(fixes_path, results_folders):
+            buggy_program = get_result_file_content(get_buggy_program_path(program_path))
+            assert buggy_program is not None
             fixed_program = get_cached_program(program_path, self.settings, buggy_program_name)
-            self.check_fixes(program_path, fixes_path, fixed_program)
+            self.check_fixes(program_path, fixes_path, buggy_program, fixed_program)
 
         # validate the fixes for the mutated programs
         variants = get_variants(program_path)
         for variant in variants:
             mutated_fixes_path = get_fixes_path(program_path, self.settings, variant)
             if os.path.exists(mutated_fixes_path) and not already_validated(mutated_fixes_path, results_folders):
+                original_variant = get_result_file_content(variant)
+                assert original_variant is not None
                 fixed_variant = get_cached_program(program_path, self.settings, name_without_extension(variant))
-                self.check_fixes(program_path, mutated_fixes_path, fixed_variant)
+                self.check_fixes(program_path, mutated_fixes_path, original_variant, fixed_variant)
 
-    def check_fixes(self, program_path: str, fixes_path: str, fixes_program: str):
+    def check_fixes(self, program_path: str, fixes_path: str, initial_program: str, fixed_program: str):
         correct, incorrect = self.program_to_results[program_path]
 
+        actual_fixed_program = initial_program
         fixes: List[Fix] = get_fixes(fixes_path, self.settings)
         for fix in fixes:
             try:
-                fixes_program = fix.apply_to_program(fixes_program)
+                actual_fixed_program = fix.apply_to_program(actual_fixed_program)
             except InvalidFixError as e:
                 record_result(fixes_path, incorrect, as_comment('The following fix is incorrect:\n' + str(fix)),
                               explanation=e.hint)
-        record_result(fixes_path, correct, as_comment('All the fixes are correct\n'))
+        if fixed_program == actual_fixed_program:
+            record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
+        else:
+            record_result(fixes_path, incorrect, as_comment('Fixed program: \n' + fixed_program),
+                          as_comment('Program obtained by applying the fixes: \n' + actual_fixed_program))
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),

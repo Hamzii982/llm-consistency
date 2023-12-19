@@ -8,4 +8,5 @@ class Remove(Fix):
         self.stmt = stmt
 
     def apply_to_program(self, program: str) -> str:
-        pass
+        # TODO: implement
+        return program
