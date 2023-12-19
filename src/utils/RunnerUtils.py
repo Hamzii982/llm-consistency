@@ -65,11 +65,12 @@ def get_fixes(fixes_str: str, check: bool) -> List[Fix]:
     if len(fixes_str) == 0:
         return fixes
 
+    factory = FixesFactory()
     for fix in fixes_str.split('\n'):
         matched = re.search(r"Line (-?\d+):(.*)", fix)
         lineno = int(matched.group(1))
         text = matched.group(2).lstrip()
-        fixes.append(FixesFactory().create(lineno, text, check))
+        fixes.append(factory.create(lineno, text, check))
 
     return fixes
 

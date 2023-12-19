@@ -34,6 +34,7 @@ class LanguageModel:
         self.__check_fixes = check_fixes
         self.__max_attempts = max_attempts
         self.__checker = checker
+        self.__factory = FixesFactory()
 
     def __ask(self, conversation: List):
         waiting_time: int = 20
@@ -153,7 +154,7 @@ class LanguageModel:
                 lineno = int(matched.group(1))
                 text = matched.group(2).lstrip()
             try:
-                fix: Fix = FixesFactory().create(lineno, text, check=self.__check_fixes)
+                fix: Fix = self.__factory.create(lineno, text, check=self.__check_fixes)
                 fixes.append(fix)
             except InvalidFixError as e:
                 print('Invalid fix: ' + gpt_fix + ' ' + e.hint)
