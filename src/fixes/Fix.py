@@ -1,4 +1,7 @@
-class Fix:
+from abc import ABC, abstractmethod
+
+
+class Fix(ABC):
     def __init__(self, lineno: int, text: str):
         self.lineno: int = lineno
         self.text: str = text
@@ -15,3 +18,7 @@ class Fix:
 
     def __hash__(self):
         return self.lineno.__hash__() + self.text.__hash__()
+
+    @abstractmethod
+    def apply_to_program(self, program: str) -> str:
+        pass

@@ -8,7 +8,7 @@ from src.fixes.FixType import FixType
 from src.fixes.Move import Move
 from src.fixes.Remove import Remove
 from src.fixes.Replace import Replace
-from src.llm.InvalidFixError import InvalidFixError
+from src.fixes.InvalidFixError import InvalidFixError
 
 
 class FixesFactory:

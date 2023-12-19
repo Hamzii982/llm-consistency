@@ -3,7 +3,7 @@ import re
 from unittest import TestCase
 
 from src.fixes.FixesFactory import FixesFactory
-from src.llm.InvalidFixError import InvalidFixError
+from src.fixes.InvalidFixError import InvalidFixError
 from src.utils.CheckerUtils import same_fixes
 
 

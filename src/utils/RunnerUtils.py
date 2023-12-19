@@ -55,9 +55,9 @@ def get_fixes(fixes_path: str, settings: Settings) -> List[Fix] | None:
 
 def get_cached_results(program_path: str, settings: Settings, buggy_program_name: str) -> \
         (str | None, List[Fix] | None):
-    fixed_solution_class = get_cached_program(program_path, settings, buggy_program_name)
+    fixed_program = get_cached_program(program_path, settings, buggy_program_name)
     fixes = get_cached_fixes(program_path, settings, buggy_program_name)
-    return fixed_solution_class, fixes
+    return fixed_program, fixes
 
 
 def get_fixes_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:

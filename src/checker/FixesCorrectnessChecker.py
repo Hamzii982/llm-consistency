@@ -6,7 +6,8 @@ from src.checker.statistical_results.FixesCorrectnessStatistics import FixesCorr
 from src.fixes.Fix import Fix
 from src.runner.Settings import Settings
 from src.utils.CheckerUtils import already_validated
-from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixes_path, get_fixes
+from src.utils.FileUtils import name_without_extension
+from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixes_path, get_fixes, get_cached_program
 
 
 class FixesCorrectnessChecker(CorrectnessChecker):
@@ -26,17 +27,21 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         # validate the fixes for the original buggy program
         fixes_path = get_fixes_path(program_path, self.settings, buggy_program_name)
         if os.path.exists(fixes_path) and not already_validated(fixes_path, results_folders):
-            self.check_fixes(fixes_path)
+            fixed_program = get_cached_program(program_path, self.settings, buggy_program_name)
+            self.check_fixes(fixes_path, fixed_program)
 
         # validate the fixes for the mutated programs
         variants = get_variants(program_path)
         for variant in variants:
             mutated_fixes_path = get_fixes_path(program_path, self.settings, variant)
             if os.path.exists(mutated_fixes_path) and not already_validated(mutated_fixes_path, results_folders):
-                self.check_fixes(mutated_fixes_path)
+                fixed_variant = get_cached_program(program_path, self.settings, name_without_extension(variant))
+                self.check_fixes(mutated_fixes_path, fixed_variant)
 
-    def check_fixes(self, fixes_path: str):
+    def check_fixes(self, fixes_path: str, program: str):
         fixes: List[Fix] = get_fixes(fixes_path, self.settings)
+        for fix in fixes:
+            program = fix.apply_to_program(program)
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),

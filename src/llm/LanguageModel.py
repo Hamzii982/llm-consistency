@@ -12,7 +12,7 @@ from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.fixes.FixesFactory import FixesFactory
 from src.generator.PromptGenerator import PromptGenerator
-from src.llm.InvalidFixError import InvalidFixError
+from src.fixes.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code, \
     index_end_driver_code, len_end_driver_code
 from src.fixes.Fix import Fix

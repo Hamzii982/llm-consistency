@@ -8,3 +8,6 @@ class Replace(Fix):
         self.stmt1 = stmt1
         self.keyword = 'with'
         self.stmt2 = stmt2
+
+    def apply_to_program(self, program: str) -> str:
+        pass

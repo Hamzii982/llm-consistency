@@ -1,6 +1,5 @@
 import ast
 import os
-import re
 from _ast import AST
 from abc import ABC, abstractmethod
 from typing import List

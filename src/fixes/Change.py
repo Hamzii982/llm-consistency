@@ -8,3 +8,6 @@ class Change(Fix):
         self.expr1 = expr1
         self.keyword = 'into'
         self.expr2 = expr2
+
+    def apply_to_program(self, program: str) -> str:
+        pass
