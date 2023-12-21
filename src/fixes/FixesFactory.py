@@ -1,12 +1,10 @@
 import ast
 from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name
 
-from src.fixes.Add import Add
+from src.fixes.Insert import Insert
 from src.fixes.Change import Change
 from src.fixes.Fix import Fix
-from src.fixes.FixType import FixType
 from src.fixes.Keyword import Keyword
-from src.fixes.Move import Move
 from src.fixes.Remove import Remove
 from src.fixes.Replace import Replace
 from src.fixes.InvalidFixError import InvalidFixError
@@ -90,114 +88,61 @@ class FixesFactory:
             fix = llm_fix
         return fix
 
-    def check_move(self, lineno: int, fix: str) -> (Fix | None, str):
-        move = fix.replace('move ', '')
-        try:
-            return self.check_stmts(lineno, fix, FixType.MOVE, move, Keyword.INSIDE,
-                                    'after move should follow a valid Python statement',
-                                    'the position should be a valid Python statement')
-        except ValueError:
-            try:
-                return self.check_stmts(lineno, fix, FixType.MOVE, move, Keyword.OUTSIDE,
-                                        'after move should follow a valid Python statement',
-                                        'the position should be a valid Python statement')
-            except ValueError:
-                try:
-                    return self.check_stmts(lineno, fix, FixType.MOVE, move, Keyword.BEFORE,
-                                            'after move should follow a valid Python statement',
-                                            'the position should be a valid Python statement')
-                except ValueError:
-                    try:
-                        return self.check_stmts(lineno, fix, FixType.MOVE, move, Keyword.AFTER,
-                                                'after move should follow a valid Python statement',
-                                                'the position should be a valid Python statement')
-                    except ValueError:
-                        return None, 'maybe add \'before\' or \'after\'?'
-
-    @staticmethod
-    def create_fix_with_type(lineno: int, fix: str, typ: FixType, stmt1: str, keyword: Keyword, stmt2: str) -> \
-            Fix | None:
-        match typ:
-            case FixType.ADD:
-                return Add(lineno, fix, stmt1, keyword, stmt2)
-            case FixType.REPLACE:
-                return Replace(lineno, fix, stmt1, stmt2)
-            case FixType.MOVE:
-                return Move(lineno, fix, stmt1, keyword, stmt2)
-        return None
-
-    def check_stmts(self, lineno: int, original_fix: str, typ: FixType, fix: str, keyword: Keyword, hint1: str,
-                    hint2: str = '') -> (Fix | None, str):
-        index = fix.index(str(keyword))
-        stmt1 = fix[:index].rstrip()
-        if not self.is_valid_statement(stmt1):
-            if self.syntax_error != '':
-                return None, self.syntax_error
-            return None, hint1
-        stmt2 = fix[index + len(str(keyword)):].lstrip()
-        if not self.is_valid_statement(stmt2):
-            if self.syntax_error != '':
-                return None, self.syntax_error
-            return None, (hint2 if hint2 != '' else hint1)
-        return self.create_fix_with_type(lineno, original_fix, typ, stmt1, keyword, stmt2), ''
-
-    def check_add(self, lineno: int, fix: str) -> (Fix | None, str):
-        addition = fix.replace('add ', '')
-        try:
-            return self.check_stmts(lineno, fix, FixType.ADD, addition, Keyword.BEFORE,
-                                    'after add should follow a valid Python statement',
-                                    'the position should be a valid Python statement')
-        except ValueError:
-            try:
-                return self.check_stmts(lineno, fix, FixType.ADD, addition, Keyword.AFTER,
-                                        'after add should follow a valid Python statement',
-                                        'the position should be a valid Python statement')
-            except ValueError:
-                return None, 'maybe add \'before\' or \'after\'?'
+    def check_insert(self, lineno: int, fix: str) -> (Fix | None, str):
+        addition = fix.replace('insert new line and add', '')
+        if self.is_valid_statement(addition):
+            return Insert(lineno, fix, addition)
+        return None, 'after add should follow a valid Python statement'
 
     def check_replace(self, lineno: int, fix: str) -> (Fix | None, str):
         replacement = fix.replace('replace ', '')
         try:
-            return self.check_stmts(lineno, fix, FixType.REPLACE, replacement, Keyword.WITH,
-                                    'maybe use \'change\' instead?')
+            hint = 'maybe use \'change\' instead?'
+            index = replacement.index(str(Keyword.WITH))
+            stmt1 = replacement[:index].rstrip()
+            if not self.is_valid_statement(stmt1):
+                if self.syntax_error != '':
+                    return None, self.syntax_error
+                return None, hint
+            stmt2 = replacement[index + len(str(Keyword.WITH)):].lstrip()
+            if not self.is_valid_statement(stmt2):
+                if self.syntax_error != '':
+                    return None, self.syntax_error
+                return None, hint
+            return Replace(lineno, fix, stmt1, stmt2), ''
         except ValueError:
             return None, 'maybe add \'with\'?'
 
     def check_change(self, lineno: int, fix: str) -> (Fix | None, str):
         change = fix.replace('change ', '')
         try:
-            index = change.index('into')
+            index = change.index(str(Keyword.INTO))
             exp1 = change[:index].rstrip()
             if self.is_valid_statement(exp1):  # exp1 is a statement, not an expression, so it should use 'replace'
                 return None, 'maybe use \'replace\' instead?'
-            exp2 = change[index + len('into'):].lstrip()
+            exp2 = change[index + len(str(Keyword.INTO)):].lstrip()
             if not self.is_valid_statement(exp2):
                 return Change(lineno, fix, exp1, exp2), ''
             return None, 'maybe use \'replace\' instead?'
         except ValueError:
             return None, 'maybe add \'into\'?'
 
-    def check_remove(self, lineno: int, fix: str) -> (Fix | None, str):
-        removal = fix.replace('remove ', '')
-        if removal.startswith('#'):  # comment
-            return None, 'comments should not be removed'
-        if self.is_valid_statement(removal):
-            return Remove(lineno, fix, removal), ''
-        return None, 'after remove should follow a valid Python statement'
+    @staticmethod
+    def check_remove(lineno: int, fix: str) -> (Fix | None, str):
+        removal = fix.replace('remove entirely', '')
+        if removal == '':
+            return Remove(lineno, fix), ''
+        return None, 'only entire lines can be removed'
 
     def check_grammar(self, lineno: int, llm_fix: str) -> (Fix | None, str):
         fix = self.remove_quotes(llm_fix)
 
-        if fix.startswith('move'):
-            return self.check_move(lineno, fix)
-        if fix.startswith('add'):
-            return self.check_add(lineno, fix)
+        if fix.startswith('insert new line and add'):
+            return self.check_insert(lineno, fix)
         if fix.startswith('replace'):
             return self.check_replace(lineno, fix)
         if fix.startswith('change'):
             return self.check_change(lineno, fix)
         if fix.startswith('remove'):
             return self.check_remove(lineno, fix)
-        if fix.startswith('insert'):
-            return None, 'maybe use \'add\' instead?'
         return None, ''

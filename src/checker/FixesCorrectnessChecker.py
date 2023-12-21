@@ -56,7 +56,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             except InvalidFixError as e:
                 record_result(fixes_path, incorrect, as_comment('The following fix is incorrect:\n' + str(fix)),
                               explanation=e.hint)
-                return
+                #return
         if fixed_program == actual_fixed_program:
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
         else:

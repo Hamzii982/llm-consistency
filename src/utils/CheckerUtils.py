@@ -6,9 +6,6 @@ from typing import List
 
 from sortedcontainers import SortedSet
 
-from src.fixes.Add import Add
-from src.fixes.Keyword import Keyword
-from src.fixes.Replace import Replace
 from src.runner.Settings import Settings
 from src.utils.FileUtils import delete_file, delete_folder
 from src.fixes.Fix import Fix
@@ -69,28 +66,13 @@ def get_testcases(problem_path: str) -> List:
     return []
 
 
-def same_fixes(fixes1: List[Fix], fixes2: List[Fix], check_fixes: bool) -> bool:
+def same_fixes(fixes1: List[Fix], fixes2: List[Fix]) -> bool:
     if len(fixes1) != len(fixes2):
         return False
     for fix1, fix2 in zip(fixes1, fixes2):
-        if fix1 != fix2 and (check_fixes and not equivalent_fixes(fix1, fix2)):
+        if fix1 != fix2:
             return False
     return True
-
-
-def equivalent_fixes(fix1: Fix, fix2: Fix) -> bool:
-    if fix1.lineno != fix2.lineno:
-        return False
-    if isinstance(fix1, Add) and isinstance(fix2, Replace):
-        if fix1.keyword == Keyword.BEFORE:
-            update = fix1.stmt1 + ' ' + fix1.stmt2
-            return update == fix2.stmt2
-        if fix1.keyword == Keyword.AFTER:
-            update = fix1.stmt2 + ' ' + fix1.stmt1
-            return update == fix2.stmt2
-    if isinstance(fix1, Replace) and isinstance(fix2, Add):
-        return equivalent_fixes(fix2, fix1)
-    return False
 
 
 def get_files(folder: str, settings: Settings, extension: str, contained=None, not_contained=None) -> List[str]:

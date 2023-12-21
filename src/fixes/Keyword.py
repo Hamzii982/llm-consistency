@@ -2,10 +2,7 @@ from enum import Enum
 
 
 class Keyword(Enum):
-    AFTER = 'after'
-    BEFORE = 'before'
-    INSIDE = 'inside'
-    OUTSIDE = 'outside'
+    INTO = 'into'
     WITH = 'with'
 
     def __str__(self):

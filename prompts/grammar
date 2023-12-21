@@ -1,10 +1,9 @@
-<output> ::= "Line" <program line number>":" <fix>
-<fix> ::= <move> | <add> | <replace> | <change> | <remove>
-<move> ::= "move" <stmt> "inside" | "outside" | "before" | "after" <stmt>
-<add> ::= "add" <stmt> "before" | "after" <stmt>
+<output> ::= "Line" <program line number>":" <fix> "because" <explanation>
+<fix> ::= <insert> | <replace> | <change> | <remove>
+<insert> ::= "insert new line and add" <stmt>
 <replace> ::= "replace" <stmt> "with" <stmt>
 <change> ::= "change" <expr> "into" <expr>
-<remove> ::= "remove" <stmt>
+<remove> ::= "remove entirely"
 <conditional> ::= "if" <expr> "else" <expr>
 <stmt> ::= "while" <expr> | "for" <expr> | "if" <expr> | "elif" <expr> | "return" <expr> | "print(" <expr> ")" | "class" <name> | "def" <expr> | <var>+ <op> <expr>+ | <var>+ <op> <conditional> | <var>.<fct call>
 <op> ::= "=" | "+=" | "-="

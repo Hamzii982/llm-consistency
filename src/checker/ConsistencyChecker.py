@@ -56,7 +56,7 @@ class ConsistencyChecker(Checker):
                                               'to the initial ones'))
             return
 
-        if not same_fixes(expected_fixes, actual_fixes, self.settings.check_fixes):  # inconsistent fixes
+        if not same_fixes(expected_fixes, actual_fixes):  # inconsistent fixes
             record_result(fixes_path, inconsistent,
                           as_comment('Initial set of fixes:\n' + expected_fixes_str), explanation=expl)
         else:

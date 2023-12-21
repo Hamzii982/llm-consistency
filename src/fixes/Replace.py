@@ -1,4 +1,5 @@
 from src.fixes.Fix import Fix
+from src.fixes.Keyword import Keyword
 
 
 class Replace(Fix):
@@ -6,7 +7,7 @@ class Replace(Fix):
     def __init__(self, lineno: int, text: str, stmt1: str, stmt2: str):
         super().__init__(lineno, text)
         self.stmt1 = stmt1
-        self.keyword = 'with'
+        self.keyword = Keyword.WITH
         self.stmt2 = stmt2
 
     def invalid_change(self, changed_line: str) -> bool:
