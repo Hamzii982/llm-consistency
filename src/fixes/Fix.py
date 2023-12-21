@@ -33,7 +33,7 @@ class Fix(ABC):
         if changed_line_number == 0:
             before = ''
         else:
-            before = '\n'.join(program_lines[:changed_line_number - 1]) + '\n'
+            before = '\n'.join(program_lines[:changed_line_number]) + '\n'
         changed_line = program_lines[changed_line_number]
         after = '\n'.join(program_lines[changed_line_number + 1:])
 
