@@ -1,6 +1,8 @@
 import os
 import shutil
 
+from src.utils.DriverCode import DriverCode
+
 
 def create_folder(path: str):
     if not os.path.exists(path):
@@ -43,7 +45,7 @@ def get_result_file_content(path: str, fixes=False) -> str | None:
 
 
 def index_start_driver_code(file_content: str) -> int:
-    index = file_content.find('# Driver Code Starts')
+    index = file_content.find(str(DriverCode.START))
     if index != -1:
         return index
     index = file_content.find('if __name__ == "__main__":')
@@ -53,8 +55,8 @@ def index_start_driver_code(file_content: str) -> int:
 
 
 def index_end_driver_code(file_content: str) -> int:
-    return file_content.find('# Driver Code Ends')
+    return file_content.find(str(DriverCode.END))
 
 
 def len_end_driver_code() -> int:
-    return len('# Driver Code Ends')
+    return len(str(DriverCode.END))
