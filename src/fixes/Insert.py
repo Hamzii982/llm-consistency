@@ -1,10 +1,10 @@
-from src.fixes.Fix import Fix
+from src.fixes.ExecutableFix import ExecutableFix
 
 
-class Insert(Fix):
+class Insert(ExecutableFix):
 
-    def __init__(self, lineno: int, text: str, stmt: str):
-        super().__init__(lineno, text)
+    def __init__(self, lineno: int, text: str, stmt: str, explanation: str):
+        super().__init__(lineno, text, explanation)
         self.stmt = stmt
 
     def invalid_change(self, changed_line: str) -> bool:

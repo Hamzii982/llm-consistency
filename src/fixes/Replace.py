@@ -1,11 +1,11 @@
-from src.fixes.Fix import Fix
+from src.fixes.ExecutableFix import ExecutableFix
 from src.fixes.Keyword import Keyword
 
 
-class Replace(Fix):
+class Replace(ExecutableFix):
 
-    def __init__(self, lineno: int, text: str, stmt1: str, stmt2: str):
-        super().__init__(lineno, text)
+    def __init__(self, lineno: int, text: str, stmt1: str, stmt2: str, explanation: str):
+        super().__init__(lineno, text, explanation)
         self.stmt1 = stmt1
         self.keyword = Keyword.WITH
         self.stmt2 = stmt2

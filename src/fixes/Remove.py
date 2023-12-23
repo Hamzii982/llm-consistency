@@ -1,10 +1,10 @@
-from src.fixes.Fix import Fix
+from src.fixes.ExecutableFix import ExecutableFix
 
 
-class Remove(Fix):
+class Remove(ExecutableFix):
 
-    def __init__(self, lineno: int, text: str):
-        super().__init__(lineno, text)
+    def __init__(self, lineno: int, text: str, explanation: str):
+        super().__init__(lineno, text, explanation)
 
     def invalid_change(self, changed_line: str) -> bool:
         return False

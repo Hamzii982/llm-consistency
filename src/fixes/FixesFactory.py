@@ -1,6 +1,7 @@
 import ast
 from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name
 
+from src.fixes.ExecutableFix import ExecutableFix
 from src.fixes.Insert import Insert
 from src.fixes.Change import Change
 from src.fixes.Fix import Fix
@@ -88,13 +89,13 @@ class FixesFactory:
             fix = llm_fix
         return fix
 
-    def check_insert(self, lineno: int, fix: str) -> (Fix | None, str):
+    def check_insert(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         addition = fix.replace('insert new line and add', '')
         if self.is_valid_statement(addition):
-            return Insert(lineno, fix, addition)
+            return Insert(lineno, fix, addition, explanation)
         return None, 'after add should follow a valid Python statement'
 
-    def check_replace(self, lineno: int, fix: str) -> (Fix | None, str):
+    def check_replace(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         replacement = fix.replace('replace ', '')
         try:
             hint = 'maybe use \'change\' instead?'
@@ -109,11 +110,11 @@ class FixesFactory:
                 if self.syntax_error != '':
                     return None, self.syntax_error
                 return None, hint
-            return Replace(lineno, fix, stmt1, stmt2), ''
+            return Replace(lineno, fix, stmt1, stmt2, explanation), ''
         except ValueError:
             return None, 'maybe add \'with\'?'
 
-    def check_change(self, lineno: int, fix: str) -> (Fix | None, str):
+    def check_change(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         change = fix.replace('change ', '')
         try:
             index = change.index(str(Keyword.INTO))
@@ -122,27 +123,29 @@ class FixesFactory:
                 return None, 'maybe use \'replace\' instead?'
             exp2 = change[index + len(str(Keyword.INTO)):].lstrip()
             if not self.is_valid_statement(exp2):
-                return Change(lineno, fix, exp1, exp2), ''
+                return Change(lineno, fix, exp1, exp2, explanation), ''
             return None, 'maybe use \'replace\' instead?'
         except ValueError:
             return None, 'maybe add \'into\'?'
 
     @staticmethod
-    def check_remove(lineno: int, fix: str) -> (Fix | None, str):
-        removal = fix.replace('remove entirely', '')
-        if removal == '':
-            return Remove(lineno, fix), ''
+    def check_remove(lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
+        removal = fix.replace('remove entirely because ', '')
+        if removal == explanation:
+            return Remove(lineno, fix, explanation), ''
         return None, 'only entire lines can be removed'
 
-    def check_grammar(self, lineno: int, llm_fix: str) -> (Fix | None, str):
+    def check_grammar(self, lineno: int, llm_fix: str) -> (ExecutableFix | None, str):
         fix = self.remove_quotes(llm_fix)
 
+        # TODO: extract the explanation
+        explanation: str = ''
         if fix.startswith('insert new line and add'):
-            return self.check_insert(lineno, fix)
+            return self.check_insert(lineno, fix, explanation)
         if fix.startswith('replace'):
-            return self.check_replace(lineno, fix)
+            return self.check_replace(lineno, fix, explanation)
         if fix.startswith('change'):
-            return self.check_change(lineno, fix)
+            return self.check_change(lineno, fix, explanation)
         if fix.startswith('remove'):
-            return self.check_remove(lineno, fix)
+            return self.check_remove(lineno, fix, explanation)
         return None, ''
