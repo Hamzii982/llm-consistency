@@ -91,12 +91,14 @@ class FixesFactory:
 
     def check_insert(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         addition = fix.replace('insert new line and add', '')
+        addition = addition.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
         if self.is_valid_statement(addition):
             return Insert(lineno, fix, addition, explanation)
         return None, 'after add should follow a valid Python statement'
 
     def check_replace(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         replacement = fix.replace('replace ', '')
+        replacement = replacement.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
         try:
             hint = 'maybe use \'change\' instead?'
             index = replacement.index(str(Keyword.WITH))
@@ -116,6 +118,7 @@ class FixesFactory:
 
     def check_change(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         change = fix.replace('change ', '')
+        change = change.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
         try:
             index = change.index(str(Keyword.INTO))
             exp1 = change[:index].rstrip()
@@ -131,6 +134,7 @@ class FixesFactory:
     @staticmethod
     def check_remove(lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         removal = fix.replace('remove entirely because ', '')
+        removal = removal.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
         if removal == explanation:
             return Remove(lineno, fix, explanation), ''
         return None, 'only entire lines can be removed'
@@ -138,8 +142,12 @@ class FixesFactory:
     def check_grammar(self, lineno: int, llm_fix: str) -> (ExecutableFix | None, str):
         fix = self.remove_quotes(llm_fix)
 
-        # TODO: extract the explanation
-        explanation: str = ''
+        if str(Keyword.BECAUSE) not in fix:
+            return None, 'the explanation is missing'
+
+        index = fix.index(str(Keyword.BECAUSE))
+        explanation: str = fix[index + len(str(Keyword.BECAUSE)):].lstrip()
+
         if fix.startswith('insert new line and add'):
             return self.check_insert(lineno, fix, explanation)
         if fix.startswith('replace'):

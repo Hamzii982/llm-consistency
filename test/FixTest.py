@@ -14,32 +14,38 @@ class FixTest(TestCase):
 
     def test_replace_invalid_range(self):
         self.assertRaises(InvalidFixError, self.factory.create, 5,
-                          "replace \"for i in range(1, A)\" with \"for i in range(1, B + 1)\"", True)
+                          "replace \"for i in range(1, A)\" with \"for i in range(1, B + 1)\" because B > A", True)
 
     def test_replace_for_range(self):
-        self.factory.create(5, "replace \"for i in range(1, A):\" with \"for i in range(1, B + 1):\"", True)
+        self.factory.create(5, "replace \"for i in range(1, A):\" with \"for i in range(1, B + 1):\" "
+                               "because B > A", True)
 
     def test_replace_print(self):
-        self.factory.create(15, "replace print(A) with print(B)", True)
+        self.factory.create(15, "replace print(A) with print(B) because B is the output value", True)
 
     def test_replace_range(self):
         self.assertRaises(InvalidFixError, self.factory.create, 6,
-                          "replace \"range(len(S)) with \"range(len(S) // 2)", True)
+                          "replace \"range(len(S)) with \"range(len(S) // 2) because "
+                          "only have of the elements are relevant", True)
 
     def test_replace_conditional(self):
-        self.factory.create(10, "replace \"c += b[i]\" with \"c += b[i] if i < m else \"\"", True)
+        self.factory.create(10, "replace \"c += b[i]\" with \"c += b[i] if i < m else \"\" because otherwise the array "
+                                "index can be out of bounds", True)
 
     def test_remove_import(self):
-        self.assertRaises(InvalidFixError, self.factory.create, 1, "remove \"from math import sqrt\"", True)
+        self.assertRaises(InvalidFixError, self.factory.create, 1, "remove \"from math import sqrt\" because this "
+                                                                   "module is not needed", True)
 
     def test_function_call(self):
-        self.factory.create(9, 'replace "k.append(c)" with "k.append(b)', True)
+        self.factory.create(9, 'replace "k.append(c)" with "k.append(b)" because c > b', True)
 
     def test_equal_fixes(self):
         self.assertTrue(same_fixes([self.factory.create(9, 'replace "elif i != N // i and N // i % 3 == 0:" with '
-                                                           '"if i != N // i and N // i % 3 == 0:"', True)],
+                                                           '"if i != N // i and N // i % 3 == 0:" because the '
+                                                           'condition is incorrect', True)],
                                    [self.factory.create(9, 'replace elif i != N // i and N // i % 3 == 0: with if '
-                                                           'i != N // i and N // i % 3 == 0:', True)]))
+                                                           'i != N // i and N // i % 3 == 0: because the '
+                                                           'condition is incorrect', True)]))
 
     def test_keep_import(self):
         with open('files/problem_5_prog_3_buggy.py', 'r') as program_file:

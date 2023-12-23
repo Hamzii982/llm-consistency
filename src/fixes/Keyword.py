@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class Keyword(Enum):
+    BECAUSE = 'because'
     INTO = 'into'
     WITH = 'with'
 
