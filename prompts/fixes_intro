@@ -1,5 +1,5 @@
-For each fix you made in the fixed program above reply with a single line of output of the form:
+For each fix you made to the given buggy program, to obtain the fixed program above, reply with a single line of output of the form:
 
-<output> ::= "Line" <program line number>":" <fix>
+<output> ::= "Line" <program line number>":" <fix> "because" <explanation>
 
-The code marked as #Driver Code was not modified, so it was removed. The program line numbers start at 1, empty program lines do not count. The output format is described by the following BNF grammar:
+The program line numbers start at 1, empty program lines do not count. The output format is described by the following BNF grammar:
