@@ -64,7 +64,8 @@ class LanguageModel:
                                               program_file,
                                               os.path.join('prompts', 'repair_instructions')]).get_prompt()
 
-        return [{'role': 'user', 'content': prompt_repair}]
+        return [{'role': 'system', 'content': 'You are a helpful assistant.'},
+                {'role': 'user', 'content': prompt_repair}]
 
     def answer_fixed_program(self, program_path: str, conversation: List, program_file: str, test_driver: str,
                              counter: int = 1) -> str:
