@@ -67,7 +67,7 @@ class LanguageModel:
         return [{'role': 'user', 'content': prompt_repair}]
 
     def answer_fixed_program(self, program_path: str, conversation: List, program_file: str, test_driver: str,
-                             counter: int = 1) -> (str, List):
+                             counter: int = 1) -> str:
         gpt_fixed_program: str = self.__ask(conversation)
 
         # remove additional text (before and after the solution)
@@ -113,7 +113,7 @@ class LanguageModel:
                 conversation.append({'role': 'user', 'content': prompt_incorrect_program})
                 return self.answer_fixed_program(program_path, conversation, program_file, test_driver, counter + 1)
         delete_file(tmp)
-        return fixed_program, conversation
+        return fixed_program
 
     def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix] | None:
         if counter == 0:  # how many times we already tried to get a valid fix
@@ -169,6 +169,6 @@ class LanguageModel:
 
     def answer(self, program_path: str, problem_path: str, program_file: str, test_driver: str) -> (str, List[Fix]):
         conversation: List = self.conversation_prompt_repair(problem_path, program_file)
-        fixed_program, conversation = self.answer_fixed_program(program_path, conversation, program_file, test_driver)
+        fixed_program = self.answer_fixed_program(program_path, conversation, program_file, test_driver)
         fixes = self.answer_fixes(conversation, fixed_program)
         return fixed_program, fixes
