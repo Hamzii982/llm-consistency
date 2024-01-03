@@ -50,7 +50,7 @@ def get_edit_distance(file_path: str) -> int:
 def already_validated(file_path: str, folders) -> bool:
     file_name = os.path.basename(file_path)
     for folder in folders:
-        if file_name in os.listdir(folder):
+        if os.path.exists(folder) and file_name in os.listdir(folder):
             return True
     return False
 
