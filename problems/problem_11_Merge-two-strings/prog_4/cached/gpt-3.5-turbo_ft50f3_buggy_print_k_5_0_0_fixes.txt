@@ -1,4 +1,0 @@
-Line 10: remove print(k)
-Line 23: change a[::-1] into a
-
-# Result cached on: 01/12/2023 - 22:04:43 GMT

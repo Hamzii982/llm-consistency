@@ -1,5 +1,0 @@
-Line 10: remove print(S2)
-Line 12: replace len(S1) - len(S2) + 1 with len(S2)
-Line 14: replace len(S2) - len(S1) + 1 with len(S1)
-
-# Result cached on: 02/12/2023 - 15:39:33 GMT

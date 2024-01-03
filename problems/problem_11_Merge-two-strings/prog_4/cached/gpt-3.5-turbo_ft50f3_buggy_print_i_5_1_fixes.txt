@@ -1,4 +1,0 @@
-Line 7: remove "print(i)"
-Line 26: change "return a" into "return a[::-1]"
-
-# Result cached on: 03/12/2023 - 08:28:44 GMT

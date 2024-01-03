@@ -1,4 +1,0 @@
-Line 7: change range(1, n + 1) into range(1, int(n**0.5) + 1)
-Line 8: remove print(n)
-
-# Result cached on: 02/12/2023 - 08:17:39 GMT

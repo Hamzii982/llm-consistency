@@ -1,3 +1,0 @@
-Line 9: add print(arr)
-
-# Result cached on: 02/12/2023 - 09:41:22 GMT

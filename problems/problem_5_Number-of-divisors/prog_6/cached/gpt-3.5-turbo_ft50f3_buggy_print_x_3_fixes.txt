@@ -1,5 +1,0 @@
-Line 7: remove print(x)
-Line 17: change x * x == N into N % (x * x) == 0
-Line 18: add cnt += 1 after if N % (x * x) == 0 and x % 3 == 0
-
-# Result cached on: 02/12/2023 - 11:09:07 GMT

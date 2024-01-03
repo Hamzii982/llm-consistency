@@ -1,6 +1,0 @@
-Line 15: remove print(a)
-Line 23: change a = a + S1[tis:] into a += S1[tis:]
-Line 25: change a = a + S2[tis:] into a += S2[tis:]
-Line 27: add return a[::-1] after line 26
-
-# Result cached on: 01/12/2023 - 22:02:12 GMT

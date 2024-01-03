@@ -1,7 +1,0 @@
-Line 9: remove tis = len(min([S1, S2]))
-Line 14: change len(S1) > len(S2) into len(S1) >= len(S2)
-Line 15: change a = a + S1[tis:] into a += S1[tis:]
-Line 16: change a = a + S2[tis:] into a += S2[tis:]
-Line 17: add a = a[::-1]
-
-# Result cached on: 02/12/2023 - 18:37:51 GMT

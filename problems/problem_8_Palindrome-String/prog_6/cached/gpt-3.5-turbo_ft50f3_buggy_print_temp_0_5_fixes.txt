@@ -1,3 +1,0 @@
-Line 9: remove print(temp)
-
-# Result cached on: 02/12/2023 - 22:57:16 GMT

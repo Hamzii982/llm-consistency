@@ -1,3 +1,0 @@
-Line 11: add a = 0 before the while loop
-
-# Result cached on: 02/12/2023 - 11:54:28 GMT

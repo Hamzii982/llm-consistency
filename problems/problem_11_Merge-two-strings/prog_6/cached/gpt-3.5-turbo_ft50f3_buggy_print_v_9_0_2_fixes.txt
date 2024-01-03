@@ -1,3 +1,0 @@
-Line 18: change S1[-w:] into S2[-w:]
-
-# Result cached on: 03/12/2023 - 09:23:02 GMT

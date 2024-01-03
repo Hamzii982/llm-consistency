@@ -1,4 +1,0 @@
-Line 9: remove print(N)
-Line 17: add A.append(n1) before the for loop
-
-# Result cached on: 02/12/2023 - 23:04:43 GMT

@@ -1,9 +1,0 @@
-Line 15: remove print(S)
-Line 22: replace rev == S with S == list(reversed(S))
-
-# Result cached on: 02/12/2023 - 16:36:34 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:31 GMT
-
-# Initial set of fixes:
-# Line 14: replace rev == S with S == list(reversed(S))

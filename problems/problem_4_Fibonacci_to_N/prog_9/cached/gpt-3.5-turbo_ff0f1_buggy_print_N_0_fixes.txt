@@ -1,8 +1,0 @@
-Line 3: remove inserted print(N)
-Line 10: change if N == 1: into elif N == 1:
-Line 12: add else before ans.append(0)
-Line 14: move a = 1 outside of the else block
-Line 15: move b = 1 outside of the else block
-Line 16: move c = a + b outside of the else block
-
-# Result cached on: 25/11/2023 - 22:06:29 GMT

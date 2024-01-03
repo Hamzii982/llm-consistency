@@ -1,4 +1,0 @@
-Line 7: change j = len(S) to j = len(S) - 1
-Line 16: change return True to return 1 if len(S) > 1 else 0
-
-# Result cached on: 02/12/2023 - 11:37:36 GMT

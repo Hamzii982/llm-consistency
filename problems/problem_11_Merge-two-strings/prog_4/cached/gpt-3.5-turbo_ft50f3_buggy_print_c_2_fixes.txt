@@ -1,5 +1,0 @@
-Line 5: remove print(c)
-Line 7: change S2[::-1] into S2
-Line 19: change S1[tis:] into S1[tis-1:]
-
-# Result cached on: 02/12/2023 - 18:37:05 GMT

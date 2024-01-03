@@ -1,4 +1,0 @@
-Line 7: remove print(c)
-Line 13: change range(1, n + 1) into range(2, n + 1)
-
-# Result cached on: 03/12/2023 - 08:39:35 GMT

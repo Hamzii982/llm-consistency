@@ -1,3 +1,0 @@
-Line 7: remove print(ans)
-
-# Result cached on: 02/12/2023 - 16:34:32 GMT

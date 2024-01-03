@@ -1,5 +1,0 @@
-Line 5: remove print(N)
-Line 14: change a = 1 to a = 0
-Line 19: change while c <= N to while c < N
-
-# Result cached on: 02/12/2023 - 23:01:56 GMT

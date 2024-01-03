@@ -1,8 +1,0 @@
-Line 6: remove "print(k)"
-Line 26: change "return a[::-1]" into "return a"
-
-# Result cached on: 03/12/2023 - 09:47:42 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:31 GMT
-
-# Same set of fixes

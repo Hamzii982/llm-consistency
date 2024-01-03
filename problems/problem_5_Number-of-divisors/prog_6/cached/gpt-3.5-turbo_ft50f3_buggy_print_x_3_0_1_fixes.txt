@@ -1,4 +1,0 @@
-Line 10: change x * x == N into N % (x * x) == 0
-Line 15: add if N % (x * x) == 0 and x % 3 == 0 before cnt += 1
-
-# Result cached on: 01/12/2023 - 22:09:48 GMT

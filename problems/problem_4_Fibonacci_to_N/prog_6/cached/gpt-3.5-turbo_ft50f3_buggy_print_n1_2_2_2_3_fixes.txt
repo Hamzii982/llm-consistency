@@ -1,3 +1,0 @@
-Line 10: add A.append(n1) before the for loop
-
-# Result cached on: 02/12/2023 - 11:57:07 GMT

@@ -1,4 +1,0 @@
-Line 9: change cnt = 0 into cnt = 1
-Line 14: add if x % 3 == 0 and x * x == N: before cnt -= 1
-
-# Result cached on: 01/12/2023 - 22:09:11 GMT

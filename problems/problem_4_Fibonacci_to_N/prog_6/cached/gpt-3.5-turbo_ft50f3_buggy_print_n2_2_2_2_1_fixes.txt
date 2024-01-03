@@ -1,4 +1,0 @@
-Line 14: add n2 before print(n2)
-Line 17: remove print(n2)
-
-# Result cached on: 02/12/2023 - 09:37:42 GMT

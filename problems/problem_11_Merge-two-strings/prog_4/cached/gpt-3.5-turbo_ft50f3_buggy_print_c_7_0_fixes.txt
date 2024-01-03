@@ -1,6 +1,0 @@
-Line 4: remove c = S1 + S2[::-1]
-Line 7: remove tis = len(min([S1, S2]))
-Line 9: change range(0, tis) into range(tis)
-Line 17: remove print(c)
-
-# Result cached on: 02/12/2023 - 11:05:22 GMT

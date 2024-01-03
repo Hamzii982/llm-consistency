@@ -1,7 +1,0 @@
-Line 17: change S1[-w:] into S2[-w:]
-
-# Result cached on: 02/12/2023 - 18:33:06 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:30 GMT
-
-# Same set of fixes

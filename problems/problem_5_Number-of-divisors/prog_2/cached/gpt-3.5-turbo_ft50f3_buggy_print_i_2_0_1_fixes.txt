@@ -1,5 +1,0 @@
-Line 8: change range(1, n + 1) into range(1, int(n**0.5) + 1)
-Line 9: remove l = []
-Line 10: move print(i) outside the if statement
-
-# Result cached on: 02/12/2023 - 11:23:13 GMT

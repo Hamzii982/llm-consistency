@@ -1,9 +1,0 @@
-Line 17: remove print(b)
-Line 20: change S1[-(p - n) :] into S1[n:]
-Line 23: change S2[-(m - n) :] into S2[n:]
-
-# Result cached on: 02/12/2023 - 15:31:55 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:30 GMT
-
-# Same set of fixes

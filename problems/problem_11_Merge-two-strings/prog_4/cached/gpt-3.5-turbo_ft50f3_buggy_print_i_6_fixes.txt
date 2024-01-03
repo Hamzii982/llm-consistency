@@ -1,5 +1,0 @@
-Line 9: remove print(i)
-Line 23: change a[::-1] into a
-Line 23: change return a into return a[::-1]
-
-# Result cached on: 03/12/2023 - 08:25:37 GMT

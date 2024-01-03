@@ -1,3 +1,0 @@
-Line 3: add "def check(s, si, ri):" before the "class Solution:" line
-
-# Result cached on: 02/12/2023 - 09:05:23 GMT

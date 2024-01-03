@@ -1,3 +1,0 @@
-Line 7: change "for i in range(len(S)):" into "for i in range(len(S) // 2):"
-
-# Result cached on: 25/11/2023 - 21:08:26 GMT

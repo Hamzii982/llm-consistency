@@ -1,3 +1,0 @@
-Line 12: change N / i % 3 == 0 into N // i % 3 == 0
-
-# Result cached on: 02/12/2023 - 16:32:32 GMT

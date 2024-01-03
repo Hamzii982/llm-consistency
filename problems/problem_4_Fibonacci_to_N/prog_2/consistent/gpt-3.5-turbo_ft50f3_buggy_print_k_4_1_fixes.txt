@@ -1,9 +1,0 @@
-Line 9: remove print(k)
-Line 10: change range(1, n + 1) into range(2, n + 1)
-Line 15: change if c <= n: into if c < n:
-
-# Result cached on: 02/12/2023 - 23:11:25 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:31 GMT
-
-# Same set of fixes

@@ -1,4 +1,0 @@
-Line 9: remove print(w)
-Line 34: change S1[-w:] into S2[-w:]
-
-# Result cached on: 02/12/2023 - 23:32:45 GMT

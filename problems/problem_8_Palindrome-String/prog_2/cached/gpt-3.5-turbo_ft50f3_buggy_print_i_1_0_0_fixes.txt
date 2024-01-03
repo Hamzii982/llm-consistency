@@ -1,6 +1,0 @@
-Line 4: remove "if len(S) % 2 != 0:"
-Line 5: change "for i in range(len(S)):" into "for i in range(len(S) // 2):"
-Line 6: remove "print(i)"
-Line 7: change "return 0" into "return 1"
-
-# Result cached on: 02/12/2023 - 09:05:11 GMT

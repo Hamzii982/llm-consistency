@@ -1,3 +1,0 @@
-Line 16: add c = a + b after a, b = (b, c)
-
-# Result cached on: 02/12/2023 - 23:03:08 GMT

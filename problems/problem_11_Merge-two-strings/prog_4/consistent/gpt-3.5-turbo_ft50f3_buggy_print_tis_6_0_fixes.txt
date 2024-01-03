@@ -1,8 +1,0 @@
-Line 9: remove print(tis)
-Line 23: change a[::-1] into a
-
-# Result cached on: 03/12/2023 - 09:47:29 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:31 GMT
-
-# Same set of fixes

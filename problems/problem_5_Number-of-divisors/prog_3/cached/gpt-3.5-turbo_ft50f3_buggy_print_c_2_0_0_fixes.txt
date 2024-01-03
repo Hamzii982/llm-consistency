@@ -1,6 +1,0 @@
-Line 9: remove print(c)
-Line 19: add "if N % i == 0:"
-Line 20: move "if i % 3 == 0:" inside the above if statement
-Line 21: remove "print(c)"
-
-# Result cached on: 02/12/2023 - 11:23:01 GMT

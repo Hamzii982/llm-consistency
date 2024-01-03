@@ -1,8 +1,0 @@
-Line 3: remove print(S2)
-Line 7: remove [::-1] from S2
-Line 14: change tis = len(min([S1, S2])) into tis = min(len(S1), len(S2))
-Line 16: change range(0, tis) into range(tis)
-Line 18: remove if i != j:
-Line 23: remove else:
-
-# Result cached on: 02/12/2023 - 18:37:40 GMT

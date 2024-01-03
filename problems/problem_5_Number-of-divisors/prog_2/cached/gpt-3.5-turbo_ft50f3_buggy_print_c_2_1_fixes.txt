@@ -1,8 +1,0 @@
-Line 8: change range(1, n + 1) into range(1, int(n**0.5) + 1)
-Line 9: remove l = []
-Line 10: change if n % i == 0 and i % 3 == 0 into if n % i == 0:
-Line 11: add if i != n // i and n // i % 3 == 0:
-Line 12: move c += 1 inside the if statement
-Line 13: remove print(c)
-
-# Result cached on: 02/12/2023 - 11:23:38 GMT

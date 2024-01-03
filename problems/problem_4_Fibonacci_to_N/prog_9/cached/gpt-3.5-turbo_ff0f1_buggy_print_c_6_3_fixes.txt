@@ -1,6 +1,0 @@
-Line 17: change "a = 1" into "a = 0"
-Line 18: change "b = 1" into "b = 1"
-Line 19: change "c = a + b" into "c = a + b"
-Line 20: move "print(c)" outside the while loop
-
-# Result cached on: 25/11/2023 - 22:06:15 GMT

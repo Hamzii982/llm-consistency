@@ -1,8 +1,0 @@
-Line 11: remove print(j)
-Line 17: add "break" after "a += c[i]"
-
-# Result cached on: 02/12/2023 - 18:38:35 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:31 GMT
-
-# Same set of fixes

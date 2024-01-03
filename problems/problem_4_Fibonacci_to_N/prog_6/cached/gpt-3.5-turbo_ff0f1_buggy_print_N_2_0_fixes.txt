@@ -1,8 +1,0 @@
-Line 6: remove print(N)
-Line 9: change else if to elif
-Line 19: remove ob = Solution()
-Line 20: remove ans = ob.nFibonacci(N)
-Line 21: remove for loop
-Line 22: remove print()
-
-# Result cached on: 25/11/2023 - 22:13:25 GMT

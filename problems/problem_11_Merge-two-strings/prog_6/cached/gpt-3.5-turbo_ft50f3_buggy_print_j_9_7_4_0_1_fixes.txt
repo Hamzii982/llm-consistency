@@ -1,8 +1,0 @@
-Line 17: change S1[:b] into S1[:a]
-Line 18: change S2 into S2[b:]
-Line 19: change [(i, j) for i, j in zip(r, t)] into [(i, j) for i, j in zip(r, t[b:])]
-Line 20: change for i in d: into for i, j in d:
-Line 21: change for j in i: into v += j
-Line 22: remove the print(j) statement
-
-# Result cached on: 02/12/2023 - 18:31:41 GMT

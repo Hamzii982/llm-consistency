@@ -1,4 +1,0 @@
-Line 9: remove l.append(sum)
-Line 10: change f1 = f2 into f1, f2 = f2, f1 + f2
-
-# Result cached on: 02/12/2023 - 23:09:34 GMT

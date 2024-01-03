@@ -1,4 +1,0 @@
-Line 7: remove print(c)
-Line 19: change return into return c
-
-# Result cached on: 02/12/2023 - 08:17:13 GMT

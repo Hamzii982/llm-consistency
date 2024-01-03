@@ -1,9 +1,0 @@
-Line 5: change "return 1" into "return 0"
-
-# Result cached on: 02/12/2023 - 09:05:04 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:31 GMT
-
-# Initial set of fixes:
-# Line 4: change "return 1" into "return 0"
-# Line 6: change "return 0" into "return 1"

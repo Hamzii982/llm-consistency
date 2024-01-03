@@ -1,3 +1,0 @@
-Line 8: change "for i in range(1, N + 1):" into "for i in range(2, N + 1):"
-
-# Result cached on: 25/11/2023 - 22:42:58 GMT

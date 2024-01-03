@@ -1,4 +1,0 @@
-Line 7: remove print(N)
-Line 12: change a = 1 into a = 0
-
-# Result cached on: 25/11/2023 - 21:59:35 GMT

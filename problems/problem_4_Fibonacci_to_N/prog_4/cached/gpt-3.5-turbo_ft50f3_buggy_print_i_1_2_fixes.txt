@@ -1,3 +1,0 @@
-Line 12: add "if N > arr[-1] else arr" after "return arr + [N]"
-
-# Result cached on: 02/12/2023 - 12:02:00 GMT

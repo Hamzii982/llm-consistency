@@ -1,8 +1,0 @@
-Line 5: remove print(n)
-Line 11: change range(1, n + 1) into range(2, n + 1)
-Line 14: change while c <= n into while c < n
-Line 15: move c = a + b outside the if statement
-Line 16: move a = b outside the if statement
-Line 17: move b = c outside the if statement
-
-# Result cached on: 02/12/2023 - 09:42:34 GMT

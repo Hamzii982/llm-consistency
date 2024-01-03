@@ -1,9 +1,0 @@
-Line 4: remove print(S1)
-Line 5: remove [::-1]
-Line 9: change tis = len(min([S1, S2])) into tis = min(len(S1), len(S2))
-Line 11: remove if i != j:
-Line 15: remove if len(S1) > len(S2):
-Line 16: remove else:
-Line 17: remove a = a + S2[tis:]
-
-# Result cached on: 03/12/2023 - 09:52:01 GMT

@@ -1,9 +1,0 @@
-Line 10: remove print(N)
-
-# Result cached on: 25/11/2023 - 11:22:16 GMT
-
-# Experiment performed on: 27/11/2023 - 19:15:56 GMT
-
-# Initial set of fixes:
-# Line 9: change range(3, x + 1, 3) into range(3, x + 1)
-# Line 12: add "and i % 3 == 0" after "N % i == 0"

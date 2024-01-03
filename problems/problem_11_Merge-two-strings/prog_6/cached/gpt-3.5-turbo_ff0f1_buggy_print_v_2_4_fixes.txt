@@ -1,3 +1,0 @@
-Line 10: add print(v)
-
-# Result cached on: 24/11/2023 - 20:03:24 GMT

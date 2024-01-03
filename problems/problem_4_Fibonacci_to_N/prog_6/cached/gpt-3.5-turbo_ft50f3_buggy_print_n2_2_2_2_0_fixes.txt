@@ -1,3 +1,0 @@
-Line 13: add n1 and n2 to A before the loop
-
-# Result cached on: 02/12/2023 - 11:56:16 GMT

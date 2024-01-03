@@ -1,5 +1,0 @@
-Line 5: remove print(S1)
-Line 34: change v += S1[-w:] + S2[-w:] into v += S1[-w:] + S2[-w:] if w > 0 else ""
-Line 36: remove the last empty line
-
-# Result cached on: 02/12/2023 - 15:33:25 GMT

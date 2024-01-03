@@ -1,5 +1,0 @@
-Line 8: remove print(i)
-Line 10: change range(1, N + 1) into range(2, N)
-Line 14: change if sum >= N: into if f2 > N:
-
-# Result cached on: 02/12/2023 - 23:10:21 GMT

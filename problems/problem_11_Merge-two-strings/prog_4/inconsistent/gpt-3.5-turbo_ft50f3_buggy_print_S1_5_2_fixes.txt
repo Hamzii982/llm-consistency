@@ -1,9 +1,0 @@
-Line 13: remove print(S1)
-
-# Result cached on: 02/12/2023 - 18:40:32 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:31 GMT
-
-# Initial set of fixes:
-# Line 15: change "if i != j:" into "if i <= j:"
-# Line 31: change "return a" into "return a[::-1] if len(S1) > len(S2) else a"

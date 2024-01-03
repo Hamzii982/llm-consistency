@@ -1,8 +1,0 @@
-Line 14: change a = 1 to a = 0
-Line 15: change b = 1 to b = 1
-Line 16: change c = a + b to c = b
-Line 18: change while c <= N: to while c < N:
-Line 20: add if N not in ans: before ans.append(N)
-Line 21: add ans = sorted(ans) before return ans
-
-# Result cached on: 02/12/2023 - 17:40:26 GMT

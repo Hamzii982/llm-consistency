@@ -1,4 +1,0 @@
-Line 6: remove print(tis)
-Line 29: change return a to return a[::-1]
-
-# Result cached on: 01/12/2023 - 22:02:54 GMT

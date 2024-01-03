@@ -1,3 +1,0 @@
-Line 12: change N % (x * x) == 0 and x % 3 == 0 into N % (x * x) == 0 and x % 3 != 0
-
-# Result cached on: 01/12/2023 - 22:09:20 GMT

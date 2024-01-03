@@ -1,5 +1,0 @@
-Line 5: remove print(S1)
-Line 11: remove " + 1" after len(S2)
-Line 13: remove " + 1" after len(S1)
-
-# Result cached on: 25/11/2023 - 09:58:29 GMT
