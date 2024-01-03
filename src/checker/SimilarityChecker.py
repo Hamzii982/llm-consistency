@@ -72,11 +72,13 @@ class SimilarityChecker(Checker):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
                 fixed_program_path = llm_fixed_program_path(program, self.settings)
-                self.remove_edit_distance(program, fixed_program_path)
+                if os.path.exists(fixed_program_path):
+                    self.remove_edit_distance(program, fixed_program_path)
 
                 fixed_variants = get_fixed_variants(program, self.settings)
                 for fixed_variant in fixed_variants:
-                    self.remove_edit_distance(program, fixed_variant)
+                    if os.path.exists(fixed_variant):
+                        self.remove_edit_distance(program, fixed_variant)
 
     def statistics_for_program(self, problem_path, program_path) -> SimilarityStatistics:
         stats = SimilarityStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
