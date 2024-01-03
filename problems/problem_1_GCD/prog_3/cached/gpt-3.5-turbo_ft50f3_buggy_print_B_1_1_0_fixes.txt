@@ -1,5 +1,0 @@
-Line 9: remove print(B)
-Line 10: change l[0] into A
-Line 15: change l[0] into B
-
-# Result cached on: 03/12/2023 - 08:36:45 GMT

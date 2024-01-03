@@ -1,5 +1,0 @@
-Line 3: remove print(B)
-Line 5: change a + 1 to a
-Line 7: change 1 to 0
-
-# Result cached on: 25/11/2023 - 21:54:35 GMT

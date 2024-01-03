@@ -1,9 +1,0 @@
-Line 8: change B = B % A into A = A % B
-
-# Result cached on: 25/11/2023 - 21:22:03 GMT
-
-# Experiment performed on: 27/11/2023 - 19:15:56 GMT
-
-# Initial set of fixes:
-# Line 6: change A = A % B into A, B = B, A % B
-# Line 10: change return B into return A + B

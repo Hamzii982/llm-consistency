@@ -1,5 +1,0 @@
-Line 9: replace A = B % A with A, B = (B % A, A)
-Line 10: remove if A > B: A, B = (B, A)
-Line 11: remove print(B)
-
-# Result cached on: 02/12/2023 - 09:19:02 GMT

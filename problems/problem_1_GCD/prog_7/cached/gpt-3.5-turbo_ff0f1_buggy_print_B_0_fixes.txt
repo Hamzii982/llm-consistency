@@ -1,4 +1,0 @@
-Line 3: remove print(B)
-Line 6: change B % A into A % B
-
-# Result cached on: 25/11/2023 - 21:14:28 GMT

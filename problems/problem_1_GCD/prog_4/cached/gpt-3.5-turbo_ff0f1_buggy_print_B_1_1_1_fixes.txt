@@ -1,3 +1,0 @@
-Line 9: change A = B % A into A, B = (B % A, A)
-
-# Result cached on: 25/11/2023 - 21:27:09 GMT

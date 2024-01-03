@@ -1,5 +1,0 @@
-Line 3: remove print(B)
-Line 9: change B = B % A into A = A % B
-Line 11: change return B into return A if A != 0 else B
-
-# Result cached on: 25/11/2023 - 21:23:35 GMT

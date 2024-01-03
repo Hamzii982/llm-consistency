@@ -1,5 +1,0 @@
-Line 5: remove print(l)
-Line 12: change range(1, A) into range(1, A+1)
-Line 17: change range(1, B) into range(1, B+1)
-
-# Result cached on: 25/11/2023 - 21:45:08 GMT

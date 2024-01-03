@@ -1,9 +1,0 @@
-Line 3: remove print(B)
-Line 6: change B % A into A % B
-
-# Result cached on: 02/12/2023 - 09:07:27 GMT
-
-# Experiment performed on: 03/12/2023 - 10:11:31 GMT
-
-# Initial set of fixes:
-# Line 7: change B % A into A % B

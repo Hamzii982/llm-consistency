@@ -1,3 +1,0 @@
-Line 5: change range(a + 1, 1, -1) into range(a, 0, -1)
-
-# Result cached on: 02/12/2023 - 09:21:43 GMT

@@ -1,9 +1,0 @@
-Line 6: replace l.append(i) with l.append(A)
-Line 7: replace l.append(i) with l.append(B)
-Line 8: replace l[0] with A
-Line 9: replace l[-1] with B
-Line 12: replace l.append(i) with l.append(A)
-Line 13: replace l[0] with A
-Line 14: replace l[-1] with B
-
-# Result cached on: 02/12/2023 - 22:59:58 GMT
