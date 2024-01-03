@@ -91,9 +91,11 @@ class FixesFactory:
 
     def check_insert(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         addition = fix.replace('insert new line and add', '')
-        addition = addition.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
-        if self.is_valid_statement(addition):
-            return Insert(lineno, fix, addition, explanation)
+        stmt_with_indentation = addition.replace(str(Keyword.BECAUSE) + ' ' + explanation, '')
+        stmt = stmt_with_indentation.lstrip()
+        indentation = stmt_with_indentation[0:stmt_with_indentation.index(stmt)]
+        if self.is_valid_statement(stmt):
+            return Insert(lineno, fix, indentation, stmt, explanation)
         return None, 'after add should follow a valid Python statement'
 
     def check_replace(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
