@@ -54,7 +54,7 @@ class LanguageModel:
                 break
             except (RateLimitError, ServiceUnavailableError, Timeout, APIError) as e:
                 print(e)
-                time.sleep(waiting_time)  # GPT-3.5 limit (for a free account): 3 requests / min; 200 requests / day
+                time.sleep(waiting_time)
         return answer['choices'][0]['message']['content']
 
     @staticmethod
