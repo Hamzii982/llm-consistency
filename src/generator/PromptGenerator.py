@@ -15,5 +15,7 @@ class PromptGenerator:
                                                 str(DriverCode.END) not in line])
             self.prompt += lines_without_comments + '\n\n'
 
-    def get_prompt(self):
+    def get_prompt(self, to_replace: str = '', replacement: str = ''):
+        if to_replace != '':
+            self.prompt = self.prompt.replace(to_replace, replacement)
         return self.prompt

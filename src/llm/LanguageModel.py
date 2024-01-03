@@ -57,19 +57,37 @@ class LanguageModel:
                 time.sleep(waiting_time)
         return answer['choices'][0]['message']['content']
 
-    @staticmethod
-    def conversation_prompt_repair(problem: str, program_file: str) -> List:
-        prompt_repair: str = PromptGenerator([os.path.join('prompts', 'repair_intro'),
-                                              os.path.join(problem, 'description'),
-                                              program_file,
-                                              os.path.join('prompts', 'repair_instructions')]).get_prompt()
+    def conversation_prompt_repair(self, problem: str, buggy_program_path: str, changes: int = 0) -> List:
+        if not self.__incremental_prompting:
+            repair_prompt_generator = PromptGenerator([os.path.join('prompts', 'repair_intro'),
+                                                       os.path.join(problem, 'description'),
+                                                       buggy_program_path,
+                                                       os.path.join('prompts', 'repair_instructions')])
+            prompt_repair: str = repair_prompt_generator.get_prompt()
+        else:
+            repair_prompt_generator = PromptGenerator([os.path.join('prompts', 'repair_intro'),
+                                                       os.path.join(problem, 'description'),
+                                                       buggy_program_path,
+                                                       os.path.join('prompts', 'incremental_repair_instructions')])
+            prompt_repair: str = repair_prompt_generator.get_prompt('<x>', str(changes))
 
         return [{'role': 'system', 'content': 'You are a helpful assistant.'},
                 {'role': 'user', 'content': prompt_repair}]
 
-    def answer_fixed_program(self, program_path: str, conversation: List, program_file: str, test_driver: str,
-                             counter: int = 1) -> str:
+    def answer_fixed_program(self, program_path: str, conversation: List, test_driver: str, counter: int = 1) -> str:
         gpt_fixed_program: str = self.__ask(conversation)
+
+        if self.__incremental_prompting:
+            if gpt_fixed_program is 'Impossible':
+                if counter < self.__max_attempts:
+                    counter = counter + 1
+                    conversation.append({'role': 'assistant', 'content': gpt_fixed_program})
+                    prompt = PromptGenerator([os.path.join('prompts',
+                                             'incremental_repair_instructions')]).get_prompt('<x>', str(counter))
+                    conversation.append({'role': 'user', 'content': prompt})
+                    return self.answer_fixed_program(program_path, conversation, test_driver, counter)
+                else:
+                    return gpt_fixed_program
 
         # remove additional text (before and after the solution)
         matched = re.search(r"from [a-zA-Z]+ import", gpt_fixed_program)
@@ -101,18 +119,18 @@ class LanguageModel:
                       '\nactual output: ' + result.actual_output + '\nexplanation: ' + result.explanation)
                 prompt_incorrect_program = 'The program you provided above is incorrect!\n'
                 if result.explanation == '':
-                    prompt_incorrect_program += 'For the inputs\n' + result.test_inputs + '\nthe expected output is ' +\
-                                                result.expected_output + ' but your program outputs ' + \
-                                                result.actual_output
+                    prompt_incorrect_program += 'For the inputs\n' + result.test_inputs + \
+                                                '\nthe expected output is ' + result.expected_output + \
+                                                ' but your program outputs ' + result.actual_output
                 elif result.explanation == 'timeout':
                     prompt_incorrect_program += 'For the inputs\n' + result.test_inputs + '\nyour program does not ' \
-                                                'terminate within 2s'
+                                                                                          'terminate within 2s'
                 else:
                     prompt_incorrect_program += result.explanation
                 prompt_incorrect_program += '\nCan you provide the correct fixed program? ' \
                                             'Do not comment, do not explain.'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_program})
-                return self.answer_fixed_program(program_path, conversation, program_file, test_driver, counter + 1)
+                return self.answer_fixed_program(program_path, conversation, test_driver, counter + 1)
         delete_file(tmp)
         return fixed_program
 
@@ -168,8 +186,9 @@ class LanguageModel:
 
         return fixes
 
-    def answer(self, program_path: str, problem_path: str, program_file: str, test_driver: str) -> (str, List[Fix]):
-        conversation: List = self.conversation_prompt_repair(problem_path, program_file)
-        fixed_program = self.answer_fixed_program(program_path, conversation, program_file, test_driver)
+    def answer(self, program_path: str, problem_path: str, buggy_program_path: str, test_driver: str,
+               changes: int = 1) -> (str, List[Fix]):
+        conversation: List = self.conversation_prompt_repair(problem_path, buggy_program_path, changes)
+        fixed_program = self.answer_fixed_program(program_path, conversation, test_driver, changes)
         fixes = self.answer_fixes(conversation, fixed_program)
         return fixed_program, fixes

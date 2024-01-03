@@ -17,7 +17,8 @@ class Settings:
         else:
             self.percentage_for_validation = 0.0
         self.check_fixes: bool = check_fixes
-        if self.independent_queries or self.check_fixed_program or self.check_fixes:
+        if self.independent_queries or self.check_fixed_program or self.check_fixes or self.incremental_prompting:
+            assert (max_attempts >= 1)
             self.max_attempts: int = max_attempts
         else:
             self.max_attempts: int = 1
