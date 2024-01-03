@@ -1,4 +1,4 @@
-For each fix you made to the given buggy program, to obtain the fixed program above, reply with a single line of output of the form:
+For each fix you made to the given buggy program to obtain the fixed program above, reply with a single line of output of the form:
 
 <output> ::= "Line" <program line number>":" <fix> "because" <explanation>
 

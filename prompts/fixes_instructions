@@ -1,1 +1,2 @@
-Make sure that your output follows the above grammar. Do not comment, do not explain.
+Make sure that your output follows the above grammar. The program lines after an <insert> which were not
+modified but only moved due to the insertion do not need to be listed as fixes. Do not comment, do not explain.
