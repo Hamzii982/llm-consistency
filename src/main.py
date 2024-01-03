@@ -22,27 +22,27 @@ def main():
                                   percentage_for_validation=0, check_fixes=True, max_attempts=3)
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
-    #runner.delete_cached_results('.txt')
+    runner.delete_cached_results('.txt')
     #runner.run_all()
 
     transformation: Transformation = InsertPrint()
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, transformation)
-    #consistency_checker.delete_results(['.txt'])
+    consistency_checker.delete_results(['.txt'])
     #consistency_checker.check_all()
     #consistency_checker.collect_statistics()
 
     program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(settings)
-    #program_correctness_checker.delete_results(['.txt', '.py'])
+    program_correctness_checker.delete_results(['.txt', '.py'])
     #program_correctness_checker.check_all()
     #program_correctness_checker.collect_statistics()
 
     fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(settings)
     fixes_correctness_checker.delete_results(['.txt'])
-    fixes_correctness_checker.check_all()
-    fixes_correctness_checker.collect_statistics()
+    #fixes_correctness_checker.check_all()
+    #fixes_correctness_checker.collect_statistics()
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings, transformation)
-    #similarity_checker.delete_results([])
+    similarity_checker.delete_results([])
     #similarity_checker.check_all()
     #similarity_checker.collect_statistics()
 

@@ -1,8 +1,0 @@
-Line 5: remove print(a)
-
-# Result cached on: 07/12/2023 - 10:16:34 GMT
-
-# Experiment performed on: 12/12/2023 - 10:35:25 GMT
-
-# Initial set of fixes:
-# Line 5: replace "for i in range(a + 1, 1, -1):" with "for i in range(a, 1, -1):"

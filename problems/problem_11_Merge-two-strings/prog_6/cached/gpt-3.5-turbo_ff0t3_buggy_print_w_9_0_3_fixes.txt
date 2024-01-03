@@ -1,3 +1,0 @@
-Line 19: replace "print(w)" with "w = a - b"
-
-# Result cached on: 07/12/2023 - 09:36:07 GMT

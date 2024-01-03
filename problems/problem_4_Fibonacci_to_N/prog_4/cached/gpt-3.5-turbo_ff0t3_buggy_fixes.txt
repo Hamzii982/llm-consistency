@@ -1,3 +1,0 @@
-Line 9: replace "return arr" with "return arr if N in arr else arr[:-1]"
-
-# Result cached on: 07/12/2023 - 10:21:23 GMT

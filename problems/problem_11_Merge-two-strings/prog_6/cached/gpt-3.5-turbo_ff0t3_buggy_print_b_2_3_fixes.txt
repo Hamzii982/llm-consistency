@@ -1,4 +1,0 @@
-Line 9: remove print(b)
-Line 34: change S1[:b] into S1[:a]
-
-# Result cached on: 07/12/2023 - 09:37:46 GMT

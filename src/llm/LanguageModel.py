@@ -78,7 +78,7 @@ class LanguageModel:
         gpt_fixed_program: str = self.__ask(conversation)
 
         if self.__incremental_prompting:
-            if gpt_fixed_program is 'Impossible':
+            if gpt_fixed_program == 'Impossible':
                 if counter < self.__max_attempts:
                     counter = counter + 1
                     conversation.append({'role': 'assistant', 'content': gpt_fixed_program})

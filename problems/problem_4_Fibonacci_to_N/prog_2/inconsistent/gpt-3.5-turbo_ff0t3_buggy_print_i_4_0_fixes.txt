@@ -1,9 +1,0 @@
-Line 8: remove print(i)
-
-# Result cached on: 07/12/2023 - 10:22:17 GMT
-
-# Experiment performed on: 12/12/2023 - 10:35:25 GMT
-
-# Initial set of fixes:
-# Line 11: replace "range(1, n + 1)" with "range(1, n)"
-# Line 16: replace "print()" with "print(i, end=" ")"

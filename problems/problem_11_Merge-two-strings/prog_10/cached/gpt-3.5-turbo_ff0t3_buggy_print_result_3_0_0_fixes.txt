@@ -1,3 +1,0 @@
-Line 13: change len(S1) - len(S2) + 1 into len(S2)
-
-# Result cached on: 07/12/2023 - 09:47:22 GMT
