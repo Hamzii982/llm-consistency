@@ -48,11 +48,3 @@ def index_start_driver_code(file_content: str) -> int:
     if index != -1:
         return index
     return file_content.find('if __name__ == \'__main__\':')
-
-
-def index_end_driver_code(file_content: str) -> int:
-    return file_content.find(str(DriverCode.END))
-
-
-def len_end_driver_code() -> int:
-    return len(str(DriverCode.END))
