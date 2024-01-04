@@ -9,10 +9,12 @@ class Insert(ExecutableFix):
         self.stmt = stmt
 
     def invalid_change(self, changed_line: str) -> bool:
-        pass
+        return False
 
     def missing_statement(self) -> str:
-        pass
+        return ''
 
     def apply_fix(self, changed_line: str) -> str:
-        return changed_line
+        # insert a new line before the changed line
+        new_line: str = self.indentation + self.stmt
+        return new_line + '\n' + changed_line
