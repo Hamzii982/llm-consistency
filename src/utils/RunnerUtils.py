@@ -47,7 +47,7 @@ def get_cached_fixes(program_path: str, settings: Settings, buggy_program_name: 
 
 
 def get_fixes(fixes_path: str, settings: Settings) -> List[Fix] | None:
-    fixes_file_content = get_result_file_content(fixes_path, fixes=True)
+    fixes_file_content = get_result_file_content(fixes_path)
     if fixes_file_content is None:
         return None
     return get_list_of_fixes(fixes_file_content, settings.check_fixes)

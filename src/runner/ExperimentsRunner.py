@@ -6,7 +6,7 @@ from src.llm.LanguageModel import LanguageModel
 from src.runner.Settings import Settings
 from src.utils.FileUtils import write_and_format, create_folder, name_without_extension, delete_file
 from src.utils.RunnerUtils import get_variants, get_llm_fixed_program_path, get_fixes_path, as_comment, as_string, \
-    get_test_driver, index_start_driver_code, get_cached_results, rename_results_for_settings, files_for_settings, \
+    get_test_driver, get_cached_results, rename_results_for_settings, files_for_settings, \
     copy_results_for_settings
 from src.fixes.Fix import Fix
 from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
@@ -40,7 +40,9 @@ class ExperimentsRunner:
 
         self.fixed_program_and_fixes(program_path, problem_path, buggy_program_path, test_driver)
 
-        for variant in variants:
+        for i, variant in enumerate(variants):
+            if i == 1:
+                break
             print('Current variant: ' + variant)
             self.fixed_program_and_fixes(program_path, problem_path, variant, test_driver)
 
@@ -49,8 +51,6 @@ class ExperimentsRunner:
         program, fixes = get_cached_results(program_path, self.settings, buggy_program_name)
         if program is None or fixes is None:  # there are no(t enough) cached results
             program, fixes = self.llm.answer(program_path, problem_path, buggy_program_path, test_driver)
-            if index_start_driver_code(program) == -1:
-                program += '\n\n\n' + test_driver
             self.cache_results(program_path, program, fixes, buggy_program_name)
         else:
             print('Results already cached')
