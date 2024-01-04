@@ -1,8 +1,7 @@
 <output> ::= "Line" <program line number>":" <fix> "because" <explanation>
-<fix> ::= <insert> | <replace> | <change> | <remove>
+<fix> ::= <insert> | <replace> | <remove>
 <insert> ::= "insert new line and add" <indentation> <stmt>
 <replace> ::= "replace" <stmt> "with" <stmt>
-<change> ::= "change" <expr> "into" <expr>
 <remove> ::= "remove entirely"
 <conditional> ::= "if" <expr> "else" <expr>
 <indentation> ::= <whitespace>*

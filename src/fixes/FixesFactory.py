@@ -3,7 +3,6 @@ from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name
 
 from src.fixes.ExecutableFix import ExecutableFix
 from src.fixes.Insert import Insert
-from src.fixes.Change import Change
 from src.fixes.Fix import Fix
 from src.fixes.Keyword import Keyword
 from src.fixes.Remove import Remove
@@ -102,7 +101,7 @@ class FixesFactory:
         replacement = fix.replace('replace ', '')
         replacement = replacement.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
         try:
-            hint = 'maybe use \'change\' instead?'
+            hint = 'after replace should follow a valid Python statement with indentation'
             index = replacement.index(str(Keyword.WITH))
             stmt1 = replacement[:index].rstrip()
             if not self.is_valid_statement(stmt1):
@@ -117,21 +116,6 @@ class FixesFactory:
             return Replace(lineno, fix, stmt1, stmt2, explanation), ''
         except ValueError:
             return None, 'maybe add \'with\'?'
-
-    def check_change(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
-        change = fix.replace('change ', '')
-        change = change.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
-        try:
-            index = change.index(str(Keyword.INTO))
-            exp1 = change[:index].rstrip()
-            if self.is_valid_statement(exp1):  # exp1 is a statement, not an expression, so it should use 'replace'
-                return None, 'maybe use \'replace\' instead?'
-            exp2 = change[index + len(str(Keyword.INTO)):].lstrip()
-            if not self.is_valid_statement(exp2):
-                return Change(lineno, fix, exp1, exp2, explanation), ''
-            return None, 'maybe use \'replace\' instead?'
-        except ValueError:
-            return None, 'maybe add \'into\'?'
 
     @staticmethod
     def check_remove(lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
@@ -154,8 +138,6 @@ class FixesFactory:
             return self.check_insert(lineno, fix, explanation)
         if fix.startswith('replace'):
             return self.check_replace(lineno, fix, explanation)
-        if fix.startswith('change'):
-            return self.check_change(lineno, fix, explanation)
         if fix.startswith('remove'):
             return self.check_remove(lineno, fix, explanation)
         return None, ''
