@@ -9,6 +9,8 @@ class ExecutableFix(Fix):
 
     def __init__(self, lineno: int, text: str, explanation: str):
         super().__init__(lineno, text)
+        if explanation.endswith('.'):
+            self.explanation = explanation[:-1]
         self.explanation = explanation
 
     def apply_to_program(self, program: str) -> str:

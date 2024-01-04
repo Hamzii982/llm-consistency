@@ -96,7 +96,7 @@ class FixesFactory:
         indentation = stmt_with_indentation[0:stmt_with_indentation.index(stmt)]
         if self.is_valid_statement(stmt):
             return Insert(lineno, fix, indentation, stmt, explanation)
-        return None, 'after add should follow a valid Python statement'
+        return None, 'after add should follow a valid Python statement with indentation'
 
     def check_replace(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         replacement = fix.replace('replace ', '')
