@@ -65,6 +65,12 @@ class FixesFactory:
             end = False
             i = 0
             while i < length - 1:
+                if llm_fix[i:].startswith('print'):
+                    # we do not remove quotes inside print statements
+                    index_end_print = llm_fix[i:].index(')')
+                    fix += llm_fix[i: i + index_end_print + 1]
+                    i += index_end_print + 1
+                    continue
                 if llm_fix[i] == quote:
                     if llm_fix[i + 1] == quote:
                         fix += quote + quote
