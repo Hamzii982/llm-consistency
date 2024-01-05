@@ -2,7 +2,9 @@ import unittest
 import re
 from unittest import TestCase
 
+from src.fixes.Fix import Fix
 from src.fixes.FixesFactory import FixesFactory
+from src.fixes.Insert import Insert
 from src.fixes.InvalidFixError import InvalidFixError
 from src.utils.CheckerUtils import same_fixes
 
@@ -31,6 +33,13 @@ class FixTest(TestCase):
     def test_replace_conditional(self):
         self.factory.create(10, "replace \"c += b[i]\" with \"c += b[i] if i < m else \"\" because otherwise the array "
                                 "index can be out of bounds", True)
+
+    def test_insert(self):
+        fix: Fix = self.factory.create(12, 'insert new line and add "                if i % 3 == 0: cnt += 1" because '
+                                           'we need to check if the divisor is divisible by 3 and increment the count '
+                                           'if it is.', True)
+        self.assertIsInstance(fix, Insert)
+        self.assertEqual(len(fix.indentation), 16)
 
     def test_if_one_line(self):
         self.factory.create(1, "replace if b: with if b > a: print(\'b is greater than a\') because b cannot be zero",

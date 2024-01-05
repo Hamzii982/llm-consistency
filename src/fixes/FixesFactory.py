@@ -91,12 +91,12 @@ class FixesFactory:
         return fix
 
     def check_insert(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
-        addition = fix.replace('insert new line and add', '')
+        addition = fix.replace('insert new line and add ', '')
         stmt_with_indentation = addition.replace(str(Keyword.BECAUSE) + ' ' + explanation, '')
         stmt = stmt_with_indentation.lstrip()
         indentation = stmt_with_indentation[0:stmt_with_indentation.index(stmt)]
         if self.is_valid_statement(stmt):
-            return Insert(lineno, fix, indentation, stmt, explanation)
+            return Insert(lineno, fix, indentation, stmt, explanation), ''
         return None, 'after add should follow exactly one Python statement with indentation; for multiple ' \
                      'statements please use separate <insert>s'
 
