@@ -1,7 +1,7 @@
 from src.fixes.ExecutableFix import ExecutableFix
 
 
-class Insert(ExecutableFix):
+class Create(ExecutableFix):
 
     def __init__(self, lineno: int, text: str, indentation: str, stmt: str, explanation: str):
         super().__init__(lineno, text, explanation)

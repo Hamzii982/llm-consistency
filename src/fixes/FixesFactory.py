@@ -2,7 +2,7 @@ import ast
 from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name, If
 
 from src.fixes.ExecutableFix import ExecutableFix
-from src.fixes.Insert import Insert
+from src.fixes.Create import Create
 from src.fixes.Fix import Fix
 from src.fixes.Keyword import Keyword
 from src.fixes.Remove import Remove
@@ -100,22 +100,22 @@ class FixesFactory:
         result = self.remove_quotes(llm_fix, '\"')
         return self.remove_quotes(result, '\'')
 
-    def check_insert(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
-        addition = fix.replace('insert new line and add ', '')
+    def check_create(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
+        addition = fix.replace('create new line and add ', '')
         stmt_with_indentation = addition.replace(str(Keyword.BECAUSE) + ' ' + explanation, '')
         stmt = stmt_with_indentation.lstrip()
         indentation = stmt_with_indentation[0:stmt_with_indentation.index(stmt)]
         if self.is_valid_statement(stmt):
-            return Insert(lineno, fix, indentation, stmt, explanation), ''
+            return Create(lineno, fix, indentation, stmt, explanation), ''
         return None, 'after add should follow exactly one Python statement with indentation; for multiple ' \
-                     'statements please use separate <insert>s'
+                     'statements please use separate <create>s'
 
     def check_replace(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         replacement = fix.replace('replace ', '')
         replacement = replacement.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
         try:
             hint = 'after replace should follow exactly one Python statement with indentation; for multiple ' \
-                   'statements please use separate <insert>s'
+                   'statements please use separate <create>s'
             index = replacement.index(str(Keyword.WITH))
             stmt1 = replacement[:index].rstrip()
             if not self.is_valid_statement(stmt1):
@@ -148,8 +148,8 @@ class FixesFactory:
         index = fix.index(str(Keyword.BECAUSE))
         explanation: str = fix[index + len(str(Keyword.BECAUSE)):].lstrip()
 
-        if fix.startswith('insert new line and add'):
-            return self.check_insert(lineno, fix, explanation)
+        if fix.startswith('create new line and add'):
+            return self.check_create(lineno, fix, explanation)
         if fix.startswith('replace'):
             return self.check_replace(lineno, fix, explanation)
         if fix.startswith('remove'):

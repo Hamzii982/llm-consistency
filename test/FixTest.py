@@ -4,7 +4,7 @@ from unittest import TestCase
 
 from src.fixes.Fix import Fix
 from src.fixes.FixesFactory import FixesFactory
-from src.fixes.Insert import Insert
+from src.fixes.Create import Create
 from src.fixes.InvalidFixError import InvalidFixError
 from src.utils.CheckerUtils import same_fixes
 
@@ -39,10 +39,10 @@ class FixTest(TestCase):
                                "of a", True)
 
     def test_insert(self):
-        fix: Fix = self.factory.create(12, 'insert new line and add "                if i % 3 == 0: cnt += 1" because '
+        fix: Fix = self.factory.create(12, 'create new line and add "                if i % 3 == 0: cnt += 1" because '
                                            'we need to check if the divisor is divisible by 3 and increment the count '
                                            'if it is.', True)
-        self.assertIsInstance(fix, Insert)
+        self.assertIsInstance(fix, Create)
         self.assertEqual(len(fix.indentation), 16)
 
     def test_if_one_line(self):

@@ -1,6 +1,6 @@
 <output> ::= "Line" <program line number>":" <fix> "because" <explanation>
-<fix> ::= <insert> | <replace> | <remove>
-<insert> ::= "insert new line and add" <indentation> <stmt>
+<fix> ::= <create> | <replace> | <remove>
+<create> ::= "create new line and add" <indentation> <stmt>
 <replace> ::= "replace" <stmt> "with" <stmt>
 <remove> ::= "remove entirely"
 <conditional> ::= "if" <expr> "else" <expr>
