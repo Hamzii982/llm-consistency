@@ -34,6 +34,10 @@ class FixTest(TestCase):
         self.factory.create(10, "replace \"c += b[i]\" with \"c += b[i] if i < m else \"\" because otherwise the array "
                                 "index can be out of bounds", True)
 
+    def test_replace_if_condition(self):
+        self.factory.create(1, "replace 'if i < m:' with 'if i < n:' because the loop should be based on the length "
+                               "of a", True)
+
     def test_insert(self):
         fix: Fix = self.factory.create(12, 'insert new line and add "                if i % 3 == 0: cnt += 1" because '
                                            'we need to check if the divisor is divisible by 3 and increment the count '

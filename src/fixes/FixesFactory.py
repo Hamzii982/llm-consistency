@@ -57,23 +57,23 @@ class FixesFactory:
         return False
 
     @staticmethod
-    def remove_quotes(llm_fix: str) -> str:
+    def remove_quotes(llm_fix: str, quote: str) -> str:
         fix = ''
         length = len(llm_fix)
-        if '\"' in llm_fix:
+        if quote in llm_fix:
             remove = True
             end = False
             i = 0
             while i < length - 1:
-                if llm_fix[i] == '\"':
-                    if llm_fix[i + 1] == '\"':
-                        fix += '\"\"'
+                if llm_fix[i] == quote:
+                    if llm_fix[i + 1] == quote:
+                        fix += quote + quote
                         remove = False
                         i += 1
                         if i == length - 1:
                             end = True
-                    elif i < length - 1 and llm_fix[i + 1] == ' ' and llm_fix[i + 2] == '\"':
-                        fix += '\" \"'
+                    elif i < length - 1 and llm_fix[i + 1] == ' ' and llm_fix[i + 2] == quote:
+                        fix += quote + ' ' + quote
                         remove = False
                         i += 2
                         if i == length - 1:
@@ -84,11 +84,15 @@ class FixesFactory:
                 else:
                     fix += llm_fix[i]
                 i += 1
-            if not end and (llm_fix[-1] != '\"' or (llm_fix[-1] == '\"' and fix[-1] == '\"')):
+            if not end and (llm_fix[-1] != quote or (llm_fix[-1] == quote and fix[-1] == quote)):
                 fix += llm_fix[-1]
         else:
             fix = llm_fix
         return fix
+
+    def remove_all_quotes(self, llm_fix: str) -> str:
+        result = self.remove_quotes(llm_fix, '\"')
+        return self.remove_quotes(result, '\'')
 
     def check_insert(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
         addition = fix.replace('insert new line and add ', '')
@@ -130,7 +134,7 @@ class FixesFactory:
         return None, 'only entire lines can be removed'
 
     def check_grammar(self, lineno: int, llm_fix: str) -> (ExecutableFix | None, str):
-        fix = self.remove_quotes(llm_fix)
+        fix = self.remove_all_quotes(llm_fix)
 
         if str(Keyword.BECAUSE) not in fix:
             return None, 'the explanation is missing'
