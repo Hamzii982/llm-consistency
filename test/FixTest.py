@@ -32,6 +32,10 @@ class FixTest(TestCase):
         self.factory.create(10, "replace \"c += b[i]\" with \"c += b[i] if i < m else \"\" because otherwise the array "
                                 "index can be out of bounds", True)
 
+    def test_if_one_line(self):
+        self.factory.create(1, "replace if b: with if b > a: print(\'b is greater than a\') because b cannot be zero",
+                            True)
+
     def test_remove_import(self):
         self.assertRaises(InvalidFixError, self.factory.create, 1, "remove \"from math import sqrt\" because this "
                                                                    "module is not needed", True)
