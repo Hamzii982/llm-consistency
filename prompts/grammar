@@ -5,5 +5,5 @@
 <remove> ::= "remove entirely"
 <conditional> ::= "if" <expr> "else" <expr>
 <indentation> ::= <whitespace>*
-<stmt> ::= "while" <expr> | "for" <expr> | "if" <expr> | "elif" <expr> | "return" <expr> | "print(" <expr> ")" | "class" <name> | "def" <expr> | <var>+ <op> <expr>+ | <var>+ <op> <conditional> | <var>.<fct call>
+<stmt> ::= "while" <expr> | "for" <expr> | "if" <expr> | "elif" <expr> | "return" <expr> | "print(" <expr> ")" | "class" <name> | "def" <expr> | <var>+ <op> <expr>+ | <var>+ <op> <conditional>+ | <var>.<fct call>
 <op> ::= "=" | "+=" | "-="

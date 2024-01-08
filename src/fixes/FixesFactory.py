@@ -119,6 +119,8 @@ class FixesFactory:
             index = replacement.index(str(Keyword.WITH))
             stmt1 = replacement[:index].rstrip()
             if not self.is_valid_statement(stmt1):
+                if replacement.count(',') > 3:
+                    return None, hint
                 if self.syntax_error != '':
                     return None, self.syntax_error
                 return None, hint
