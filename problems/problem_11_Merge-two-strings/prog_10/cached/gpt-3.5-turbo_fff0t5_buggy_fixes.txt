@@ -1,4 +1,0 @@
-Line 8: replace result += S1[len(S1) - len(S2) + 1 :] with result += S1[len(S2):] because it should add the remaining characters of S1 when S2 is shorter.
-Line 10: replace result += S2[len(S2) - len(S1) + 1 :] with result += S2[len(S1):] because it should add the remaining characters of S2 when S1 is shorter.
-
-# Result cached on: 08/01/2024 - 21:49:03 GMT

@@ -79,10 +79,10 @@ class ExperimentsRunner:
     def copy_cached_results(self, new_settings: Settings, extension: str):
         copy_results_for_settings('cached', self.settings, new_settings, extension)
 
-    def delete_cached_results(self, extension: str):
+    def delete_cached_results(self, extensions: [str]):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
                 cached_results = os.path.join(program, 'cached')
                 if os.path.exists(cached_results):
-                    for file in files_for_settings(os.path.join(program, 'cached'), self.settings, [extension]):
+                    for file in files_for_settings(os.path.join(program, 'cached'), self.settings, extensions):
                         delete_file(file)

@@ -1,3 +1,0 @@
-Line 19: replace v += j with v += str(j) because the elements of d are tuples and need to be converted to strings before concatenation.
-
-# Result cached on: 08/01/2024 - 21:41:36 GMT
