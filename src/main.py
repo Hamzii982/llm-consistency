@@ -23,7 +23,7 @@ def main():
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
     #runner.delete_cached_results('.txt')
-    runner.run_all()
+    #runner.run_all()
 
     transformation: Transformation = InsertPrint()
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, transformation)
@@ -38,7 +38,7 @@ def main():
 
     fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(settings)
     #fixes_correctness_checker.delete_results(['.txt'])
-    #fixes_correctness_checker.check_all()
+    fixes_correctness_checker.check_all()
     #fixes_correctness_checker.collect_statistics()
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings, transformation)
