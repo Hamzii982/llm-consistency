@@ -1,12 +1,12 @@
 import ast
 from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name, If
 
-from src.fixes.ExecutableFix import ExecutableFix
-from src.fixes.Create import Create
+from src.fixes.executable.ExecutableFix import ExecutableFix
+from src.fixes.executable.Create import Create
 from src.fixes.Fix import Fix
 from src.fixes.Keyword import Keyword
-from src.fixes.Remove import Remove
-from src.fixes.Replace import Replace
+from src.fixes.executable.Remove import Remove
+from src.fixes.executable.Replace import Replace
 from src.fixes.InvalidFixError import InvalidFixError
 
 

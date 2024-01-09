@@ -1,4 +1,4 @@
-from src.fixes.ExecutableFix import ExecutableFix
+from src.fixes.executable.ExecutableFix import ExecutableFix
 
 
 class Create(ExecutableFix):

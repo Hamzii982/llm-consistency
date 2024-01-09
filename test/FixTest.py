@@ -4,7 +4,7 @@ from unittest import TestCase
 
 from src.fixes.Fix import Fix
 from src.fixes.FixesFactory import FixesFactory
-from src.fixes.Create import Create
+from src.fixes.executable.Create import Create
 from src.fixes.InvalidFixError import InvalidFixError
 from src.utils.CheckerUtils import same_fixes
 

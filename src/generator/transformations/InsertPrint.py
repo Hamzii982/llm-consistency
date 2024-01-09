@@ -8,7 +8,7 @@ from typing import List
 
 from sortedcontainers import SortedSet
 
-from src.fixes.Remove import Remove
+from src.fixes.executable.Remove import Remove
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Print import Print
 from src.generator.transformations.Transformation import Transformation
