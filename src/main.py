@@ -18,7 +18,7 @@ def main():
     #generator.delete_all()
     #generator.generate_all()
 
-    settings: Settings = Settings(model='gpt-4', incremental_prompting=False, check_fixed_program=False,
+    settings: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
                                   percentage_for_validation=0, check_fixes=True, max_attempts=5)
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
@@ -32,7 +32,7 @@ def main():
     #consistency_checker.collect_statistics()
 
     program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(settings)
-    #program_correctness_checker.delete_results(['.txt', '.py'])
+    #program_correctness_checker.delete_results(['.py'])
     #program_correctness_checker.check_all()
     #program_correctness_checker.collect_statistics()
 

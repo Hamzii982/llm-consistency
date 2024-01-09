@@ -100,10 +100,10 @@ class LanguageModel:
         start_index = index_start_driver_code(gpt_fixed_program)
         if start_index != -1:
             gpt_fixed_program = gpt_fixed_program[:start_index]  # remove the driver code and everything after it
-        gpt_fixed_program += '\n\n\n' + test_driver  # (re)insert the driver code
         gpt_fixed_program = gpt_fixed_program.replace('```', '')
 
         program = ast.unparse(ast.parse(gpt_fixed_program))
+        program += '\n\n\n' + test_driver  # (re)insert the driver code (the parser removes the comments)
 
         tmp = os.path.join(program_path, 'tmp.py')
         write_and_format(tmp, program)
