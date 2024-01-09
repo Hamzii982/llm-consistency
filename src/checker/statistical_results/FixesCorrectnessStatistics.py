@@ -43,4 +43,4 @@ class FixesCorrectnessStatistics(Statistics):
                                    self.incorrect_original_fixes, self.invalid_original_fixes, self.correct -
                                    self.correct_original_fixes, self.correct_no_tran -
                                    self.correct_no_trans_original_fixes, self.incorrect - self.incorrect_original_fixes,
-                                   self.invalid - self.incorrect_original_fixes]
+                                   self.invalid - self.invalid_original_fixes]

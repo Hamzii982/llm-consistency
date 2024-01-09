@@ -6,8 +6,9 @@ from src.checker.statistical_results.FixesCorrectnessStatistics import FixesCorr
 from src.fixes.Fix import Fix
 from src.fixes.InvalidFixError import InvalidFixError
 from src.fixes.executable.Program import Program
+from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.CheckerUtils import already_validated, record_result
+from src.utils.CheckerUtils import already_validated, record_result, count_results
 from src.utils.FileUtils import name_without_extension, get_result_file_content
 from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixes_path, get_fixes, get_cached_program, \
     as_comment, get_buggy_program_path
@@ -15,8 +16,9 @@ from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixe
 
 class FixesCorrectnessChecker(CorrectnessChecker):
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, transformation: Transformation):
         super().__init__(settings)
+        self.tran = transformation
 
     def type(self) -> str:
         return 'fixes_correctness'
@@ -55,7 +57,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             try:
                 fix.apply_to_program(actual_fixed_program)
             except InvalidFixError as e:
-                record_result(fixes_path, incorrect, as_comment('The following fix is incorrect:\n' + str(fix)),
+                record_result(fixes_path, incorrect, as_comment('The following fix is invalid:\n' + str(fix)),
                               explanation=e.hint)
                 return
         actual_program: str = str(actual_fixed_program)
@@ -63,12 +65,41 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
         else:
             record_result(fixes_path, incorrect, as_comment('Fixed program: \n' + fixed_program + '\n' +
-                          'Program obtained by applying the fixes: \n' + actual_program))
+                                                            'Program obtained by applying the fixes: \n' +
+                                                            actual_program))
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),
                                            os.path.basename(program_path))
-        # TODO: implement
+        correct_folder, incorrect_folder = self.program_to_results[program_path]
+
+        variants = get_variants(program_path)
+        mutated_fixes = [get_fixes_path(program_path, self.settings, name_without_extension(variant))
+                         for variant in variants]
+        stats.tested_fixes = len([mutated_fixes_path for mutated_fixes_path in mutated_fixes if
+                                  already_validated(mutated_fixes_path, [correct_folder, incorrect_folder])])
+        fixes_path = get_fixes_path(program_path, self.settings, get_buggy_program_name(program_path))
+        if already_validated(fixes_path, [correct_folder, incorrect_folder]):
+            stats.tested_fixes += 1
+
+        removed_tran: str = 'The model removed the ' + self.tran.description()
+        stats.correct = count_results(correct_folder, self.settings, '.txt', not_contained=[removed_tran])
+        stats.correct_no_tran = count_results(correct_folder, self.settings, '.txt', contained=[removed_tran])
+        stats.incorrect = count_results(incorrect_folder, self.settings, '.txt',
+                                        not_contained=['The following fix is invalid'])
+        stats.invalid = count_results(incorrect_folder, self.settings, '.txt',
+                                      contained=['The following fix is invalid'])
+
+        fixes = os.path.basename(fixes_path)
+        stats.correct_original_fixes = count_results(correct_folder, self.settings, fixes, not_contained=[removed_tran])
+        stats.correct_no_trans_original_fixes = count_results(correct_folder, self.settings, fixes,
+                                                              contained=[removed_tran])
+        stats.incorrect_original_fixes = count_results(incorrect_folder, self.settings, fixes,
+                                                       not_contained=['The following fix is invalid'])
+        stats.invalid_original_fixes = count_results(incorrect_folder, self.settings, fixes,
+                                                     contained=['The following fix is invalid'])
+
+        assert (stats.tested_fixes == stats.correct + stats.correct_no_tran + stats.incorrect + stats.invalid)
         return stats
 
     def summary(self, statistics: [FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
