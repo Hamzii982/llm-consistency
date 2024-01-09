@@ -5,6 +5,7 @@ from src.checker.CorrectnessChecker import CorrectnessChecker
 from src.checker.statistical_results.FixesCorrectnessStatistics import FixesCorrectnessStatistics
 from src.fixes.Fix import Fix
 from src.fixes.InvalidFixError import InvalidFixError
+from src.fixes.executable.Program import Program
 from src.runner.Settings import Settings
 from src.utils.CheckerUtils import already_validated, record_result
 from src.utils.FileUtils import name_without_extension, get_result_file_content
@@ -48,20 +49,21 @@ class FixesCorrectnessChecker(CorrectnessChecker):
     def check_fixes(self, program_path: str, fixes_path: str, initial_program: str, fixed_program: str):
         correct, incorrect = self.program_to_results[program_path]
 
-        actual_fixed_program = initial_program
+        actual_fixed_program: Program = Program(initial_program)
         fixes: List[Fix] = get_fixes(fixes_path, self.settings)
         for fix in fixes:
             try:
-                actual_fixed_program = fix.apply_to_program(actual_fixed_program)
+                fix.apply_to_program(actual_fixed_program)
             except InvalidFixError as e:
                 record_result(fixes_path, incorrect, as_comment('The following fix is incorrect:\n' + str(fix)),
                               explanation=e.hint)
                 return
-        if fixed_program == actual_fixed_program:
+        actual_program: str = str(actual_fixed_program)
+        if fixed_program == actual_program:
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
         else:
             record_result(fixes_path, incorrect, as_comment('Fixed program: \n' + fixed_program + '\n' +
-                          'Program obtained by applying the fixes: \n' + actual_fixed_program))
+                          'Program obtained by applying the fixes: \n' + actual_program))
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),

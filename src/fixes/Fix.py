@@ -1,5 +1,7 @@
 from abc import ABC
 
+from src.fixes.executable.Program import Program
+
 
 class Fix(ABC):
     def __init__(self, lineno: int, text: str):
@@ -19,5 +21,5 @@ class Fix(ABC):
     def __hash__(self):
         return self.lineno.__hash__() + self.text.__hash__()
 
-    def apply_to_program(self, program: str) -> str:
+    def apply_to_program(self, program: Program):
         pass
