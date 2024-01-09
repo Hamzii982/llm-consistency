@@ -163,7 +163,7 @@ class InsertPrint(Transformation):
         modified_fixes: List[Fix] = []
         for fix in fixes:
             if isinstance(fix, Remove):
-                if fix.stmt == inserted_print.stmt and fix.lineno == inserted_print.lineno:
+                if fix.text == inserted_print.stmt and fix.lineno == inserted_print.lineno:
                     continue
             modified_fixes.append(fix)
         return modified_fixes

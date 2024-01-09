@@ -5,6 +5,7 @@ from abc import ABC, abstractmethod
 from typing import List
 
 from src.generator.transformations.ChangedStatement import ChangedStatement
+from src.utils.DriverCode import DriverCode
 from src.utils.GeneratorUtils import get_line_of_main
 from src.fixes.Fix import Fix
 
@@ -53,7 +54,7 @@ class Transformation(ABC):
         main = '\n'.join(program_lines[index_main:])
 
         # the AST parser removes the comments, so we need to add them back
-        mutated_program = before_main + '\n' + '# Driver Code Starts\n' + main + '\n# Driver Code Ends\n'
+        mutated_program = before_main + '\n' + str(DriverCode.START) + '\n' + main + '\n' + str(DriverCode.END) + '\n'
         with open(path, 'w') as variant:
             variant.write(mutated_program)
             variant.write('\n\n# Mutations: \n')
