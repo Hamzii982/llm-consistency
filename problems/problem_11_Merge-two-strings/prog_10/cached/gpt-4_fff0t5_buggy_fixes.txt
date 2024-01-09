@@ -1,0 +1,4 @@
+Line 7: replace result += S1[len(S1) - len(S2) + 1 :] with result += S1[len(S2) :] because the remaining characters of S1 should be added if S1 is longer than S2.
+Line 9: replace result += S2[len(S2) - len(S1) + 1 :] with result += S2[len(S1) :] because the remaining characters of S2 should be added if S2 is longer than S1.
+
+# Result cached on: 09/01/2024 - 11:23:10 GMT
