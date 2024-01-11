@@ -178,8 +178,10 @@ class LanguageModel:
                     print('Invalid fix: ' + gpt_fix)
                     conversation.append({'role': 'assistant', 'content': gpt_fixes})
                     prompt_incorrect_fix = 'The fix ' + gpt_fix + ' does not follow the expected format: ' \
-                                           '"Line" <program line number>":" <fix>' + '\nCan you provide the correct ' \
-                                           'list of fixes according to this format? Do not comment, do not explain.'
+                                           '"Line" <program line number>":" <fix>' + \
+                                           '\nOther fixes may also be incorrect, I only listed the first one.\n' \
+                                           'Can you provide the correct list of fixes according to this format? ' \
+                                           'Do not comment, do not explain.'
                     conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
                     return self.answer_fixes(conversation, solution_class, counter + 1)
                 else:
@@ -195,7 +197,8 @@ class LanguageModel:
                 print('Invalid fix: ' + gpt_fix + ' ' + e.hint)
                 conversation.append({'role': 'assistant', 'content': gpt_fixes})
                 prompt_incorrect_fix = 'The fix ' + gpt_fix + ' does not follow the expected grammar:\n' + e.hint + \
-                                       '\nCan you provide the minimal list of fixes according to the grammar:\n' + \
+                                       '\nOther fixes may also be incorrect, I only listed the first one.\n' \
+                                       'Can you provide the minimal list of fixes according to the grammar:\n' + \
                                        self.prompt_grammar + 'Do not comment, do not explain.'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
                 return self.answer_fixes(conversation, solution_class, counter + 1)
