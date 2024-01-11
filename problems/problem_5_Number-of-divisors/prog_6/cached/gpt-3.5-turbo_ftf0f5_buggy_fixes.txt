@@ -1,0 +1,3 @@
+Line 6: replace cnt = 1 with cnt = 0 because the initial count of divisors should be 0, not 1.
+
+# Result cached on: 11/01/2024 - 14:37:09 GMT

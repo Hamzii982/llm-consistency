@@ -1,0 +1,3 @@
+Line 14: replace ans = ans + S1[-(p - n) :] with ans = ans + S1[n:] because it correctly appends the remaining characters of S1 when its length is greater than S2.
+
+# Result cached on: 11/01/2024 - 14:33:57 GMT
