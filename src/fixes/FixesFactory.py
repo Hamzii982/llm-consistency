@@ -70,6 +70,8 @@ class FixesFactory:
                     index_end_print = llm_fix[i:].index(')')
                     fix += llm_fix[i: i + index_end_print + 1]
                     i += index_end_print + 1
+                    if i == length:
+                        end = True
                     continue
                 if llm_fix[i] == quote:
                     if llm_fix[i + 1] == quote:
@@ -146,7 +148,7 @@ class FixesFactory:
 
         index = llm_fix.index(str(Keyword.BECAUSE))
         explanation: str = llm_fix[index + len(str(Keyword.BECAUSE)):].lstrip()
-        fix = self.remove_all_quotes(llm_fix[:index])
+        fix = self.remove_all_quotes(llm_fix[:index - 1])
 
         if fix.startswith('create new line and add'):
             return self.check_create(lineno, fix, explanation)

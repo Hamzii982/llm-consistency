@@ -35,6 +35,14 @@ class ExecutableFix(Fix):
         except (IndentationError, SyntaxError) as e:
             raise InvalidFixError(e.msg)
 
+    def __eq__(self, other):
+        if not super().__eq__(other):
+            return False
+        return self.explanation == other.explanation
+
+    def __str__(self):
+        return super().__str__() + ' because ' + self.explanation
+
     @abstractmethod
     def invalid_change(self, changed_line: ProgramLine) -> bool:
         pass
