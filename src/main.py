@@ -22,8 +22,8 @@ def main():
                                   percentage_for_validation=0, check_fixes=True, max_attempts=5)
 
     runner: ExperimentsRunner = ExperimentsRunner(settings)
-    runner.delete_cached_results(['.txt', '.py'])
-    #runner.run_all()
+    #runner.delete_cached_results(['.txt', '.py'])
+    runner.run_all()
 
     transformation: Transformation = InsertPrint()
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, transformation)
