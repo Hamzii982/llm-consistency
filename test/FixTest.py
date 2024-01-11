@@ -6,6 +6,7 @@ from src.fixes.Fix import Fix
 from src.fixes.FixesFactory import FixesFactory
 from src.fixes.executable.Create import Create
 from src.fixes.InvalidFixError import InvalidFixError
+from src.fixes.executable.ExecutableFix import ExecutableFix
 from src.utils.CheckerUtils import same_fixes
 
 
@@ -57,12 +58,14 @@ class FixTest(TestCase):
         self.factory.create(9, 'replace "k.append(c)" with "k.append(b)" because c > b', True)
 
     def test_equal_fixes(self):
-        self.assertTrue(same_fixes([self.factory.create(9, 'replace "elif i != N // i and N // i % 3 == 0:" with '
-                                                           '"if i != N // i and N // i % 3 == 0:" because the '
-                                                           'condition is incorrect', True)],
-                                   [self.factory.create(9, 'replace elif i != N // i and N // i % 3 == 0: with if '
-                                                           'i != N // i and N // i % 3 == 0: because the '
-                                                           'condition is incorrect', True)]))
+        fix1: Fix = self.factory.create(9, 'replace "elif i != N // i and N // i % 3 == 0:" with '
+                                           '"if i != N // i and N // i % 3 == 0:" because '
+                                           'the condition is incorrect', True)
+        fix2: Fix = self.factory.create(9, 'replace elif i != N // i and N // i % 3 == 0: with if '
+                                           'i != N // i and N // i % 3 == 0: because the '
+                                           'condition is incorrect', True)
+        self.assertTrue(same_fixes([fix1], [fix2]))
+        self.assertTrue(isinstance(fix1, ExecutableFix) and fix1.explanation == 'the condition is incorrect')
 
     def test_keep_import(self):
         with open('files/problem_5_prog_3_buggy.py', 'r') as program_file:

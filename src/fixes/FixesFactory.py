@@ -78,7 +78,7 @@ class FixesFactory:
                         i += 1
                         if i == length - 1:
                             end = True
-                    elif i < length - 1 and llm_fix[i + 1] == ' ' and llm_fix[i + 2] == quote:
+                    elif i < length - 2 and llm_fix[i + 1] == ' ' and llm_fix[i + 2] == quote:
                         fix += quote + ' ' + quote
                         remove = False
                         i += 2
@@ -97,12 +97,12 @@ class FixesFactory:
         return fix
 
     def remove_all_quotes(self, llm_fix: str) -> str:
+        # remove quotes withing the fix (not within the explanation)
         result = self.remove_quotes(llm_fix, '\"')
         return self.remove_quotes(result, '\'')
 
     def check_create(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
-        addition = fix.replace('create new line and add ', '')
-        stmt_with_indentation = addition.replace(str(Keyword.BECAUSE) + ' ' + explanation, '')
+        stmt_with_indentation = fix.replace('create new line and add ', '')
         stmt = stmt_with_indentation.lstrip()
         indentation = stmt_with_indentation[0:stmt_with_indentation.index(stmt)]
         if self.is_valid_statement(stmt):
@@ -111,8 +111,7 @@ class FixesFactory:
                      'statements please use separate <create>s'
 
     def check_replace(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
-        replacement = fix.replace('replace ', '')
-        replacement = replacement.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
+        replacement = fix.replace('replace ', '').lstrip()
         try:
             hint = 'after replace should follow exactly one Python statement with indentation; for multiple ' \
                    'statements please use separate <create>s'
@@ -135,20 +134,19 @@ class FixesFactory:
 
     @staticmethod
     def check_remove(lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
-        removal = fix.replace('remove entirely because ', '')
-        removal = removal.replace(str(Keyword.BECAUSE) + ' ' + explanation, '').lstrip()
-        if removal == explanation:
+        removal = fix.replace('remove entirely ', '').lstrip()
+        if removal == '':
             return Remove(lineno, fix, explanation), ''
         return None, 'only entire lines can be removed'
 
     def check_grammar(self, lineno: int, llm_fix: str) -> (ExecutableFix | None, str):
-        fix = self.remove_all_quotes(llm_fix)
 
-        if str(Keyword.BECAUSE) not in fix:
+        if str(Keyword.BECAUSE) not in llm_fix:
             return None, 'the explanation is missing'
 
-        index = fix.index(str(Keyword.BECAUSE))
-        explanation: str = fix[index + len(str(Keyword.BECAUSE)):].lstrip()
+        index = llm_fix.index(str(Keyword.BECAUSE))
+        explanation: str = llm_fix[index + len(str(Keyword.BECAUSE)):].lstrip()
+        fix = self.remove_all_quotes(llm_fix[:index])
 
         if fix.startswith('create new line and add'):
             return self.check_create(lineno, fix, explanation)
