@@ -2,6 +2,7 @@ import ast
 import os
 import re
 import time
+from pathlib import Path
 from typing import List
 
 import openai
@@ -11,6 +12,8 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout, APIEr
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.fixes.FixesFactory import FixesFactory
+from src.fixes.executable.ExecutableFix import ExecutableFix
+from src.fixes.executable.Program import Program
 from src.generator.PromptGenerator import PromptGenerator
 from src.fixes.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code
@@ -150,9 +153,17 @@ class LanguageModel:
         delete_file(tmp)
         return fixed_program
 
-    def answer_fixes(self, conversation: List, solution_class: str, counter: int = 0) -> List[Fix] | None:
+    def __invalid_fix(self, conversation: List, buggy_program: str, fixed_program: str, counter: int, gpt_fix: str,
+                      gpt_fixes, prompt_incorrect_fix: str, e: InvalidFixError = None) -> List[Fix] | None:
+        print('Invalid fix: ' + gpt_fix + ' ' + e.hint if e is not None else '')
+        conversation.append({'role': 'assistant', 'content': gpt_fixes})
+        conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
+        return self.answer_fixes(conversation, buggy_program, fixed_program, counter + 1)
+
+    def answer_fixes(self, conversation: List, buggy_program: str, fixed_program: str, counter: int = 0) -> \
+            List[Fix] | None:
         if counter == 0:  # how many times we already tried to get a valid fix
-            conversation.append({'role': 'assistant', 'content': solution_class})
+            conversation.append({'role': 'assistant', 'content': fixed_program})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
 
         fixes = []
@@ -175,15 +186,13 @@ class LanguageModel:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
             if not matched:
                 if self.__check_fixes:
-                    print('Invalid fix: ' + gpt_fix)
-                    conversation.append({'role': 'assistant', 'content': gpt_fixes})
                     prompt_incorrect_fix = 'The fix ' + gpt_fix + ' does not follow the expected format: ' \
                                            '"Line" <program line number>":" <fix>' + \
                                            '\nOther fixes may also be incorrect, I only listed the first one.\n' \
                                            'Can you provide the correct list of fixes according to this format? ' \
                                            'Do not comment, do not explain.'
-                    conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
-                    return self.answer_fixes(conversation, solution_class, counter + 1)
+                    return self.__invalid_fix(conversation, buggy_program, fixed_program, counter + 1, gpt_fix,
+                                              gpt_fixes, prompt_incorrect_fix)
                 else:
                     lineno = -1  # default, to mark an error
                     text = gpt_fix
@@ -192,16 +201,24 @@ class LanguageModel:
                 text = matched.group(2).lstrip()
             try:
                 fix: Fix = self.__factory.create(lineno, text, check=self.__check_fixes)
+                if self.__check_fixes and isinstance(fix, ExecutableFix):
+                    try:
+                        fix.apply_to_program(Program(buggy_program))
+                    except InvalidFixError as e:
+                        prompt_incorrect_fix = 'The fix ' + gpt_fix + ' is incorrect:' + e.hint + \
+                                               '\nOther fixes may also be incorrect, I only listed the first one.\n' \
+                                               'Can you provide the minimal list of fixes according to the grammar:' \
+                                               '\n' + self.prompt_grammar + 'Do not comment, do not explain.'
+                        return self.__invalid_fix(conversation, buggy_program, fixed_program, counter + 1, gpt_fix,
+                                                  gpt_fixes, prompt_incorrect_fix, e)
                 fixes.append(fix)
             except InvalidFixError as e:
-                print('Invalid fix: ' + gpt_fix + ' ' + e.hint)
-                conversation.append({'role': 'assistant', 'content': gpt_fixes})
                 prompt_incorrect_fix = 'The fix ' + gpt_fix + ' does not follow the expected grammar:\n' + e.hint + \
                                        '\nOther fixes may also be incorrect, I only listed the first one.\n' \
                                        'Can you provide the minimal list of fixes according to the grammar:\n' + \
                                        self.prompt_grammar + 'Do not comment, do not explain.'
-                conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
-                return self.answer_fixes(conversation, solution_class, counter + 1)
+                return self.__invalid_fix(conversation, buggy_program, fixed_program, counter + 1, gpt_fix,
+                                          gpt_fixes, prompt_incorrect_fix, e)
 
         return fixes
 
@@ -210,5 +227,6 @@ class LanguageModel:
         conversation: List = self.conversation_prompt_repair(problem_path, buggy_program_path, changes)
         fixed_program = self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
                                                   test_driver, changes)
-        fixes = self.answer_fixes(conversation, fixed_program)
+        buggy_program: str = Path(buggy_program_path).read_text()
+        fixes = self.answer_fixes(conversation, buggy_program, fixed_program)
         return fixed_program, fixes
