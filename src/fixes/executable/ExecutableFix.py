@@ -1,4 +1,3 @@
-import ast
 from abc import abstractmethod
 
 from src.fixes.Fix import Fix
@@ -29,11 +28,6 @@ class ExecutableFix(Fix):
             raise InvalidFixError(self.missing_statement() + ' does not exist in line ' + str(self.lineno))
 
         self.apply_fix(changed_line)
-
-        try:
-            ast.parse(str(program))  # check if the modified program is syntactically correct
-        except (IndentationError, SyntaxError) as e:
-            raise InvalidFixError(e.msg)
 
     def __eq__(self, other):
         if not super().__eq__(other):

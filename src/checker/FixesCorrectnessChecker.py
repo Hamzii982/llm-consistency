@@ -61,6 +61,12 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                               explanation=e.hint)
                 return
         actual_program: str = str(actual_fixed_program)
+        try:
+            actual_fixed_program.check()
+        except InvalidFixError as e:
+            record_result(fixes_path, incorrect, as_comment('The resulting program is syntactically incorrect:\n' +
+                                                            actual_program), explanation=e.hint)
+            return
         if fixed_program == actual_program:
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
         else:

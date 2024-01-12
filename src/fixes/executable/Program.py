@@ -1,5 +1,7 @@
+import ast
 from typing import List
 
+from src.fixes.InvalidFixError import InvalidFixError
 from src.fixes.executable.ProgramLine import ProgramLine
 
 
@@ -17,3 +19,10 @@ class Program:
             if not program_line.removed:
                 as_string += str(program_line) + '\n'
         return as_string
+
+    # after all the fixes have been applied, check if the modified program is syntactically correct
+    def check(self):
+        try:
+            ast.parse(self.__str__())
+        except (IndentationError, SyntaxError) as e:
+            raise InvalidFixError(e.msg)
