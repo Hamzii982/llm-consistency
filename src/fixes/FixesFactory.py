@@ -136,7 +136,7 @@ class FixesFactory:
 
     @staticmethod
     def check_remove(lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
-        removal = fix.replace('remove entirely ', '').lstrip()
+        removal = fix.replace('remove entirely', '').lstrip()
         if removal == '':
             return Remove(lineno, fix, explanation), ''
         return None, 'only entire lines can be removed'

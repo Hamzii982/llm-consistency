@@ -67,6 +67,10 @@ class FixTest(TestCase):
         self.assertTrue(same_fixes([fix1], [fix2]))
         self.assertTrue(isinstance(fix1, ExecutableFix) and fix1.explanation == 'the condition is incorrect')
 
+    def test_remove(self):
+        self.factory.create(4, "remove entirely because it is not necessary to print the list 'a' "
+                               "for debugging purposes.", True)
+
     def test_keep_import(self):
         with open('files/problem_5_prog_3_buggy.py', 'r') as program_file:
             program = program_file.read()
