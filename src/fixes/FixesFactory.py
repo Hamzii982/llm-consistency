@@ -119,13 +119,15 @@ class FixesFactory:
                    'statements please use separate <create>s'
             index = replacement.index(str(Keyword.WITH))
             stmt1 = replacement[:index].rstrip()
+            stmt2 = replacement[index + len(str(Keyword.WITH)):].lstrip()
+            if stmt2 == '' or stmt2 == '""':
+                return None, 'please use <remove> instead'
             if not self.is_valid_statement(stmt1):
                 if replacement.count(',') > 3:
                     return None, hint
                 if self.syntax_error != '':
                     return None, self.syntax_error
                 return None, hint
-            stmt2 = replacement[index + len(str(Keyword.WITH)):].lstrip()
             if not self.is_valid_statement(stmt2):
                 if self.syntax_error != '':
                     return None, self.syntax_error

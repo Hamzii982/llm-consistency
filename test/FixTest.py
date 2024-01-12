@@ -43,6 +43,10 @@ class FixTest(TestCase):
         self.factory.create(6, 'replace "if a > b:" with "v = """ because we need to initialize the variable v before'
                                ' the loop.', True)
 
+    def test_empty_replace(self):
+        self.assertRaises(InvalidFixError, self.factory.create, 6, 'replace "print(a)" with "" because the debugging '
+                                                                   'statement should be removed', True)
+
     def test_insert(self):
         fix: Fix = self.factory.create(12, 'create new line and add "                if i % 3 == 0: cnt += 1" because '
                                            'we need to check if the divisor is divisible by 3 and increment the count '
