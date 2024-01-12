@@ -92,7 +92,7 @@ class FixesFactory:
                 else:
                     fix += llm_fix[i]
                 i += 1
-            if not end and (llm_fix[-1] != quote or (llm_fix[-1] == quote and fix[-1] == quote)):
+            if not end and (llm_fix[-1] != quote or (llm_fix[-1] == quote and fix[-1] == quote and fix[-2] != quote)):
                 fix += llm_fix[-1]
         else:
             fix = llm_fix
