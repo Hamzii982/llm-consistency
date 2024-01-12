@@ -191,7 +191,7 @@ class LanguageModel:
                                            '\nOther fixes may also be incorrect, I only listed the first one.\n' \
                                            'Can you provide the correct list of fixes according to this format? ' \
                                            'Do not comment, do not explain.'
-                    return self.__invalid_fix(conversation, buggy_program, fixed_program, counter + 1, gpt_fix,
+                    return self.__invalid_fix(conversation, buggy_program, fixed_program, counter, gpt_fix,
                                               gpt_fixes, prompt_incorrect_fix)
                 else:
                     lineno = -1  # default, to mark an error
@@ -209,7 +209,7 @@ class LanguageModel:
                                                '\nOther fixes may also be incorrect, I only listed the first one.\n' \
                                                'Can you provide the minimal list of fixes according to the grammar:' \
                                                '\n' + self.prompt_grammar + 'Do not comment, do not explain.'
-                        return self.__invalid_fix(conversation, buggy_program, fixed_program, counter + 1, gpt_fix,
+                        return self.__invalid_fix(conversation, buggy_program, fixed_program, counter, gpt_fix,
                                                   gpt_fixes, prompt_incorrect_fix, e)
                 fixes.append(fix)
             except InvalidFixError as e:
@@ -217,7 +217,7 @@ class LanguageModel:
                                        '\nOther fixes may also be incorrect, I only listed the first one.\n' \
                                        'Can you provide the minimal list of fixes according to the grammar:\n' + \
                                        self.prompt_grammar + 'Do not comment, do not explain.'
-                return self.__invalid_fix(conversation, buggy_program, fixed_program, counter + 1, gpt_fix,
+                return self.__invalid_fix(conversation, buggy_program, fixed_program, counter, gpt_fix,
                                           gpt_fixes, prompt_incorrect_fix, e)
 
         return fixes
