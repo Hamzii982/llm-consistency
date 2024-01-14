@@ -58,6 +58,10 @@ class FixTest(TestCase):
         self.factory.create(1, "replace if b: with if b > a: print(\'b is greater than a\') because b cannot be zero",
                             True)
 
+    def test_for_one_line(self):
+        self.factory.create(11, "replace for i in range(10): with for i in range(10): print(\"Hello world\") "
+                                "because debugging statements are useful", True)
+
     def test_remove_import(self):
         self.assertRaises(InvalidFixError, self.factory.create, 1, "remove \"from math import sqrt\" because this "
                                                                    "module is not needed", True)

@@ -1,5 +1,5 @@
 import ast
-from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name, If
+from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name, If, For
 
 from src.fixes.executable.ExecutableFix import ExecutableFix
 from src.fixes.executable.Create import Create
@@ -42,7 +42,7 @@ class FixesFactory:
             return False
         except IndexError:
             return False
-        if isinstance(stmt_node, If):  # one line if statement
+        if isinstance(stmt_node, If) or isinstance(stmt_node, For):  # one line if or for statement
             return True
         if isinstance(stmt_node, Return):
             return True
