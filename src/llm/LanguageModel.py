@@ -186,12 +186,14 @@ class LanguageModel:
 
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
-            lineno = -1  # default, to mark an error
-            text = gpt_fix
             if not matched:
                 if self.__check_fixes:
                     prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' does not follow the expected format: ' \
-                                                                     '"Line" <program line number>":" <fix>' + '\n'
+                                              '"Line" <program line number>":" <fix> "because" <explanation>' + '\n'
+                    continue
+                else:
+                    lineno = -1  # default, to mark an error
+                    text = gpt_fix
             else:
                 lineno = int(matched.group(1))
                 text = matched.group(2).lstrip()
@@ -202,6 +204,7 @@ class LanguageModel:
                         fix.apply_to_program(Program(buggy_program))
                     except InvalidFixError as e:
                         prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' is incorrect: ' + e.hint + '\n'
+                        continue
                 fixes.append(fix)
             except InvalidFixError as e:
                 prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' does not follow the expected grammar: ' + \
