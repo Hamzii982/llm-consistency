@@ -25,7 +25,8 @@ class ExecutableFix(Fix):
         changed_line = program_lines[changed_line_number]
 
         if self.invalid_change(changed_line):
-            raise InvalidFixError(self.missing_statement() + ' does not exist in line ' + str(self.lineno))
+            raise InvalidFixError(self.missing_statement() + ' does not exist in line ' + str(self.lineno) +
+                                  '. Line ' + str(self.lineno) + ' of the given buggy program is: ' + str(changed_line))
 
         self.apply_fix(changed_line)
 

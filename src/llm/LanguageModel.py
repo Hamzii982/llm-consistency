@@ -212,7 +212,8 @@ class LanguageModel:
 
         if prompt_incorrect_fixes != '':
             prompt_incorrect_fixes += 'Can you provide the minimal list of fixes according to the grammar:\n' + \
-                                      self.prompt_grammar + 'Do not comment, do not explain.'
+                                      self.prompt_grammar + 'Pay attention at the line numbers. Do not comment, ' \
+                                                            'do not explain.'
             return self.__invalid_fix(conversation, buggy_program, fixed_program, counter, gpt_fixes,
                                       prompt_incorrect_fixes)
 
