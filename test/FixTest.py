@@ -70,6 +70,10 @@ class FixTest(TestCase):
         self.assertRaises(InvalidFixError, self.factory.create, 1, "remove \"from math import sqrt\" because this "
                                                                    "module is not needed", True)
 
+    def test_replace_no_change(self):
+        self.assertRaises(InvalidFixError, self.factory.create, 14, "replace v = 0 with v = 0 because the "
+                                                                    "initialization is correct", True)
+
     def test_function_call(self):
         self.factory.create(9, 'replace "k.append(c)" with "k.append(b)" because c > b', True)
 

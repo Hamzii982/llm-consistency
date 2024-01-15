@@ -122,6 +122,8 @@ class FixesFactory:
             stmt2 = replacement[index + len(str(Keyword.WITH)):].lstrip()
             if stmt2 == '' or stmt2 == '""':
                 return None, 'please use <remove> instead'
+            if stmt1 == stmt2:
+                return None, 'the lines which remain unchanged should not be listed as fixes'
             if not self.is_valid_statement(stmt1):
                 if replacement.count(',') > 3:
                     return None, hint
