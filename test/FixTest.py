@@ -62,6 +62,10 @@ class FixTest(TestCase):
         self.factory.create(11, "replace for i in range(10): with for i in range(10): print(\"Hello world\") "
                                 "because debugging statements are useful", True)
 
+    def test_add_multiple_lines(self):
+        self.factory.create(2, "create new line and add \" for i in range(min(a, b)):\n v += S1[i] + S2[i]\" because"
+                               " the sum has to be computed separately", True)
+
     def test_remove_import(self):
         self.assertRaises(InvalidFixError, self.factory.create, 1, "remove \"from math import sqrt\" because this "
                                                                    "module is not needed", True)
