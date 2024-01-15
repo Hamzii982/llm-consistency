@@ -10,6 +10,7 @@ class PromptGenerator:
         self.prompt = ''
         for path in paths:
             if path.endswith('.py'):
+                self.prompt += 'Buggy Program:\n'
                 self.prompt += '```' + '\n'
                 lines = Path(path).read_text().split('\n')
                 for line in lines:

@@ -225,5 +225,6 @@ class LanguageModel:
         fixed_program = self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
                                                   test_driver, changes)
         buggy_program: str = Path(buggy_program_path).read_text()
-        fixes = self.answer_fixes(conversation, buggy_program, fixed_program)
+        python_fixed_program: str = 'Fixed Program:\n' + '```' + '\n' + fixed_program + '```' + '\n'
+        fixes = self.answer_fixes(conversation, buggy_program, python_fixed_program)
         return fixed_program, fixes
