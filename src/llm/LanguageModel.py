@@ -86,7 +86,8 @@ class LanguageModel:
                     counter = counter + 1
                     conversation.append({'role': 'assistant', 'content': gpt_fixed_program})
                     prompt = PromptGenerator([os.path.join('prompts',
-                                             'incremental_repair_instructions')]).get_prompt('<x>', str(counter))
+                                                           'incremental_repair_instructions')]).get_prompt('<x>',
+                                                                                                           str(counter))
                     conversation.append({'role': 'user', 'content': prompt})
                     return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
                                                      test_driver, counter)
@@ -154,9 +155,9 @@ class LanguageModel:
         return fixed_program
 
     def __invalid_fix(self, conversation: List, buggy_program: str, fixed_program: str, counter: int, gpt_fixes,
-                      prompt_incorrect_fix: str) -> List[Fix] | None:
+                      prompt_incorrect_fixes: str) -> List[Fix] | None:
         conversation.append({'role': 'assistant', 'content': gpt_fixes})
-        conversation.append({'role': 'user', 'content': prompt_incorrect_fix})
+        conversation.append({'role': 'user', 'content': prompt_incorrect_fixes})
         return self.answer_fixes(conversation, buggy_program, fixed_program, counter + 1)
 
     def answer_fixes(self, conversation: List, buggy_program: str, fixed_program: str, counter: int = 0) -> \
@@ -181,20 +182,16 @@ class LanguageModel:
 
         gpt_fixes_lines = gpt_fixes.split('\n')
 
+        prompt_incorrect_fixes = ''
+
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
+            lineno = -1  # default, to mark an error
+            text = gpt_fix
             if not matched:
                 if self.__check_fixes:
-                    prompt_incorrect_fix = 'The fix ' + gpt_fix + ' does not follow the expected format: ' \
-                                           '"Line" <program line number>":" <fix>' + \
-                                           '\nOther fixes may also be incorrect, I only listed the first one.\n' \
-                                           'Can you provide the correct list of fixes according to this format? ' \
-                                           'Do not comment, do not explain.'
-                    return self.__invalid_fix(conversation, buggy_program, fixed_program, counter,
-                                              gpt_fixes, prompt_incorrect_fix)
-                else:
-                    lineno = -1  # default, to mark an error
-                    text = gpt_fix
+                    prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' does not follow the expected format: ' \
+                                                                     '"Line" <program line number>":" <fix>' + '\n'
             else:
                 lineno = int(matched.group(1))
                 text = matched.group(2).lstrip()
@@ -204,20 +201,17 @@ class LanguageModel:
                     try:
                         fix.apply_to_program(Program(buggy_program))
                     except InvalidFixError as e:
-                        prompt_incorrect_fix = 'The fix ' + gpt_fix + ' is incorrect:' + e.hint + \
-                                               '\nOther fixes may also be incorrect, I only listed the first one.\n' \
-                                               'Can you provide the minimal list of fixes according to the grammar:' \
-                                               '\n' + self.prompt_grammar + 'Do not comment, do not explain.'
-                        return self.__invalid_fix(conversation, buggy_program, fixed_program, counter,
-                                                  gpt_fixes, prompt_incorrect_fix)
+                        prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' is incorrect: ' + e.hint + '\n'
                 fixes.append(fix)
             except InvalidFixError as e:
-                prompt_incorrect_fix = 'The fix ' + gpt_fix + ' does not follow the expected grammar:\n' + e.hint + \
-                                       '\nOther fixes may also be incorrect, I only listed the first one.\n' \
-                                       'Can you provide the minimal list of fixes according to the grammar:\n' + \
-                                       self.prompt_grammar + 'Do not comment, do not explain.'
-                return self.__invalid_fix(conversation, buggy_program, fixed_program, counter,
-                                          gpt_fixes, prompt_incorrect_fix)
+                prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' does not follow the expected grammar: ' + \
+                                          e.hint + '\n'
+
+        if prompt_incorrect_fixes != '':
+            prompt_incorrect_fixes += 'Can you provide the minimal list of fixes according to the grammar:\n' + \
+                                      self.prompt_grammar + 'Do not comment, do not explain.'
+            return self.__invalid_fix(conversation, buggy_program, fixed_program, counter, gpt_fixes,
+                                      prompt_incorrect_fixes)
 
         return fixes
 
