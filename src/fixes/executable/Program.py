@@ -14,11 +14,8 @@ class Program:
             self.program_lines.append(ProgramLine(number, line))
 
     def __str__(self):
-        as_string = ''
-        for program_line in self.program_lines:
-            if not program_line.removed:
-                as_string += str(program_line) + '\n'
-        return as_string
+        remaining_lines = [str(program_line) for program_line in self.program_lines if not program_line.removed]
+        return '\n'.join(remaining_lines)
 
     # after all the fixes have been applied, check if the modified program is syntactically correct
     def check(self):
