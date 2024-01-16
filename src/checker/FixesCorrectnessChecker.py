@@ -61,21 +61,22 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                 record_result(fixes_path, incorrect, as_comment('The following fix is invalid:\n' + str(fix)),
                               explanation=e.hint)
                 return
-        actual_program: str = str(actual_fixed_program)
+        program_with_fixes: str = str(actual_fixed_program)
         try:
             actual_fixed_program.check()
         except InvalidFixError as e:
             record_result(fixes_path, incorrect, as_comment('The resulting program is syntactically incorrect:\n' +
-                                                            actual_program), explanation=e.hint)
+                                                            program_with_fixes), explanation=e.hint)
             return
-        if fixed_program == actual_program:
+        program_with_fixes = actual_fixed_program.format()
+        if fixed_program == program_with_fixes:
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
         else:
-            print(fixed_program)
-            print(actual_program)
+            print('LLM fixed program: \n' + fixed_program)
+            print('Program obtained by applying the fixes: \n' + program_with_fixes)
             record_result(fixes_path, incorrect, as_comment('Fixed program: \n' + fixed_program + '\n' +
                                                             'Program obtained by applying the fixes: \n' +
-                                                            actual_program))
+                                                            program_with_fixes))
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),

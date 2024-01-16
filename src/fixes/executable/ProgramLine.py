@@ -4,6 +4,7 @@ class ProgramLine:
         self.lineno: int = lineno
         self.content: str = content
         self.removed: bool = False
+        self.test_driver: bool = False
 
     def __str__(self):
         return self.content
