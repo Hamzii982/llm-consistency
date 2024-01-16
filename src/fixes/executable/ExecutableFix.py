@@ -17,15 +17,17 @@ class ExecutableFix(Fix):
     def apply_to_program(self, buggy_program: Program, fixed_program: Program):
         changed_line_number = self.lineno - 1  # line numbers start at 1 but Python arrays are indexed from 0
 
-        program_lines = buggy_program.program_lines
-        changed_line: ProgramLine = program_lines[changed_line_number]
+        buggy_program_lines = buggy_program.program_lines
+        fixed_program_lines = fixed_program.program_lines
 
-        if changed_line == fixed_program.program_lines[changed_line_number]:
-            raise InvalidFixError('the line ' + str(self.lineno) + ' was not changed')
-
-        number_of_lines = len(program_lines)
+        number_of_lines = len(buggy_program_lines)
         if changed_line_number >= number_of_lines:
             raise InvalidFixError('the program has only ' + str(number_of_lines) + ' lines')
+
+        changed_line: ProgramLine = buggy_program_lines[changed_line_number]
+
+        if len(fixed_program_lines) > changed_line_number and changed_line == fixed_program_lines[changed_line_number]:
+            raise InvalidFixError('the line ' + str(self.lineno) + ' was not changed')
 
         if self.invalid_change(changed_line):
             raise InvalidFixError(self.missing_statement() + ' does not exist in line ' + str(self.lineno) +
