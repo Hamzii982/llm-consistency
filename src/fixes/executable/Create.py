@@ -19,3 +19,4 @@ class Create(ExecutableFix):
         # insert a new line before the changed line
         new_line: str = self.indentation + self.stmt
         changed_line.content = new_line + '\n' + changed_line.content
+        changed_line.removed = False
