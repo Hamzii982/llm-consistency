@@ -183,6 +183,7 @@ class LanguageModel:
         gpt_fixes_lines = gpt_fixes.split('\n')
 
         prompt_incorrect_fixes = ''
+        llm_fixed_program: Program = Program(fixed_program)
 
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
@@ -201,7 +202,7 @@ class LanguageModel:
                 fix: Fix = self.__factory.create(lineno, text, check=self.__check_fixes)
                 if self.__check_fixes and isinstance(fix, ExecutableFix):
                     try:
-                        fix.apply_to_program(Program(buggy_program))
+                        fix.apply_to_program(Program(buggy_program), llm_fixed_program)
                     except InvalidFixError as e:
                         prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' is incorrect: ' + e.hint + '\n'
                         continue

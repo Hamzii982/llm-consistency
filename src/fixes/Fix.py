@@ -21,5 +21,5 @@ class Fix(ABC):
     def __hash__(self):
         return self.lineno.__hash__() + self.text.__hash__()
 
-    def apply_to_program(self, program: Program):
+    def apply_to_program(self, buggy_program: Program, fixed_program: Program):
         pass

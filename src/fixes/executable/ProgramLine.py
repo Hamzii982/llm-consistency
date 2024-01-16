@@ -7,3 +7,10 @@ class ProgramLine:
 
     def __str__(self):
         return self.content
+
+    def __eq__(self, other):
+        if isinstance(other, ProgramLine):
+            if self.lineno != other.lineno:
+                return False
+            return self.content == other.content
+        return False
