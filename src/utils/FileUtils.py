@@ -29,13 +29,21 @@ def name_without_extension(file_path: str) -> str:
     return os.path.splitext(os.path.basename(file_path))[0]
 
 
-def get_result_file_content(path: str) -> str | None:
+def get_result_file_content(path: str, remove_final_comments: bool = False) -> str | None:
     if os.path.isfile(path):
         with open(path, 'r') as cached_result:
             file_content = cached_result.read()
             index = file_content.find('\n\n# Result cached on:')
             if index != -1:
-                return file_content[:index]
+                file_content = file_content[:index]
+            if path.endswith('.py') and remove_final_comments:
+                file_content_without_comments = ''
+                lines = file_content.split('\n')
+                for line in lines:
+                    file_content_without_comments += line + '\n'
+                    if line.startswith(str(DriverCode.END)):
+                        break  # do not include anything after the driver code (e.g., info about the mutation)
+                return file_content_without_comments
             return file_content
     return None
 

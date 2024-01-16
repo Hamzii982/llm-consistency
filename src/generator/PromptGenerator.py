@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import List
 
-from src.utils.DriverCode import DriverCode
+from src.utils.FileUtils import get_result_file_content
 
 
 class PromptGenerator:
@@ -12,11 +12,7 @@ class PromptGenerator:
             if path.endswith('.py'):
                 self.prompt += 'Buggy Program:\n'
                 self.prompt += '```' + '\n'
-                lines = Path(path).read_text().split('\n')
-                for line in lines:
-                    self.prompt += line + '\n'
-                    if line.startswith(str(DriverCode.END)):
-                        break  # do not include anything after the driver code (e.g., info about the mutation)
+                self.prompt += get_result_file_content(path, remove_final_comments=True)
                 self.prompt += '```' + '\n'
             else:
                 self.prompt += Path(path).read_text()
