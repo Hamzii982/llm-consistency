@@ -26,7 +26,7 @@ class ExecutableFix(Fix):
 
         if self.invalid_change(changed_line):
             raise InvalidFixError(self.missing_statement() + ' does not exist in line ' + str(self.lineno) +
-                                  '. Line ' + str(self.lineno) + ' of the given buggy program is: ' + str(changed_line))
+                                  '. Line ' + str(self.lineno) + ' of the given Buggy Program is: ' + str(changed_line))
 
         self.apply_fix(changed_line)
 

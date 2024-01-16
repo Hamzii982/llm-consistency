@@ -188,7 +188,7 @@ class LanguageModel:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
             if not matched:
                 if self.__check_fixes:
-                    prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' does not follow the expected format: ' \
+                    prompt_incorrect_fixes += 'The output ' + gpt_fix + ' does not follow the expected format: ' \
                                               '"Line" <program line number>":" <fix> "because" <explanation>' + '\n'
                     continue
                 else:
@@ -211,9 +211,9 @@ class LanguageModel:
                                           e.hint + '\n'
 
         if prompt_incorrect_fixes != '':
-            prompt_incorrect_fixes += 'Can you provide the minimal list of fixes according to the grammar:\n' + \
-                                      self.prompt_grammar + 'Pay attention at the line numbers. Do not comment, ' \
-                                                            'do not explain.'
+            prompt_incorrect_fixes += 'Can you provide the minimal list of differences between the Buggy Program and ' \
+                                      'the Fixed Program according to the grammar:\n' + self.prompt_grammar + \
+                                      'Pay attention at the line numbers. Do not comment, do not explain.'
             return self.__invalid_fix(conversation, buggy_program, fixed_program, counter, gpt_fixes,
                                       prompt_incorrect_fixes)
 

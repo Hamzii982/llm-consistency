@@ -1,4 +1,5 @@
-For each fix you made to the given buggy program to obtain the fixed program above, reply with a single line of output of the form:
+Now compare the given Buggy Program with the Fixed Program above. For each line of the Buggy Program which is different
+from the corresponding line in the Fixed Program, reply with a single line of output of the form:
 
 <output> ::= "Line" <program line number>":" <fix> "because" <explanation>
 

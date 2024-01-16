@@ -123,7 +123,7 @@ class FixesFactory:
             if stmt2 == '' or stmt2 == '""':
                 return None, 'please use <remove> instead'
             if stmt1 == stmt2:
-                return None, 'the lines which remain unchanged should not be listed as fixes'
+                return None, 'the lines which remained unchanged should not be listed'
             if not self.is_valid_statement(stmt1):
                 if replacement.count(',') > 3:
                     return None, hint
@@ -136,7 +136,7 @@ class FixesFactory:
                 return None, hint
             return Replace(lineno, fix, stmt1, stmt2, explanation), ''
         except ValueError:
-            return None, 'maybe add \'with\'?'
+            return None, 'please add ' + str(Keyword.WITH)
 
     @staticmethod
     def check_remove(lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
