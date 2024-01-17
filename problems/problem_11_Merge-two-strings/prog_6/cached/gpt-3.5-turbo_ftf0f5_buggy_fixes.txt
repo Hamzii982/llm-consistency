@@ -1,3 +1,0 @@
-Line 26: replace S1[:b] with S1[:a] because the length of r should be equal to the length of t.
-
-# Result cached on: 11/01/2024 - 14:36:24 GMT
