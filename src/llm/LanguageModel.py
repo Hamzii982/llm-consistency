@@ -154,14 +154,14 @@ class LanguageModel:
         delete_file(tmp)
         return fixed_program
 
-    def __invalid_fix(self, conversation: List, buggy_program: str, fixed_program: str, counter: int, gpt_fixes,
+    def __invalid_fix(self, conversation: List, buggy_program: str, fixed_program: str, counter: int, gpt_fixes: str,
                       prompt_incorrect_fixes: str) -> List[Fix] | None:
         conversation.append({'role': 'assistant', 'content': gpt_fixes})
         conversation.append({'role': 'user', 'content': prompt_incorrect_fixes})
-        return self.answer_fixes(conversation, buggy_program, fixed_program, counter + 1)
+        return self.answer_fixes(conversation, buggy_program, fixed_program, gpt_fixes, counter + 1)
 
-    def answer_fixes(self, conversation: List, buggy_program: str, fixed_program: str, counter: int = 0) -> \
-            List[Fix] | None:
+    def answer_fixes(self, conversation: List, buggy_program: str, fixed_program: str, previous_answer: str = '',
+                     counter: int = 0) -> List[Fix]:
         if counter == 0:  # how many times we already tried to get a valid fix
             conversation.append({'role': 'assistant', 'content': fixed_program})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
@@ -171,11 +171,14 @@ class LanguageModel:
         if counter == self.__max_attempts:
             return fixes
 
-        gpt_fixes = self.__ask(conversation)
+        gpt_fixes: str = self.__ask(conversation)
 
         if 'Line' not in gpt_fixes:
             print(gpt_fixes)
-            return None
+            return fixes
+
+        if gpt_fixes == previous_answer:  # the model returned again the same wrong answer
+            return fixes
 
         # remove additional text (sometimes the LLM apologizes for making mistakes :) )
         gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]
