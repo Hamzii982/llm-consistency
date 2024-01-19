@@ -31,6 +31,11 @@ class Program:
         remaining_lines = [str(program_line) for program_line in self.program_lines if not program_line.removed]
         return '\n'.join(remaining_lines)
 
+    def without_transformation(self):
+        remaining_lines = [str(program_line) for program_line in self.program_lines if
+                           not program_line.removed and not program_line.additional_statement]
+        return '\n'.join(remaining_lines)
+
     # after all the fixes have been applied, check if the modified program is syntactically correct
     def check(self):
         try:
@@ -38,11 +43,12 @@ class Program:
         except (IndentationError, SyntaxError) as e:
             raise InvalidFixError(e.msg)
 
-    def format(self) -> str:
+    def format(self, without_tran: bool = False) -> str:
         tmp = os.path.join(os.getcwd(), 'tmp.py')
 
         before_driver = '\n'.join([str(program_line) for program_line in self.program_lines if not program_line.removed
-                                   and not program_line.test_driver])
+                                   and not program_line.test_driver and
+                                   (not without_tran or without_tran and not program_line.additional_statement)])
         write_and_format(tmp, ast.unparse(ast.parse(before_driver)))
         formatted_program = get_result_file_content(tmp)
         test_driver = '\n'.join([str(program_line) for program_line in self.program_lines if not program_line.removed

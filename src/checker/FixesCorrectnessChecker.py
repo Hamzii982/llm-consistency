@@ -71,6 +71,12 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         program_with_fixes = actual_fixed_program.format()
         if fixed_program == program_with_fixes:
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
+            return
+        removed_tran: str = 'The model removed the ' + self.tran.description()
+        program_with_fixes = actual_fixed_program.format(without_tran=True)
+        if fixed_program == program_with_fixes:
+            record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program because: \n' +
+                                                          removed_tran))
         else:
             print('LLM fixed program: \n' + fixed_program)
             print('Program obtained by applying the fixes: \n' + program_with_fixes)
