@@ -32,10 +32,8 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         # validate the fixes for the original buggy program
         fixes_path = get_fixes_path(program_path, self.settings, buggy_program_name)
         if os.path.exists(fixes_path) and not already_validated(fixes_path, results_folders):
-            buggy_program = get_result_file_content(get_buggy_program_path(program_path), remove_final_comments=True)
-            assert buggy_program is not None
             fixed_program = get_cached_program(program_path, self.settings, buggy_program_name)
-            self.check_fixes(program_path, fixes_path, buggy_program, fixed_program)
+            self.check_fixes(program_path, fixes_path, get_buggy_program_path(program_path), fixed_program)
 
         # validate the fixes for the mutated programs
         variants = get_variants(program_path)
@@ -43,14 +41,13 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             variant_name = name_without_extension(variant)
             mutated_fixes_path = get_fixes_path(program_path, self.settings, variant_name)
             if os.path.exists(mutated_fixes_path) and not already_validated(mutated_fixes_path, results_folders):
-                original_variant = get_result_file_content(variant, remove_final_comments=True)
-                assert original_variant is not None
                 fixed_variant = get_cached_program(program_path, self.settings, variant_name)
-                self.check_fixes(program_path, mutated_fixes_path, original_variant, fixed_variant)
+                self.check_fixes(program_path, mutated_fixes_path, variant, fixed_variant)
 
-    def check_fixes(self, program_path: str, fixes_path: str, initial_program: str, fixed_program: str):
+    def check_fixes(self, program_path: str, fixes_path: str, initial_program_path: str, fixed_program: str):
         correct, incorrect = self.program_to_results[program_path]
 
+        initial_program = get_result_file_content(initial_program_path, remove_final_comments=True)
         actual_fixed_program: Program = Program(initial_program)
         llm_fixed_program: Program = Program(fixed_program)
         fixes: List[Fix] = get_fixes(fixes_path, self.settings)
