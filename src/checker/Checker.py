@@ -22,9 +22,8 @@ class Checker(ABC):
             first = True
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
                 statistics_for_problem = []
-                for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-                    if 'testcases' in program:
-                        continue
+                for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
+                    self.create_results_folders(program)
                     stats: Statistics = self.statistics_for_program(problem, program)
                     if first:
                         first = False
