@@ -5,6 +5,7 @@ class ProgramLine:
         self.content: str = content
         self.removed: bool = False
         self.test_driver: bool = False
+        self.additional_statement: bool = False
 
     def __str__(self):
         return self.content

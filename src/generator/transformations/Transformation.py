@@ -4,7 +4,7 @@ from _ast import AST
 from abc import ABC, abstractmethod
 from typing import List
 
-from src.generator.transformations.ChangedStatement import ChangedStatement
+from src.generator.transformations.AdditionalStatement import AdditionalStatement
 from src.utils.DriverCode import DriverCode
 from src.utils.GeneratorUtils import get_line_of_main
 from src.fixes.Fix import Fix
@@ -36,7 +36,7 @@ class Transformation(ABC):
     def apply_to_mutated_fixes(self, fixes: List[Fix], variant: str, explanation: str) -> List[Fix]:
         pass
 
-    def get_changes(self, variant_file: str) -> ChangedStatement:
+    def get_changes(self, variant_file: str) -> AdditionalStatement:
         pass
 
     @staticmethod

@@ -22,7 +22,7 @@ from src.fixes.Fix import Fix
 
 class InsertPrint(Transformation):
 
-    def name(self):
+    def name(self) -> str:
         return 'print'
 
     def description(self) -> str:
@@ -121,8 +121,7 @@ class InsertPrint(Transformation):
     def apply_to_program(self, initial_program: str, variant: str):
         inserted_print: Print = self.get_changes(variant)
 
-        inserted_statement = inserted_print.stmt
-        if not inserted_statement.startswith(self.name()):
+        if not inserted_print.stmt.startswith(self.name()):
             raise UnsupportedTransformationError
 
         program_lines = initial_program.split('\n')
@@ -132,9 +131,7 @@ class InsertPrint(Transformation):
         inserted_last = False
         if len(after) == 0:
             inserted_last = True
-        for i in range(int((inserted_print.colno - 1) / 4)):
-            inserted_statement = '    ' + inserted_statement
-        changed_program = before + inserted_statement + '\n' + after
+        changed_program = before + inserted_print.format() + '\n' + after
 
         try:
             program_node = ast.parse(changed_program)  # check if the transformed program is syntactically correct

@@ -4,13 +4,14 @@ from typing import List
 
 from src.fixes.InvalidFixError import InvalidFixError
 from src.fixes.executable.ProgramLine import ProgramLine
+from src.generator.transformations.AdditionalStatement import AdditionalStatement
 from src.utils.DriverCode import DriverCode
 from src.utils.FileUtils import write_and_format, get_result_file_content, delete_file
 
 
 class Program:
 
-    def __init__(self, program: str):
+    def __init__(self, program: str, additional_stmt: AdditionalStatement = None):
         self.program_lines: List[ProgramLine] = []
         lines = program.split('\n')
         test_driver = False
@@ -21,6 +22,9 @@ class Program:
             program_line.test_driver = test_driver
             if str(DriverCode.END) in line:
                 test_driver = False
+            if additional_stmt is not None:
+                if additional_stmt.lineno - 1 == number and additional_stmt.format() == line:
+                    program_line.additional_statement = True
             self.program_lines.append(program_line)
 
     def __str__(self):

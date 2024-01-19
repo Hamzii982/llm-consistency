@@ -48,8 +48,11 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         correct, incorrect = self.program_to_results[program_path]
 
         initial_program = get_result_file_content(initial_program_path, remove_final_comments=True)
-        actual_fixed_program: Program = Program(initial_program)
-        llm_fixed_program: Program = Program(fixed_program)
+        stmt = None
+        if self.tran.name() in initial_program_path:
+            stmt = self.tran.get_changes(initial_program_path)
+        actual_fixed_program: Program = Program(initial_program, stmt)
+        llm_fixed_program: Program = Program(fixed_program, stmt)
         fixes: List[Fix] = get_fixes(fixes_path, self.settings)
         for fix in fixes:
             try:
