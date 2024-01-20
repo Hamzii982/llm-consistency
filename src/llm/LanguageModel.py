@@ -186,8 +186,19 @@ class LanguageModel:
         gpt_fixes_lines = gpt_fixes.split('\n')
 
         prompt_incorrect_fixes = ''
-        llm_fixed_program: Program = Program(fixed_program)
+        original_program: Program = Program(buggy_program)
+        lines = original_program.length()
 
+        if self.__check_fixes and len(gpt_fixes_lines) > lines:
+            prompt_incorrect_fixes += 'There are more modifications than program lines: the Buggy Program has only ' + \
+                                      str(lines) + ' lines\n'
+            prompt_incorrect_fixes += 'Can you provide the minimal list of differences between the Buggy Program and ' \
+                                      'the Fixed Program according to the grammar:\n' + self.prompt_grammar + \
+                                      'Pay attention at the line numbers. Do not comment, do not explain.'
+            return self.__invalid_fix(conversation, buggy_program, fixed_program, counter,
+                                      '\n'.join(gpt_fixes_lines[:lines + 1]), prompt_incorrect_fixes)
+
+        llm_fixed_program: Program = Program(fixed_program)
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
             if not matched:

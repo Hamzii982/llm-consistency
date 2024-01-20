@@ -31,10 +31,8 @@ class Program:
         remaining_lines = [str(program_line) for program_line in self.program_lines if not program_line.removed]
         return '\n'.join(remaining_lines)
 
-    def without_transformation(self):
-        remaining_lines = [str(program_line) for program_line in self.program_lines if
-                           not program_line.removed and not program_line.additional_statement]
-        return '\n'.join(remaining_lines)
+    def length(self) -> int:
+        return len(self.program_lines)
 
     # after all the fixes have been applied, check if the modified program is syntactically correct
     def check(self):
