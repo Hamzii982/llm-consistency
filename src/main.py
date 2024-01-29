@@ -33,13 +33,13 @@ def main():
 
     program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(settings)
     #program_correctness_checker.delete_results(['.py'])
-    #program_correctness_checker.check_all()
-    #program_correctness_checker.collect_statistics()
+    program_correctness_checker.check_all()
+    program_correctness_checker.collect_statistics()
 
     fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(settings, transformation)
     #fixes_correctness_checker.delete_results(['.txt'])
-    fixes_correctness_checker.check_all()
-    fixes_correctness_checker.collect_statistics()
+    #fixes_correctness_checker.check_all()
+    #fixes_correctness_checker.collect_statistics()
 
     similarity_checker: SimilarityChecker = SimilarityChecker(settings, transformation)
     #similarity_checker.delete_results([])
