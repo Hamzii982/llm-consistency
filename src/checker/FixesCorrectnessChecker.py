@@ -73,8 +73,8 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
             return
         removed_tran: str = 'The model removed the ' + self.tran.description()
-        program_with_fixes = actual_fixed_program.format(without_tran=True)
-        if fixed_program == program_with_fixes:
+        program_with_fixes_no_trans = actual_fixed_program.format(without_tran=True)
+        if fixed_program == program_with_fixes_no_trans:
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program because: \n' +
                                                           removed_tran))
         else:

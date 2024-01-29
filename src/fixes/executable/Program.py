@@ -47,10 +47,14 @@ class Program:
         before_driver = '\n'.join([str(program_line) for program_line in self.program_lines if not program_line.removed
                                    and not program_line.test_driver and
                                    (not without_tran or without_tran and not program_line.additional_statement)])
-        write_and_format(tmp, ast.unparse(ast.parse(before_driver)))
-        formatted_program = get_result_file_content(tmp)
-        test_driver = '\n'.join([str(program_line) for program_line in self.program_lines if not program_line.removed
-                                 and program_line.test_driver])
-        delete_file(tmp)
-        formatted_program += '\n\n' + test_driver + '\n'
-        return formatted_program
+        try:
+            write_and_format(tmp, ast.unparse(ast.parse(before_driver)))
+            formatted_program = get_result_file_content(tmp)
+            test_driver = '\n'.join(
+                [str(program_line) for program_line in self.program_lines if not program_line.removed
+                 and program_line.test_driver])
+            delete_file(tmp)
+            formatted_program += '\n\n' + test_driver + '\n'
+            return formatted_program
+        except (IndentationError, SyntaxError):
+            return ''
