@@ -16,7 +16,8 @@ from src.fixes.executable.ExecutableFix import ExecutableFix
 from src.fixes.executable.Program import Program
 from src.generator.PromptGenerator import PromptGenerator
 from src.fixes.InvalidFixError import InvalidFixError
-from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code
+from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code, \
+    format_fixes
 from src.fixes.Fix import Fix
 from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 
@@ -185,7 +186,7 @@ class LanguageModel:
         # remove additional text (sometimes the LLM apologizes for making mistakes :) )
         gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]
 
-        gpt_fixes_lines = gpt_fixes.split('\n')
+        gpt_fixes_lines = format_fixes(gpt_fixes)
 
         prompt_incorrect_fixes = ''
         original_program: Program = Program(buggy_program)
@@ -206,7 +207,7 @@ class LanguageModel:
             if not matched:
                 if self.__check_fixes:
                     prompt_incorrect_fixes += 'The output ' + gpt_fix + ' does not follow the expected format: ' \
-                                              '"Line" <program line number>":" <fix> "because" <explanation>' + '\n'
+                                              '"Line" <Buggy Program line number>":" <fix> "because" <explanation> \n'
                     continue
                 else:
                     lineno = -1  # default, to mark an error
