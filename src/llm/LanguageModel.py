@@ -96,7 +96,7 @@ class LanguageModel:
                                                                                                            str(counter))
                     conversation.append({'role': 'user', 'content': prompt})
                     return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
-                                                     test_driver, previous_answer, counter)
+                                                     test_driver, gpt_fixed_program, counter)
                 else:
                     return gpt_fixed_program
 
@@ -141,7 +141,7 @@ class LanguageModel:
                                             'Do not comment, do not explain.'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_program})
                 return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
-                                                 test_driver, previous_answer, counter + 1)
+                                                 test_driver, gpt_fixed_program, counter + 1)
         elif self.__independent_queries and counter < self.__max_attempts:
             validation_test_cases, test_testcases = self.__checker.program_to_testcases[program_path]
             result: CorrectnessResult = self.__checker.validate_file(tmp, validation_test_cases)
@@ -155,7 +155,7 @@ class LanguageModel:
                                                                     'I’m working on a new Python')
             conversation.append({'role': 'user', 'content': prompt_repair})
             return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
-                                             test_driver, previous_answer, counter + 1)
+                                             test_driver, gpt_fixed_program, counter + 1)
 
         delete_file(tmp)
         return fixed_program
