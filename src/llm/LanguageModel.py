@@ -27,9 +27,11 @@ class LanguageModel:
                  check_fixes: bool, max_attempts: int, checker: ProgramCorrectnessChecker):
         self.__model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
-                                             os.path.join('prompts', 'grammar'),
+                                             os.path.join('prompts', 'grammar_output'),
+                                             os.path.join('prompts', 'grammar_fixes'),
                                              os.path.join('prompts', 'fixes_instructions')]).get_prompt()
-        self.prompt_grammar = PromptGenerator([os.path.join('prompts', 'grammar')]).get_prompt()
+        self.prompt_grammar = PromptGenerator([os.path.join('prompts', 'grammar_output'),
+                                               os.path.join('prompts', 'grammar_fixes')]).get_prompt()
         self.__independent_queries = independent_queries
         self.__incremental_prompting = incremental_prompting
         self.__check_fixed_program = check_fixed_program
