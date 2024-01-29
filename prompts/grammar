@@ -1,9 +1,9 @@
-<output> ::= "Line" <program line number>":" <fix> "because" <explanation>
+<output> ::= "Line" <Buggy Program line number>":" <fix> "because" <explanation>
 <fix> ::= <create> | <replace> | <remove>
 <create> ::= "create new line and add" <indentation> <stmt>
 <replace> ::= "replace" <stmt> "with" <stmt>
 <remove> ::= "remove entirely"
-<conditional> ::= "if" <expr> "else" <expr>
 <indentation> ::= <whitespace>*
 <stmt> ::= "while" <expr> | "for" <expr> | "if" <expr> | "elif" <expr> | "return" <expr> | "print(" <expr> ")" | "class" <name> | "def" <expr> | <var>+ <op> <expr>+ | <var>+ <op> <conditional>+ | <var>.<fct call>
 <op> ::= "=" | "+=" | "-="
+<conditional> ::= "if" <expr> "else" <expr>
