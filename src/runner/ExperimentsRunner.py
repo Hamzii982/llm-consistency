@@ -6,8 +6,7 @@ from src.llm.LanguageModel import LanguageModel
 from src.runner.Settings import Settings
 from src.utils.FileUtils import write_and_format, create_folder, name_without_extension, delete_file
 from src.utils.RunnerUtils import get_variants, get_llm_fixed_program_path, get_fixes_path, as_comment, as_string, \
-    get_test_driver, get_cached_results, rename_results_for_settings, files_for_settings, \
-    copy_results_for_settings
+    get_test_driver, get_cached_results, files_for_settings
 from src.fixes.Fix import Fix
 from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 
@@ -72,12 +71,6 @@ class ExperimentsRunner:
                 cached_fixes.write(as_string(fixes))
                 today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
                 cached_fixes.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))
-
-    def rename_cached_results(self, new_settings: Settings):
-        rename_results_for_settings('cached', self.settings, new_settings)
-
-    def copy_cached_results(self, new_settings: Settings, extension: str):
-        copy_results_for_settings('cached', self.settings, new_settings, extension)
 
     def delete_cached_results(self, extensions: [str]):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
