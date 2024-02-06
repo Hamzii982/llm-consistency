@@ -56,9 +56,35 @@ def main():
     transformation: Transformation = InsertPrint()
     generator: VariantGenerator = VariantGenerator([transformation])
 
-    base_settings_gpt_35_turbo: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
-                                                    check_fixed_program=False, percentage_for_validation=0,
-                                                    check_fixes=False, max_attempts=1)
+    base_settings_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
+                                          percentage_for_validation=0, check_fixes=False, max_attempts=1)
+
+    settings_check_program_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
+                                                   check_fixed_program=True, percentage_for_validation=50,
+                                                   check_fixes=False, max_attempts=5)
+
+    settings_check_fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
+                                                 check_fixed_program=False, percentage_for_validation=0,
+                                                 check_fixes=True, max_attempts=5)
+
+    settings_check_program_and_fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
+                                                             check_fixed_program=True, percentage_for_validation=50,
+                                                             check_fixes=True, max_attempts=5)
+
+    base_settings_4: Settings = Settings(model='gpt-4', incremental_prompting=False, check_fixed_program=False,
+                                         percentage_for_validation=0, check_fixes=False, max_attempts=1)
+
+    settings_check_program_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
+                                                  check_fixed_program=True, percentage_for_validation=50,
+                                                  check_fixes=False, max_attempts=5)
+
+    settings_check_fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
+                                                check_fixed_program=False, percentage_for_validation=0,
+                                                check_fixes=True, max_attempts=5)
+
+    settings_check_program_and_fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
+                                                            check_fixed_program=True, percentage_for_validation=50,
+                                                            check_fixes=True, max_attempts=5)
 
 
 if __name__ == '__main__':
