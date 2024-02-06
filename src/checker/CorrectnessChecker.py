@@ -2,9 +2,8 @@ import os
 
 from src.checker.Checker import Checker
 from src.runner.Settings import Settings
-from src.utils.CheckerUtils import delete_results_for_settings
 from src.utils.FileUtils import create_folder
-from src.utils.RunnerUtils import rename_results_for_settings
+from src.utils.SettingsUtils import rename_results_for_settings, delete_results_for_settings
 
 
 class CorrectnessChecker(Checker):

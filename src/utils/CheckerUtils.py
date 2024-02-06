@@ -9,7 +9,8 @@ from sortedcontainers import SortedSet
 from src.runner.Settings import Settings
 from src.utils.FileUtils import delete_file, delete_folder
 from src.fixes.Fix import Fix
-from src.utils.RunnerUtils import as_comment, files_for_settings
+from src.utils.RunnerUtils import as_comment
+from src.utils.SettingsUtils import files_for_settings
 
 
 def record_result(file: str, folder: str, expected_output: str, explanation=''):
@@ -23,17 +24,6 @@ def record_result(file: str, folder: str, expected_output: str, explanation=''):
         updated_file.write('\n' + expected_output)
         if explanation != '':
             updated_file.write('\n' + as_comment('Reason: ' + explanation))
-
-
-def delete_results_for_settings(folder_name: str, settings: Settings, extensions: [str]):
-    for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-        for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
-            folder = os.path.join(program, folder_name)
-            if os.path.isdir(folder):
-                for file in files_for_settings(folder, settings, extensions):
-                    delete_file(file)
-                if len(os.listdir(folder)) == 0:
-                    delete_folder(folder)
 
 
 def get_fixed_program_path(program_path: str) -> str:

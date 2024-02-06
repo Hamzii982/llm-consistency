@@ -1,7 +1,5 @@
 from math import floor
 
-from src.utils.RunnerUtils import copy_results_for_settings, rename_results_for_settings
-
 
 class Settings:
 
@@ -47,9 +45,3 @@ class Settings:
             as_string += 'f'
         as_string += str(self.max_attempts)
         return as_string
-
-    def copy_cached_results(self, new_settings: 'Settings', extension: str):
-        copy_results_for_settings('cached', self, new_settings, extension)
-
-    def rename_cached_results(self, new_settings: 'Settings'):
-        rename_results_for_settings('cached', self, new_settings)

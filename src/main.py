@@ -20,7 +20,7 @@ def generate(generator: VariantGenerator):
 
 def run(settings: Settings):
     runner: ExperimentsRunner = ExperimentsRunner(settings)
-    runner.delete_cached_results(['.txt', '.py'])
+    #runner.delete_cached_results(['.txt', '.py'])
     runner.run_all()
 
 
@@ -85,6 +85,12 @@ def main():
     settings_check_program_and_fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
                                                             check_fixed_program=True, percentage_for_validation=50,
                                                             check_fixes=True, max_attempts=5)
+
+    run(base_settings_35)
+    check_program_correctness(base_settings_35)
+    check_fixes_correctness(base_settings_35, transformation)
+    check_consistency(base_settings_35, transformation)
+    check_similarity(base_settings_35, transformation)
 
 
 if __name__ == '__main__':
