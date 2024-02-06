@@ -9,7 +9,6 @@ from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cache
 from src.utils.CheckerUtils import record_result, same_fixes, count_results, already_validated, get_files
 from src.checker.statistical_results.ConsistencyStatistics import ConsistencyStatistics
 from src.checker.Checker import Checker
-from src.utils.SettingsUtils import rename_results_for_settings, delete_results_for_settings
 
 
 class ConsistencyChecker(Checker):
@@ -139,16 +138,6 @@ class ConsistencyChecker(Checker):
                sts.inconsistent_program + sts.not_applicable_tran)
         assert(sts.tested_variants == sts.consistent_fixes + sts.inconsistent_fixes + sts.invalid_fixes)
         return sts
-
-    def delete_results(self, extensions: [str]):
-        delete_results_for_settings('consistent', self.settings, extensions)
-        delete_results_for_settings('inconsistent', self.settings, extensions)
-        delete_results_for_settings('unknown', self.settings, extensions)
-
-    def rename_results(self, new_settings: Settings):
-        rename_results_for_settings('consistent', self.settings, new_settings)
-        rename_results_for_settings('inconsistent', self.settings, new_settings)
-        rename_results_for_settings('unknown', self.settings, new_settings)
 
     def type(self) -> str:
         return 'consistency'

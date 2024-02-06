@@ -3,7 +3,6 @@ import os
 from src.checker.Checker import Checker
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder
-from src.utils.SettingsUtils import rename_results_for_settings, delete_results_for_settings
 
 
 class CorrectnessChecker(Checker):
@@ -18,11 +17,3 @@ class CorrectnessChecker(Checker):
         create_folder(correct)
         create_folder(incorrect)
         self.program_to_results[program_path] = (correct, incorrect)
-
-    def delete_results(self, extensions: [str]):
-        delete_results_for_settings('correct', self.settings, extensions)
-        delete_results_for_settings('incorrect', self.settings, extensions)
-
-    def rename_results(self, new_settings: Settings):
-        rename_results_for_settings('correct', self.settings, new_settings)
-        rename_results_for_settings('incorrect', self.settings, new_settings)

@@ -47,9 +47,3 @@ class Checker(ABC):
 
     def type(self) -> str:
         pass
-
-    def delete_results(self, extensions: [str]):
-        pass
-
-    def rename_results(self, new_settings: Settings):
-        pass

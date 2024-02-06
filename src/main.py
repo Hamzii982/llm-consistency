@@ -20,36 +20,58 @@ def generate(generator: VariantGenerator):
 
 def run(settings: Settings):
     runner: ExperimentsRunner = ExperimentsRunner(settings)
-    #runner.delete_cached_results(['.txt', '.py'])
     runner.run_all()
 
 
 def check_consistency(settings: Settings, transformation: Transformation):
     consistency_checker: ConsistencyChecker = ConsistencyChecker(settings, transformation)
-    consistency_checker.delete_results(['.txt'])
     consistency_checker.check_all()
     consistency_checker.collect_statistics()
 
 
 def check_program_correctness(settings: Settings):
     program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(settings)
-    program_correctness_checker.delete_results(['.py'])
     program_correctness_checker.check_all()
     program_correctness_checker.collect_statistics()
 
 
 def check_fixes_correctness(settings: Settings, transformation: Transformation):
     fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(settings, transformation)
-    fixes_correctness_checker.delete_results(['.txt'])
     fixes_correctness_checker.check_all()
     fixes_correctness_checker.collect_statistics()
 
 
 def check_similarity(settings: Settings, transformation: Transformation):
     similarity_checker: SimilarityChecker = SimilarityChecker(settings, transformation)
-    similarity_checker.delete_results([])
+    #similarity_checker.delete_results()
     similarity_checker.check_all()
     similarity_checker.collect_statistics()
+
+
+def delete_results(folders: [str], settings: Settings, extensions: [str]):
+    for folder in folders:
+        settings.delete_results(folder, extensions)
+
+
+def rename_results(folders: [str], settings: Settings, new_settings: Settings):
+    for folder in folders:
+        settings.rename_results(folder, new_settings)
+
+
+def delete_consistency_results(settings: Settings, extensions: [str]):
+    delete_results(['consistent', 'inconsistent', 'unknown'], settings, extensions)
+
+
+def rename_consistency_results(settings: Settings, extensions: [str]):
+    rename_results(['consistent', 'inconsistent', 'unknown'], settings, extensions)
+
+
+def delete_correctness_results(settings: Settings, extensions: [str]):
+    delete_results(['correct', 'incorrect'], settings, extensions)
+
+
+def rename_correctness_results(settings: Settings, extensions: [str]):
+    rename_results(['correct', 'incorrect'], settings, extensions)
 
 
 def main():

@@ -68,7 +68,7 @@ class SimilarityChecker(Checker):
                     output_file.write(line)
         shutil.move(tmp, file_path)
 
-    def delete_results(self, extensions: [str]):
+    def delete_results(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
                 fixed_program_path = llm_fixed_program_path(program, self.settings)

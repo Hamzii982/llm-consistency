@@ -1,5 +1,11 @@
 from math import floor
 
+import os
+import shutil
+from typing import List
+
+from src.utils.FileUtils import delete_file, delete_folder
+
 
 class Settings:
 
@@ -12,7 +18,7 @@ class Settings:
         if self.check_fixed_program:
             # the percentage of test cases that should be used for validation (i.e., are given to the LLM if the
             # correctness validation of the fixed program fails (the rest are used for the final evaluation)
-            assert(percentage_for_validation > 0.0)
+            assert (percentage_for_validation > 0.0)
             self.percentage_for_validation: float = percentage_for_validation
         else:
             self.percentage_for_validation = 0.0
@@ -45,3 +51,43 @@ class Settings:
             as_string += 'f'
         as_string += str(self.max_attempts)
         return as_string
+
+    @staticmethod
+    def required_extension(file_name: str, extensions: [str]) -> bool:
+        for extension in extensions:
+            if file_name.endswith(extension):
+                return True
+        return False
+
+    def get_files(self, folder, extensions: [str]) -> List:
+        return [f.path for f in os.scandir(folder) if f.is_file() and self.required_extension(f.name, extensions) and
+                str(self) in f.name]
+
+    def delete_results(self, folder_name: str, extensions: [str]):
+        for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+            for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+                folder = os.path.join(program, folder_name)
+                if os.path.isdir(folder):
+                    for file in self.get_files(folder, extensions):
+                        delete_file(file)
+                    if len(os.listdir(folder)) == 0:
+                        delete_folder(folder)
+
+    def copy_results(self, folder_name: str, new_settings: 'Settings', extension: str):
+        for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+            for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
+                folder = os.path.join(program, folder_name)
+                if os.path.isdir(folder):
+                    for file in self.get_files(folder, [extension]):
+                        new_file_path = file.replace(str(self), str(new_settings))
+                        shutil.copy(file, new_file_path)
+
+    def rename_results(self, folder_name: str, new_settings: 'Settings'):
+        for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
+            for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
+                folder = os.path.join(program, folder_name)
+                if os.path.isdir(folder):
+                    for file in self.get_files(folder, ['.py', '.txt']):
+                        new_file_path = file.replace(str(self), str(new_settings))
+                        shutil.move(file, new_file_path)
+

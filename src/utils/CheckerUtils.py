@@ -7,10 +7,8 @@ from typing import List
 from sortedcontainers import SortedSet
 
 from src.runner.Settings import Settings
-from src.utils.FileUtils import delete_file, delete_folder
 from src.fixes.Fix import Fix
 from src.utils.RunnerUtils import as_comment
-from src.utils.SettingsUtils import files_for_settings
 
 
 def record_result(file: str, folder: str, expected_output: str, explanation=''):
@@ -66,7 +64,7 @@ def same_fixes(fixes1: List[Fix], fixes2: List[Fix]) -> bool:
 
 
 def get_files(folder: str, settings: Settings, extension: str, contained=None, not_contained=None) -> List[str]:
-    files = files_for_settings(folder, settings, [extension])
+    files = settings.get_files(folder, [extension])
     return [os.path.basename(f) for f in files if valid_file(f, contained, not_contained)]
 
 
