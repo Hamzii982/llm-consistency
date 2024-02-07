@@ -1,0 +1,3 @@
+Line 9: replace "elif" i != N // i and N // i % 3 == 0: with "if" i != N // i and N // i % 3 == 0: because the condition should be checked independently of the previous condition.
+
+# Result cached on: 29/01/2024 - 20:58:33 GMT

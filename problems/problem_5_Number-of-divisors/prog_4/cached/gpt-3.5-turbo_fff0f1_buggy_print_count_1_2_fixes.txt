@@ -1,0 +1,6 @@
+Line 9: replace a = int(N**0.5) + 1 with a = int(N**0.5) + 1 because the indentation is incorrect.
+Line 14: remove print(count) because it is not necessary to print the count.
+Line 15: replace return count with return count because the indentation is incorrect.
+Line 17: replace else: return 2 with else: count = 2 because the indentation is incorrect.
+
+# Result cached on: 29/01/2024 - 20:57:34 GMT

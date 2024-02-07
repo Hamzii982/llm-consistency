@@ -1,0 +1,3 @@
+Line 9: replace "if i < m:" with "if i < n:" because the condition should be based on the length of string S1, not S2.
+
+# Result cached on: 29/01/2024 - 20:55:47 GMT

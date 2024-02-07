@@ -1,0 +1,6 @@
+Line 6: replace print(N) with remove entirely because it is a debugging statement.
+Line 9: replace ans.append(1) with remove entirely because it is not needed.
+Line 11: replace a = 1 with a = 0 because the Fibonacci series starts with 0.
+Line 17: replace ans.append(1) with remove entirely because it is not needed.
+
+# Result cached on: 29/01/2024 - 21:06:23 GMT

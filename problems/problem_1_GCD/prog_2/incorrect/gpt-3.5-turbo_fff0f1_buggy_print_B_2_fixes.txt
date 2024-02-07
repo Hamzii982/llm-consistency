@@ -1,0 +1,46 @@
+Line 4: replace a = min(A, B) with while B: because the original line initializes a to the minimum of A and B, but the fixed line implements the Euclidean algorithm for finding the GCD of A and B.
+Line 5: remove the for loop entirely because the fixed program uses a while loop instead to implement the Euclidean algorithm.
+Line 6: replace if A % i == 0 and B % i == 0: with A, B = (B, A % B) because the fixed line updates A and B using the Euclidean algorithm.
+Line 7: remove the return statement entirely because the fixed program returns A after the while loop.
+Line 8: remove the print(B) statement entirely because it is not needed in the fixed program.
+
+# Result cached on: 29/01/2024 - 21:06:12 GMT
+
+# Experiment performed on: 06/02/2024 - 09:53:11 GMT
+
+# Fixed program: 
+# class Solution:
+#     def gcd(self, A, B):
+#         while B:
+#             A, B = (B, A % B)
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def gcd(self, A, B):
+#         a = min(A, B)
+#         for i in range(a + 1, 1, -1):
+#             if A % i == 0 and B % i == 0:
+#                 return i
+#         print(B)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
