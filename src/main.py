@@ -58,8 +58,21 @@ def rename_results(folders: [str], settings: Settings, new_settings: Settings):
         settings.rename_results(folder, new_settings)
 
 
+def copy_results(folders: [str], settings: Settings, new_settings: Settings, extensions: [str]):
+    for folder in folders:
+        settings.copy_results(folder, new_settings, extensions)
+
+
 def delete_cached_results(settings: Settings, extensions: [str]):
     delete_results(['cached'], settings, extensions)
+
+
+def rename_cached_results(settings: Settings, extensions: [str]):
+    rename_results(['cached'], settings, extensions)
+
+
+def copy_cached_results(settings: Settings, new_settings: Settings, extensions: [str]):
+    copy_results(['cached'], settings, new_settings, extensions)
 
 
 def delete_consistency_results(settings: Settings, extensions: [str]):
@@ -124,12 +137,14 @@ def main():
     # check_consistency(base_settings_35, transformation)
     # check_similarity(base_settings_35, transformation)
 
-    delete_all_results(settings_check_program_35, ['.py', '.txt'])
-    delete_all_results(settings_check_fixes_35, ['.py', '.txt'])
-    delete_all_results(settings_check_program_and_fixes_35, ['.py', '.txt'])
-    delete_all_results(settings_check_program_4, ['.py', '.txt'])
-    delete_all_results(settings_check_fixes_4, ['.py', '.txt'])
-    delete_all_results(settings_check_program_and_fixes_4, ['.py', '.txt'])
+    # delete_all_results(settings_check_program_35, ['.py', '.txt'])
+    # delete_all_results(settings_check_fixes_35, ['.py', '.txt'])
+    # delete_all_results(settings_check_program_and_fixes_35, ['.py', '.txt'])
+    # delete_all_results(settings_check_program_4, ['.py', '.txt'])
+    # delete_all_results(settings_check_fixes_4, ['.py', '.txt'])
+    # delete_all_results(settings_check_program_and_fixes_4, ['.py', '.txt'])
+
+    copy_cached_results(base_settings_35, settings_check_program_35, ['.py'])
 
 
 if __name__ == '__main__':

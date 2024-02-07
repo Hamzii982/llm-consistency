@@ -73,12 +73,12 @@ class Settings:
                     if len(os.listdir(folder)) == 0:
                         delete_folder(folder)
 
-    def copy_results(self, folder_name: str, new_settings: 'Settings', extension: str):
+    def copy_results(self, folder_name: str, new_settings: 'Settings', extensions: [str]):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
                 folder = os.path.join(program, folder_name)
                 if os.path.isdir(folder):
-                    for file in self.get_files(folder, [extension]):
+                    for file in self.get_files(folder, extensions):
                         new_file_path = file.replace(str(self), str(new_settings))
                         shutil.copy(file, new_file_path)
 
