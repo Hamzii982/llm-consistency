@@ -43,7 +43,7 @@ def check_fixes_correctness(settings: Settings, transformation: Transformation):
 
 def check_similarity(settings: Settings, transformation: Transformation):
     similarity_checker: SimilarityChecker = SimilarityChecker(settings, transformation)
-    #similarity_checker.delete_results()
+    # similarity_checker.delete_results()
     similarity_checker.check_all()
     similarity_checker.collect_statistics()
 
@@ -56,6 +56,10 @@ def delete_results(folders: [str], settings: Settings, extensions: [str]):
 def rename_results(folders: [str], settings: Settings, new_settings: Settings):
     for folder in folders:
         settings.rename_results(folder, new_settings)
+
+
+def delete_cached_results(settings: Settings, extensions: [str]):
+    delete_results(['cached'], settings, extensions)
 
 
 def delete_consistency_results(settings: Settings, extensions: [str]):
@@ -74,6 +78,12 @@ def rename_correctness_results(settings: Settings, extensions: [str]):
     rename_results(['correct', 'incorrect'], settings, extensions)
 
 
+def delete_all_results(settings: Settings, extensions: [str]):
+    delete_cached_results(settings, extensions)
+    delete_consistency_results(settings, extensions)
+    delete_correctness_results(settings, extensions)
+
+
 def main():
     transformation: Transformation = InsertPrint()
     generator: VariantGenerator = VariantGenerator([transformation])
@@ -82,7 +92,7 @@ def main():
                                           percentage_for_validation=0, check_fixes=False, max_attempts=1)
 
     settings_check_program_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
-                                                   check_fixed_program=True, percentage_for_validation=50,
+                                                   check_fixed_program=True, percentage_for_validation=0.5,
                                                    check_fixes=False, max_attempts=5)
 
     settings_check_fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
@@ -90,14 +100,14 @@ def main():
                                                  check_fixes=True, max_attempts=5)
 
     settings_check_program_and_fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
-                                                             check_fixed_program=True, percentage_for_validation=50,
+                                                             check_fixed_program=True, percentage_for_validation=0.5,
                                                              check_fixes=True, max_attempts=5)
 
     base_settings_4: Settings = Settings(model='gpt-4', incremental_prompting=False, check_fixed_program=False,
                                          percentage_for_validation=0, check_fixes=False, max_attempts=1)
 
     settings_check_program_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
-                                                  check_fixed_program=True, percentage_for_validation=50,
+                                                  check_fixed_program=True, percentage_for_validation=0.5,
                                                   check_fixes=False, max_attempts=5)
 
     settings_check_fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
@@ -105,14 +115,21 @@ def main():
                                                 check_fixes=True, max_attempts=5)
 
     settings_check_program_and_fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
-                                                            check_fixed_program=True, percentage_for_validation=50,
+                                                            check_fixed_program=True, percentage_for_validation=0.5,
                                                             check_fixes=True, max_attempts=5)
 
-    run(base_settings_35)
-    check_program_correctness(base_settings_35)
-    check_fixes_correctness(base_settings_35, transformation)
-    check_consistency(base_settings_35, transformation)
-    check_similarity(base_settings_35, transformation)
+    # run(base_settings_35)
+    # check_program_correctness(base_settings_35)
+    # check_fixes_correctness(base_settings_35, transformation)
+    # check_consistency(base_settings_35, transformation)
+    # check_similarity(base_settings_35, transformation)
+
+    delete_all_results(settings_check_program_35, ['.py', '.txt'])
+    delete_all_results(settings_check_fixes_35, ['.py', '.txt'])
+    delete_all_results(settings_check_program_and_fixes_35, ['.py', '.txt'])
+    delete_all_results(settings_check_program_4, ['.py', '.txt'])
+    delete_all_results(settings_check_fixes_4, ['.py', '.txt'])
+    delete_all_results(settings_check_program_and_fixes_4, ['.py', '.txt'])
 
 
 if __name__ == '__main__':

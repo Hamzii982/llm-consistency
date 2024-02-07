@@ -18,7 +18,7 @@ class Settings:
         if self.check_fixed_program:
             # the percentage of test cases that should be used for validation (i.e., are given to the LLM if the
             # correctness validation of the fixed program fails (the rest are used for the final evaluation)
-            assert (percentage_for_validation > 0.0)
+            assert (0.0 < percentage_for_validation <= 1.0)
             self.percentage_for_validation: float = percentage_for_validation
         else:
             self.percentage_for_validation = 0.0
