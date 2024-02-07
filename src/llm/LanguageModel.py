@@ -241,10 +241,11 @@ class LanguageModel:
         return fixes
 
     def answer(self, program_path: str, problem_path: str, buggy_program_path: str, test_driver: str,
-               changes: int = 1) -> (str, List[Fix]):
+               fixed_program=None, changes: int = 1) -> (str, List[Fix]):
         conversation: List = self.conversation_prompt_repair(problem_path, buggy_program_path, changes)
-        fixed_program = self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
-                                                  test_driver, '', changes)
+        if fixed_program is None:
+            fixed_program = self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
+                                                      test_driver, '', changes)
         buggy_program: str = Path(buggy_program_path).read_text()
         python_fixed_program: str = 'Fixed Program:\n' + '```' + '\n' + fixed_program + '```' + '\n'
         fixes = self.answer_fixes(conversation, buggy_program, python_fixed_program)
