@@ -139,7 +139,7 @@ def main():
                                                             check_fixed_program=True, percentage_for_validation=0.5,
                                                             check_fixes=True, max_attempts=5)
 
-    # run_and_check(base_settings_35, transformation)
+    run_and_check(base_settings_35, transformation)
 
     # delete_all_results(settings_check_program_35, ['.py', '.txt'])
     # delete_all_results(settings_check_fixes_35, ['.py', '.txt'])

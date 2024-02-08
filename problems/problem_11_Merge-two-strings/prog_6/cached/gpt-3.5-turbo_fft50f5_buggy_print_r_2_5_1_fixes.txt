@@ -1,0 +1,3 @@
+Line 10: replace print(r) with print(v) because it should print the merged string instead of the variable r.
+
+# Result cached on: 08/02/2024 - 11:23:09 GMT

@@ -1,0 +1,42 @@
+Line 5: replace a + 1 with a because the loop should start from a itself, not a + 1.
+
+# Result cached on: 08/02/2024 - 11:33:22 GMT
+
+# Experiment performed on: 08/02/2024 - 11:46:04 GMT
+
+# Fixed program: 
+# class Solution:
+#     def gcd(self, A, B):
+#         while B:
+#             A, B = (B, A % B)
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def gcd(self, A, B):
+#         print(A)
+#         a = min(A, B)
+#         for i in range(a + 1, 1, -1):
+#             if A % i == 0 and B % i == 0:
+#                 return i
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 

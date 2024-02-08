@@ -1,0 +1,3 @@
+Line 6: replace print(A) with return A + B because the program should return the GCD instead of printing it.
+
+# Result cached on: 08/02/2024 - 11:32:13 GMT

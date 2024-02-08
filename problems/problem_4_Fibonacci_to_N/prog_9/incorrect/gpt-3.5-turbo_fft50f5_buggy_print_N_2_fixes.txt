@@ -1,0 +1,70 @@
+Line 7: replace "N == 1" with "N >= 1" because we want to include N in the series if it is greater than or equal to 1.
+
+# Result cached on: 08/02/2024 - 11:33:44 GMT
+
+# Experiment performed on: 08/02/2024 - 11:46:04 GMT
+
+# Fixed program: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         ans = []
+#         if N == 0:
+#             ans.append(0)
+#         if N >= 1:
+#             ans.append(0)
+#             ans.append(1)
+#         a = 0
+#         b = 1
+#         c = a + b
+#         while c <= N:
+#             ans.append(c)
+#             a, b = (b, c)
+#             c = a + b
+#         return ans
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         ans = []
+#         if N == 0:
+#             ans.append(0)
+#         print(N)
+#         if N == 1:
+#             ans.append(0)
+#             ans.append(1)
+#             ans.append(1)
+#         a = 1
+#         b = 1
+#         c = a + b
+#         while c <= N:
+#             ans.append(c)
+#             a, b = (b, c)
+#             c = a + b
+#         return ans
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# 

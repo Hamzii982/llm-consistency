@@ -1,0 +1,54 @@
+Line 4: replace j = len(S) with j = len(S) - 1 because the index of the last character in the string is len(S) - 1, not len(S).
+
+# Result cached on: 08/02/2024 - 11:30:08 GMT
+
+# Experiment performed on: 08/02/2024 - 11:45:56 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         i = 0
+#         j = len(S) - 1
+#         while i < j:
+#             if S[i] != S[j]:
+#                 return 0
+#             i += 1
+#             j -= 1
+#         return 1
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         i = 0
+#         j = len(S)
+#         while i < j:
+#             if S[i] == S[j]:
+#                 i += 1
+#                 j -= 1
+#             else:
+#                 print(j)
+#                 return False
+#         return True
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 

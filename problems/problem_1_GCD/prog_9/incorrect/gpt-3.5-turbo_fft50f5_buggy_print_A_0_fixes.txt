@@ -1,0 +1,49 @@
+Line 3: remove entirely because the print statement is not needed.
+Line 8: replace B with A because the final result should be stored in A instead of B.
+Line 12: replace B with A because the final result should be stored in A instead of B.
+
+# Result cached on: 08/02/2024 - 11:32:15 GMT
+
+# Experiment performed on: 08/02/2024 - 11:46:01 GMT
+
+# Fixed program: 
+# class Solution:
+#     def gcd(self, A, B):
+#         while A != 0 and B != 0:
+#             if A > B:
+#                 A = A % B
+#             else:
+#                 B = B % A
+#         return A + B
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def gcd(self, A, B):
+#         print(A)
+#         while A != 0 and B != 0:
+#             if A > B:
+#                 A = A % B
+#             else:
+#                 B = B % A
+#         return B
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 

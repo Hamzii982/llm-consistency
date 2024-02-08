@@ -1,0 +1,3 @@
+Line 8: replace k.append(c) with k.append(c) because the condition c <= n should be checked before appending c to the list.
+
+# Result cached on: 08/02/2024 - 11:38:38 GMT

@@ -1,0 +1,5 @@
+Line 3: replace "return 1" with "return check(s, si + 1, ri - 1)" because the original code does not check the remaining characters of the string if the current characters are equal.
+Line 7: create new line and add "if s[si] != s[ri]:" because the original code does not handle the case when the current characters are not equal.
+Line 8: replace "return 0" with "return check(s, si + 1, ri - 1)" because the original code does not check the remaining characters of the string if the current characters are not equal.
+
+# Result cached on: 08/02/2024 - 11:31:55 GMT

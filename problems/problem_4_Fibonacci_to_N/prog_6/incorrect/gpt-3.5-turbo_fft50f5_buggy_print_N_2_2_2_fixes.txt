@@ -1,0 +1,75 @@
+Line 9: replace "A.append(1)" with "A.append(n2)" because the Fibonacci series starts with 0 and 1, not 0 and 1.
+Line 12: create new line and add "A.append(n1)" because the Fibonacci series should include the initial value of n1.
+Line 13: create new line and add "A.append(n2)" because the Fibonacci series should include the initial value of n2.
+
+# Result cached on: 08/02/2024 - 11:35:58 GMT
+
+# Experiment performed on: 08/02/2024 - 11:46:06 GMT
+
+# Fixed program: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         A = []
+#         if N == 0:
+#             A.append(0)
+#         elif N == 1:
+#             A.append(0)
+#             A.append(1)
+#         else:
+#             n1 = 0
+#             n2 = 1
+#             A.append(n1)
+#             A.append(n2)
+#             for i in range(2, N + 1):
+#                 n = n1 + n2
+#                 A.append(n)
+#                 n1 = n2
+#                 n2 = n
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         A = []
+#         if N == 0:
+#             A.append(0)
+#         elif N == 1:
+#             A.append(0)
+#             A.append(1)
+#         else:
+#             n1 = 0
+#             n2 = 1
+#             print(N)
+#             for i in range(2, N + 1):
+#                 n = n1 + n2
+#                 A.append(n)
+#                 n1 = n2
+#                 n2 = n
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# 

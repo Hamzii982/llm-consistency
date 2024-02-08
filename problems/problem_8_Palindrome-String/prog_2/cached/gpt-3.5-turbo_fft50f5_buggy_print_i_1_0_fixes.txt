@@ -1,0 +1,3 @@
+Line 4: replace "return 0" with "return 1" because the condition for a palindrome is when the length of S is odd, not even.
+
+# Result cached on: 08/02/2024 - 11:30:58 GMT

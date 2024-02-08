@@ -1,0 +1,3 @@
+Line 5: replace print(a) with a = "" because the original line was printing the value of 'a' instead of initializing it as an empty string.
+
+# Result cached on: 08/02/2024 - 11:24:45 GMT

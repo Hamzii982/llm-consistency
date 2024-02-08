@@ -25,7 +25,8 @@ class ProgramCorrectnessStatistics(Statistics):
 
     def csv_header(self):
         return super().csv_header() + ['Tested fixed programs (original program + variants)', 'Testcases', 'Correct '
-                                       'fixed original program', 'Correct fixed variants', 'Incorrect fixed variants']
+                                       'fixed original program', 'Incorrect fixed original program',
+                                       'Correct fixed variants', 'Incorrect fixed variants']
 
     def as_csv(self):
         return super().as_csv() + [self.tested_programs, self.testcases, self.correct_fixed_program,

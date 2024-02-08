@@ -1,0 +1,6 @@
+Line 9: replace print(b) with print(a) because it should print the length of S1 instead of S2.
+Line 34: replace v += j with v += i because it should concatenate both characters from S1 and S2.
+Line 39: replace v += j with v += i because it should concatenate both characters from S1 and S2.
+Line 44: replace v += j with v += i because it should concatenate both characters from S1 and S2.
+
+# Result cached on: 08/02/2024 - 11:23:59 GMT
