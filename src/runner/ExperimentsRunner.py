@@ -62,6 +62,16 @@ class ExperimentsRunner:
             program, fixes = self.llm.answer(program_path, problem_path, buggy_program_path, test_driver)
             self.cache_results(program_path, program, fixes, buggy_program_name)
         elif fixes is None:  # there are not enough cached results
+
+            base_settings = self.settings.base_settings()
+            if base_settings is not None:
+                _, base_fixes = get_cached_results(program_path, base_settings, buggy_program_name)
+                if base_fixes is not None and self.settings.check_fixes:
+                    _, fixes = self.llm.answer(program_path, problem_path, buggy_program_path, test_driver,
+                                               fixed_program=program, fixes=base_fixes, check_given_fixes=True)
+                    self.cache_fixes(program_path, fixes, buggy_program_name)
+                    return
+
             _, fixes = self.llm.answer(program_path, problem_path, buggy_program_path, test_driver, program)
             self.cache_fixes(program_path, fixes, buggy_program_name)
         else:

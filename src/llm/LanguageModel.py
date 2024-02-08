@@ -169,10 +169,11 @@ class LanguageModel:
                       prompt_incorrect_fixes: str) -> List[Fix] | None:
         conversation.append({'role': 'assistant', 'content': gpt_fixes})
         conversation.append({'role': 'user', 'content': prompt_incorrect_fixes})
-        return self.answer_fixes(conversation, buggy_program, fixed_program, gpt_fixes, counter + 1)
+        return self.answer_fixes(conversation, buggy_program, fixed_program, previous_answer=gpt_fixes,
+                                 counter=counter + 1)
 
-    def answer_fixes(self, conversation: List, buggy_program: str, fixed_program: str, previous_answer: str = '',
-                     counter: int = 0) -> List[Fix]:
+    def answer_fixes(self, conversation: List, buggy_program: str, fixed_program: str, cached_fixes: str = '',
+                     previous_answer: str = '', counter: int = 0) -> List[Fix]:
         if counter == 0:  # how many times we already tried to get a valid fix
             conversation.append({'role': 'assistant', 'content': fixed_program})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
@@ -182,7 +183,10 @@ class LanguageModel:
         if counter == self.__max_attempts:
             return fixes
 
-        gpt_fixes: str = self.__ask(conversation)
+        if cached_fixes != '':
+            gpt_fixes: str = cached_fixes
+        else:
+            gpt_fixes: str = self.__ask(conversation)
 
         if 'Line' not in gpt_fixes:
             print(gpt_fixes)
@@ -215,7 +219,7 @@ class LanguageModel:
             if not matched:
                 if self.__check_fixes:
                     prompt_incorrect_fixes += 'The output ' + gpt_fix + ' does not follow the expected format: ' \
-                                                                        '"Line" <Buggy Program line number>":" <fix> "because" <explanation> \n'
+                                              '"Line" <Buggy Program line number>":" <fix> "because" <explanation> \n'
                     continue
                 else:
                     lineno = -1  # default, to mark an error
@@ -246,8 +250,10 @@ class LanguageModel:
         return fixes
 
     def answer(self, program_path: str, problem_path: str, buggy_program_path: str, test_driver: str,
-               fixed_program=None, check_given_program: bool = False, attempts: int = 1) -> (str, List[Fix]):
+               fixed_program=None, check_given_program: bool = False, fixes: List[Fix] = None,
+               check_given_fixes: bool = False, attempts: int = 1) -> (str, List[Fix]):
         conversation: List = self.conversation_prompt_repair(problem_path, buggy_program_path, attempts)
+
         if fixed_program is None:
             fixed_program = self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
                                                       test_driver, previous_answer='', counter=attempts)
@@ -255,7 +261,14 @@ class LanguageModel:
             fixed_program = self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
                                                       test_driver, fixed_program=fixed_program, previous_answer='',
                                                       counter=attempts)
+
         buggy_program: str = Path(buggy_program_path).read_text()
         python_fixed_program: str = 'Fixed Program:\n' + '```' + '\n' + fixed_program + '```' + '\n'
-        fixes = self.answer_fixes(conversation, buggy_program, python_fixed_program)
+
+        if fixes is None:
+            fixes = self.answer_fixes(conversation, buggy_program, python_fixed_program)
+        elif check_given_fixes and self.__check_fixes:
+            cached_fixes: str = '\n'.join(str(fix) for fix in fixes)
+            fixes = self.answer_fixes(conversation, buggy_program, python_fixed_program, cached_fixes=cached_fixes)
+
         return fixed_program, fixes
