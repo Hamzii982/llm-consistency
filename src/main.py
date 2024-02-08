@@ -144,7 +144,8 @@ def main():
     # delete_all_results(settings_check_fixes_4, ['.py', '.txt'])
     # delete_all_results(settings_check_program_and_fixes_4, ['.py', '.txt'])
 
-    copy_cached_results(base_settings_35, settings_check_program_35, ['.py'])
+    #copy_cached_results(base_settings_35, settings_check_program_35, ['.py'])
+    delete_cached_results(settings_check_program_35, ['.py', '.txt'])
 
 
 if __name__ == '__main__':
