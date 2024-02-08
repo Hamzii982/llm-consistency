@@ -48,6 +48,14 @@ def check_similarity(settings: Settings, transformation: Transformation):
     similarity_checker.collect_statistics()
 
 
+def run_and_check(settings: Settings, transformation: Transformation):
+    run(settings)
+    check_program_correctness(settings)
+    check_fixes_correctness(settings, transformation)
+    check_consistency(settings, transformation)
+    check_similarity(settings, transformation)
+
+
 def delete_results(folders: [str], settings: Settings, extensions: [str]):
     for folder in folders:
         settings.delete_results(folder, extensions)
@@ -131,11 +139,7 @@ def main():
                                                             check_fixed_program=True, percentage_for_validation=0.5,
                                                             check_fixes=True, max_attempts=5)
 
-    # run(base_settings_35)
-    # check_program_correctness(base_settings_35)
-    # check_fixes_correctness(base_settings_35, transformation)
-    # check_consistency(base_settings_35, transformation)
-    # check_similarity(base_settings_35, transformation)
+    # run_and_check(base_settings_35, transformation)
 
     # delete_all_results(settings_check_program_35, ['.py', '.txt'])
     # delete_all_results(settings_check_fixes_35, ['.py', '.txt'])
@@ -144,8 +148,7 @@ def main():
     # delete_all_results(settings_check_fixes_4, ['.py', '.txt'])
     # delete_all_results(settings_check_program_and_fixes_4, ['.py', '.txt'])
 
-    #copy_cached_results(base_settings_35, settings_check_program_35, ['.py'])
-    delete_cached_results(settings_check_program_35, ['.py', '.txt'])
+    run_and_check(settings_check_program_35, transformation)
 
 
 if __name__ == '__main__':

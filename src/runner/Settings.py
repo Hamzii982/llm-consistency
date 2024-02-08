@@ -52,6 +52,17 @@ class Settings:
         as_string += str(self.max_attempts)
         return as_string
 
+    def base_settings(self) -> 'Settings':
+        if not self.independent_queries and not self.incremental_prompting and \
+                not self.check_fixed_program and not self.check_fixes:
+            return self
+        if not self.independent_queries and not self.incremental_prompting and \
+                self.check_fixed_program and not self.check_fixes:
+            return Settings(model=self.llm_model, independent_queries=self.independent_queries,
+                            incremental_prompting=self.incremental_prompting,
+                            check_fixed_program=not self.check_fixed_program, percentage_for_validation=0.5,
+                            check_fixes=self.check_fixes, max_attempts=1)
+
     @staticmethod
     def required_extension(file_name: str, extensions: [str]) -> bool:
         for extension in extensions:
@@ -90,4 +101,3 @@ class Settings:
                     for file in self.get_files(folder, ['.py', '.txt']):
                         new_file_path = file.replace(str(self), str(new_settings))
                         shutil.move(file, new_file_path)
-
