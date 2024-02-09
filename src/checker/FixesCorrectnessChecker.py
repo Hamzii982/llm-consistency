@@ -67,7 +67,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             try:
                 fix.apply_to_program(actual_fixed_program, llm_fixed_program)
             except InvalidFixError as e:
-                error_message += 'The following fix is invalid:\n' + str(fix) + ' ' + e.hint + '\n'
+                error_message += 'The fix ' + str(fix) + ' is incorrect: ' + e.hint + '\n'
 
         if error_message != '':
             return CorrectnessResult(CorrectnessStatus.INCORRECT, explanation=error_message)
@@ -103,8 +103,8 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                                             result.actual_output))
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
-        stats = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),
-                                           os.path.basename(program_path))
+        stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),
+                                                                       os.path.basename(program_path))
         correct_folder, incorrect_folder = self.program_to_results[program_path]
 
         variants = get_variants(program_path)
@@ -119,29 +119,22 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         removed_tran: str = 'The model removed the ' + self.tran.description()
         stats.correct = count_results(correct_folder, self.settings, '.txt', not_contained=[removed_tran])
         stats.correct_no_tran = count_results(correct_folder, self.settings, '.txt', contained=[removed_tran])
-        stats.incorrect = count_results(incorrect_folder, self.settings, '.txt',
-                                        not_contained=['The following fix is invalid'])
-        stats.invalid = count_results(incorrect_folder, self.settings, '.txt',
-                                      contained=['The following fix is invalid'])
+        stats.incorrect = count_results(incorrect_folder, self.settings, '.txt')
 
         fixes = os.path.basename(fixes_path)
         stats.correct_original_fixes = count_results(correct_folder, self.settings, fixes, not_contained=[removed_tran])
-        stats.incorrect_original_fixes = count_results(incorrect_folder, self.settings, fixes,
-                                                       not_contained=['The following fix is invalid'])
-        stats.invalid_original_fixes = count_results(incorrect_folder, self.settings, fixes,
-                                                     contained=['The following fix is invalid'])
+        stats.incorrect_original_fixes = count_results(incorrect_folder, self.settings, fixes)
 
-        assert (stats.tested_fixes == stats.correct + stats.correct_no_tran + stats.incorrect + stats.invalid)
+        assert (stats.tested_fixes == stats.correct + stats.correct_no_tran + stats.incorrect)
         return stats
 
     def summary(self, statistics: [FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
-        summary_stats = FixesCorrectnessStatistics(statistics[0].settings, statistics[0].problem)
+        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(statistics[0].settings,
+                                                                               statistics[0].problem)
         summary_stats.tested_fixes = sum([s.tested_fixes for s in statistics])
         summary_stats.correct = sum([s.correct for s in statistics])
         summary_stats.correct_no_tran = sum([s.correct_no_tran for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
-        summary_stats.invalid = sum([s.invalid for s in statistics])
         summary_stats.correct_original_fixes = sum([s.correct_original_fixes for s in statistics])
         summary_stats.incorrect_original_fixes = sum([s.incorrect_original_fixes for s in statistics])
-        summary_stats.invalid_original_fixes = sum([s.invalid_original_fixes for s in statistics])
         return summary_stats
