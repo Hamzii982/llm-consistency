@@ -2,6 +2,8 @@ import os
 from typing import List
 
 from src.checker.CorrectnessChecker import CorrectnessChecker
+from src.checker.CorrectnessResult import CorrectnessResult
+from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.checker.statistical_results.FixesCorrectnessStatistics import FixesCorrectnessStatistics
 from src.fixes.Fix import Fix
 from src.fixes.InvalidFixError import InvalidFixError
@@ -43,6 +45,46 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             if os.path.exists(mutated_fixes_path) and not already_validated(mutated_fixes_path, results_folders):
                 fixed_variant = get_cached_program(program_path, self.settings, variant_name)
                 self.check_fixes(program_path, mutated_fixes_path, variant, fixed_variant)
+
+    def validate_fixes(self, fixes_path: str, initial_program_path: str, fixed_program: str) -> CorrectnessResult:
+
+        initial_program = get_result_file_content(initial_program_path, remove_final_comments=True)
+
+        stmt = None
+        if self.tran.name() in initial_program_path:
+            stmt = self.tran.get_changes(initial_program_path)
+        actual_fixed_program: Program = Program(initial_program, stmt)
+        removed_tran: str = 'The model removed the ' + self.tran.description()
+        program_with_fixes_no_trans = actual_fixed_program.format(without_tran=True)
+        if fixed_program == program_with_fixes_no_trans:
+            return CorrectnessResult(CorrectnessStatus.CORRECT, explanation='Applying the fixes leads to the fixed '
+                                                                            'program because: \n' + removed_tran)
+
+        llm_fixed_program: Program = Program(fixed_program, stmt)
+        fixes: List[Fix] = get_fixes(fixes_path, self.settings)
+        for fix in fixes:
+            try:
+                fix.apply_to_program(actual_fixed_program, llm_fixed_program)
+            except InvalidFixError as e:
+                return CorrectnessResult(CorrectnessStatus.INCORRECT, explanation='The following fix is invalid:\n' +
+                                         str(fix) + ' ' + e.hint)
+
+        program_with_fixes: str = str(actual_fixed_program)
+        try:
+            actual_fixed_program.check()
+        except InvalidFixError as e:
+            return CorrectnessResult(CorrectnessStatus.INCORRECT, explanation='The resulting program is syntactically '
+                                     'incorrect:\n' + program_with_fixes + ' ' + e.hint)
+
+        program_with_fixes = actual_fixed_program.format()
+        if fixed_program == program_with_fixes:
+            return CorrectnessResult(CorrectnessStatus.CORRECT,
+                                     explanation='Applying the fixes leads to the fixed program\n')
+        else:
+            print('LLM fixed program: \n' + fixed_program)
+            print('Program obtained by applying the fixes: \n' + program_with_fixes)
+            return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output=fixed_program,
+                                     actual_output=program_with_fixes)
 
     def check_fixes(self, program_path: str, fixes_path: str, initial_program_path: str, fixed_program: str):
         correct, incorrect = self.program_to_results[program_path]

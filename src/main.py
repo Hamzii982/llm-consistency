@@ -140,8 +140,6 @@ def main():
                                                             check_fixes=True, max_attempts=5)
 
     # run_and_check(base_settings_35, transformation)
-    delete_correctness_results(base_settings_35, ['.txt'])
-    check_fixes_correctness(base_settings_35, transformation)
 
     # delete_all_results(settings_check_program_35, ['.py', '.txt'])
     # delete_all_results(settings_check_fixes_35, ['.py', '.txt'])

@@ -126,7 +126,8 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         stats.incorrect = count_results(incorrect_folder, self.settings, '.py')
 
         buggy_program_name = get_buggy_program_name(program_path)
-        fixed_program_name = os.path.basename(get_llm_fixed_program_path(program_path, self.settings, buggy_program_name))
+        llm_fixed_program_path = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
+        fixed_program_name = os.path.basename(llm_fixed_program_path)
         if fixed_program_name in os.listdir(correct_folder):
             stats.correct_fixed_program = 1
         elif fixed_program_name in os.listdir(incorrect_folder):
