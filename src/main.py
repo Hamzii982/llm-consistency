@@ -108,6 +108,7 @@ def delete_all_results(settings: Settings, extensions: [str]):
 def main():
     transformation: Transformation = InsertPrint()
     generator: VariantGenerator = VariantGenerator([transformation])
+    # generate(generator)
 
     base_settings_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
                                           percentage_for_validation=0, check_fixes=False, max_attempts=1)

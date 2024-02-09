@@ -46,7 +46,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                 fixed_variant = get_cached_program(program_path, self.settings, variant_name)
                 self.check_fixes(program_path, mutated_fixes_path, variant, fixed_variant)
 
-    def validate_fixes(self, fixes_path: str, initial_program_path: str, fixed_program: str) -> CorrectnessResult:
+    def validate_fixes(self, fixes: List[Fix], initial_program_path: str, fixed_program: str) -> CorrectnessResult:
 
         initial_program = get_result_file_content(initial_program_path, remove_final_comments=True)
 
@@ -61,7 +61,6 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                                                             'program because: \n' + removed_tran)
 
         llm_fixed_program: Program = Program(fixed_program, stmt)
-        fixes: List[Fix] = get_fixes(fixes_path, self.settings)
         error_message: str = ''
         for fix in fixes:
             try:
@@ -92,7 +91,8 @@ class FixesCorrectnessChecker(CorrectnessChecker):
     def check_fixes(self, program_path: str, fixes_path: str, initial_program_path: str, fixed_program: str):
         correct, incorrect = self.program_to_results[program_path]
 
-        result: CorrectnessResult = self.validate_fixes(fixes_path, initial_program_path, fixed_program)
+        fixes: List[Fix] = get_fixes(fixes_path, self.settings)
+        result: CorrectnessResult = self.validate_fixes(fixes, initial_program_path, fixed_program)
         if result.status is CorrectnessStatus.CORRECT:
             record_result(fixes_path, correct, as_comment(result.explanation))
         elif result.expected_output == '' and result.actual_output == '':

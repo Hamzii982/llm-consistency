@@ -2,7 +2,6 @@ import ast
 import os
 import re
 import time
-from pathlib import Path
 from typing import List
 
 import openai
@@ -14,7 +13,6 @@ from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
 from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 from src.fixes.FixesFactory import FixesFactory
-from src.fixes.executable.ExecutableFix import ExecutableFix
 from src.fixes.executable.Program import Program
 from src.generator.PromptGenerator import PromptGenerator
 from src.fixes.InvalidFixError import InvalidFixError
@@ -168,14 +166,14 @@ class LanguageModel:
         delete_file(tmp)
         return fixed_program
 
-    def __invalid_fix(self, conversation: List, buggy_program: str, fixed_program: str, counter: int, gpt_fixes: str,
-                      prompt_incorrect_fixes: str) -> List[Fix] | None:
+    def __invalid_fix(self, conversation: List, buggy_program_path: str, fixed_program: str, counter: int,
+                      gpt_fixes: str, prompt_incorrect_fixes: str) -> List[Fix] | None:
         conversation.append({'role': 'assistant', 'content': gpt_fixes})
         conversation.append({'role': 'user', 'content': prompt_incorrect_fixes})
-        return self.answer_fixes(conversation, buggy_program, fixed_program, previous_answer=gpt_fixes,
+        return self.answer_fixes(conversation, buggy_program_path, fixed_program, previous_answer=gpt_fixes,
                                  counter=counter + 1)
 
-    def answer_fixes(self, conversation: List, buggy_program: str, fixed_program: str, cached_fixes: str = '',
+    def answer_fixes(self, conversation: List, buggy_program_path: str, fixed_program: str, cached_fixes: str = '',
                      previous_answer: str = '', counter: int = 0) -> List[Fix]:
         if counter == 0:  # how many times we already tried to get a valid fix
             conversation.append({'role': 'assistant', 'content': fixed_program})
@@ -204,6 +202,7 @@ class LanguageModel:
         gpt_fixes_lines = format_fixes(gpt_fixes)
 
         prompt_incorrect_fixes = ''
+        buggy_program: str = get_result_file_content(buggy_program_path, remove_final_comments=True)
         original_program: Program = Program(buggy_program)
         lines = original_program.length()
 
@@ -213,10 +212,9 @@ class LanguageModel:
             prompt_incorrect_fixes += 'Can you provide the minimal list of differences between the Buggy Program and ' \
                                       'the Fixed Program according to the grammar:\n' + self.prompt_grammar + \
                                       'Pay attention at the line numbers. Do not comment, do not explain.'
-            return self.__invalid_fix(conversation, buggy_program, fixed_program, counter,
+            return self.__invalid_fix(conversation, buggy_program_path, fixed_program, counter,
                                       '\n'.join(gpt_fixes_lines[:lines + 1]), prompt_incorrect_fixes)
 
-        llm_fixed_program: Program = Program(fixed_program)
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
             if not matched:
@@ -232,22 +230,22 @@ class LanguageModel:
                 text = matched.group(2).lstrip()
             try:
                 fix: Fix = self.__factory.create(lineno, text, check=self.__check_fixes)
-                if self.__check_fixes and isinstance(fix, ExecutableFix):
-                    try:
-                        fix.apply_to_program(Program(buggy_program), llm_fixed_program)
-                    except InvalidFixError as e:
-                        prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' is incorrect: ' + e.hint + '\n'
-                        continue
                 fixes.append(fix)
             except InvalidFixError as e:
-                prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' does not follow the expected grammar: ' + \
-                                          e.hint + '\n'
+                if self.__check_fixes:
+                    prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' does not follow the expected grammar: ' + \
+                                               e.hint + '\n'
 
-        if prompt_incorrect_fixes != '':
+        if self.__check_fixes and counter < self.__max_attempts:
+            result: CorrectnessResult = self.__fixes_checker.validate_fixes(fixes, buggy_program_path, fixed_program)
+            if result.status is CorrectnessStatus.INCORRECT:
+                prompt_incorrect_fixes += result.explanation
+
+        if self.__check_fixes and prompt_incorrect_fixes != '' and counter < self.__max_attempts:
             prompt_incorrect_fixes += 'Can you provide the minimal list of differences between the Buggy Program and ' \
                                       'the Fixed Program according to the grammar:\n' + self.prompt_grammar + \
                                       'Pay attention at the line numbers. Do not comment, do not explain.'
-            return self.__invalid_fix(conversation, buggy_program, fixed_program, counter, gpt_fixes,
+            return self.__invalid_fix(conversation, buggy_program_path, fixed_program, counter, gpt_fixes,
                                       prompt_incorrect_fixes)
 
         return fixes
@@ -265,13 +263,12 @@ class LanguageModel:
                                                       test_driver, fixed_program=fixed_program, previous_answer='',
                                                       counter=attempts)
 
-        buggy_program: str = Path(buggy_program_path).read_text()
         python_fixed_program: str = 'Fixed Program:\n' + '```' + '\n' + fixed_program + '```' + '\n'
 
         if fixes is None:
-            fixes = self.answer_fixes(conversation, buggy_program, python_fixed_program)
+            fixes = self.answer_fixes(conversation, buggy_program_path, python_fixed_program)
         elif check_given_fixes and self.__check_fixes:
             cached_fixes: str = '\n'.join(str(fix) for fix in fixes)
-            fixes = self.answer_fixes(conversation, buggy_program, python_fixed_program, cached_fixes=cached_fixes)
+            fixes = self.answer_fixes(conversation, buggy_program_path, python_fixed_program, cached_fixes=cached_fixes)
 
         return fixed_program, fixes
