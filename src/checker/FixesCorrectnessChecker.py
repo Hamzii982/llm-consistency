@@ -48,10 +48,18 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         correct, incorrect = self.program_to_results[program_path]
 
         initial_program = get_result_file_content(initial_program_path, remove_final_comments=True)
+
         stmt = None
         if self.tran.name() in initial_program_path:
             stmt = self.tran.get_changes(initial_program_path)
         actual_fixed_program: Program = Program(initial_program, stmt)
+        removed_tran: str = 'The model removed the ' + self.tran.description()
+        program_with_fixes_no_trans = actual_fixed_program.format(without_tran=True)
+        if fixed_program == program_with_fixes_no_trans:
+            record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program because: \n' +
+                                                          removed_tran))
+            return
+
         llm_fixed_program: Program = Program(fixed_program, stmt)
         fixes: List[Fix] = get_fixes(fixes_path, self.settings)
         for fix in fixes:
@@ -71,12 +79,6 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         program_with_fixes = actual_fixed_program.format()
         if fixed_program == program_with_fixes:
             record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
-            return
-        removed_tran: str = 'The model removed the ' + self.tran.description()
-        program_with_fixes_no_trans = actual_fixed_program.format(without_tran=True)
-        if fixed_program == program_with_fixes_no_trans:
-            record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program because: \n' +
-                                                          removed_tran))
         else:
             print('LLM fixed program: \n' + fixed_program)
             print('Program obtained by applying the fixes: \n' + program_with_fixes)

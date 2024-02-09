@@ -1,8 +1,0 @@
-Line 8: replace print(N) with print(arr[i - 1] + arr[i - 2]) because it should print the Fibonacci number being appended to the array.
-
-# Result cached on: 29/01/2024 - 21:07:29 GMT
-
-# Experiment performed on: 08/02/2024 - 13:00:47 GMT
-
-# Applying the fixes leads to the fixed program because: 
-# The model removed the inserted print statements
