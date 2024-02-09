@@ -249,8 +249,8 @@ class LanguageModel:
             prompt_incorrect_fixes += 'Can you provide the minimal list of differences between the Buggy Program and ' \
                                       'the Fixed Program according to the grammar:\n' + self.prompt_grammar + \
                                       'Pay attention at the line numbers. Do not comment, do not explain.'
-            return self.__invalid_fix(conversation, buggy_program_path, fixed_program, counter, gpt_fixes_lines,
-                                      prompt_incorrect_fixes)
+            return self.__invalid_fix(conversation, buggy_program_path, fixed_program, counter,
+                                      '\n'.join(line for line in gpt_fixes_lines), prompt_incorrect_fixes)
 
         return fixes
 
