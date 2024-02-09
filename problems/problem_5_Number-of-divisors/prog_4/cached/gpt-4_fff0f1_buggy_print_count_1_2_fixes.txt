@@ -1,0 +1,5 @@
+Line 5: replace "if N != 6:" with "a = int(N**0.5) + 1" because the original condition is not necessary and does not contribute to the solution.
+Line 11: replace "if N / i % 3 == 0:" with "if N / i % 3 == 0 and N / i != i:" because we need to avoid counting the same divisor twice when i equals N / i.
+Line 15: remove entirely because the special case for N = 6 is not necessary and does not contribute to the solution.
+
+# Result cached on: 09/02/2024 - 15:23:36 GMT

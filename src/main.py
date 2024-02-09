@@ -141,18 +141,14 @@ def main():
                                                             check_fixes=True, max_attempts=5)
 
     # delete_correctness_results(base_settings_35, ['.txt'])
-    # run_and_check(base_settings_35, transformation)
-
-    # delete_all_results(settings_check_program_35, ['.py', '.txt'])
-    # delete_all_results(settings_check_fixes_35, ['.py', '.txt'])
-    # delete_all_results(settings_check_program_and_fixes_35, ['.py', '.txt'])
-    # delete_all_results(settings_check_program_4, ['.py', '.txt'])
-    # delete_all_results(settings_check_fixes_4, ['.py', '.txt'])
-    # delete_all_results(settings_check_program_and_fixes_4, ['.py', '.txt'])
-
     # run_and_check(settings_check_program_35, transformation)
     # copy_cached_results(base_settings_35, settings_check_fixes_35, ['.py'])
-    run_and_check(settings_check_fixes_35, transformation)
+    # run_and_check(settings_check_fixes_35, transformation)
+    # copy_cached_results(settings_check_fixes_35, settings_check_program_and_fixes_35)
+
+    run_and_check(base_settings_4, transformation)
+    # run_and_check(settings_check_program_4, transformation)
+    # copy_cached_results(base_settings_4, settings_check_fixes_4, ['.py'])
 
 
 if __name__ == '__main__':

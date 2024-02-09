@@ -1,0 +1,6 @@
+Line 8: replace "if N % i == 0 and i % 3 == 0:" with "if N % i == 0:" because the original condition was too restrictive and was not checking all divisors of N.
+Line 9: create new line and add "    if i % 3 == 0:" because we need to check if the divisor i is divisible by 3.
+Line 10: create new line and add "    if i != N // i and N // i % 3 == 0:" because we need to check if the other divisor N // i is different from i and is divisible by 3.
+Line 13: replace "return" with "return c" because the function needs to return the count of divisors divisible by 3.
+
+# Result cached on: 09/02/2024 - 15:24:27 GMT

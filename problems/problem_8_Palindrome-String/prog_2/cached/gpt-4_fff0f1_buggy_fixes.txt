@@ -1,0 +1,3 @@
+Line 3: replace "if len(S) % 2 != 0: return 0" with "for i in range(len(S) // 2):" because the original condition was incorrect for checking a palindrome. A string can be a palindrome even if its length is odd. The correct approach is to iterate over the first half of the string and compare each character with its mirror image in the second half.
+
+# Result cached on: 09/02/2024 - 15:35:37 GMT

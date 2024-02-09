@@ -83,8 +83,6 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             return CorrectnessResult(CorrectnessStatus.CORRECT,
                                      explanation='Applying the fixes leads to the fixed program\n')
         else:
-            print('LLM fixed program: \n' + fixed_program)
-            print('Program obtained by applying the fixes: \n' + program_with_fixes)
             return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output=fixed_program,
                                      actual_output=program_with_fixes)
 
