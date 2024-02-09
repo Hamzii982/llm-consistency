@@ -1,0 +1,8 @@
+
+
+# Result cached on: 09/02/2024 - 14:49:48 GMT
+
+# Experiment performed on: 09/02/2024 - 14:51:45 GMT
+
+# Applying the fixes leads to the fixed program because: 
+# The model removed the inserted print statements
