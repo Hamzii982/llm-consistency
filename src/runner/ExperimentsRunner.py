@@ -2,6 +2,8 @@ import os
 import time
 from typing import List
 
+from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
+from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.runner.Settings import Settings
 from src.utils.FileUtils import write_and_format, create_folder, name_without_extension
@@ -13,12 +15,13 @@ from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 
 class ExperimentsRunner:
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings, transformation: Transformation):
         self.settings = settings
         self.llm = LanguageModel(self.settings.llm_model, self.settings.independent_queries,
                                  self.settings.incremental_prompting, self.settings.check_fixed_program,
                                  self.settings.check_fixes, self.settings.max_attempts,
-                                 ProgramCorrectnessChecker(self.settings))
+                                 ProgramCorrectnessChecker(self.settings),
+                                 FixesCorrectnessChecker(self.settings, transformation))
 
     def run_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:

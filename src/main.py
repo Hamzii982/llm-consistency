@@ -18,8 +18,8 @@ def generate(generator: VariantGenerator):
     generator.generate_all()
 
 
-def run(settings: Settings):
-    runner: ExperimentsRunner = ExperimentsRunner(settings)
+def run(settings: Settings, transformation: Transformation):
+    runner: ExperimentsRunner = ExperimentsRunner(settings, transformation)
     runner.run_all()
 
 
@@ -49,7 +49,7 @@ def check_similarity(settings: Settings, transformation: Transformation):
 
 
 def run_and_check(settings: Settings, transformation: Transformation):
-    run(settings)
+    run(settings, transformation)
     check_program_correctness(settings)
     check_fixes_correctness(settings, transformation)
     check_consistency(settings, transformation)

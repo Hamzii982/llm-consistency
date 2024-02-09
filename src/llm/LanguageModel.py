@@ -11,6 +11,8 @@ from openai.error import RateLimitError, ServiceUnavailableError, Timeout, APIEr
 
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
+from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
+from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 from src.fixes.FixesFactory import FixesFactory
 from src.fixes.executable.ExecutableFix import ExecutableFix
 from src.fixes.executable.Program import Program
@@ -19,13 +21,13 @@ from src.fixes.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code, \
     format_fixes
 from src.fixes.Fix import Fix
-from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 
 
 class LanguageModel:
 
     def __init__(self, model: str, independent_queries: bool, incremental_prompting: bool, check_fixed_program: bool,
-                 check_fixes: bool, max_attempts: int, checker: ProgramCorrectnessChecker):
+                 check_fixes: bool, max_attempts: int, program_checker: ProgramCorrectnessChecker,
+                 fixes_checker: FixesCorrectnessChecker):
         self.__model = model
         self.prompt_fixes = PromptGenerator([os.path.join('prompts', 'fixes_intro'),
                                              os.path.join('prompts', 'grammar_output'),
@@ -38,7 +40,8 @@ class LanguageModel:
         self.__check_fixed_program = check_fixed_program
         self.__check_fixes = check_fixes
         self.__max_attempts = max_attempts
-        self.__checker = checker
+        self.__fixes_checker = fixes_checker
+        self.__program_checker = program_checker
         self.__factory = FixesFactory()
 
     def __ask(self, conversation: List):
@@ -125,8 +128,8 @@ class LanguageModel:
         fixed_program = get_result_file_content(tmp)
 
         if self.__check_fixed_program:
-            validation_test_cases, test_testcases = self.__checker.program_to_testcases[program_path]
-            result: CorrectnessResult = self.__checker.validate_file(tmp, validation_test_cases)
+            validation_test_cases, test_testcases = self.__program_checker.program_to_testcases[program_path]
+            result: CorrectnessResult = self.__program_checker.validate_file(tmp, validation_test_cases)
             if result.status is CorrectnessStatus.INCORRECT and counter < self.__max_attempts:
                 delete_file(tmp)
                 conversation.append({'role': 'assistant', 'content': fixed_program})
@@ -148,8 +151,8 @@ class LanguageModel:
                 return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
                                                  test_driver, previous_answer=gpt_fixed_program, counter=counter + 1)
         elif self.__independent_queries and counter < self.__max_attempts:
-            validation_test_cases, test_testcases = self.__checker.program_to_testcases[program_path]
-            result: CorrectnessResult = self.__checker.validate_file(tmp, validation_test_cases)
+            validation_test_cases, test_testcases = self.__program_checker.program_to_testcases[program_path]
+            result: CorrectnessResult = self.__program_checker.validate_file(tmp, validation_test_cases)
             prompt_result: str = str(result.status) + ' program'
             conversation.append({'role': 'user', 'content': prompt_result})
             repair_prompt_generator = PromptGenerator([os.path.join('prompts', 'repair_intro'),
