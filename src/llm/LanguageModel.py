@@ -236,16 +236,20 @@ class LanguageModel:
                     prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' does not follow the expected grammar: ' + \
                                                e.hint + '\n'
 
-        if self.__check_fixes and counter < self.__max_attempts:
+        if prompt_incorrect_fixes == '' and self.__check_fixes and counter < self.__max_attempts:
             result: CorrectnessResult = self.__fixes_checker.validate_fixes(fixes, buggy_program_path, fixed_program)
             if result.status is CorrectnessStatus.INCORRECT:
-                prompt_incorrect_fixes += result.explanation
+                if result.explanation != '':
+                    prompt_incorrect_fixes += result.explanation
+                else:
+                    prompt_incorrect_fixes += 'Applying the changes: \n' + gpt_fixes + '\n to the Buggy Program does ' \
+                                              'not lead to the Fixed Program, but to \n' + result.actual_output + '\n'
 
         if self.__check_fixes and prompt_incorrect_fixes != '' and counter < self.__max_attempts:
             prompt_incorrect_fixes += 'Can you provide the minimal list of differences between the Buggy Program and ' \
                                       'the Fixed Program according to the grammar:\n' + self.prompt_grammar + \
                                       'Pay attention at the line numbers. Do not comment, do not explain.'
-            return self.__invalid_fix(conversation, buggy_program_path, fixed_program, counter, gpt_fixes,
+            return self.__invalid_fix(conversation, buggy_program_path, fixed_program, counter, gpt_fixes_lines,
                                       prompt_incorrect_fixes)
 
         return fixes

@@ -152,7 +152,7 @@ def main():
 
     # run_and_check(settings_check_program_35, transformation)
     # copy_cached_results(base_settings_35, settings_check_fixes_35, ['.py'])
-    # run_and_check(settings_check_fixes_35, transformation)
+    run_and_check(settings_check_fixes_35, transformation)
 
 
 if __name__ == '__main__':
