@@ -27,10 +27,10 @@ gpt-4,False,False,False,0.0,False,1,problem_1_GCD,prog_3,5,16,1,0,4,0
 gpt-4,False,False,False,0.0,False,1,problem_1_GCD,prog_2,5,16,1,0,4,0
 gpt-4,False,False,False,0.0,False,1,problem_1_GCD,,25,80,5,0,20,0
 
-gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_9,1,8,0,1,0,0
-gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_6,0,8,0,0,0,0
-gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_1,0,8,0,0,0,0
-gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_4,0,8,0,0,0,0
-gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_2,0,8,0,0,0,0
-gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,,1,40,0,1,0,0
+gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_9,5,8,0,1,0,4
+gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_6,5,8,0,1,2,2
+gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_1,5,8,1,0,4,0
+gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_4,5,8,1,0,4,0
+gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,prog_2,5,8,1,0,4,0
+gpt-4,False,False,False,0.0,False,1,problem_4_Fibonacci_to_N,,25,40,3,2,14,6
 
