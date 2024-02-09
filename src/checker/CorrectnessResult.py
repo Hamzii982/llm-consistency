@@ -12,11 +12,14 @@ class CorrectnessResult:
             with open(test_input_path, 'r') as test_input_file:
                 self.test_inputs = test_input_file.read()
             self.test_input_path = test_input_path
-            self.explanation = explanation
+        self.explanation = explanation
 
     def __str__(self):
         if self.status is CorrectnessStatus.CORRECT:
-            return 'correct'
+            as_string = 'correct'
+            if self.explanation != '':
+                as_string += ' ' + self.explanation
+            return as_string
         else:
             as_string = 'incorrect: expected: [' + self.expected_output + '], actual: [' + self.actual_output + \
                         '] for the inputs: ' + self.test_inputs

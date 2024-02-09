@@ -89,44 +89,15 @@ class FixesCorrectnessChecker(CorrectnessChecker):
     def check_fixes(self, program_path: str, fixes_path: str, initial_program_path: str, fixed_program: str):
         correct, incorrect = self.program_to_results[program_path]
 
-        initial_program = get_result_file_content(initial_program_path, remove_final_comments=True)
-
-        stmt = None
-        if self.tran.name() in initial_program_path:
-            stmt = self.tran.get_changes(initial_program_path)
-        actual_fixed_program: Program = Program(initial_program, stmt)
-        removed_tran: str = 'The model removed the ' + self.tran.description()
-        program_with_fixes_no_trans = actual_fixed_program.format(without_tran=True)
-        if fixed_program == program_with_fixes_no_trans:
-            record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program because: \n' +
-                                                          removed_tran))
-            return
-
-        llm_fixed_program: Program = Program(fixed_program, stmt)
-        fixes: List[Fix] = get_fixes(fixes_path, self.settings)
-        for fix in fixes:
-            try:
-                fix.apply_to_program(actual_fixed_program, llm_fixed_program)
-            except InvalidFixError as e:
-                record_result(fixes_path, incorrect, as_comment('The following fix is invalid:\n' + str(fix)),
-                              explanation=e.hint)
-                return
-        program_with_fixes: str = str(actual_fixed_program)
-        try:
-            actual_fixed_program.check()
-        except InvalidFixError as e:
-            record_result(fixes_path, incorrect, as_comment('The resulting program is syntactically incorrect:\n' +
-                                                            program_with_fixes), explanation=e.hint)
-            return
-        program_with_fixes = actual_fixed_program.format()
-        if fixed_program == program_with_fixes:
-            record_result(fixes_path, correct, as_comment('Applying the fixes leads to the fixed program\n'))
+        result: CorrectnessResult = self.validate_fixes(fixes_path, initial_program_path, fixed_program)
+        if result.status is CorrectnessStatus.CORRECT:
+            record_result(fixes_path, correct, as_comment(result.explanation))
+        elif result.expected_output == '' and result.actual_output == '':
+            record_result(fixes_path, incorrect, as_comment(result.explanation))
         else:
-            print('LLM fixed program: \n' + fixed_program)
-            print('Program obtained by applying the fixes: \n' + program_with_fixes)
-            record_result(fixes_path, incorrect, as_comment('Fixed program: \n' + fixed_program + '\n' +
+            record_result(fixes_path, incorrect, as_comment('Fixed program: \n' + result.expected_output + '\n' +
                                                             'Program obtained by applying the fixes: \n' +
-                                                            program_with_fixes))
+                                                            result.actual_output))
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),
