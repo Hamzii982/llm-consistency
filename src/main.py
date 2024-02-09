@@ -48,12 +48,16 @@ def check_similarity(settings: Settings, transformation: Transformation):
     similarity_checker.collect_statistics()
 
 
-def run_and_check(settings: Settings, transformation: Transformation):
-    run(settings, transformation)
+def check(settings: Settings, transformation: Transformation):
     check_program_correctness(settings)
     check_fixes_correctness(settings, transformation)
     check_consistency(settings, transformation)
     check_similarity(settings, transformation)
+
+
+def run_and_check(settings: Settings, transformation: Transformation):
+    run(settings, transformation)
+    check(settings, transformation)
 
 
 def delete_results(folders: [str], settings: Settings, extensions: [str]):
@@ -147,6 +151,7 @@ def main():
     # copy_cached_results(settings_check_fixes_35, settings_check_program_and_fixes_35)
 
     # run_and_check(base_settings_4, transformation)
+    check(base_settings_4, transformation)
     # run_and_check(settings_check_program_4, transformation)
     # copy_cached_results(base_settings_4, settings_check_fixes_4, ['.py'])
 
