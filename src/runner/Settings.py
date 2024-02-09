@@ -53,22 +53,21 @@ class Settings:
         return as_string
 
     def base_settings(self) -> None or 'Settings':
-        if not self.independent_queries and not self.incremental_prompting and \
-           not self.check_fixed_program and not self.check_fixes:
-            return self
-        if not self.independent_queries and not self.incremental_prompting and \
-           self.check_fixed_program and not self.check_fixes:
-            return Settings(model=self.llm_model, independent_queries=self.independent_queries,
-                            incremental_prompting=self.incremental_prompting,
-                            check_fixed_program=not self.check_fixed_program, percentage_for_validation=0.5,
-                            check_fixes=self.check_fixes, max_attempts=1)
-        if not self.independent_queries and not self.incremental_prompting and \
-           not self.check_fixed_program and self.check_fixes:
-            return Settings(model=self.llm_model, independent_queries=self.independent_queries,
-                            incremental_prompting=self.incremental_prompting,
-                            check_fixed_program=self.check_fixed_program,
-                            percentage_for_validation=self.percentage_for_validation,
-                            check_fixes=not self.check_fixes, max_attempts=self.max_attempts)
+        if not self.independent_queries and not self.incremental_prompting:
+            if not self.check_fixed_program and not self.check_fixes:
+                return self
+            if self.check_fixed_program and not self.check_fixes:
+                return Settings(model=self.llm_model, independent_queries=self.independent_queries,
+                                incremental_prompting=self.incremental_prompting,
+                                check_fixed_program=not self.check_fixed_program, percentage_for_validation=0.5,
+                                check_fixes=self.check_fixes, max_attempts=1)
+            else:
+                return Settings(model=self.llm_model, independent_queries=self.independent_queries,
+                                incremental_prompting=self.incremental_prompting,
+                                check_fixed_program=self.check_fixed_program,
+                                percentage_for_validation=self.percentage_for_validation,
+                                check_fixes=not self.check_fixes, max_attempts=self.max_attempts)
+        # TODO: handle the remaining combinations
         return None
 
     @staticmethod
