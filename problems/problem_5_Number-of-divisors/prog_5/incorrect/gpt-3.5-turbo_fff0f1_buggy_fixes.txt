@@ -1,0 +1,54 @@
+Line 8: replace "elif" i != N // i and N // i % 3 == 0: with "if" i != N // i and N // i % 3 == 0: because the condition should be checked independently of the previous condition.
+
+# Result cached on: 29/01/2024 - 20:58:27 GMT
+
+# Experiment performed on: 09/02/2024 - 13:08:56 GMT
+
+# Fixed program: 
+# class Solution:
+#     def count_divisors(self, N):
+#         ans = 0
+#         i = 1
+#         while i * i <= N:
+#             if N % i == 0:
+#                 if i % 3 == 0:
+#                     ans += 1
+#                 if i != N // i and N // i % 3 == 0:
+#                     ans += 1
+#             i += 1
+#         return ans
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         print(ob.count_divisors(N))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+# 
+#     def count_divisors(self, N):
+#         ans = 0
+#         i = 1
+#         while i * i <= N:
+#             if N % i == 0:
+#                 if i % 3 == 0:
+#                     ans += 1
+#                 elif i != N // i and N // i % 3 == 0:
+#                     ans += 1
+#             i += 1
+#         return ans
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         print(ob.count_divisors(N))
+# # Driver Code Ends
+# 

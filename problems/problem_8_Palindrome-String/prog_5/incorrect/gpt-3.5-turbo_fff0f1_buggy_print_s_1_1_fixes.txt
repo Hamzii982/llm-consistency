@@ -1,0 +1,47 @@
+Line 3: remove entirely because the check function is not defined in the Fixed Program.
+
+# Result cached on: 29/01/2024 - 21:03:44 GMT
+
+# Experiment performed on: 09/02/2024 - 13:09:01 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         return check(S, 0, len(S) - 1)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# def check(s, si, ri):
+#     if si >= ri:
+#         return 1
+#     if s[si] == s[ri]:
+#         check(s, si + 1, ri - 1)
+#         print(s)
+#     return 0
+# 
+# 
+# class Solution:
+#     def isPalindrome(self, S):
+#         return check(S, 0, len(S) - 1)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 

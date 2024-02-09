@@ -1,0 +1,8 @@
+Line 4: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] <= N because the condition should check if the sum is less than or equal to N.
+
+# Result cached on: 29/01/2024 - 21:07:17 GMT
+
+# Experiment performed on: 09/02/2024 - 13:09:08 GMT
+
+# Applying the fixes leads to the fixed program because: 
+# The model removed the inserted print statements
