@@ -146,7 +146,7 @@ def main():
     # run_and_check(settings_check_fixes_35, transformation)
     # copy_cached_results(settings_check_fixes_35, settings_check_program_and_fixes_35)
 
-    run_and_check(base_settings_4, transformation)
+    # run_and_check(base_settings_4, transformation)
     # run_and_check(settings_check_program_4, transformation)
     # copy_cached_results(base_settings_4, settings_check_fixes_4, ['.py'])
 
