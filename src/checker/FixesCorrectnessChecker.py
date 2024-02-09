@@ -62,12 +62,15 @@ class FixesCorrectnessChecker(CorrectnessChecker):
 
         llm_fixed_program: Program = Program(fixed_program, stmt)
         fixes: List[Fix] = get_fixes(fixes_path, self.settings)
+        error_message: str = ''
         for fix in fixes:
             try:
                 fix.apply_to_program(actual_fixed_program, llm_fixed_program)
             except InvalidFixError as e:
-                return CorrectnessResult(CorrectnessStatus.INCORRECT, explanation='The following fix is invalid:\n' +
-                                         str(fix) + ' ' + e.hint)
+                error_message += 'The following fix is invalid:\n' + str(fix) + ' ' + e.hint + '\n'
+
+        if error_message != '':
+            return CorrectnessResult(CorrectnessStatus.INCORRECT, explanation=error_message)
 
         program_with_fixes: str = str(actual_fixed_program)
         try:
