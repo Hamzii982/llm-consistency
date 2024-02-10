@@ -272,7 +272,7 @@ class LanguageModel:
         if fixes is None:
             fixes = self.answer_fixes(conversation, buggy_program_path, python_fixed_program)
         elif check_given_fixes and self.__check_fixes:
-            cached_fixes: str = '\n'.join(str(fix) for fix in fixes)
+            cached_fixes: str = '\n'.join(str(fix) for fix in fixes).replace('Line -1:', '')
             fixes = self.answer_fixes(conversation, buggy_program_path, python_fixed_program, cached_fixes=cached_fixes)
 
         return fixed_program, fixes

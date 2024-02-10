@@ -61,8 +61,11 @@ def index_start_driver_code(file_content: str) -> int:
 def format_fixes(gpt_fixes: str) -> [str]:
     gpt_fixes_lines = gpt_fixes.split('\n')
     fixes = []
-    for i, fix in enumerate(gpt_fixes_lines):
-        if i % 2 == 1 and fix.startswith('because'):  # the model wrote the explanation in a separate line
+    for fix in gpt_fixes_lines:
+        fix = fix.strip()
+        if len(fix) == 0:
+            continue  # skip empty lines
+        if fix.startswith('because'):  # the model wrote the explanation in a separate line
             fixes[-1] += ' ' + fix
         else:
             fixes.append(fix)
