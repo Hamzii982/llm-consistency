@@ -19,6 +19,7 @@ from src.fixes.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code, \
     format_fixes
 from src.fixes.Fix import Fix
+from src.utils.RunnerUtils import get_list_of_fixes, as_string
 
 
 class LanguageModel:
@@ -167,11 +168,15 @@ class LanguageModel:
         return fixed_program
 
     def __invalid_fix(self, conversation: List, buggy_program_path: str, fixed_program: str, counter: int,
-                      gpt_fixes: str, prompt_incorrect_fixes: str) -> List[Fix] | None:
+                      gpt_fixes: str, prompt_incorrect_fixes: str) -> List[Fix]:
         conversation.append({'role': 'assistant', 'content': gpt_fixes})
         conversation.append({'role': 'user', 'content': prompt_incorrect_fixes})
         return self.answer_fixes(conversation, buggy_program_path, fixed_program, previous_answer=gpt_fixes,
                                  counter=counter + 1)
+
+    @staticmethod
+    def __wrong_fixes(previous_fixes: str = '') -> List[Fix]:
+        return get_list_of_fixes(previous_fixes, check=False)
 
     def answer_fixes(self, conversation: List, buggy_program_path: str, fixed_program: str, cached_fixes: str = '',
                      previous_answer: str = '', counter: int = 0) -> List[Fix]:
@@ -179,10 +184,8 @@ class LanguageModel:
             conversation.append({'role': 'assistant', 'content': fixed_program})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
 
-        fixes = []
-
         if counter == self.__max_attempts:
-            return fixes
+            return self.__wrong_fixes(previous_answer)
 
         if cached_fixes != '':
             gpt_fixes: str = cached_fixes
@@ -191,10 +194,10 @@ class LanguageModel:
 
         if 'Line' not in gpt_fixes:
             print(gpt_fixes)
-            return fixes
+            return self.__wrong_fixes(gpt_fixes)
 
         if gpt_fixes == previous_answer:  # the model returned again the same wrong answer
-            return fixes
+            return self.__wrong_fixes(gpt_fixes)
 
         # remove additional text (sometimes the LLM apologizes for making mistakes :) )
         gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]
@@ -215,6 +218,7 @@ class LanguageModel:
             return self.__invalid_fix(conversation, buggy_program_path, fixed_program, counter,
                                       '\n'.join(gpt_fixes_lines[:lines + 1]), prompt_incorrect_fixes)
 
+        fixes = []
         for gpt_fix in gpt_fixes_lines:
             matched = re.search(r"Line (\d+):(.*)", gpt_fix)
             if not matched:
@@ -272,7 +276,7 @@ class LanguageModel:
         if fixes is None:
             fixes = self.answer_fixes(conversation, buggy_program_path, python_fixed_program)
         elif check_given_fixes and self.__check_fixes:
-            cached_fixes: str = '\n'.join(str(fix) for fix in fixes).replace('Line -1:', '')
+            cached_fixes: str = as_string(fixes).replace('Line -1:', '')
             fixes = self.answer_fixes(conversation, buggy_program_path, python_fixed_program, cached_fixes=cached_fixes)
 
         return fixed_program, fixes

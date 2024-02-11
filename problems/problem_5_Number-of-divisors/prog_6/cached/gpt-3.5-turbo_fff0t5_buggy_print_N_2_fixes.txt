@@ -1,3 +1,3 @@
+Line 6: replace print(N) with cnt = 0 because the initial count should be 0, not printing the value of N.
 
-
-# Result cached on: 09/02/2024 - 14:44:10 GMT
+# Result cached on: 11/02/2024 - 10:57:33 GMT

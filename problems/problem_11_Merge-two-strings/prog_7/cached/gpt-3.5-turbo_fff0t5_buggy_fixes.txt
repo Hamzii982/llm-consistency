@@ -1,3 +1,4 @@
+Line 8: replace p = len(a) with p = len(S1) because the variable 'p' is not used anywhere else in the program.
+Line 9: replace m = len(b) with m = len(S2) because the variable 'm' is not used anywhere else in the program.
 
-
-# Result cached on: 09/02/2024 - 14:41:43 GMT
+# Result cached on: 11/02/2024 - 10:55:25 GMT

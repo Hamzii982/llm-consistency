@@ -1,3 +1,3 @@
+Line 5: replace "while i < j:" with "while i <= j:" because the condition should include the case when i and j are equal.
 
-
-# Result cached on: 09/02/2024 - 14:46:01 GMT
+# Result cached on: 11/02/2024 - 11:27:41 GMT

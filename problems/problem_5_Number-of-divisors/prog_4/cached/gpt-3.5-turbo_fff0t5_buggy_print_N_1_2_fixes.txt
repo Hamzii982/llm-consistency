@@ -1,3 +1,4 @@
+Line 9: create new line and add 4 spaces and a = int(N**0.5) + 1 because the line was missing in the Buggy Program.
+Line 15: remove entirely because it is not necessary and not part of the expected output.
 
-
-# Result cached on: 09/02/2024 - 14:44:23 GMT
+# Result cached on: 11/02/2024 - 11:26:53 GMT

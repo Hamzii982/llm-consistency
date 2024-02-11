@@ -1,3 +1,7 @@
+Line 4: replace print(a) with a = "" because the original line was printing the value of 'a' instead of initializing it as an empty string.
+Line 12: create new line and add <indentation> a += c[i] because the original line was only adding the first character of S1 and S2 to 'a' instead of merging them alternatively.
+Line 13: create new line and add <indentation> a += c[j] because the original line was adding the last character of S1 and S2 to 'a' instead of merging them alternatively.
+Line 16: replace a = a + S1[tis:] with a += S1[tis:] because the original line was concatenating the remaining characters of S1 to 'a' instead of adding them one by one.
+Line 18: replace a = a + S2[tis:] with a += S2[tis:] because the original line was concatenating the remaining characters of S2 to 'a' instead of adding them one by one.
 
-
-# Result cached on: 09/02/2024 - 14:43:32 GMT
+# Result cached on: 11/02/2024 - 10:57:25 GMT

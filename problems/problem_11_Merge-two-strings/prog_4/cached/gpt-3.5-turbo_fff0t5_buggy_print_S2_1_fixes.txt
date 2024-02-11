@@ -1,3 +1,5 @@
+Line 6: replace S2[::-1] with create new line and add 4 spaces c = S2 because the reverse operation is not needed.
+Line 7: replace len(min([S1, S2])) with create new line and add 4 spaces c = S1 + S2 because finding the minimum length is not necessary.
+Line 14: replace len(S1) > len(S2) with create new line and add 4 spaces len(S1) >= len(S2) because the condition should include the case when the lengths are equal.
 
-
-# Result cached on: 09/02/2024 - 14:43:46 GMT
+# Result cached on: 11/02/2024 - 11:26:36 GMT

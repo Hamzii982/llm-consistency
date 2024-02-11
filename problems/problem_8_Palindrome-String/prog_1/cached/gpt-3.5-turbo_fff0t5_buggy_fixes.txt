@@ -1,3 +1,3 @@
+Line 4: replace j = len(S) with j = len(S) - 1 because the index of the last character in the string is len(S) - 1, not len(S).
 
-
-# Result cached on: 09/02/2024 - 14:45:45 GMT
+# Result cached on: 11/02/2024 - 10:58:09 GMT
