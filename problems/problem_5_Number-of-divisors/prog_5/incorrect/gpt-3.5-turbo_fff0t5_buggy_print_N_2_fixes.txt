@@ -1,8 +1,12 @@
+Line 6: remove entirely because the debugging statement is not needed in the fixed program.
+Line 8: replace if N % i == 0: with create new line and add indentation if N % i == 0: because the if statement needs to be indented under the while loop.
+Line 9: replace if i % 3 == 0: with create new line and add indentation if i % 3 == 0: because the if statement needs to be indented under the if N % i == 0: statement.
+Line 10: replace elif i != N // i and N // i % 3 == 0: with create new line and add indentation elif i != N // i and N // i % 3 == 0: because the elif statement needs to be indented under the if N % i == 0: statement.
+Line 14: remove entirely because the indentation is incorrect.
 
+# Result cached on: 11/02/2024 - 10:58:03 GMT
 
-# Result cached on: 09/02/2024 - 14:45:20 GMT
-
-# Experiment performed on: 09/02/2024 - 14:51:33 GMT
+# Experiment performed on: 11/02/2024 - 15:00:44 GMT
 
 # Fixed program: 
 # class Solution:

@@ -2,6 +2,7 @@ import os
 import re
 import shutil
 import time
+from functools import cmp_to_key
 from typing import List
 
 from sortedcontainers import SortedSet
@@ -57,6 +58,9 @@ def get_testcases(problem_path: str) -> List:
 def same_fixes(fixes1: List[Fix], fixes2: List[Fix]) -> bool:
     if len(fixes1) != len(fixes2):
         return False
+    if len(fixes1) > 1:
+        fixes1.sort(key=cmp_to_key(lambda x, y: x.lineno < y.lineno))
+        fixes2.sort(key=cmp_to_key(lambda x, y: x.lineno < y.lineno))
     for fix1, fix2 in zip(fixes1, fixes2):
         if fix1 != fix2:
             return False

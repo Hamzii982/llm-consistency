@@ -1,8 +1,0 @@
-Line 10: replace print(N) with remove entirely because the debugging statement is not needed.
-
-# Result cached on: 29/01/2024 - 21:06:42 GMT
-
-# Experiment performed on: 06/02/2024 - 09:53:17 GMT
-
-# Initial set of fixes:
-# Line 10: replace "elif N == 1:" with "elif N == 1 or N == 2:" because we need to include N in the Fibonacci series if it is equal to 2.

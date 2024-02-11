@@ -1,8 +1,0 @@
-Line 6: replace c = S1 + S2[::-1] with c = S1 + S2[::-1] + S1[tis:] because the original line does not handle the case when len(S1) <= len(S2).
-
-# Result cached on: 29/01/2024 - 20:56:27 GMT
-
-# Experiment performed on: 09/02/2024 - 13:08:50 GMT
-
-# Applying the fixes leads to the fixed program because: 
-# The model removed the inserted print statements

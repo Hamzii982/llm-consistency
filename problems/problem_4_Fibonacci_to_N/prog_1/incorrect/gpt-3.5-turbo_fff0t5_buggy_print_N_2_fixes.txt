@@ -1,8 +1,8 @@
+Line 8: replace sum = f1 + f2 with sum = f1 + f2 because it is the correct calculation for the Fibonacci series.
 
+# Result cached on: 11/02/2024 - 10:59:38 GMT
 
-# Result cached on: 09/02/2024 - 14:49:22 GMT
-
-# Experiment performed on: 09/02/2024 - 14:51:44 GMT
+# Experiment performed on: 11/02/2024 - 15:00:55 GMT
 
 # Fixed program: 
 # class Solution:

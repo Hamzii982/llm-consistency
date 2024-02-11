@@ -1,8 +1,8 @@
+Line 5: replace while i < j: with while i <= j: because we need to include the case when i and j are equal in order to check all characters in the string.
 
+# Result cached on: 11/02/2024 - 11:27:35 GMT
 
-# Result cached on: 09/02/2024 - 14:45:53 GMT
-
-# Experiment performed on: 09/02/2024 - 14:51:35 GMT
+# Experiment performed on: 11/02/2024 - 15:00:45 GMT
 
 # Fixed program: 
 # class Solution:

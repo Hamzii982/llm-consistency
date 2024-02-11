@@ -1,8 +1,9 @@
+Line 5: replace "n + 1" with "int(n**0.5) + 1" because the loop should only iterate up to the square root of n.
+Line 7: remove line 7 entirely because it is a debugging statement.
 
+# Result cached on: 11/02/2024 - 11:27:10 GMT
 
-# Result cached on: 09/02/2024 - 14:45:02 GMT
-
-# Experiment performed on: 09/02/2024 - 14:51:32 GMT
+# Experiment performed on: 11/02/2024 - 15:00:43 GMT
 
 # Fixed program: 
 # class Solution:

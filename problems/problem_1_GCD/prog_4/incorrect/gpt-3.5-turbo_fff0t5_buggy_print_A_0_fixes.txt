@@ -1,8 +1,11 @@
+Line 4: remove entirely because it is a debugging statement.
+Line 5: create new line and add proper indentation before A, B = (B, A) because it should be inside the if statement.
+Line 7: create new line and add proper indentation before A = B % A because it should be inside the while loop.
+Line 8: create new line and add proper indentation before A, B = (B, A) because it should be inside the while loop.
 
+# Result cached on: 11/02/2024 - 11:28:45 GMT
 
-# Result cached on: 09/02/2024 - 14:48:08 GMT
-
-# Experiment performed on: 09/02/2024 - 14:51:41 GMT
+# Experiment performed on: 11/02/2024 - 15:00:51 GMT
 
 # Fixed program: 
 # class Solution:

@@ -144,9 +144,12 @@ def main():
                                                             check_fixed_program=True, percentage_for_validation=0.5,
                                                             check_fixes=True, max_attempts=5)
 
-    # delete_correctness_results(base_settings_35, ['.txt'])
-    # run_and_check(settings_check_program_35, transformation)
+    delete_correctness_results(base_settings_35, ['.txt'])
+    delete_consistency_results(base_settings_35, ['.txt'])
+    run_and_check(settings_check_program_35, transformation)
     # copy_cached_results(base_settings_35, settings_check_fixes_35, ['.py'])
+    delete_correctness_results(settings_check_fixes_35, ['.txt'])
+    delete_consistency_results(settings_check_fixes_35, ['.txt'])
     run_and_check(settings_check_fixes_35, transformation)
     # copy_cached_results(settings_check_fixes_35, settings_check_program_and_fixes_35, ['.py'])
     # run_and_check(settings_check_program_and_fixes_35, transformation)

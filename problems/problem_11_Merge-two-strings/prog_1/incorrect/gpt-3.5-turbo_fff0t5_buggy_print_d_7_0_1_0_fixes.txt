@@ -1,8 +1,8 @@
+Line 10: replace "if i < m:" with "if i < n:" because the condition should be based on the length of string S1, not S2.
 
+# Result cached on: 11/02/2024 - 11:15:57 GMT
 
-# Result cached on: 09/02/2024 - 14:43:08 GMT
-
-# Experiment performed on: 09/02/2024 - 14:51:27 GMT
+# Experiment performed on: 11/02/2024 - 15:00:37 GMT
 
 # Fixed program: 
 # class Solution:
