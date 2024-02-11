@@ -2,7 +2,7 @@ Line 6: replace if len(S1) > len(S2): with if len(S1) > len(S2) and len(S2) > 0:
 
 # Result cached on: 11/02/2024 - 10:57:28 GMT
 
-# Experiment performed on: 11/02/2024 - 15:00:38 GMT
+# Experiment performed on: 11/02/2024 - 15:12:50 GMT
 
 # Fixed program: 
 # class Solution:

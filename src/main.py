@@ -146,7 +146,7 @@ def main():
 
     delete_correctness_results(base_settings_35, ['.txt'])
     delete_consistency_results(base_settings_35, ['.txt'])
-    run_and_check(settings_check_program_35, transformation)
+    run_and_check(base_settings_35, transformation)
     # copy_cached_results(base_settings_35, settings_check_fixes_35, ['.py'])
     delete_correctness_results(settings_check_fixes_35, ['.txt'])
     delete_consistency_results(settings_check_fixes_35, ['.txt'])

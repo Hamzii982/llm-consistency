@@ -1,0 +1,55 @@
+Line 7: replace result += S1[i] + S2[i] with result += S1[i] + S2[i] + because the original line does not concatenate the characters correctly.
+Line -1: 
+Line 9: replace result += S1[len(S1) - len(S2) + 1 :] with result += S1[len(S2) :] because the original line adds extra characters from S1 when S2 is shorter.
+Line -1: 
+Line 11: replace result += S2[len(S2) - len(S1) + 1 :] with result += S2[len(S1) :] because the original line adds extra characters from S2 when S1 is shorter.
+
+# Result cached on: 29/01/2024 - 20:56:56 GMT
+
+# Experiment performed on: 11/02/2024 - 15:12:28 GMT
+
+# Fixed program: 
+# class Solution:
+#     def merge(self, S1, S2):
+#         result = ""
+#         for i in range(min(len(S1), len(S2))):
+#             result += S1[i] + S2[i]
+#         if len(S1) > len(S2):
+#             result += S1[len(S2) :]
+#         elif len(S1) < len(S2):
+#             result += S2[len(S1) :]
+#         return result
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         S1, S2 = map(str, input().strip().split())
+#         ob = Solution()
+#         print(ob.merge(S1, S2))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def merge(self, S1, S2):
+#         result = ""
+#         for i in range(min(len(S1), len(S2))):
+#             result += S1[i] + S2[i]
+#         if len(S1) > len(S2):
+#             result += S1[len(S1) - len(S2) + 1 :]
+#         elif len(S1) < len(S2):
+#             result += S2[len(S2) - len(S1) + 1 :]
+#         print(result)
+#         return result
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         S1, S2 = map(str, input().strip().split())
+#         ob = Solution()
+#         print(ob.merge(S1, S2))
+# # Driver Code Ends
+# 

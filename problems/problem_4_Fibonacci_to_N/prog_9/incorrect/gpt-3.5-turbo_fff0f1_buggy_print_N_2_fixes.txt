@@ -1,0 +1,73 @@
+Line 6: replace print(N) with remove entirely because it is a debugging statement.
+Line 9: replace ans.append(1) with remove entirely because it is not needed.
+Line 11: replace a = 1 with a = 0 because the Fibonacci series starts with 0.
+Line 17: replace ans.append(1) with remove entirely because it is not needed.
+
+# Result cached on: 29/01/2024 - 21:06:23 GMT
+
+# Experiment performed on: 11/02/2024 - 15:12:42 GMT
+
+# Fixed program: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         ans = []
+#         if N == 0:
+#             ans.append(0)
+#         if N == 1:
+#             ans.append(0)
+#             ans.append(1)
+#         a = 0
+#         b = 1
+#         c = a + b
+#         while c <= N:
+#             ans.append(c)
+#             a, b = (b, c)
+#             c = a + b
+#         return ans
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         ans = []
+#         if N == 0:
+#             ans.append(0)
+#         print(N)
+#         if N == 1:
+#             ans.append(0)
+#             ans.append(1)
+#             ans.append(1)
+#         a = 1
+#         b = 1
+#         c = a + b
+#         while c <= N:
+#             ans.append(c)
+#             a, b = (b, c)
+#             c = a + b
+#         return ans
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# 

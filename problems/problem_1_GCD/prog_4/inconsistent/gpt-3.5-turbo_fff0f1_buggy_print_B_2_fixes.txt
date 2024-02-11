@@ -1,0 +1,9 @@
+Line 6: replace A = B % A with A, B = (B % A, A) because the original code assigns the value of B % A to A, but it should assign the values of B % A and A to A and B respectively in order to update both variables correctly in each iteration of the while loop.
+
+# Result cached on: 29/01/2024 - 21:05:23 GMT
+
+# Experiment performed on: 11/02/2024 - 15:12:46 GMT
+
+# Initial set of fixes:
+# Line 4: replace A, B = B, A with A, B = (B, A) because the order of assignment was incorrect.
+# Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment was incorrect.

@@ -1,0 +1,12 @@
+Line 5: replace j = len(S) with j = len(S) - 1 because the index of the last character in the string is len(S) - 1, not len(S).
+Line -1: 
+Line 8: remove print(S) because it is a debugging statement and not needed in the final program.
+
+# Result cached on: 29/01/2024 - 20:59:18 GMT
+
+# Experiment performed on: 11/02/2024 - 15:12:46 GMT
+
+# Initial set of fixes:
+# Line 4: replace j = len(S) with j = len(S) - 1 because the index of the last character in the string is len(S) - 1, not len(S).
+
+# Reason: The model removed the inserted print statements
