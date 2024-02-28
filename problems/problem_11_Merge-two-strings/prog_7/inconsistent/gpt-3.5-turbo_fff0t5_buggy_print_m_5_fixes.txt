@@ -1,9 +1,0 @@
-Line 7: remove entirely because the debugging statement is not needed.
-
-# Result cached on: 11/02/2024 - 11:07:10 GMT
-
-# Experiment performed on: 11/02/2024 - 15:13:09 GMT
-
-# Initial set of fixes:
-# Line 9: replace p = len(a) with p = len(S1) because the variable 'p' is not used anywhere else in the program.
-# Line 10: replace m = len(b) with m = len(S2) because the variable 'm' is not used anywhere else in the program.
