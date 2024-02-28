@@ -1,3 +1,0 @@
-Line 9: replace `return` with `c += 1` because the original line was not incrementing the count of divisors.
-
-# Result cached on: 11/02/2024 - 10:57:43 GMT

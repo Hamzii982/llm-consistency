@@ -1,3 +1,0 @@
-Line 6: replace range(1, N + 1) with range(2, N + 1) because the loop should start from index 2 instead of 1.
-
-# Result cached on: 11/02/2024 - 11:29:26 GMT

@@ -1,4 +1,0 @@
-Line 4: replace `int(1)` with `0` because the condition should return 0 when the characters are not equal.
-Line 9: replace `int(0)` with `1` because the condition should return 1 when all characters are equal.
-
-# Result cached on: 11/02/2024 - 10:58:15 GMT

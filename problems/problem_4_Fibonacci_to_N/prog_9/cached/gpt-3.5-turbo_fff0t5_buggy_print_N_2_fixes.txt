@@ -1,5 +1,0 @@
-Line 6: remove entirely because it is a debugging statement.
-Line 9: remove entirely because it is not needed.
-Line 11: replace a = 1 with a = 0 because the Fibonacci series starts with 0.
-
-# Result cached on: 11/02/2024 - 10:59:25 GMT

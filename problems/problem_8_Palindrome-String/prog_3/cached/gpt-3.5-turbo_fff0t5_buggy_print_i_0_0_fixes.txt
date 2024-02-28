@@ -1,4 +1,0 @@
-Line 5: remove entirely because the print statement is not necessary for the program logic.
-Line 6: create new line and add proper indentation before the return statement because the return statement should be indented under the for loop.
-
-# Result cached on: 11/02/2024 - 11:27:55 GMT

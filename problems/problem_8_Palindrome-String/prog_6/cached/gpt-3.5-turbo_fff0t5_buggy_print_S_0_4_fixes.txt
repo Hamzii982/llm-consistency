@@ -1,3 +1,0 @@
-Line 6: replace S[e] = temp with S[s] = temp because the elements at indices s and e need to be swapped, not the elements at indices s and e.
-
-# Result cached on: 11/02/2024 - 11:27:30 GMT

@@ -1,3 +1,0 @@
-Line 9: replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and N // i % 3 == 0:" because the condition was not properly nested within the if statement.
-
-# Result cached on: 11/02/2024 - 11:27:24 GMT

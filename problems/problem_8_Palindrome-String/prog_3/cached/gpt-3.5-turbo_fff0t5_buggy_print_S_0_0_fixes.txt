@@ -1,3 +1,0 @@
-Line 4: remove entirely because the print statement is not necessary for the program logic.
-
-# Result cached on: 11/02/2024 - 10:58:16 GMT

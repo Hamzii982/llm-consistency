@@ -1,5 +1,0 @@
-Line 6: remove entirely because the print statement is not necessary for the program logic.
-Line 8: create new line and add 4 spaces before A = B % A because it should be indented under the while loop.
-Line 9: create new line and add 4 spaces before if A > B: because it should be indented under the while loop.
-
-# Result cached on: 11/02/2024 - 10:59:02 GMT
