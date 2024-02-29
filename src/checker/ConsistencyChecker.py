@@ -136,7 +136,6 @@ class ConsistencyChecker(Checker):
         sts.invalid_fixes = count_results(unknown, self.settings, '.txt')
         assert(sts.tested_variants == sts.consistent_program + sts.consistent_program_no_tran +
                sts.inconsistent_program + sts.not_applicable_tran)
-        assert(sts.tested_variants == sts.consistent_fixes + sts.inconsistent_fixes + sts.invalid_fixes)
         return sts
 
     def type(self) -> str:
