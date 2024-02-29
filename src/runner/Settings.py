@@ -71,17 +71,17 @@ class Settings:
         return None
 
     @staticmethod
-    def required_extension(file_name: str, extensions: [str]) -> bool:
+    def required_extension(file_name: str, extensions: List[str]) -> bool:
         for extension in extensions:
             if file_name.endswith(extension):
                 return True
         return False
 
-    def get_files(self, folder, extensions: [str]) -> List:
+    def get_files(self, folder, extensions: List[str]) -> List:
         return [f.path for f in os.scandir(folder) if f.is_file() and self.required_extension(f.name, extensions) and
                 str(self) in f.name]
 
-    def delete_results(self, folder_name: str, extensions: [str]):
+    def delete_results(self, folder_name: str, extensions: List[str]):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
                 folder = os.path.join(program, folder_name)
@@ -91,7 +91,7 @@ class Settings:
                     if len(os.listdir(folder)) == 0:
                         delete_folder(folder)
 
-    def copy_results(self, folder_name: str, new_settings: 'Settings', extensions: [str]):
+    def copy_results(self, folder_name: str, new_settings: 'Settings', extensions: List[str]):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
                 folder = os.path.join(program, folder_name)

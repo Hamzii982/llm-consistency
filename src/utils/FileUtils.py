@@ -1,5 +1,6 @@
 import os
 import shutil
+from typing import List
 
 from src.utils.DriverCode import DriverCode
 
@@ -58,7 +59,7 @@ def index_start_driver_code(file_content: str) -> int:
     return file_content.find('if __name__ == \'__main__\':')
 
 
-def format_fixes(gpt_fixes: str) -> [str]:
+def format_fixes(gpt_fixes: str) -> List[str]:
     gpt_fixes_lines = gpt_fixes.split('\n')
     fixes = []
     for fix in gpt_fixes_lines:

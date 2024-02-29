@@ -17,7 +17,7 @@ class Checker(ABC):
                 self.check_program(program)
 
     def collect_statistics(self):
-        with open('statistical_results' + '_' + self.type() + '_' + str(self.settings) + '.csv', 'w') as csv_file:
+        with open(self.statistics_file_name(), 'w') as csv_file:
             writer = csv.writer(csv_file)
             first = True
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
@@ -32,6 +32,9 @@ class Checker(ABC):
                     statistics_for_problem.append(stats)
                 writer.writerow(self.summary(statistics_for_problem).as_csv())
                 writer.writerow([])
+
+    def statistics_file_name(self) -> str:
+        return 'statistical_results' + '_' + self.type() + '_' + str(self.settings) + '.csv'
 
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
         pass
