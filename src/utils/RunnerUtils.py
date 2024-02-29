@@ -71,8 +71,12 @@ def get_list_of_fixes(fixes_str: str, check: bool) -> List[Fix]:
     factory = FixesFactory()
     for fix in fixes_str.split('\n'):
         matched = re.search(r"Line (-?\d+):(.*)", fix)
-        lineno = int(matched.group(1))
-        text = matched.group(2).lstrip()
+        if matched:
+            lineno = int(matched.group(1))
+            text = matched.group(2).lstrip()
+        else:
+            lineno = -1  # default, to mark an error
+            text = fix
         fixes.append(factory.create(lineno, text, check))
 
     return fixes
