@@ -11,12 +11,15 @@ class FixesCorrectnessStatistics(Statistics):
         self.correct_no_tran: int = 0
         self.incorrect: int = 0
         self.correct_original_fixes: int = 0
+        self.correct_no_tran_original_fixes: int = 0
         self.incorrect_original_fixes: int = 0
 
     def __str__(self):
         as_string = self.settings_info()
         as_string += ' Tested fixes (original program + variants): ' + str(self.tested_fixes)
         as_string += ' Correct fixes original program: ' + str(self.correct_original_fixes)
+        as_string += ' Correct fixes (removed transformation) original program: ' + \
+                     str(self.correct_no_tran_original_fixes)
         as_string += ' Incorrect fixes original program: ' + str(self.incorrect_original_fixes)
         as_string += ' Correct fixes variants: ' + str(self.correct - self.correct_original_fixes)
         as_string += ' Correct fixes (removed transformation) variants: ' + str(self.correct_no_tran)
@@ -25,10 +28,11 @@ class FixesCorrectnessStatistics(Statistics):
 
     def csv_header(self):
         return super().csv_header() + ['Tested fixes (original program + variants)', 'Correct fixes original program',
+                                       'Correct fixes (removed transformation) original program',
                                        'Incorrect fixes original program', 'Correct fixes variants',
                                        'Correct fixes (removed transformation) variants', 'Incorrect fixes variants']
 
     def as_csv(self):
-        return super().as_csv() + [self.tested_fixes, self.correct_original_fixes, self.incorrect_original_fixes,
-                                   self.correct - self.correct_original_fixes, self.correct_no_tran,
-                                   self.incorrect - self.incorrect_original_fixes]
+        return super().as_csv() + [self.tested_fixes, self.correct_original_fixes, self.correct_no_tran_original_fixes,
+                                   self.incorrect_original_fixes, self.correct - self.correct_original_fixes,
+                                   self.correct_no_tran, self.incorrect - self.incorrect_original_fixes]

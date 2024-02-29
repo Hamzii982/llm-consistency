@@ -121,8 +121,12 @@ class FixesCorrectnessChecker(CorrectnessChecker):
 
         fixes = os.path.basename(fixes_path)
         stats.correct_original_fixes = count_results(correct_folder, self.settings, fixes, not_contained=[removed_tran])
+        stats.correct_no_tran_original_fixes = count_results(correct_folder, self.settings, fixes,
+                                                             contained=[removed_tran])
         stats.incorrect_original_fixes = count_results(incorrect_folder, self.settings, fixes)
 
+        assert (stats.correct_original_fixes + stats.correct_no_tran_original_fixes +
+                stats.incorrect_original_fixes == 1)
         assert (stats.tested_fixes == stats.correct + stats.correct_no_tran + stats.incorrect)
         return stats
 
@@ -134,5 +138,6 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         summary_stats.correct_no_tran = sum([s.correct_no_tran for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
         summary_stats.correct_original_fixes = sum([s.correct_original_fixes for s in statistics])
+        summary_stats.correct_no_tran_original_fixes = sum([s.correct_no_tran for s in statistics])
         summary_stats.incorrect_original_fixes = sum([s.incorrect_original_fixes for s in statistics])
         return summary_stats

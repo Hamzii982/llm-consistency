@@ -152,7 +152,7 @@ def main():
     # delete_correctness_results(settings_check_program_and_fixes_35, ['.txt'])
     # delete_consistency_results(settings_check_program_and_fixes_35, ['.txt'])
     # delete_cached_results(settings_check_program_and_fixes_35, ['.txt'])
-    run_and_check(settings_check_fixes_35, transformation)
+    check(settings_check_fixes_35, transformation)
     # copy_cached_results(settings_check_fixes_35, settings_check_program_and_fixes_35, ['.py'])
     # run_and_check(settings_check_program_and_fixes_35, transformation)
 
