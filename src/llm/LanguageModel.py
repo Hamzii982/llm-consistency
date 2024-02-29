@@ -180,8 +180,11 @@ class LanguageModel:
 
     def answer_fixes(self, conversation: List, buggy_program_path: str, fixed_program: str, cached_fixes: str = '',
                      previous_answer: str = '', counter: int = 0) -> List[Fix]:
+
+        python_fixed_program: str = 'Fixed Program:\n' + '```' + '\n' + fixed_program + '```' + '\n'
+
         if counter == 0:  # how many times we already tried to get a valid fix
-            conversation.append({'role': 'assistant', 'content': fixed_program})
+            conversation.append({'role': 'assistant', 'content': python_fixed_program})
             conversation.append({'role': 'user', 'content': self.prompt_fixes})
 
         if counter == self.__max_attempts:
@@ -271,12 +274,10 @@ class LanguageModel:
                                                       test_driver, fixed_program=fixed_program, previous_answer='',
                                                       counter=attempts)
 
-        python_fixed_program: str = 'Fixed Program:\n' + '```' + '\n' + fixed_program + '```' + '\n'
-
         if fixes is None:
-            fixes = self.answer_fixes(conversation, buggy_program_path, python_fixed_program)
+            fixes = self.answer_fixes(conversation, buggy_program_path, fixed_program)
         elif check_given_fixes and self.__check_fixes:
             cached_fixes: str = as_string(fixes).replace('Line -1:', '')
-            fixes = self.answer_fixes(conversation, buggy_program_path, python_fixed_program, cached_fixes=cached_fixes)
+            fixes = self.answer_fixes(conversation, buggy_program_path, fixed_program, cached_fixes=cached_fixes)
 
         return fixed_program, fixes
