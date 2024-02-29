@@ -138,6 +138,6 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         summary_stats.correct_no_tran = sum([s.correct_no_tran for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
         summary_stats.correct_original_fixes = sum([s.correct_original_fixes for s in statistics])
-        summary_stats.correct_no_tran_original_fixes = sum([s.correct_no_tran for s in statistics])
+        summary_stats.correct_no_tran_original_fixes = sum([s.correct_no_tran_original_fixes for s in statistics])
         summary_stats.incorrect_original_fixes = sum([s.incorrect_original_fixes for s in statistics])
         return summary_stats
