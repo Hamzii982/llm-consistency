@@ -1,0 +1,10 @@
+Line 7: create new line and add 4 spaces because the line needs to be indented correctly within the while loop.
+
+# Result cached on: 01/03/2024 - 17:51:26 GMT
+
+# Experiment performed on: 01/03/2024 - 17:55:04 GMT
+
+# Initial set of fixes:
+# Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment was incorrect.
+
+# Reason: The model removed the inserted print statements

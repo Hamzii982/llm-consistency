@@ -1,0 +1,7 @@
+Line 6: replace `for i in range(len(S)):` with `for i in range(len(S) // 2):` because the loop should only iterate up to half the length of the string to check for palindromic property.
+
+# Result cached on: 29/01/2024 - 20:59:51 GMT
+
+# Experiment performed on: 29/02/2024 - 16:41:31 GMT
+
+# Same set of fixes

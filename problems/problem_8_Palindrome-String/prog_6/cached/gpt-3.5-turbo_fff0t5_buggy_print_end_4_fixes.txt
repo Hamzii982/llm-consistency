@@ -1,0 +1,3 @@
+Line 6: replace ob with self because the Reverse method is defined within the Solution class and should be called using self.
+
+# Result cached on: 01/03/2024 - 17:50:00 GMT

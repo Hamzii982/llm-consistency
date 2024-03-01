@@ -1,0 +1,50 @@
+Line 6: replace `for i in range(len(S)):` with `for i in range(len(S) // 2):` because the loop should only iterate up to half the length of the string to check for palindromic property.
+
+# Result cached on: 01/03/2024 - 17:50:36 GMT
+
+# Experiment performed on: 01/03/2024 - 17:54:50 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         if len(S) % 2 != 0:
+#             return 0
+#         for i in range(len(S) // 2):
+#             if S[i] != S[-i - 1]:
+#                 return 0
+#             print(i)
+#         return 1
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         if len(S) % 2 != 0:
+#             return 0
+#         for i in range(len(S)):
+#             if S[i] != S[-i - 1]:
+#                 return 0
+#             print(i)
+#         return 1
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 

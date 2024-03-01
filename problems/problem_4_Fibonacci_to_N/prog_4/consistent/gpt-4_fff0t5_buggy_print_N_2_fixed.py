@@ -1,0 +1,49 @@
+class Solution:
+    def nFibonacci(self, N):
+        arr = [0, 1]
+        while arr[-1] + arr[-2] <= N:
+            arr.append(arr[-1] + arr[-2])
+        return arr
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        N = int(input())
+        ob = Solution()
+        ans = ob.nFibonacci(N)
+        for i in ans:
+            print(i, end=" ")
+        print()
+# Driver Code Ends
+
+
+# Result cached on: 09/02/2024 - 20:34:36 GMT
+# Edit distance: 113
+
+# Experiment performed on: 29/02/2024 - 16:41:32 GMT
+
+# Initial program:
+# class Solution:
+#     def nFibonacci(self, N):
+#         arr = [0, 1]
+#         while arr[-1] + arr[-2] <= N:
+#             arr.append(arr[-1] + arr[-2])
+#         return arr
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# 
+
+# Reason: The model removed the inserted print statements

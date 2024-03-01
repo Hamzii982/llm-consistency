@@ -1,0 +1,46 @@
+Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment was incorrect.
+
+# Result cached on: 01/03/2024 - 17:51:23 GMT
+
+# Experiment performed on: 01/03/2024 - 17:54:54 GMT
+
+# Fixed program: 
+# class Solution:
+#     def gcd(self, A, B):
+#         if A > B:
+#             A, B = (B, A)
+#         while B % A:
+#             A, B = (B % A, A)
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+# 
+#     def gcd(self, A, B):
+#         if A > B:
+#             A, B = (B, A)
+#         while B % A:
+#             A = B % A
+#             if A > B:
+#                 A, B = (B, A)
+#         return A
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 

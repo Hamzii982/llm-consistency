@@ -1,0 +1,9 @@
+Line 5: replace int(1) with int(0) because the condition should return 0 when the characters are not equal.
+
+# Result cached on: 01/03/2024 - 17:50:18 GMT
+
+# Experiment performed on: 01/03/2024 - 17:55:04 GMT
+
+# Initial set of fixes:
+# Line 4: replace int(1) with int(0) because the condition should return 0 when the characters are not equal.
+# Line 10: replace int(0) with int(1) because the condition should return 1 when all characters are equal.

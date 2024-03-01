@@ -1,0 +1,10 @@
+Line 5: replace B with A because the variables A and B are swapped in the fixed program.
+
+# Result cached on: 08/02/2024 - 11:32:14 GMT
+
+# Experiment performed on: 29/02/2024 - 16:41:31 GMT
+
+# Initial set of fixes:
+# Line 6: replace B with A because the GCD should be returned as A + B instead of just B.
+
+# Reason: The model removed the inserted print statements

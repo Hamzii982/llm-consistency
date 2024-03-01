@@ -1,0 +1,68 @@
+Line 19: create new line and add 4 spaces S1[n:] because the slicing operation is incorrect and should start from index n instead of -(p - n).
+Line 22: create new line and add 4 spaces S2[n:] because the slicing operation is incorrect and should start from index n instead of -(m - n).
+
+# Result cached on: 01/03/2024 - 17:46:42 GMT
+
+# Experiment performed on: 01/03/2024 - 17:54:31 GMT
+
+# Fixed program: 
+# class Solution:
+#     def merge(self, S1, S2):
+#         a = list(S1)
+#         b = list(S2)
+#         ans = []
+#         p = len(a)
+#         m = len(b)
+#         n = min(p, m)
+#         for i in range(0, n):
+#             ans.append(a[i])
+#             ans.append(b[i])
+#         ans = "".join(ans)
+#         if p > m:
+#             ans = ans + S1[n:]
+#             return ans
+#         else:
+#             ans = ans + S2[n:]
+#             return ans
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         S1, S2 = map(str, input().strip().split())
+#         ob = Solution()
+#         print(ob.merge(S1, S2))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def merge(self, S1, S2):
+#         a = list(S1)
+#         b = list(S2)
+#         ans = []
+#         p = len(a)
+#         m = len(b)
+#         n = min(p, m)
+#         for i in range(0, n):
+#             print(m)
+#             ans.append(a[i])
+#             ans.append(b[i])
+#         ans = "".join(ans)
+#         if p > m:
+#             ans = ans + S1[-(p - n) :]
+#             return ans
+#         else:
+#             ans = ans + S2[-(m - n) :]
+#             return ans
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         S1, S2 = map(str, input().strip().split())
+#         ob = Solution()
+#         print(ob.merge(S1, S2))
+# # Driver Code Ends
+# 

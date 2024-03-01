@@ -1,0 +1,3 @@
+Line 8: replace print(N) with print(arr[i - 1] + arr[i - 2]) because it should print the Fibonacci number being appended to the array.
+
+# Result cached on: 01/03/2024 - 17:54:19 GMT

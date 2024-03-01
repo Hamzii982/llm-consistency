@@ -1,0 +1,6 @@
+Line 23: replace v += j with v += i[0] because the loop variable i is a tuple and we need to access the first element of the tuple.
+Line 28: replace v += j with v += i[1] because the loop variable i is a tuple and we need to access the second element of the tuple.
+Line 33: replace v += j with v += i[0] because the loop variable i is a tuple and we need to access the first element of the tuple.
+Line 38: replace v += j with v += i[1] because the loop variable i is a tuple and we need to access the second element of the tuple.
+
+# Result cached on: 01/03/2024 - 17:46:54 GMT
