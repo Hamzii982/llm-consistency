@@ -55,10 +55,9 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             stmt = self.tran.get_changes(initial_program_path)
         actual_fixed_program: Program = Program(initial_program, stmt)
         removed_tran: str = 'The model removed the ' + self.tran.description()
-        program_with_fixes_no_trans = actual_fixed_program.format(without_tran=True)
-        if fixed_program == program_with_fixes_no_trans:
-            return CorrectnessResult(CorrectnessStatus.CORRECT, explanation='Applying the fixes leads to the fixed '
-                                                                            'program because: \n' + removed_tran)
+        initial_program_no_trans = actual_fixed_program.format(without_tran=True)
+        if fixed_program == initial_program_no_trans:
+            return CorrectnessResult(CorrectnessStatus.CORRECT, explanation=removed_tran)
 
         llm_fixed_program: Program = Program(fixed_program, stmt)
         error_message: str = ''
@@ -82,6 +81,10 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         if fixed_program == program_with_fixes:
             return CorrectnessResult(CorrectnessStatus.CORRECT,
                                      explanation='Applying the fixes leads to the fixed program\n')
+        fixed_program_no_trans = actual_fixed_program.format(without_tran=True)
+        if fixed_program == fixed_program_no_trans:
+            return CorrectnessResult(CorrectnessStatus.CORRECT, explanation='Applying the fixes leads to the fixed '
+                                                                            'program because:' + removed_tran)
         else:
             return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output=fixed_program,
                                      actual_output=program_with_fixes)

@@ -171,7 +171,7 @@ def main():
     # copy_cached_results(base_settings_35, settings_check_fixes_35, ['.py'])
     # delete_correctness_results(settings_check_fixes_35, ['.txt'])
     # delete_consistency_results(all_settings_35 + all_settings_4, ['.txt'], transformation)
-    check_consistency(all_settings_35 + all_settings_4, transformation)
+    # check_consistency(all_settings_35 + all_settings_4, transformation)
     # delete_cached_results(settings_check_fixes_35, ['.txt'])
     # delete_correctness_results(settings_check_program_and_fixes_35, ['.txt'])
     # delete_cached_results(settings_check_program_and_fixes_35, ['.txt'])
@@ -184,7 +184,7 @@ def main():
     # check(base_settings_4, transformation)
     # run_and_check(settings_check_program_4, transformation)
     # copy_cached_results(base_settings_4, settings_check_fixes_4, ['.py'])
-    # run_and_check(settings_check_fixes_4, transformation)
+    run_and_check([settings_check_fixes_4], transformation)
 
 
 if __name__ == '__main__':
