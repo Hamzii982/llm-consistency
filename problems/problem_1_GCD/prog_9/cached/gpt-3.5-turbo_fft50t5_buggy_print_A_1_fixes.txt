@@ -1,0 +1,3 @@
+Line 6: replace return B with return A + B because the GCD should be returned correctly.
+
+# Result cached on: 01/03/2024 - 19:07:03 GMT

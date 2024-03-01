@@ -1,0 +1,5 @@
+Line 4: remove print(S2) because it is not needed for the program logic.
+Line 6: remove c = S1 + S2[::-1] because reversing S2 is not required.
+Line 11: replace for k in range(0, tis) with for k in range(tis) to simplify the loop initialization.
+
+# Result cached on: 01/03/2024 - 19:03:14 GMT

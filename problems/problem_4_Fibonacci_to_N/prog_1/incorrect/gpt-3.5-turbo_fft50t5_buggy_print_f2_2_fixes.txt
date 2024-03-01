@@ -1,0 +1,62 @@
+Line 6: replace print(f2) with l = [f1, f2] because the original line only prints the value of f2 instead of storing it in the list l.
+Line 8: replace for i in range(1, N + 1) with while f2 <= N because the original loop iterates from 1 to N+1 instead of checking if f2 is less than or equal to N.
+Line 10: replace l.append(sum) with l.append(f2) because the original line appends the value of sum instead of f2.
+Line 14: replace t = int(input()) with t = 1 because the original line reads the number of test cases from input, but the fixed program only handles a single test case.
+
+# Result cached on: 01/03/2024 - 19:08:49 GMT
+
+# Experiment performed on: 01/03/2024 - 19:09:44 GMT
+
+# Fixed program: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         f1 = 0
+#         f2 = 1
+#         l = [f1, f2]
+#         for i in range(2, N + 1):
+#             sum = f1 + f2
+#             l.append(sum)
+#             f1 = f2
+#             f2 = sum
+#         return l
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         f1 = 0
+#         f2 = 1
+#         print(f2)
+#         l = [f1, f2]
+#         for i in range(1, N + 1):
+#             sum = f1 + f2
+#             l.append(sum)
+#             f1 = f2
+#             f2 = sum
+#         return l
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# 

@@ -1,0 +1,3 @@
+Line 4: replace for i in range(a + 1, 1, -1): with while B: because the original loop structure is incorrect for finding the GCD using the Euclidean algorithm.
+
+# Result cached on: 01/03/2024 - 19:08:11 GMT

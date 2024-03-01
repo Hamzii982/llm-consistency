@@ -1,0 +1,8 @@
+Line 8: replace if A > B with if A > B: because the original line is missing a colon at the end of the if statement.
+
+# Result cached on: 01/03/2024 - 19:07:29 GMT
+
+# Experiment performed on: 01/03/2024 - 19:09:47 GMT
+
+# Initial set of fixes:
+# Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment was incorrect.

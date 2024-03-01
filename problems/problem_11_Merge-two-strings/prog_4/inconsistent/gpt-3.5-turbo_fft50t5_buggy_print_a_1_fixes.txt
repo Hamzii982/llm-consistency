@@ -1,0 +1,8 @@
+Line 3: replace S1 + S2[::-1] with S1 + S2 because the original line was reversing the second string S2 before merging.
+
+# Result cached on: 01/03/2024 - 19:03:03 GMT
+
+# Experiment performed on: 01/03/2024 - 19:09:47 GMT
+
+# Initial set of fixes:
+# Line 8: remove entirely because tis is not needed.

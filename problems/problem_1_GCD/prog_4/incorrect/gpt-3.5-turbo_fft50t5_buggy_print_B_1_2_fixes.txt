@@ -1,0 +1,50 @@
+Line 8: replace if A > B with if A > B: because the original line is missing a colon at the end of the if statement.
+
+# Result cached on: 01/03/2024 - 19:07:29 GMT
+
+# Experiment performed on: 01/03/2024 - 19:09:37 GMT
+
+# Fixed program: 
+# class Solution:
+#     def gcd(self, A, B):
+#         if A > B:
+#             A, B = (B, A)
+#         while B % A:
+#             A, B = (B % A, A)
+#             if A > B:
+#                 A, B = (B, A)
+#             print(B)
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def gcd(self, A, B):
+#         if A > B:
+#             A, B = (B, A)
+#         while B % A:
+#             A = B % A
+#             if A > B:
+#                 A, B = (B, A)
+#             print(B)
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
