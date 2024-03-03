@@ -4,6 +4,7 @@ from typing import List
 
 from src.fixes.Fix import Fix
 from src.fixes.FixesFactory import FixesFactory
+from src.fixes.InvalidFixError import InvalidFixError
 from src.runner.Settings import Settings
 from src.utils.FileUtils import index_start_driver_code, name_without_extension, get_result_file_content
 
@@ -42,10 +43,11 @@ def get_cached_program(program_path: str, settings: Settings, buggy_program_name
 
 def get_cached_fixes(program_path: str, settings: Settings, buggy_program_name: str) -> List[Fix] | None:
     fixes_path = get_fixes_path(program_path, settings, buggy_program_name)
-    return get_fixes(fixes_path)
+    cached_fixes, _ = get_fixes(fixes_path)
+    return cached_fixes
 
 
-def get_fixes(fixes_path: str, check_fixes=False) -> List[Fix] | None:
+def get_fixes(fixes_path: str, check_fixes=False) -> (List[Fix] | None, str):
     fixes_file_content = get_result_file_content(fixes_path)
     if fixes_file_content is None:
         return None
@@ -63,12 +65,13 @@ def get_fixes_path(program_path: str, settings: Settings, buggy_program_name: st
     return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixes.txt')
 
 
-def get_list_of_fixes(fixes_str: str, check: bool) -> List[Fix]:
+def get_list_of_fixes(fixes_str: str, check: bool) -> (List[Fix], str):
     fixes = []
     if len(fixes_str) == 0:
         return fixes
 
     factory = FixesFactory()
+    error_message: str = ''
     for fix in fixes_str.split('\n'):
         matched = re.search(r"Line (-?\d+):(.*)", fix)
         if matched:
@@ -77,9 +80,13 @@ def get_list_of_fixes(fixes_str: str, check: bool) -> List[Fix]:
         else:
             lineno = -1  # default, to mark an error
             text = fix
-        fixes.append(factory.create(lineno, text, check))
+        try:
+            valid_fix = factory.create(lineno, text, check)
+            fixes.append(valid_fix)
+        except InvalidFixError as e:
+            error_message += 'The fix ' + str(fix) + ' is incorrect: ' + e.hint + '\n'
 
-    return fixes
+    return fixes, error_message
 
 
 def get_buggy_program_path(program_path: str) -> str:

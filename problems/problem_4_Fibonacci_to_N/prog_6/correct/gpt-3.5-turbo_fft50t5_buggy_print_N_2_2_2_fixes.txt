@@ -1,9 +1,0 @@
-Line 9: replace A.append(1) with A.append(n2) because the Fibonacci series starts with 0 and 1, not 0 and 1.
-Line 12: create new line and add A.append(n1) because the Fibonacci series should include the initial value of n1.
-Line 13: create new line and add A.append(n2) because the Fibonacci series should include the initial value of n2.
-
-# Result cached on: 01/03/2024 - 19:08:39 GMT
-
-# Experiment performed on: 01/03/2024 - 19:09:43 GMT
-
-# Applying the fixes leads to the fixed program because:The model removed the inserted print statements

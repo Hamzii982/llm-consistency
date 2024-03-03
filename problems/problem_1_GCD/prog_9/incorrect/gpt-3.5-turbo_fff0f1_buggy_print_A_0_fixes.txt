@@ -4,7 +4,7 @@ Line 12: replace B with A because the final result should be stored in A instead
 
 # Result cached on: 29/01/2024 - 21:05:10 GMT
 
-# Experiment performed on: 11/02/2024 - 15:12:38 GMT
+# Experiment performed on: 03/03/2024 - 22:12:16 GMT
 
 # Fixed program: 
 # class Solution:
@@ -28,15 +28,14 @@ Line 12: replace B with A because the final result should be stored in A instead
 # 
 # Program obtained by applying the fixes: 
 # class Solution:
+# 
 #     def gcd(self, A, B):
-#         print(A)
 #         while A != 0 and B != 0:
 #             if A > B:
 #                 A = A % B
 #             else:
 #                 B = B % A
 #         return B
-# 
 # 
 # # Driver Code Starts
 # if __name__ == "__main__":

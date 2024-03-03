@@ -277,45 +277,259 @@ Line 276: remove entirely because it is not needed
 
 # Result cached on: 29/01/2024 - 21:01:07 GMT
 
-# Experiment performed on: 11/02/2024 - 15:12:36 GMT
+# Experiment performed on: 03/03/2024 - 22:12:14 GMT
 
-# Fixed program: 
-# class Solution:
-#     def isPalindrome(self, S):
-#         return check(S, 0, len(S) - 1)
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     T = int(input())
-#     for i in range(T):
-#         S = input()
-#         ob = Solution()
-#         answer = ob.isPalindrome(S)
-#         print(answer)
-# # Driver Code Ends
-# 
-# Program obtained by applying the fixes: 
-# def check(s, si, ri):
-#     if si >= ri:
-#         return 1
-#     if s[si] == s[ri]:
-#         check(s, si + 1, ri - 1)
-#     return 0
-# 
-# 
-# class Solution:
-#     def isPalindrome(self, S):
-#         return check(S, 0, len(S) - 1)
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     T = int(input())
-#     for i in range(T):
-#         S = input()
-#         ob = Solution()
-#         answer = ob.isPalindrome(S)
-#         print(answer)
-# # Driver Code Ends
+# The fix Line 24: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 25: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 26: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 27: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 28: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 29: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 30: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 31: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 32: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 33: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 34: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 35: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 36: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 37: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 38: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 39: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 40: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 41: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 42: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 43: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 44: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 45: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 46: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 47: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 48: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 49: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 50: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 51: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 52: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 53: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 54: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 55: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 56: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 57: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 58: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 59: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 60: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 61: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 62: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 63: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 64: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 65: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 66: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 67: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 68: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 69: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 70: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 71: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 72: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 73: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 74: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 75: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 76: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 77: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 78: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 79: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 80: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 81: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 82: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 83: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 84: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 85: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 86: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 87: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 88: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 89: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 90: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 91: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 92: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 93: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 94: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 95: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 96: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 97: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 98: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 99: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 100: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 101: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 102: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 103: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 104: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 105: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 106: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 107: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 108: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 109: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 110: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 111: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 112: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 113: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 114: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 115: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 116: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 117: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 118: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 119: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 120: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 121: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 122: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 123: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 124: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 125: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 126: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 127: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 128: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 129: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 130: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 131: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 132: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 133: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 134: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 135: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 136: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 137: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 138: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 139: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 140: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 141: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 142: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 143: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 144: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 145: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 146: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 147: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 148: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 149: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 150: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 151: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 152: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 153: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 154: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 155: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 156: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 157: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 158: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 159: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 160: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 161: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 162: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 163: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 164: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 165: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 166: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 167: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 168: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 169: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 170: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 171: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 172: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 173: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 174: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 175: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 176: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 177: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 178: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 179: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 180: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 181: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 182: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 183: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 184: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 185: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 186: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 187: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 188: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 189: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 190: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 191: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 192: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 193: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 194: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 195: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 196: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 197: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 198: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 199: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 200: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 201: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 202: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 203: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 204: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 205: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 206: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 207: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 208: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 209: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 210: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 211: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 212: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 213: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 214: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 215: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 216: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 217: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 218: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 219: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 220: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 221: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 222: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 223: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 224: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 225: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 226: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 227: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 228: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 229: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 230: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 231: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 232: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 233: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 234: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 235: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 236: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 237: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 238: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 239: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 240: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 241: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 242: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 243: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 244: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 245: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 246: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 247: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 248: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 249: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 250: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 251: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 252: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 253: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 254: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 255: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 256: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 257: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 258: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 259: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 260: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 261: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 262: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 263: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 264: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 265: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 266: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 267: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 268: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 269: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 270: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 271: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 272: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 273: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 274: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 275: remove entirely because it is not needed. is incorrect: the program has only 23 lines
+# The fix Line 276: remove entirely because it is not needed is incorrect: the program has only 23 lines
 # 

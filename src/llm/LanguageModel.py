@@ -176,7 +176,8 @@ class LanguageModel:
 
     @staticmethod
     def __wrong_fixes(previous_fixes: str = '') -> List[Fix]:
-        return get_list_of_fixes(previous_fixes, check=False)
+        fixes, _ = get_list_of_fixes(previous_fixes, check=False)
+        return fixes
 
     def answer_fixes(self, conversation: List, buggy_program_path: str, fixed_program: str, cached_fixes: str = '',
                      previous_answer: str = '', counter: int = 0) -> List[Fix]:

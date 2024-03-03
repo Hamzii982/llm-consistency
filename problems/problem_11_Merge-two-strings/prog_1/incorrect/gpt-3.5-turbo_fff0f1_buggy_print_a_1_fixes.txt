@@ -8,51 +8,20 @@ Line 19: replace print(ob.merge(S1, S2)) with print(ob.merge(S1, S2)) because th
 
 # Result cached on: 29/01/2024 - 20:55:53 GMT
 
-# Experiment performed on: 11/02/2024 - 15:12:25 GMT
+# Experiment performed on: 03/03/2024 - 22:12:02 GMT
 
-# Fixed program: 
-# class Solution:
-#     def merge(self, S1, S2):
-#         a = S1
-#         b = S2
-#         c = ""
-#         n = len(a)
-#         m = len(b)
-#         i = 0
-#         d = n + m
-#         while len(c) < d:
-#             if i < n:
-#                 c += a[i]
-#             if i < m:
-#                 c += b[i]
-#             i += 1
-#         return c
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     t = int(input())
-#     for _ in range(t):
-#         S1, S2 = map(str, input().strip().split())
-#         ob = Solution()
-#         print(ob.merge(S1, S2))
-# # Driver Code Ends
-# 
-# Program obtained by applying the fixes: 
+# The resulting program is syntactically incorrect:
 # class Solution:
 #     def merge(self, S1, S2):
 #         a = S1
 #         print(a)
 #         b = S2
-#         c = ""
 #         n = len(a)
-#         m = len(b)
 #         i = 0
 #         d = n + m
 #         while len(c) < d:
-#             if i < n:
 #                 c += a[i]
-#                 if i < m:
+#                 if i < n:
 #                     c += b[i]
 #             i += 1
 #         return c
@@ -66,4 +35,4 @@ Line 19: replace print(ob.merge(S1, S2)) with print(ob.merge(S1, S2)) because th
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 
+#  unindent does not match any outer indentation level

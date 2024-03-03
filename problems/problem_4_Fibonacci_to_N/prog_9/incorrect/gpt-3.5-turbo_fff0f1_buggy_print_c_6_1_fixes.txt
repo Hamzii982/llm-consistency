@@ -2,7 +2,7 @@ Line 6: replace "if N == 1:" with "elif N == 1:" because it should be an elif st
 
 # Result cached on: 29/01/2024 - 21:06:27 GMT
 
-# Experiment performed on: 11/02/2024 - 15:12:42 GMT
+# Experiment performed on: 03/03/2024 - 22:12:21 GMT
 
 # Fixed program: 
 # class Solution:
@@ -44,7 +44,7 @@ Line 6: replace "if N == 1:" with "elif N == 1:" because it should be an elif st
 #         ans = []
 #         if N == 0:
 #             ans.append(0)
-#         if N == 1:
+#         elif N == 1:
 #             ans.append(0)
 #             ans.append(1)
 #             ans.append(1)

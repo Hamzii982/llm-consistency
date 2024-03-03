@@ -2,28 +2,11 @@ Line 3: remove entirely because the check function is not defined in the Fixed P
 
 # Result cached on: 29/01/2024 - 21:03:44 GMT
 
-# Experiment performed on: 11/02/2024 - 15:12:36 GMT
+# Experiment performed on: 03/03/2024 - 22:12:14 GMT
 
-# Fixed program: 
-# class Solution:
-#     def isPalindrome(self, S):
-#         return check(S, 0, len(S) - 1)
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     T = int(input())
-#     for i in range(T):
-#         S = input()
-#         ob = Solution()
-#         answer = ob.isPalindrome(S)
-#         print(answer)
-# # Driver Code Ends
-# 
-# Program obtained by applying the fixes: 
+# The resulting program is syntactically incorrect:
 # def check(s, si, ri):
 #     if si >= ri:
-#         return 1
 #     if s[si] == s[ri]:
 #         check(s, si + 1, ri - 1)
 #         print(s)
@@ -44,4 +27,4 @@ Line 3: remove entirely because the check function is not defined in the Fixed P
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
+#  expected an indented block after 'if' statement on line 2

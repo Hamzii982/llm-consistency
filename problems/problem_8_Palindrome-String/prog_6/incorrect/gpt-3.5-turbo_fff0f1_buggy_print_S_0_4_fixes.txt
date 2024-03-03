@@ -3,7 +3,7 @@ Line 16: replace ob with self because the isPalindrome method is defined within 
 
 # Result cached on: 29/01/2024 - 20:59:01 GMT
 
-# Experiment performed on: 11/02/2024 - 15:12:33 GMT
+# Experiment performed on: 03/03/2024 - 22:12:10 GMT
 
 # Fixed program: 
 # class Solution:

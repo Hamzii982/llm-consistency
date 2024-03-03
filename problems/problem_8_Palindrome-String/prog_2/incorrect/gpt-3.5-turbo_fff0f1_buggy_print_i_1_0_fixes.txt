@@ -2,48 +2,7 @@ Line 6: replace "for i in range(len(S)):" with "for i in range(len(S) // 2):" be
 
 # Result cached on: 29/01/2024 - 20:59:40 GMT
 
-# Experiment performed on: 11/02/2024 - 15:12:35 GMT
+# Experiment performed on: 03/03/2024 - 22:12:13 GMT
 
-# Fixed program: 
-# class Solution:
-#     def isPalindrome(self, S):
-#         if len(S) % 2 != 0:
-#             return 0
-#         for i in range(len(S) // 2):
-#             if S[i] != S[-i - 1]:
-#                 return 0
-#         return 1
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     T = int(input())
-#     for i in range(T):
-#         S = input()
-#         ob = Solution()
-#         answer = ob.isPalindrome(S)
-#         print(answer)
-# # Driver Code Ends
-# 
-# Program obtained by applying the fixes: 
-# class Solution:
-#     def isPalindrome(self, S):
-#         if len(S) % 2 != 0:
-#             return 0
-#         for i in range(len(S)):
-#             print(i)
-#             if S[i] != S[-i - 1]:
-#                 return 0
-#         return 1
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     T = int(input())
-#     for i in range(T):
-#         S = input()
-#         ob = Solution()
-#         answer = ob.isPalindrome(S)
-#         print(answer)
-# # Driver Code Ends
+# The fix Line 6: replace for i in range(len(S)): with for i in range(len(S) // 2): because the loop should only iterate until the middle of the string. is incorrect: for i in range(len(S)): does not exist in line 6. Line 6 of the given Buggy Program is:             print(i)
 # 

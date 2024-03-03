@@ -8,7 +8,7 @@ Line 18: replace a = a + S2[tis:] with a += S2[tis:] because the original line w
 
 # Result cached on: 29/01/2024 - 20:56:22 GMT
 
-# Experiment performed on: 11/02/2024 - 15:12:26 GMT
+# Experiment performed on: 03/03/2024 - 22:12:03 GMT
 
 # Fixed program: 
 # class Solution:
@@ -44,7 +44,7 @@ Line 18: replace a = a + S2[tis:] with a += S2[tis:] because the original line w
 # class Solution:
 #     def merge(self, S1, S2):
 #         a = ""
-#         print(a)
+#         a = ""
 #         c = S1 + S2[::-1]
 #         i = 0
 #         j = len(c) - 1
@@ -56,9 +56,9 @@ Line 18: replace a = a + S2[tis:] with a += S2[tis:] because the original line w
 #             i += 1
 #             j -= 1
 #         if len(S1) > len(S2):
-#             a = a + S1[tis:]
+#             a += S1[tis:]
 #         else:
-#             a = a + S2[tis:]
+#             a += S2[tis:]
 #         return a
 # 
 # 

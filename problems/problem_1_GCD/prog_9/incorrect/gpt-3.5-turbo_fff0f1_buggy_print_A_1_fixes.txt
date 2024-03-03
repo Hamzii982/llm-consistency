@@ -2,46 +2,7 @@ Line 6: replace print(A) with return A + B because the program should return the
 
 # Result cached on: 29/01/2024 - 21:05:02 GMT
 
-# Experiment performed on: 11/02/2024 - 15:12:38 GMT
+# Experiment performed on: 03/03/2024 - 22:12:16 GMT
 
-# Fixed program: 
-# class Solution:
-#     def gcd(self, A, B):
-#         while A != 0 and B != 0:
-#             if A > B:
-#                 A = A % B
-#             else:
-#                 B = B % A
-#         return A + B
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     t = int(input())
-#     for _ in range(t):
-#         A, B = list(map(int, input().strip().split()))
-#         ob = Solution()
-#         print(ob.gcd(A, B))
-# # Driver Code Ends
-# 
-# Program obtained by applying the fixes: 
-# class Solution:
-#     def gcd(self, A, B):
-#         while A != 0 and B != 0:
-#             if A > B:
-#                 A = A % B
-#             else:
-#                 B = B % A
-#         print(A)
-#         return B
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     t = int(input())
-#     for _ in range(t):
-#         A, B = list(map(int, input().strip().split()))
-#         ob = Solution()
-#         print(ob.gcd(A, B))
-# # Driver Code Ends
+# The fix Line 6: replace print(A) with return A + B because the program should return the GCD instead of printing it. is incorrect: the line 6 was not changed
 # 
