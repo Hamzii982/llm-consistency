@@ -92,7 +92,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
     def check_fixes(self, program_path: str, fixes_path: str, initial_program_path: str, fixed_program: str):
         correct, incorrect = self.program_to_results[program_path]
 
-        fixes: List[Fix] = get_fixes(fixes_path)
+        fixes: List[Fix] = get_fixes(fixes_path, check_fixes=True)
         result: CorrectnessResult = self.validate_fixes(fixes, initial_program_path, fixed_program)
         if result.status is CorrectnessStatus.CORRECT:
             record_result(fixes_path, correct, as_comment(result.explanation))
