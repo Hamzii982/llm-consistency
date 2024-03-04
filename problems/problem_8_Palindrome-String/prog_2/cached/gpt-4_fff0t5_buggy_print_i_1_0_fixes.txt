@@ -1,0 +1,4 @@
+Line 3: replace "if len(S) % 2 != 0:" with "for i in range(len(S) // 2):" because the original condition was incorrect for checking if a string is a palindrome.
+Line 5: replace "for i in range(len(S)):" with "if S[i] != S[-i - 1]:" because the loop was unnecessary and the condition is needed to check if the string is a palindrome.
+
+# Result cached on: 01/03/2024 - 20:38:54 GMT

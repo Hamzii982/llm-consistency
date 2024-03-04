@@ -1,0 +1,8 @@
+Line 6: replace "for i in range(len(S)):" with "for i in range(len(S) // 2):" because only need to iterate over half of the string to check for palindrome.
+
+# Result cached on: 01/03/2024 - 19:06:23 GMT
+
+# Experiment performed on: 04/03/2024 - 10:40:16 GMT
+
+# The fix Line 6: replace for i in range(len(S)): with for i in range(len(S) // 2): because only need to iterate over half of the string to check for palindrome. is incorrect: for i in range(len(S)): does not exist in line 6. Line 6 of the given Buggy Program is:             print(i)
+# 

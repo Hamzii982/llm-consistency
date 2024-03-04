@@ -1,0 +1,8 @@
+Line 11: remove c = "" because c is initialized in the while loop.
+
+# Result cached on: 01/03/2024 - 19:02:22 GMT
+
+# Experiment performed on: 04/03/2024 - 10:40:11 GMT
+
+# The fix Line 11: remove c = "" because c is initialized in the while loop. is incorrect: only entire lines can be removed
+# 

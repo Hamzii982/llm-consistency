@@ -1,0 +1,42 @@
+Line 7: remove entirely because the print statement is not necessary for the correct implementation of the program.
+
+# Result cached on: 01/03/2024 - 19:06:55 GMT
+
+# Experiment performed on: 04/03/2024 - 10:40:17 GMT
+
+# Fixed program: 
+# class Solution:
+#     def gcd(self, A, B):
+#         if B == 0:
+#             return A
+#         else:
+#             return self.gcd(B, A % B)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def gcd(self, A, B):
+#         if B == 0:
+#             return A
+#         else:
+#             print(A)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 

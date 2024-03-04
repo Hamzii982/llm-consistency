@@ -1,0 +1,5 @@
+Line 3: replace "if B == 0:" with "if A == 0:" because the base case of the recursion should be when A is 0, not B.
+Line 4: replace "print(A)" with "print(B)" because when A is 0, the GCD is B, not A.
+Line 5: replace "return A" with "return B" because when A is 0, the GCD is B, not A.
+
+# Result cached on: 01/03/2024 - 20:40:58 GMT

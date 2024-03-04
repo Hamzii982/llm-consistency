@@ -1,0 +1,50 @@
+Line 2: replace "if si >= ri:" with "if si > ri:" because the condition should be strictly greater to handle the case when the string length is even.
+Line 5: replace "check(s, si + 1, ri - 1)" with "return check(s, si + 1, ri - 1)" because the recursive call result should be returned.
+Line 6: remove entirely because the print statement is not necessary for the function logic.
+Line 7: replace "return 0" with "else: return 0" because we should return 0 only when the characters at the start and end indices are not the same.
+
+# Result cached on: 01/03/2024 - 20:40:04 GMT
+
+# Experiment performed on: 04/03/2024 - 10:40:43 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         return check(S, 0, len(S) - 1)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# def check(s, si, ri):
+#     if si > ri:
+#         return 1
+#     if s[si] == s[ri]:
+#         return check(s, si + 1, ri - 1)
+#     else:
+#         return 0
+# 
+# 
+# class Solution:
+#     def isPalindrome(self, S):
+#         return check(S, 0, len(S) - 1)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 

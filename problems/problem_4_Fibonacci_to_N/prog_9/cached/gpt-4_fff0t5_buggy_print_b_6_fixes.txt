@@ -1,0 +1,7 @@
+Line 3: replace "ans = []" with "ans = [0, 1]" because the initial list should contain the first two numbers of the Fibonacci series.
+Line 7: replace "ans.append(0)" with "return [0]" because if N is 0, we should return [0] immediately.
+Line 8: replace "ans.append(1)" with "return ans" because if N is 1, we should return the initial list [0, 1] immediately.
+Line 9: remove entirely because it is unnecessary to append 1 again.
+Line 10: remove entirely because it is unnecessary to append 1 again.
+
+# Result cached on: 01/03/2024 - 21:17:36 GMT

@@ -1,0 +1,10 @@
+Line 5: replace print(A) with A = [] because it initializes an empty list A.
+Line 10: replace A.append(1) with A.append(n2) because it should append the second Fibonacci number n2.
+
+# Result cached on: 01/03/2024 - 19:08:36 GMT
+
+# Experiment performed on: 04/03/2024 - 10:40:20 GMT
+
+# The fix Line 5: replace print(A) with A = [] because it initializes an empty list A. is incorrect: print(A) does not exist in line 5. Line 5 of the given Buggy Program is:         if N == 0:
+# The fix Line 10: replace A.append(1) with A.append(n2) because it should append the second Fibonacci number n2. is incorrect: A.append(1) does not exist in line 10. Line 10 of the given Buggy Program is:         else:
+# 

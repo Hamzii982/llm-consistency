@@ -1,0 +1,29 @@
+Line 2: remove entirely because the Reverse function is not needed for checking palindrome.
+Line 3: remove entirely because the Reverse function is not needed for checking palindrome.
+Line 4: remove entirely because the Reverse function is not needed for checking palindrome.
+Line 5: remove entirely because the Reverse function is not needed for checking palindrome.
+Line 6: remove entirely because the Reverse function is not needed for checking palindrome.
+Line 7: remove entirely because the Reverse function is not needed for checking palindrome.
+Line 8: remove entirely because the Reverse function is not needed for checking palindrome.
+Line 10: replace "S = list(S)" with "start = 0" because we don't need to convert string to list for checking palindrome.
+Line 11: replace "start = 0" with "end = len(S) - 1" because we need to initialize end to the last index of the string.
+Line 12: replace "end = len(S) - 1" with "while start < end:" because we need to compare characters from both ends of the string.
+Line 13: replace "rev = ob.Reverse(start, end, S)" with "if S[start] != S[end]:" because we need to check if characters at start and end are not equal.
+Line 14: replace "print(end)" with "return 0" because if characters at start and end are not equal, string is not a palindrome.
+Line 15: replace "if rev == S:" with "start += 1" because we need to increment start for the next comparison.
+Line 16: replace "return 1" with "end -= 1" because we need to decrement end for the next comparison.
+Line 17: create new line and add "return 1" because if all characters from both ends are equal, string is a palindrome.
+Line 18: remove entirely because it is not needed.
+
+# Result cached on: 09/02/2024 - 15:32:06 GMT
+
+# Experiment performed on: 04/03/2024 - 10:40:26 GMT
+
+# The fix Line 10: replace S = list(S) with start = 0 because we don't need to convert string to list for checking palindrome. is incorrect: S = list(S) does not exist in line 10. Line 10 of the given Buggy Program is: 
+# The fix Line 11: replace start = 0 with end = len(S) - 1 because we need to initialize end to the last index of the string. is incorrect: start = 0 does not exist in line 11. Line 11 of the given Buggy Program is:     def isPalindrome(self, S):
+# The fix Line 12: replace end = len(S) - 1 with while start < end: because we need to compare characters from both ends of the string. is incorrect: end = len(S) - 1 does not exist in line 12. Line 12 of the given Buggy Program is:         S = list(S)
+# The fix Line 13: replace rev = ob.Reverse(start, end, S) with if S[start] != S[end]: because we need to check if characters at start and end are not equal. is incorrect: rev = ob.Reverse(start, end, S) does not exist in line 13. Line 13 of the given Buggy Program is:         start = 0
+# The fix Line 14: replace print(end) with return 0 because if characters at start and end are not equal, string is not a palindrome. is incorrect: print(end) does not exist in line 14. Line 14 of the given Buggy Program is:         end = len(S) - 1
+# The fix Line 15: replace if rev == S: with start += 1 because we need to increment start for the next comparison. is incorrect: if rev == S: does not exist in line 15. Line 15 of the given Buggy Program is:         rev = ob.Reverse(start, end, S)
+# The fix Line 16: replace return 1 with end -= 1 because we need to decrement end for the next comparison. is incorrect: return 1 does not exist in line 16. Line 16 of the given Buggy Program is:         print(end)
+# 

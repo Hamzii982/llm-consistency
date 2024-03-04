@@ -1,0 +1,60 @@
+Line 15: remove entirely because the line was not necessary and not present in the Fixed Program.
+
+# Result cached on: 01/03/2024 - 17:48:24 GMT
+
+# Experiment performed on: 04/03/2024 - 10:39:59 GMT
+
+# Fixed program: 
+# class Solution:
+#     def count_divisors(self, N):
+#         count = 0
+#         if N != 6:
+#             a = int(N**0.5) + 1
+#             for i in range(1, a + 1):
+#                 if N % i == 0:
+#                     if i % 3 == 0:
+#                         count = count + 1
+#                     if N / i % 3 == 0:
+#                         if N / i > i:
+#                             count = count + 1
+#         else:
+#             return 2
+#         return count
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         print(ob.count_divisors(N))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def count_divisors(self, N):
+#         count = 0
+#         if N != 6:
+#             a = int(N**0.5) + 1
+#             for i in range(1, a + 1):
+#                 if N % i == 0:
+#                     if i % 3 == 0:
+#                         count = count + 1
+#                     if N / i % 3 == 0:
+#                         if N / i > i:
+#                             count = count + 1
+#                     print(i)
+#             return count
+#             return 2
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         print(ob.count_divisors(N))
+# # Driver Code Ends
+# 

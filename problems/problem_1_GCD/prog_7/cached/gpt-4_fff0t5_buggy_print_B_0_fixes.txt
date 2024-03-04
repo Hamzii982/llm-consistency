@@ -1,0 +1,3 @@
+Line 7: replace return self.gcd(A, B % A) with return self.gcd(B, A % B) because the recursive call to gcd should have B and A % B as arguments, not A and B % A.
+
+# Result cached on: 01/03/2024 - 20:41:25 GMT

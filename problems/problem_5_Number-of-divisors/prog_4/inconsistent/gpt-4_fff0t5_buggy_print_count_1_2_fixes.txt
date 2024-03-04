@@ -1,0 +1,12 @@
+Line 5: remove entirely because the condition "if N != 6:" is not necessary and does not contribute to the solution.
+Line 11: replace "if N / i > i:" with "if N / i != i:" because we need to avoid counting the same divisor twice when i equals N / i.
+Line 14: remove entirely because the special case for N = 6 is not necessary and does not contribute to the solution.
+
+# Result cached on: 01/03/2024 - 20:28:10 GMT
+
+# Experiment performed on: 01/03/2024 - 21:28:45 GMT
+
+# Initial set of fixes:
+# Line 4: remove entirely because the condition is not necessary and it's causing the function to return incorrect results for N = 6.
+# Line 10: replace "if (N / i) % 3 == 0:" with "if N // i % 3 == 0:" because we need to use integer division to avoid floating point errors.
+# Line 11: replace "if N / i > i:" with "if N // i != i:" because we need to count the divisor only if it's different from i and divisible by 3.

@@ -1,0 +1,4 @@
+Line 6: remove entirely because the condition is not necessary for the problem.
+Line 11: replace "if N / i > i:" with "if N / i != i:" because we need to avoid counting the same divisor twice when i equals sqrt(N).
+
+# Result cached on: 01/03/2024 - 20:27:37 GMT

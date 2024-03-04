@@ -1,0 +1,45 @@
+Line 4: remove entirely because the list 'l' is not needed in the fixed program.
+Line 5: remove entirely because the if condition is not needed in the fixed program.
+Line 6: remove entirely because the for loop and its contents are not needed in the fixed program.
+Line 7: remove entirely because the if condition inside the loop is not needed in the fixed program.
+Line 8: remove entirely because appending to the list 'l' is not needed in the fixed program.
+Line 9: remove entirely because the if condition after the loop is not needed in the fixed program.
+Line 10: remove entirely because returning the first element of the list 'l' is not needed in the fixed program.
+Line 11: remove entirely because returning the last element of the list 'l' is not needed in the fixed program.
+Line 12: remove entirely because the else condition is not needed in the fixed program.
+Line 13: remove entirely because the for loop for the case when B is greater than A is not needed in the fixed program.
+Line 14: remove entirely because the if condition inside the loop is not needed in the fixed program.
+Line 15: remove entirely because appending to the list 'l' is not needed in the fixed program.
+Line 16: remove entirely because the print statement is not needed in the fixed program.
+Line 17: remove entirely because the if condition after the loop is not needed in the fixed program.
+Line 18: remove entirely because returning the first element of the list 'l' is not needed in the fixed program.
+Line 19: remove entirely because returning the last element of the list 'l' is not needed in the fixed program.
+Line 20: remove entirely because the else condition is not needed in the fixed program.
+Line 21: create new line and add "    def gcd(self, A, B):" because the function definition is needed in the fixed program.
+Line 22: create new line and add "        while B != 0:" because a while loop is needed to calculate the GCD.
+Line 23: create new line and add "            A, B = B, A % B" because this is the operation inside the loop to calculate the GCD.
+Line 24: create new line and add "        return A" because the final return statement is changed to return the GCD.
+
+# Result cached on: 01/03/2024 - 21:12:28 GMT
+
+# Experiment performed on: 04/03/2024 - 10:40:46 GMT
+
+# Fixed program: 
+# class Solution:
+#     def gcd(self, A, B):
+#         while B != 0:
+#             A, B = (B, A % B)
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# 

@@ -1,0 +1,8 @@
+Line 8: replace p = len(a) with p = len(S1) because the variable 'p' is not used anywhere else in the program.
+Line 9: replace m = len(b) with m = len(S2) because the variable 'm' is not used anywhere else in the program.
+
+# Result cached on: 01/03/2024 - 17:46:29 GMT
+
+# Experiment performed on: 04/03/2024 - 10:39:54 GMT
+
+# The model removed the inserted print statements

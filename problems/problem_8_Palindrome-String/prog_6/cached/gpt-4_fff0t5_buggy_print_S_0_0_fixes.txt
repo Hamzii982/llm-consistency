@@ -1,0 +1,3 @@
+Line 12: replace "rev = self.Reverse(start, end, S)" with "rev = self.Reverse(start, end, S.copy())" because the original code was not creating a copy of the list 'S' before reversing it, which caused the reversed list to always be equal to the original list 'S'.
+
+# Result cached on: 01/03/2024 - 20:35:04 GMT

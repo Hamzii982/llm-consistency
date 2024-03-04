@@ -1,0 +1,4 @@
+Line 15: replace ans = ans + S1[-(p - n) :] with ans = ans + S1[n:] because the original code incorrectly slices from the end of the string instead of continuing from where the merging left off.
+Line 18: replace ans = ans + S2[-(m - n) :] with ans = ans + S2[n:] because the original code incorrectly slices from the end of the string instead of continuing from where the merging left off.
+
+# Result cached on: 01/03/2024 - 20:03:06 GMT
