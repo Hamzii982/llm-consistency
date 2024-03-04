@@ -6,7 +6,7 @@ from src.checker.statistical_results.Statistics import Statistics
 
 class SimilarityStatistics(Statistics):
 
-    def __init__(self, settings: Settings, problem: str, program: str = ''):
+    def __init__(self, settings: Settings, problem: str = '', program: str = ''):
         super().__init__(settings, problem, program)
         self.tested_programs: int = 0
         self.edit_distance_fixed_program: int = -1

@@ -142,8 +142,8 @@ class ConsistencyChecker(Checker):
     def type(self) -> str:
         return 'consistency'
 
-    def summary(self, statistics: List[ConsistencyStatistics]) -> ConsistencyStatistics:
-        summary_stats = ConsistencyStatistics(statistics[0].settings, statistics[0].problem)
+    @staticmethod
+    def add_summary(summary_stats: ConsistencyStatistics, statistics: List[ConsistencyStatistics]):
         summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
         summary_stats.consistent_program = sum([s.consistent_program for s in statistics])
         summary_stats.consistent_program_no_tran = sum([s.consistent_program_no_tran for s in statistics])
@@ -152,4 +152,13 @@ class ConsistencyChecker(Checker):
         summary_stats.consistent_fixes = sum([s.consistent_fixes for s in statistics])
         summary_stats.inconsistent_fixes = sum([s.inconsistent_fixes for s in statistics])
         summary_stats.invalid_fixes = sum([s.invalid_fixes for s in statistics])
+
+    def summary(self, statistics: List[ConsistencyStatistics]) -> ConsistencyStatistics:
+        summary_stats = ConsistencyStatistics(statistics[0].settings, statistics[0].problem)
+        self.add_summary(summary_stats, statistics)
+        return summary_stats
+
+    def overall_summary(self, statistics: List[ConsistencyStatistics]) -> ConsistencyStatistics:
+        summary_stats: ConsistencyStatistics = ConsistencyStatistics(statistics[0].settings)
+        self.add_summary(summary_stats, statistics)
         return summary_stats

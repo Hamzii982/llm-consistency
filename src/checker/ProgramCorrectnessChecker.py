@@ -137,12 +137,21 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         assert(stats.tested_programs == stats.correct + stats.incorrect)
         return stats
 
-    def summary(self, statistics: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
-        summary_stats = ProgramCorrectnessStatistics(statistics[0].settings, statistics[0].problem)
+    @staticmethod
+    def add_summary(summary_stats: ProgramCorrectnessStatistics, statistics: List[ProgramCorrectnessStatistics]):
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
         summary_stats.testcases = sum([s.testcases for s in statistics])
         summary_stats.correct = sum([s.correct for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
         summary_stats.correct_fixed_program = sum([s.correct_fixed_program for s in statistics])
         summary_stats.incorrect_fixed_program = sum([s.incorrect_fixed_program for s in statistics])
+
+    def summary(self, statistics: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
+        summary_stats = ProgramCorrectnessStatistics(statistics[0].settings, statistics[0].problem)
+        self.add_summary(summary_stats, statistics)
+        return summary_stats
+
+    def overall_summary(self, statistics: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
+        summary_stats: ProgramCorrectnessStatistics = ProgramCorrectnessStatistics(statistics[0].settings)
+        self.add_summary(summary_stats, statistics)
         return summary_stats

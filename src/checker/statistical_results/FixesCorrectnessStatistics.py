@@ -4,7 +4,7 @@ from src.runner.Settings import Settings
 
 class FixesCorrectnessStatistics(Statistics):
 
-    def __init__(self, settings: Settings, problem: str, program: str = ''):
+    def __init__(self, settings: Settings, problem: str = '', program: str = ''):
         super().__init__(settings, problem, program)
         self.tested_fixes: int = 0
         self.correct: int = 0

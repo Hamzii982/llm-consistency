@@ -1,7 +1,7 @@
 import csv
 import os
 
-from abc import ABC
+from abc import ABC, abstractmethod
 from typing import List
 
 from src.runner.Settings import Settings
@@ -22,6 +22,7 @@ class Checker(ABC):
         with open(self.statistics_file_name(), 'w') as csv_file:
             writer = csv.writer(csv_file)
             first = True
+            summaries = []
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
                 statistics_for_problem = []
                 for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
@@ -32,23 +33,35 @@ class Checker(ABC):
                         writer.writerow(stats.csv_header())
                     writer.writerow(stats.as_csv())
                     statistics_for_problem.append(stats)
-                writer.writerow(self.summary(statistics_for_problem).as_csv())
+                current_summary = self.summary(statistics_for_problem)
+                summaries.append(current_summary)
+                writer.writerow(current_summary.as_csv())
                 writer.writerow([])
-
+            writer.writerow(self.overall_summary(summaries).as_csv())
+            
     def statistics_file_name(self) -> str:
         return 'statistical_results' + '_' + self.type() + '_' + str(self.settings) + '.csv'
 
+    @abstractmethod
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
         pass
 
+    @abstractmethod
     def summary(self, statistics: List[Statistics]) -> Statistics:
         pass
 
+    @abstractmethod
+    def overall_summary(self, statistics: List[Statistics]) -> Statistics:
+        pass
+
+    @abstractmethod
     def create_results_folders(self, program_path: str):
         pass
 
+    @abstractmethod
     def check_program(self, program_path: str):
         pass
 
+    @abstractmethod
     def type(self) -> str:
         pass

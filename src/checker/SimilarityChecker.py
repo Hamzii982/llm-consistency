@@ -100,10 +100,19 @@ class SimilarityChecker(Checker):
                 stats.edit_distances_variants.append(get_edit_distance(fixed_variant))
         return stats
 
-    def summary(self, statistics: List[SimilarityStatistics]) -> SimilarityStatistics:
-        summary_stats = SimilarityStatistics(statistics[0].settings, statistics[0].problem)
+    @staticmethod
+    def add_summary(summary_stats: SimilarityStatistics, statistics: List[SimilarityStatistics]):
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
         summary_stats.edit_distance_fixed_program = mean([s.edit_distance_fixed_program for s in statistics])
         for s in statistics:
             summary_stats.edit_distances_variants += s.edit_distances_variants
+
+    def summary(self, statistics: List[SimilarityStatistics]) -> SimilarityStatistics:
+        summary_stats = SimilarityStatistics(statistics[0].settings, statistics[0].problem)
+        self.add_summary(summary_stats, statistics)
+        return summary_stats
+
+    def overall_summary(self, statistics: List[SimilarityStatistics]) -> SimilarityStatistics:
+        summary_stats: SimilarityStatistics = SimilarityStatistics(statistics[0].settings)
+        self.add_summary(summary_stats, statistics)
         return summary_stats

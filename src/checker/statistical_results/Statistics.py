@@ -17,8 +17,11 @@ class Statistics(ABC):
                     ' Check fixed program: ' + str(self.settings.check_fixed_program) + \
                     ' Percentage of testcases used for validation: ' + str(self.settings.percentage_for_validation) + \
                     ' Check fixes: ' + str(self.settings.check_fixes) + \
-                    ' Max attempts: ' + str(self.settings.max_attempts) + \
-                    ' Problem: ' + self.problem
+                    ' Max attempts: ' + str(self.settings.max_attempts)
+        if self.problem != '':
+            as_string += ' Problem: ' + self.problem
+        else:
+            as_string += ' Overall: '
         if self.program != '':
             as_string += ' Program: ' + self.program
         return as_string

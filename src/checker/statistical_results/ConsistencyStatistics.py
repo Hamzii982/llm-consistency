@@ -4,7 +4,7 @@ from src.checker.statistical_results.Statistics import Statistics
 
 class ConsistencyStatistics(Statistics):
 
-    def __init__(self, settings: Settings, problem: str, program: str = ''):
+    def __init__(self, settings: Settings, problem: str = '', program: str = ''):
         super().__init__(settings, problem, program)
         self.tested_variants: int = 0
         self.consistent_program: int = 0
