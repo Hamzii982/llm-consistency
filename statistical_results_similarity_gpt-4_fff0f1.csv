@@ -1,37 +1,37 @@
-Problem,Program,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (original program + variants),Edit distance fixed program,Min edit distance (variants),Max edit distance (variants),Average edit distance (variants)
-problem_11_Merge-two-strings,prog_7,gpt-4,False,False,False,0.0,False,1,5,47,64,68,65
-problem_11_Merge-two-strings,prog_6,gpt-4,False,False,False,0.0,False,1,5,587,587,616,605.5
-problem_11_Merge-two-strings,prog_1,gpt-4,False,False,False,0.0,False,1,5,2,2,48,13.5
-problem_11_Merge-two-strings,prog_4,gpt-4,False,False,False,0.0,False,1,5,129,76,150,110.75
-problem_11_Merge-two-strings,prog_10,gpt-4,False,False,False,0.0,False,1,5,2,2,20,6.5
-problem_11_Merge-two-strings,,gpt-4,False,False,False,0.0,False,1,25,153.4,2,616,160.25
+Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (original program + variants),Edit distance fixed program,Min edit distance (variants),Max edit distance (variants),Average edit distance (variants)
+problem_11_Merge-two-strings,prog_7,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,47,64,68,65
+problem_11_Merge-two-strings,prog_6,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,587,587,616,605.5
+problem_11_Merge-two-strings,prog_1,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,2,2,48,13.5
+problem_11_Merge-two-strings,prog_4,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,129,76,150,110.75
+problem_11_Merge-two-strings,prog_10,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,2,2,20,6.5
+problem_11_Merge-two-strings,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,25,153.4,2,616,160.25
 
-problem_5_Number-of-divisors,prog_6,gpt-4,False,False,False,0.0,False,1,5,103,103,133,118
-problem_5_Number-of-divisors,prog_4,gpt-4,False,False,False,0.0,False,1,5,98,127,148,136.5
-problem_5_Number-of-divisors,prog_3,gpt-4,False,False,False,0.0,False,1,5,53,53,76,63
-problem_5_Number-of-divisors,prog_2,gpt-4,False,False,False,0.0,False,1,5,116,107,127,120.25
-problem_5_Number-of-divisors,prog_5,gpt-4,False,False,False,0.0,False,1,5,2,2,27,17.75
-problem_5_Number-of-divisors,,gpt-4,False,False,False,0.0,False,1,25,74.4,2,148,91.1
+problem_5_Number-of-divisors,prog_6,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,103,103,133,118
+problem_5_Number-of-divisors,prog_4,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,98,127,148,136.5
+problem_5_Number-of-divisors,prog_3,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,53,53,76,63
+problem_5_Number-of-divisors,prog_2,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,116,107,127,120.25
+problem_5_Number-of-divisors,prog_5,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,2,2,27,17.75
+problem_5_Number-of-divisors,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,25,74.4,2,148,91.1
 
-problem_8_Palindrome-String,prog_6,gpt-4,False,False,False,0.0,False,1,5,259,43,278,159.5
-problem_8_Palindrome-String,prog_1,gpt-4,False,False,False,0.0,False,1,5,11,11,11,11
-problem_8_Palindrome-String,prog_3,gpt-4,False,False,False,0.0,False,1,5,39,60,64,61
-problem_8_Palindrome-String,prog_2,gpt-4,False,False,False,0.0,False,1,5,7,23,49,32
-problem_8_Palindrome-String,prog_5,gpt-4,False,False,False,0.0,False,1,5,154,154,169,161.25
-problem_8_Palindrome-String,,gpt-4,False,False,False,0.0,False,1,25,94,11,278,84.95
+problem_8_Palindrome-String,prog_6,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,259,43,278,159.5
+problem_8_Palindrome-String,prog_1,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,11,11,11,11
+problem_8_Palindrome-String,prog_3,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,39,60,64,61
+problem_8_Palindrome-String,prog_2,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,7,23,49,32
+problem_8_Palindrome-String,prog_5,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,154,154,169,161.25
+problem_8_Palindrome-String,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,25,94,11,278,84.95
 
-problem_1_GCD,prog_7,gpt-4,False,False,False,0.0,False,1,5,9,2,10,7.75
-problem_1_GCD,prog_9,gpt-4,False,False,False,0.0,False,1,5,89,19,105,47.5
-problem_1_GCD,prog_4,gpt-4,False,False,False,0.0,False,1,5,50,63,121,100.25
-problem_1_GCD,prog_3,gpt-4,False,False,False,0.0,False,1,5,47,47,64,51.25
-problem_1_GCD,prog_2,gpt-4,False,False,False,0.0,False,1,5,46,38,50,45
-problem_1_GCD,,gpt-4,False,False,False,0.0,False,1,25,48.2,2,121,50.35
+problem_1_GCD,prog_7,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,9,2,10,7.75
+problem_1_GCD,prog_9,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,89,19,105,47.5
+problem_1_GCD,prog_4,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,50,63,121,100.25
+problem_1_GCD,prog_3,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,47,47,64,51.25
+problem_1_GCD,prog_2,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,46,38,50,45
+problem_1_GCD,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,25,48.2,2,121,50.35
 
-problem_4_Fibonacci_to_N,prog_9,gpt-4,False,False,False,0.0,False,1,5,132,96,168,139.25
-problem_4_Fibonacci_to_N,prog_6,gpt-4,False,False,False,0.0,False,1,5,177,177,423,299
-problem_4_Fibonacci_to_N,prog_1,gpt-4,False,False,False,0.0,False,1,5,2,19,32,23.75
-problem_4_Fibonacci_to_N,prog_4,gpt-4,False,False,False,0.0,False,1,5,96,82,115,102.5
-problem_4_Fibonacci_to_N,prog_2,gpt-4,False,False,False,0.0,False,1,5,133,99,158,135.75
-problem_4_Fibonacci_to_N,,gpt-4,False,False,False,0.0,False,1,25,108,19,423,140.05
+problem_4_Fibonacci_to_N,prog_9,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,132,96,168,139.25
+problem_4_Fibonacci_to_N,prog_6,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,177,177,423,299
+problem_4_Fibonacci_to_N,prog_1,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,2,19,32,23.75
+problem_4_Fibonacci_to_N,prog_4,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,96,82,115,102.5
+problem_4_Fibonacci_to_N,prog_2,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,133,99,158,135.75
+problem_4_Fibonacci_to_N,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,25,108,19,423,140.05
 
-Overall,,gpt-4,False,False,False,0.0,False,1,125,95.60000000000001,2,616,105.34
+Overall,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,125,95.60000000000001,2,616,105.34

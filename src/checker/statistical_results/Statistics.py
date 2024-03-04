@@ -30,10 +30,10 @@ class Statistics(ABC):
         return as_string
 
     def csv_header(self):
-        return ['Problem', 'Program', 'LLM', 'Independent queries', 'Incremental prompting', 'Check fixed program',
-                'Percentage of testcases for validation', 'Check fixes', 'Max attempts']
+        return ['Problem', 'Program', 'Settings', 'LLM', 'Independent queries', 'Incremental prompting',
+                'Check fixed program', 'Percentage of testcases for validation', 'Check fixes', 'Max attempts']
 
     def as_csv(self):
-        return [self.problem, self.program, self.settings.llm_model, self.settings.independent_queries,
+        return [self.problem, self.program, self.settings, self.settings.llm_model, self.settings.independent_queries,
                 self.settings.incremental_prompting, self.settings.check_fixed_program,
                 self.settings.percentage_for_validation, self.settings.check_fixes, self.settings.max_attempts]
