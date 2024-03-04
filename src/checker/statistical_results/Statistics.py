@@ -7,7 +7,10 @@ class Statistics(ABC):
 
     def __init__(self, settings: Settings, problem: str, program: str = ''):
         self.settings = settings
-        self.problem: str = problem
+        if problem != '':
+            self.problem: str = problem
+        else:
+            self.problem: str = 'Overall'
         self.program: str = program
 
     def settings_info(self) -> str:
@@ -18,7 +21,7 @@ class Statistics(ABC):
                     ' Percentage of testcases used for validation: ' + str(self.settings.percentage_for_validation) + \
                     ' Check fixes: ' + str(self.settings.check_fixes) + \
                     ' Max attempts: ' + str(self.settings.max_attempts)
-        if self.problem != '':
+        if self.problem != 'Overall':
             as_string += ' Problem: ' + self.problem
         else:
             as_string += ' Overall: '
@@ -27,10 +30,10 @@ class Statistics(ABC):
         return as_string
 
     def csv_header(self):
-        return ['LLM', 'Independent queries', 'Incremental prompting', 'Check fixed program', 'Percentage of testcases '
-                'for validation', 'Check fixes', 'Max attempts', 'Problem', 'Program']
+        return ['Problem', 'Program', 'LLM', 'Independent queries', 'Incremental prompting', 'Check fixed program',
+                'Percentage of testcases for validation', 'Check fixes', 'Max attempts']
 
     def as_csv(self):
-        return [self.settings.llm_model, self.settings.independent_queries, self.settings.incremental_prompting,
-                self.settings.check_fixed_program, self.settings.percentage_for_validation, self.settings.check_fixes,
-                self.settings.max_attempts, self.problem, self.program]
+        return [self.problem, self.program, self.settings.llm_model, self.settings.independent_queries,
+                self.settings.incremental_prompting, self.settings.check_fixed_program,
+                self.settings.percentage_for_validation, self.settings.check_fixes, self.settings.max_attempts]

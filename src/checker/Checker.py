@@ -54,7 +54,7 @@ class Checker(ABC):
     def overall_summary(self, statistics: List[Statistics]) -> Statistics:
         pass
 
-    @abstractmethod
+    # This method is not abstract, as it is not needed by the SimilarityChecker
     def create_results_folders(self, program_path: str):
         pass
 

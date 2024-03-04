@@ -1,36 +1,37 @@
-LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Problem,Program,Tested fixed programs (original program + variants),Testcases,Correct fixed original program,Incorrect fixed original program,Correct fixed variants,Incorrect fixed variants
-gpt-4,False,False,True,0.5,True,5,problem_11_Merge-two-strings,prog_7,5,7,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_11_Merge-two-strings,prog_6,5,7,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_11_Merge-two-strings,prog_1,5,7,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_11_Merge-two-strings,prog_4,5,7,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_11_Merge-two-strings,prog_10,5,7,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_11_Merge-two-strings,,25,35,5,0,20,0
+Problem,Program,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (original program + variants),Testcases,Correct fixed original program,Incorrect fixed original program,Correct fixed variants,Incorrect fixed variants
+problem_11_Merge-two-strings,prog_7,gpt-4,False,False,True,0.5,True,5,5,7,1,0,4,0
+problem_11_Merge-two-strings,prog_6,gpt-4,False,False,True,0.5,True,5,5,7,1,0,4,0
+problem_11_Merge-two-strings,prog_1,gpt-4,False,False,True,0.5,True,5,5,7,1,0,4,0
+problem_11_Merge-two-strings,prog_4,gpt-4,False,False,True,0.5,True,5,5,7,1,0,4,0
+problem_11_Merge-two-strings,prog_10,gpt-4,False,False,True,0.5,True,5,5,7,1,0,4,0
+problem_11_Merge-two-strings,,gpt-4,False,False,True,0.5,True,5,25,35,5,0,20,0
 
-gpt-4,False,False,True,0.5,True,5,problem_5_Number-of-divisors,prog_6,5,7,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_5_Number-of-divisors,prog_4,5,7,0,1,0,4
-gpt-4,False,False,True,0.5,True,5,problem_5_Number-of-divisors,prog_3,5,7,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_5_Number-of-divisors,prog_2,5,7,1,0,0,4
-gpt-4,False,False,True,0.5,True,5,problem_5_Number-of-divisors,prog_5,5,7,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_5_Number-of-divisors,,25,35,4,1,12,8
+problem_5_Number-of-divisors,prog_6,gpt-4,False,False,True,0.5,True,5,5,7,1,0,4,0
+problem_5_Number-of-divisors,prog_4,gpt-4,False,False,True,0.5,True,5,5,7,0,1,0,4
+problem_5_Number-of-divisors,prog_3,gpt-4,False,False,True,0.5,True,5,5,7,1,0,4,0
+problem_5_Number-of-divisors,prog_2,gpt-4,False,False,True,0.5,True,5,5,7,1,0,0,4
+problem_5_Number-of-divisors,prog_5,gpt-4,False,False,True,0.5,True,5,5,7,1,0,4,0
+problem_5_Number-of-divisors,,gpt-4,False,False,True,0.5,True,5,25,35,4,1,12,8
 
-gpt-4,False,False,True,0.5,True,5,problem_8_Palindrome-String,prog_6,5,8,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_8_Palindrome-String,prog_1,5,8,0,1,0,4
-gpt-4,False,False,True,0.5,True,5,problem_8_Palindrome-String,prog_3,5,8,1,0,3,1
-gpt-4,False,False,True,0.5,True,5,problem_8_Palindrome-String,prog_2,5,8,1,0,3,1
-gpt-4,False,False,True,0.5,True,5,problem_8_Palindrome-String,prog_5,5,8,0,1,0,4
-gpt-4,False,False,True,0.5,True,5,problem_8_Palindrome-String,,25,40,3,2,10,10
+problem_8_Palindrome-String,prog_6,gpt-4,False,False,True,0.5,True,5,5,8,1,0,4,0
+problem_8_Palindrome-String,prog_1,gpt-4,False,False,True,0.5,True,5,5,8,0,1,0,4
+problem_8_Palindrome-String,prog_3,gpt-4,False,False,True,0.5,True,5,5,8,1,0,3,1
+problem_8_Palindrome-String,prog_2,gpt-4,False,False,True,0.5,True,5,5,8,1,0,3,1
+problem_8_Palindrome-String,prog_5,gpt-4,False,False,True,0.5,True,5,5,8,0,1,0,4
+problem_8_Palindrome-String,,gpt-4,False,False,True,0.5,True,5,25,40,3,2,10,10
 
-gpt-4,False,False,True,0.5,True,5,problem_1_GCD,prog_7,5,8,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_1_GCD,prog_9,5,8,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_1_GCD,prog_4,5,8,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_1_GCD,prog_3,5,8,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_1_GCD,prog_2,5,8,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_1_GCD,,25,40,5,0,20,0
+problem_1_GCD,prog_7,gpt-4,False,False,True,0.5,True,5,5,8,1,0,4,0
+problem_1_GCD,prog_9,gpt-4,False,False,True,0.5,True,5,5,8,1,0,4,0
+problem_1_GCD,prog_4,gpt-4,False,False,True,0.5,True,5,5,8,1,0,4,0
+problem_1_GCD,prog_3,gpt-4,False,False,True,0.5,True,5,5,8,1,0,4,0
+problem_1_GCD,prog_2,gpt-4,False,False,True,0.5,True,5,5,8,1,0,4,0
+problem_1_GCD,,gpt-4,False,False,True,0.5,True,5,25,40,5,0,20,0
 
-gpt-4,False,False,True,0.5,True,5,problem_4_Fibonacci_to_N,prog_9,5,4,1,0,2,2
-gpt-4,False,False,True,0.5,True,5,problem_4_Fibonacci_to_N,prog_6,5,4,0,1,2,2
-gpt-4,False,False,True,0.5,True,5,problem_4_Fibonacci_to_N,prog_1,5,4,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_4_Fibonacci_to_N,prog_4,5,4,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_4_Fibonacci_to_N,prog_2,5,4,1,0,4,0
-gpt-4,False,False,True,0.5,True,5,problem_4_Fibonacci_to_N,,25,20,4,1,16,4
+problem_4_Fibonacci_to_N,prog_9,gpt-4,False,False,True,0.5,True,5,5,4,1,0,2,2
+problem_4_Fibonacci_to_N,prog_6,gpt-4,False,False,True,0.5,True,5,5,4,0,1,2,2
+problem_4_Fibonacci_to_N,prog_1,gpt-4,False,False,True,0.5,True,5,5,4,1,0,4,0
+problem_4_Fibonacci_to_N,prog_4,gpt-4,False,False,True,0.5,True,5,5,4,1,0,4,0
+problem_4_Fibonacci_to_N,prog_2,gpt-4,False,False,True,0.5,True,5,5,4,1,0,4,0
+problem_4_Fibonacci_to_N,,gpt-4,False,False,True,0.5,True,5,25,20,4,1,16,4
 
+Overall,,gpt-4,False,False,True,0.5,True,5,125,170,21,4,78,22
