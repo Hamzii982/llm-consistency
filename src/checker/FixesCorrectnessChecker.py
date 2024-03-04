@@ -137,7 +137,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         assert (stats.tested_fixes == stats.correct + stats.correct_no_tran + stats.incorrect)
         return stats
 
-    def summary(self, statistics: [FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
+    def summary(self, statistics: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
         summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(statistics[0].settings,
                                                                                statistics[0].problem)
         summary_stats.tested_fixes = sum([s.tested_fixes for s in statistics])

@@ -137,7 +137,7 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         assert(stats.tested_programs == stats.correct + stats.incorrect)
         return stats
 
-    def summary(self, statistics: [ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
+    def summary(self, statistics: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
         summary_stats = ProgramCorrectnessStatistics(statistics[0].settings, statistics[0].problem)
         summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
         summary_stats.testcases = sum([s.testcases for s in statistics])

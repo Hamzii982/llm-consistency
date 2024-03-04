@@ -180,7 +180,8 @@ def main():
     # run_and_check([settings_check_program_4], transformation)
     # copy_cached_results(base_settings_4, settings_check_fixes_4, ['.py'])
     # run_and_check([settings_check_fixes_4], transformation)
-    copy_cached_results(settings_check_fixes_4, settings_check_program_and_fixes_4, ['.py'])
+    # copy_cached_results(settings_check_fixes_4, settings_check_program_and_fixes_4, ['.py'])
+    run_and_check([settings_check_program_and_fixes_4], transformation)
 
 
 if __name__ == '__main__':

@@ -2,6 +2,8 @@ import csv
 import os
 
 from abc import ABC
+from typing import List
+
 from src.runner.Settings import Settings
 from src.checker.statistical_results.ConsistencyStatistics import Statistics
 
@@ -39,7 +41,7 @@ class Checker(ABC):
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
         pass
 
-    def summary(self, statistics: [Statistics]) -> Statistics:
+    def summary(self, statistics: List[Statistics]) -> Statistics:
         pass
 
     def create_results_folders(self, program_path: str):
