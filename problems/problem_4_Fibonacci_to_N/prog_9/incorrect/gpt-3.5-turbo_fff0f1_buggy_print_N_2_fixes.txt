@@ -5,69 +5,9 @@ Line 17: replace ans.append(1) with remove entirely because it is not needed.
 
 # Result cached on: 29/01/2024 - 21:06:23 GMT
 
-# Experiment performed on: 03/03/2024 - 22:12:20 GMT
+# Experiment performed on: 04/03/2024 - 10:03:38 GMT
 
-# Fixed program: 
-# class Solution:
-#     def nFibonacci(self, N):
-#         ans = []
-#         if N == 0:
-#             ans.append(0)
-#         if N == 1:
-#             ans.append(0)
-#             ans.append(1)
-#         a = 0
-#         b = 1
-#         c = a + b
-#         while c <= N:
-#             ans.append(c)
-#             a, b = (b, c)
-#             c = a + b
-#         return ans
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     t = int(input())
-#     for _ in range(t):
-#         N = int(input())
-#         ob = Solution()
-#         ans = ob.nFibonacci(N)
-#         for i in ans:
-#             print(i, end=" ")
-#         print()
-# # Driver Code Ends
-# 
-# Program obtained by applying the fixes: 
-# class Solution:
-#     def nFibonacci(self, N):
-#         ans = []
-#         if N == 0:
-#             ans.append(0)
-#         print(N)
-#         if N == 1:
-#             ans.append(0)
-#             ans.append(1)
-#             ans.append(1)
-#         a = 0
-#         b = 1
-#         c = a + b
-#         while c <= N:
-#             ans.append(c)
-#             a, b = (b, c)
-#             c = a + b
-#         return ans
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     t = int(input())
-#     for _ in range(t):
-#         N = int(input())
-#         ob = Solution()
-#         ans = ob.nFibonacci(N)
-#         for i in ans:
-#             print(i, end=" ")
-#         print()
-# # Driver Code Ends
+# The fix Line 6: replace print(N) with remove entirely because it is a debugging statement. is incorrect: invalid syntax
+# The fix Line 9: replace ans.append(1) with remove entirely because it is not needed. is incorrect: invalid syntax
+# The fix Line 17: replace ans.append(1) with remove entirely because it is not needed. is incorrect: invalid syntax
 # 

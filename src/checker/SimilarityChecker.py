@@ -22,7 +22,8 @@ class SimilarityChecker(Checker):
         self.tran = transformation
 
     def check_program(self, program_path: str):
-        print('Computing the edit distance between the LLM fixed program and the reference one for: ' + program_path)
+        print(str(self.settings) + ': computing the edit distance between the LLM fixed program and the reference '
+                                   'one for: ' + program_path)
         manually_fixed_program_path = get_fixed_program_path(program_path)
 
         with open(manually_fixed_program_path, 'r') as buggy_program_file:

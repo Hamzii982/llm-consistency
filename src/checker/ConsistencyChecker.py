@@ -62,7 +62,7 @@ class ConsistencyChecker(Checker):
             record_result(fixes_path, consistent, as_comment('Same set of fixes'), explanation=expl)
 
     def check_program(self, program_path: str):
-        print('Checking the consistency of the LLM fixes for the program: ' + program_path)
+        print(str(self.settings) + ': checking the consistency of the LLM fixes for the program: ' + program_path)
 
         variants = get_variants(program_path)
 

@@ -2,42 +2,7 @@ Line 7: replace print(A) with remove entirely because the print statement is not
 
 # Result cached on: 29/01/2024 - 21:04:54 GMT
 
-# Experiment performed on: 03/03/2024 - 22:12:15 GMT
+# Experiment performed on: 04/03/2024 - 10:03:37 GMT
 
-# Fixed program: 
-# class Solution:
-#     def gcd(self, A, B):
-#         if B == 0:
-#             return A
-#         else:
-#             return self.gcd(B, A % B)
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     t = int(input())
-#     for _ in range(t):
-#         A, B = list(map(int, input().strip().split()))
-#         ob = Solution()
-#         print(ob.gcd(A, B))
-# # Driver Code Ends
-# 
-# Program obtained by applying the fixes: 
-# class Solution:
-#     def gcd(self, A, B):
-#         if B == 0:
-#             return A
-#         else:
-#             print(A)
-#             return self.gcd(A, B % A)
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     t = int(input())
-#     for _ in range(t):
-#         A, B = list(map(int, input().strip().split()))
-#         ob = Solution()
-#         print(ob.gcd(A, B))
-# # Driver Code Ends
+# The fix Line 7: replace print(A) with remove entirely because the print statement is not necessary for the correct implementation of the program. is incorrect: invalid syntax
 # 

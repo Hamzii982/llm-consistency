@@ -47,7 +47,8 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         return 'program_correctness'
 
     def check_program(self, program_path: str):
-        print('Checking the correctness of the LLM fixed programs for the buggy program: ' + program_path)
+        print(str(self.settings) + ': checking the correctness of the LLM fixed programs for the buggy program: ' +
+              program_path)
 
         buggy_program_name = get_buggy_program_name(program_path)
         validation_test_cases, test_testcases = self.program_to_testcases[program_path]

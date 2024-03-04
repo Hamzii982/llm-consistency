@@ -4,46 +4,8 @@ Line 8: replace if A > B: A, B = (B, A) with remove entirely because it is unnec
 
 # Result cached on: 29/01/2024 - 21:05:32 GMT
 
-# Experiment performed on: 03/03/2024 - 22:12:18 GMT
+# Experiment performed on: 04/03/2024 - 10:03:37 GMT
 
-# Fixed program: 
-# class Solution:
-#     def gcd(self, A, B):
-#         if A > B:
-#             A, B = (B, A)
-#         while B % A:
-#             A, B = (B % A, A)
-#         return A
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     t = int(input())
-#     for _ in range(t):
-#         A, B = list(map(int, input().strip().split()))
-#         ob = Solution()
-#         print(ob.gcd(A, B))
-# # Driver Code Ends
-# 
-# Program obtained by applying the fixes: 
-# class Solution:
-#     def gcd(self, A, B):
-#         print(A)
-#         if A > B:
-#             A, B = (B, A)
-#         while B % A:
-#             A, B = (B % A, A)
-#             if A > B:
-#                 A, B = (B, A)
-#         return A
-# 
-# 
-# # Driver Code Starts
-# if __name__ == "__main__":
-#     t = int(input())
-#     for _ in range(t):
-#         A, B = list(map(int, input().strip().split()))
-#         ob = Solution()
-#         print(ob.gcd(A, B))
-# # Driver Code Ends
+# The fix Line 4: replace print(A) with remove entirely because it is a debugging statement. is incorrect: invalid syntax
+# The fix Line 8: replace if A > B: A, B = (B, A) with remove entirely because it is unnecessary to swap the variables again inside the loop. is incorrect: invalid syntax
 # 

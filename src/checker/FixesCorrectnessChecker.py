@@ -26,7 +26,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         return 'fixes_correctness'
 
     def check_program(self, program_path: str):
-        print('Checking the correctness of the LLM fixes for the buggy program: ' + program_path)
+        print(str(self.settings) + ': checking the correctness of the LLM fixes for the buggy program: ' + program_path)
 
         buggy_program_name = get_buggy_program_name(program_path)
         results_folders = self.program_to_results[program_path]
@@ -84,7 +84,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         fixed_program_no_trans = actual_fixed_program.format(without_tran=True)
         if fixed_program == fixed_program_no_trans:
             return CorrectnessResult(CorrectnessStatus.CORRECT, explanation='Applying the fixes leads to the fixed '
-                                                                            'program because:' + removed_tran)
+                                                                            'program because: ' + removed_tran)
         else:
             return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output=fixed_program,
                                      actual_output=program_with_fixes)
@@ -95,6 +95,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         fixes, error_message = get_fixes(fixes_path, check_fixes=True)
         if error_message != '':
             record_result(fixes_path, incorrect, as_comment(error_message))
+            return
 
         result: CorrectnessResult = self.validate_fixes(fixes, initial_program_path, fixed_program)
         if result.status is CorrectnessStatus.CORRECT:
