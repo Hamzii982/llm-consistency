@@ -4,10 +4,10 @@ class Solution:
         j = len(S) - 1
         while i < j:
             if S[i] != S[j]:
-                return False
+                return 0
             i += 1
             j -= 1
-        return True
+        return 1
 
 
 # Driver Code Starts
@@ -21,5 +21,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:59:18 GMT
-# Edit distance: 66
+# Result cached on: 08/02/2024 - 11:30:32 GMT
+# Edit distance: 64

@@ -1,9 +1,8 @@
 class Solution:
     def gcd(self, A, B):
-        a = min(A, B)
-        for i in range(a, 0, -1):
-            if A % i == 0 and B % i == 0:
-                return i
+        while B:
+            A, B = (B, A % B)
+        return A
 
 
 # Driver Code Starts
@@ -16,5 +15,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:06:05 GMT
-# Edit distance: 76
+# Result cached on: 08/02/2024 - 11:33:10 GMT
+# Edit distance: 21

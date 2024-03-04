@@ -6,10 +6,11 @@ class Solution:
         s = int(sqrt(N))
         c = 0
         for i in range(1, s + 1):
-            if N % i == 0 and i % 3 == 0:
-                c += 1
-            if i != N // i and N // i % 3 == 0:
-                c += 1
+            if N % i == 0:
+                if i % 3 == 0:
+                    c += 1
+                if i != N // i and N // i % 3 == 0:
+                    c += 1
         return c
 
 
@@ -23,5 +24,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:57:54 GMT
-# Edit distance: 53
+# Result cached on: 08/02/2024 - 11:28:10 GMT
+# Edit distance: 76

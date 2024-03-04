@@ -1,3 +1,0 @@
-Line -1: There are no differences between the Buggy Program and the Fixed Program that match the given grammar.
-
-# Result cached on: 01/03/2024 - 19:08:28 GMT

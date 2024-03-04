@@ -1,22 +1,8 @@
 class Solution:
     def gcd(self, A, B):
-        l = []
-        if A >= B:
-            for i in range(1, B + 1):
-                if A % i == 0 and B % i == 0:
-                    l.append(i)
-            if len(l) <= 1:
-                return l[0]
-            else:
-                return l[-1]
-        else:
-            for i in range(1, A + 1):
-                if A % i == 0 and B % i == 0:
-                    l.append(i)
-            if len(l) <= 1:
-                return l[0]
-            else:
-                return l[-1]
+        while B != 0:
+            A, B = (B, A % B)
+        return A
 
 
 # Driver Code Starts
@@ -29,5 +15,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:05:52 GMT
-# Edit distance: 399
+# Result cached on: 08/02/2024 - 11:32:53 GMT
+# Edit distance: 47

@@ -9,6 +9,8 @@ class Solution:
         else:
             n1 = 0
             n2 = 1
+            A.append(n1)
+            A.append(n2)
             for i in range(2, N + 1):
                 n = n1 + n2
                 A.append(n)
@@ -30,5 +32,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:06:42 GMT
-# Edit distance: 163
+# Result cached on: 08/02/2024 - 11:35:10 GMT
+# Edit distance: 124

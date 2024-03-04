@@ -7,12 +7,12 @@ class Solution:
                 if N % i == 0:
                     if i % 3 == 0:
                         count = count + 1
-                    if N / i % 3 == 0:
-                        if N / i > i:
+                    if N // i % 3 == 0:
+                        if N // i > i:
                             count = count + 1
         else:
             return 2
-        return count
+        return count - 1
 
 
 # Driver Code Starts
@@ -25,5 +25,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:57:29 GMT
-# Edit distance: 47
+# Result cached on: 08/02/2024 - 11:27:17 GMT
+# Edit distance: 49

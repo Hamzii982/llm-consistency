@@ -1,3 +1,0 @@
-Line 13: replace "c += a[i]" with "if i < m: c += b[i]" because the characters from the second string should be added when i is less than the length of the second string.
-
-# Result cached on: 01/03/2024 - 19:02:59 GMT

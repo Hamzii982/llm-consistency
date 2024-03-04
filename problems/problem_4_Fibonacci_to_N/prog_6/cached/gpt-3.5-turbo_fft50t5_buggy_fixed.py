@@ -9,13 +9,13 @@ class Solution:
         else:
             n1 = 0
             n2 = 1
-            for i in range(2, N + 1):
+            A.append(n1)
+            A.append(n2)
+            while n2 < N:
                 n = n1 + n2
                 A.append(n)
                 n1 = n2
                 n2 = n
-                if n >= N:
-                    break
         return A
 
 
@@ -32,5 +32,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:06:39 GMT
-# Edit distance: 124
+# Result cached on: 08/02/2024 - 11:34:53 GMT
+# Edit distance: 119

@@ -1,3 +1,0 @@
-Line 6: replace N + 1 with 2 because the loop should start from the third element of the Fibonacci series.
-
-# Result cached on: 01/03/2024 - 19:08:42 GMT

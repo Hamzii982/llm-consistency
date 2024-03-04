@@ -1,7 +1,7 @@
 class Solution:
     def merge(self, S1, S2):
         a = ""
-        c = S1 + S2[::-1]
+        c = S1 + S2
         i = 0
         j = len(c) - 1
         tis = len(min([S1, S2]))
@@ -28,5 +28,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:56:13 GMT
-# Edit distance: 15
+# Result cached on: 08/02/2024 - 11:24:29 GMT
+# Edit distance: 21

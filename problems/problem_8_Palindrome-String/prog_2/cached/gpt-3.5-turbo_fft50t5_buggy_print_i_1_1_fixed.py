@@ -1,11 +1,10 @@
 class Solution:
     def isPalindrome(self, S):
-        if len(S) % 2 != 0:
-            return 0
+        if len(S) == 1:
+            return 1
         for i in range(len(S) // 2):
             if S[i] != S[-i - 1]:
                 return 0
-            print(i)
         return 1
 
 
@@ -20,5 +19,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:59:51 GMT
-# Edit distance: 77
+# Result cached on: 08/02/2024 - 11:31:22 GMT
+# Edit distance: 52

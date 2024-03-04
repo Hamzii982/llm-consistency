@@ -16,6 +16,8 @@ class Solution:
                 ans.append(c)
                 a, b = (b, c)
                 c = a + b
+            if N == c:
+                ans.append(c)
         return ans
 
 
@@ -32,5 +34,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:06:27 GMT
-# Edit distance: 88
+# Result cached on: 08/02/2024 - 11:34:04 GMT
+# Edit distance: 123

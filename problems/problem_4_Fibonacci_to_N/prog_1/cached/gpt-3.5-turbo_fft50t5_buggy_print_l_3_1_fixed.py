@@ -3,11 +3,13 @@ class Solution:
         f1 = 0
         f2 = 1
         l = [f1, f2]
-        for i in range(2, N + 1):
+        while f2 < N:
             sum = f1 + f2
             l.append(sum)
             f1 = f2
             f2 = sum
+        if f2 >= N:
+            l.append(N)
         return l
 
 
@@ -24,5 +26,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:07:10 GMT
-# Edit distance: 78
+# Result cached on: 08/02/2024 - 11:37:03 GMT
+# Edit distance: 72

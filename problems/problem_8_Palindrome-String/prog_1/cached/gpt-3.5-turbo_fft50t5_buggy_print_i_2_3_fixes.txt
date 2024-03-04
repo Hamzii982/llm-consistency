@@ -1,3 +1,0 @@
-Line 8: replace j -= 1 with j -= 1 because the index should be decremented correctly.
-
-# Result cached on: 01/03/2024 - 19:05:56 GMT

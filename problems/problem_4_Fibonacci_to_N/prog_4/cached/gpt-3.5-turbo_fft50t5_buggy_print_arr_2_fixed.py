@@ -1,12 +1,13 @@
 class Solution:
     def nFibonacci(self, N):
         arr = [0, 1]
-        for i in range(2, N + 1):
-            if arr[i - 1] + arr[i - 2] <= N:
-                arr.append(arr[i - 1] + arr[i - 2])
-            else:
-                break
-        return arr
+        while arr[-1] <= N:
+            arr.append(arr[-1] + arr[-2])
+        if N in arr:
+            return arr
+        else:
+            arr.pop()
+            return arr
 
 
 # Driver Code Starts
@@ -22,5 +23,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:07:31 GMT
-# Edit distance: 22
+# Result cached on: 08/02/2024 - 11:38:34 GMT
+# Edit distance: 103

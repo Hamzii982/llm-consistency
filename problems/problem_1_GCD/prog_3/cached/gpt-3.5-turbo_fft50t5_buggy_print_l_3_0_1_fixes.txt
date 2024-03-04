@@ -1,3 +1,0 @@
-Line 5: replace range(1, A) with range(1, A + 1) because the original program does not include the upper bound A in the range.
-
-# Result cached on: 01/03/2024 - 19:07:51 GMT

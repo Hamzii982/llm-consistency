@@ -16,7 +16,10 @@ class Solution:
                 ans.append(c)
                 a, b = (b, c)
                 c = a + b
-        return ans
+        if N in ans:
+            return ans
+        else:
+            return ans[:-1]
 
 
 # Driver Code Starts
@@ -32,5 +35,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:06:31 GMT
-# Edit distance: 60
+# Result cached on: 08/02/2024 - 11:34:21 GMT
+# Edit distance: 127

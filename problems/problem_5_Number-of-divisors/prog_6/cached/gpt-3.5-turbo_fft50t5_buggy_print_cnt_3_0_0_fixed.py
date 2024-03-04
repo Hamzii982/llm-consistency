@@ -4,9 +4,12 @@ class Solution:
             return 0
         x = int(N**0.5)
         cnt = 0
-        for i in range(3, x + 1):
-            if N % i == 0 and i % 3 == 0:
-                cnt += 1
+        for i in range(1, x + 1):
+            if N % i == 0:
+                if i % 3 == 0:
+                    cnt += 1
+                if i != N // i and N // i % 3 == 0:
+                    cnt += 1
         return cnt
 
 
@@ -20,5 +23,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:57:11 GMT
-# Edit distance: 142
+# Result cached on: 08/02/2024 - 11:26:14 GMT
+# Edit distance: 67

@@ -2,13 +2,10 @@ class Solution:
     def nFibonacci(self, N):
         f1 = 0
         f2 = 1
-        l = [f1, f2]
-        for i in range(2, N + 1):
-            sum = f1 + f2
-            l.append(sum)
-            print(f1)
-            f1 = f2
-            f2 = sum
+        l = [f1]
+        while f2 <= N:
+            l.append(f2)
+            f1, f2 = (f2, f1 + f2)
         return l
 
 
@@ -25,5 +22,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:07:13 GMT
-# Edit distance: 64
+# Result cached on: 08/02/2024 - 11:37:31 GMT
+# Edit distance: 97

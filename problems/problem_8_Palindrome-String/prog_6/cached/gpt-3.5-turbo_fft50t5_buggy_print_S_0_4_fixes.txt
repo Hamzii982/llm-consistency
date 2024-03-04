@@ -1,3 +1,0 @@
-Line 15: create new line and add   rev == S[::-1] because the original comparison checks if the reversed string is equal to the original string, but it should check if the reversed string is equal to the original string in reverse order.
-
-# Result cached on: 01/03/2024 - 19:05:50 GMT

@@ -11,10 +11,10 @@ class Solution:
             ans.append(b[i])
         ans = "".join(ans)
         if p > m:
-            ans = ans + S1[-(p - n) :]
+            ans = ans + S1[n:]
             return ans
         else:
-            ans = ans + S2[-(m - n) :]
+            ans = ans + S2[n:]
             return ans
 
 
@@ -28,5 +28,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:54:48 GMT
-# Edit distance: 31
+# Result cached on: 08/02/2024 - 11:20:57 GMT
+# Edit distance: 47

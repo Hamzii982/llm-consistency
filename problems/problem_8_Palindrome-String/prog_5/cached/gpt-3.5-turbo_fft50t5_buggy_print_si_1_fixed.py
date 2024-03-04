@@ -1,5 +1,13 @@
 class Solution:
     def isPalindrome(self, S):
+        def check(s, si, ri):
+            if si >= ri:
+                return 1
+            print(si)
+            if s[si] == s[ri]:
+                return check(s, si + 1, ri - 1)
+            return 0
+
         return check(S, 0, len(S) - 1)
 
 
@@ -14,5 +22,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:02:26 GMT
-# Edit distance: 154
+# Result cached on: 08/02/2024 - 11:31:35 GMT
+# Edit distance: 113

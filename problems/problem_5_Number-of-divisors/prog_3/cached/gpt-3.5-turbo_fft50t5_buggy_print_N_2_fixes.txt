@@ -1,3 +1,0 @@
-Line 7: create new line and add      if N % i == 0 and i % 3 == 0: because the if statement was not properly indented in the original program.
-
-# Result cached on: 01/03/2024 - 19:04:33 GMT

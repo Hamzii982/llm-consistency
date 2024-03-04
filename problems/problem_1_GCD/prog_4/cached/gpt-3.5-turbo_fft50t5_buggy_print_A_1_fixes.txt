@@ -1,3 +1,0 @@
-Line 7: create new line and add <indentation> A, B = (B, A) because the tuple assignment should be on a new line with proper indentation.
-
-# Result cached on: 01/03/2024 - 19:07:16 GMT
