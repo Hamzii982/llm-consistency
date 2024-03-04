@@ -1,0 +1,9 @@
+Line 11: replace "if i < n:
+Line -1: c += a[i]
+Line -1: if i < m:
+Line -1: c += b[i]" with "if i < n:
+Line -1: c += a[i]
+Line -1: if i < m:
+Line -1: c += b[i]" because the second if statement was incorrectly nested within the first one.
+
+# Result cached on: 04/03/2024 - 12:09:49 GMT

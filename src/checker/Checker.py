@@ -38,7 +38,7 @@ class Checker(ABC):
                 writer.writerow(current_summary.as_csv())
                 writer.writerow([])
             writer.writerow(self.overall_summary(summaries).as_csv())
-            
+
     def statistics_file_name(self) -> str:
         return 'statistical_results' + '_' + self.type() + '_' + str(self.settings) + '.csv'
 

@@ -1,0 +1,6 @@
+Line 4: remove entirely because the condition is not necessary and does not contribute to the solution.
+Line 9: replace "if (N / i) % 3 == 0:" with "if N // i % 3 == 0:" because integer division should be used to avoid floating point results.
+Line 10: replace "if N / i > i:" with "if N // i != i:" because we need to count the divisor only if it's different from i.
+Line 13: remove entirely because the else condition is not necessary and does not contribute to the solution.
+
+# Result cached on: 04/03/2024 - 12:18:27 GMT

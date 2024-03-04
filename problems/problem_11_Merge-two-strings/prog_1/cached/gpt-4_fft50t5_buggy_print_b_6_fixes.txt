@@ -1,0 +1,5 @@
+Line 14: replace "if i < m:
+Line -1: c += b[i]" with "if i < m:
+Line -1: c += b[i]" because the second character addition should not be nested within the first condition.
+
+# Result cached on: 04/03/2024 - 12:10:11 GMT

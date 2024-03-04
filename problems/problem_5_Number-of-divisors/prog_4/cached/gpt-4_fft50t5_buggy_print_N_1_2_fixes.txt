@@ -1,0 +1,7 @@
+Line 5: remove entirely because the condition "if N != 6:" is not necessary for the solution.
+Line 10: replace "if N / i % 3 == 0:" with "if N // i % 3 == 0:" because the original condition does not correctly check if the divisor is divisible by 3.
+Line 11: replace "if N / i > i:" with "if N // i != i:" because the original condition does not correctly check if the divisor is different from i.
+Line 12: replace "count = count + 1" with "if N // i % 3 == 0: count = count + 1" because the original code does not check if the divisor is divisible by 3.
+Line 15: remove entirely because the print statement is not necessary for the solution.
+
+# Result cached on: 04/03/2024 - 12:19:08 GMT

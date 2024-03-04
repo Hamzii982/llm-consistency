@@ -1,0 +1,38 @@
+class Solution:
+    def Reverse(self, s, e, S):
+        while s < e:
+            temp = S[s]
+            print(e)
+            S[s] = S[e]
+            S[e] = temp
+            s = s + 1
+            e = e - 1
+        return S
+
+    def isPalindrome(self, S):
+        S = list(S)
+        start = 0
+        end = len(S) - 1
+        rev = self.Reverse(start, end, S.copy())
+        if rev == S:
+            return 1
+        return 0
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    T = int(input())
+    for i in range(T):
+        S = input()
+        ob = Solution()
+        answer = ob.isPalindrome(S)
+        print(answer)
+# Driver Code Ends
+
+
+# Result cached on: 09/02/2024 - 15:31:26 GMT
+# Edit distance: 43
+
+# Experiment performed on: 04/03/2024 - 13:15:37 GMT
+
+# Same output for all test cases
