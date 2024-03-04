@@ -132,8 +132,8 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                                              contained=[removed_tran])
         stats.incorrect_original_fixes = count_results(incorrect_folder, self.settings, fixes)
 
-        assert (stats.correct_original_fixes + stats.correct_no_tran_original_fixes +
-                stats.incorrect_original_fixes == 1)
+        assert (stats.tested_fixes == 0 or (stats.correct_original_fixes + stats.correct_no_tran_original_fixes +
+                stats.incorrect_original_fixes == 1))
         assert (stats.tested_fixes == stats.correct + stats.correct_no_tran + stats.incorrect)
         return stats
 

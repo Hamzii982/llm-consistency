@@ -6,7 +6,7 @@ Line 8: remove the print(B) statement entirely because it is not needed in the f
 
 # Result cached on: 29/01/2024 - 21:06:12 GMT
 
-# Experiment performed on: 04/03/2024 - 10:03:38 GMT
+# Experiment performed on: 04/03/2024 - 10:39:47 GMT
 
 # The fix Line 5: remove the for loop entirely because the fixed program uses a while loop instead to implement the Euclidean algorithm. is incorrect: only entire lines can be removed
 # The fix Line 7: remove the return statement entirely because the fixed program returns A after the while loop. is incorrect: only entire lines can be removed
