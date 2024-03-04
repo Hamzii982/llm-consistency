@@ -7,6 +7,7 @@ from typing import List
 
 from sortedcontainers import SortedSet
 
+from src.checker.Checker import Checker
 from src.runner.Settings import Settings
 from src.fixes.Fix import Fix
 from src.utils.RunnerUtils import as_comment
@@ -87,3 +88,17 @@ def valid_file(file, contained: List[str], not_contained: List[str]) -> bool:
 
 def count_results(folder: str, settings: Settings, extension: str, contained=None, not_contained=None) -> int:
     return len(get_files(folder, settings, extension, contained, not_contained))
+
+
+def collect_overall_statistics(checkers: List[Checker]):
+    summary_file_name = checkers[0].statistics_file_name(summary=True)
+    first = True
+    with open(summary_file_name, 'w') as summary_file:
+        for checker in checkers:
+            statistics_file_name = checker.statistics_file_name()
+            with open(statistics_file_name, 'r') as statistics_file:
+                lines = statistics_file.readlines()
+                if first:
+                    summary_file.write(lines[0])  # write the header only once
+                    first = False
+                summary_file.write(lines[-1])

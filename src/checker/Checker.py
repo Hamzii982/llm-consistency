@@ -39,8 +39,11 @@ class Checker(ABC):
                 writer.writerow([])
             writer.writerow(self.overall_summary(summaries).as_csv())
 
-    def statistics_file_name(self) -> str:
-        return 'statistical_results' + '_' + self.type() + '_' + str(self.settings) + '.csv'
+    def statistics_file_name(self, summary: bool = False) -> str:
+        if not summary:
+            return 'statistical_results' + '_' + self.type() + '_' + str(self.settings) + '.csv'
+        else:
+            return 'statistical_results' + '_' + self.type() + '_summary_' + self.settings.llm_model + '.csv'
 
     @abstractmethod
     def statistics_for_program(self, problem_path, program_path) -> Statistics:

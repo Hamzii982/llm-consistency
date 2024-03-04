@@ -2,6 +2,7 @@ from typing import List
 
 import openai
 
+from src.checker.Checker import Checker
 from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
@@ -11,6 +12,7 @@ from src.runner.Settings import Settings
 from src.checker.ConsistencyChecker import ConsistencyChecker
 from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 from src.checker.SimilarityChecker import SimilarityChecker
+from src.utils.CheckerUtils import collect_overall_statistics
 from src.utils.FileUtils import delete_file
 
 openai.api_key_path = 'api_key'
@@ -65,6 +67,41 @@ def check(settings: List[Settings], transformation: Transformation):
 def run_and_check(settings: List[Settings], transformation: Transformation):
     run(settings, transformation)
     check(settings, transformation)
+
+
+def summary_statistics_consistency(settings: List[Settings], transformation: Transformation):
+    checkers: List[Checker] = []
+    for some_settings in settings:
+        checkers.append(ConsistencyChecker(some_settings, transformation))
+    collect_overall_statistics(checkers)
+
+
+def summary_statistics_fixes_correctness(settings: List[Settings], transformation: Transformation):
+    checkers: List[Checker] = []
+    for some_settings in settings:
+        checkers.append(FixesCorrectnessChecker(some_settings, transformation))
+    collect_overall_statistics(checkers)
+
+
+def summary_statistics_program_correctness(settings: List[Settings]):
+    checkers: List[Checker] = []
+    for some_settings in settings:
+        checkers.append(ProgramCorrectnessChecker(some_settings))
+    collect_overall_statistics(checkers)
+
+
+def summary_statistics_similarity(settings: List[Settings], transformation: Transformation):
+    checkers: List[Checker] = []
+    for some_settings in settings:
+        checkers.append(SimilarityChecker(some_settings, transformation))
+    collect_overall_statistics(checkers)
+
+
+def summary_statistics(settings: List[Settings], transformation: Transformation):
+    summary_statistics_consistency(settings, transformation)
+    summary_statistics_fixes_correctness(settings, transformation)
+    summary_statistics_program_correctness(settings)
+    summary_statistics_similarity(settings, transformation)
 
 
 def delete_results(folders: List[str], settings: Settings, extensions: List[str]):
@@ -183,7 +220,9 @@ def main():
     # copy_cached_results(settings_check_fixes_4, settings_check_program_and_fixes_4, ['.py'])
     # run_and_check([settings_check_program_and_fixes_4], transformation)
 
-    check(all_settings_35 + all_settings_4, transformation)
+    # check(all_settings_35 + all_settings_4, transformation)
+    summary_statistics(all_settings_35, transformation)
+    summary_statistics(all_settings_4, transformation)
 
 
 if __name__ == '__main__':
