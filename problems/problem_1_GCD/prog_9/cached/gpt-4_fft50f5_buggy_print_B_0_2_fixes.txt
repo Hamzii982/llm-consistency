@@ -1,0 +1,4 @@
+Line 7: replace "print(B)" with "print(A, B)" because the print statement should display both A and B to properly debug the program.
+Line 9: replace "return B" with "return A if B == 0 else B" because the return statement should return the non-zero value after the loop, which could be either A or B.
+
+# Result cached on: 04/03/2024 - 11:26:30 GMT

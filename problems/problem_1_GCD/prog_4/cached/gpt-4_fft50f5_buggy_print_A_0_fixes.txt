@@ -1,0 +1,8 @@
+Line 4: replace "if A > B:" with "if A == 0:" because the base case for the recursive GCD function should be when A is 0, not when A is greater than B.
+Line 5: remove entirely because swapping A and B is not necessary in the recursive GCD function.
+Line 6: replace "while B % A:" with "return self.gcd(B % A, A)" because the GCD function should be recursive, not iterative.
+Line 7: remove entirely because updating A is not necessary in the recursive GCD function.
+Line 8: remove entirely because swapping A and B is not necessary in the recursive GCD function.
+Line 9: replace "return A" with "return B" because the base case for the recursive GCD function should return B when A is 0.
+
+# Result cached on: 04/03/2024 - 11:27:09 GMT

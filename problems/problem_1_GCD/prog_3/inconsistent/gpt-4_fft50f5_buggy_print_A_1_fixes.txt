@@ -1,0 +1,39 @@
+Line 3: replace "l = []" with "while B != 0:" because the original line was initializing an unnecessary list, while the fixed line starts a loop that will continue until B is 0, which is the correct way to find the GCD using Euclidean algorithm.
+Line 4: remove entirely because the print statement is not necessary for the function to work correctly.
+Line 5: remove entirely because the if statement is not necessary for the function to work correctly.
+Line 6: replace "for i in range(1, A):" with "A, B = (B, A % B)" because the original line was starting an unnecessary loop, while the fixed line is the core of the Euclidean algorithm for finding the GCD.
+Line 7: remove entirely because the if statement is not necessary for the function to work correctly.
+Line 8: remove entirely because the list append operation is not necessary for the function to work correctly.
+Line 9: remove entirely because the if statement is not necessary for the function to work correctly.
+Line 10: remove entirely because the return statement is not necessary for the function to work correctly.
+Line 11: remove entirely because the else statement is not necessary for the function to work correctly.
+Line 12: remove entirely because the for loop is not necessary for the function to work correctly.
+Line 13: remove entirely because the if statement is not necessary for the function to work correctly.
+Line 14: remove entirely because the list append operation is not necessary for the function to work correctly.
+Line 15: remove entirely because the if statement is not necessary for the function to work correctly.
+Line 16: remove entirely because the return statement is not necessary for the function to work correctly.
+Line 17: replace "else:" with "return A" because the original line was starting an unnecessary else block, while the fixed line is the final return statement of the function, returning the GCD.
+
+# Result cached on: 04/03/2024 - 11:27:39 GMT
+
+# Experiment performed on: 04/03/2024 - 11:37:49 GMT
+
+# Initial set of fixes:
+# Line 3: replace "def gcd(self, A, B):" with "def gcd(self, A, B):" because the function definition is the same but the implementation is different.
+# Line 4: remove entirely because the list 'l' is not needed in the fixed program.
+# Line 5: replace "if A >= B:" with "while B != 0:" because the fixed program uses Euclid's algorithm for finding the GCD.
+# Line 6: remove entirely because the for loop is not needed in the fixed program.
+# Line 7: remove entirely because the if condition is not needed in the fixed program.
+# Line 8: remove entirely because the list 'l' is not needed in the fixed program.
+# Line 9: replace "if len(l) <= 1:" with "A, B = (B, A % B)" because the fixed program uses Euclid's algorithm for finding the GCD.
+# Line 10: remove entirely because the return statement is not needed in the fixed program.
+# Line 11: remove entirely because the else statement is not needed in the fixed program.
+# Line 12: remove entirely because the for loop is not needed in the fixed program.
+# Line 13: remove entirely because the if condition is not needed in the fixed program.
+# Line 14: remove entirely because the list 'l' is not needed in the fixed program.
+# Line 15: remove entirely because the if condition is not needed in the fixed program.
+# Line 16: remove entirely because the return statement is not needed in the fixed program.
+# Line 17: remove entirely because the else statement is not needed in the fixed program.
+# Line 18: replace "return l[-1]" with "return A" because the fixed program returns the GCD as A after the while loop.
+
+# Reason: The model removed the inserted print statements

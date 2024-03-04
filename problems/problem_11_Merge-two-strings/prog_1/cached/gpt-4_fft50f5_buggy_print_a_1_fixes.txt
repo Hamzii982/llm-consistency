@@ -1,0 +1,4 @@
+Line 12: replace "if i < n:" with "if i < n: c += a[i]" because the character from the first string should be added to the result string if the index is less than the length of the first string.
+Line 13: replace "c += a[i]" with "if i < m: c += b[i]" because the character from the second string should be added to the result string if the index is less than the length of the second string.
+
+# Result cached on: 04/03/2024 - 11:13:02 GMT

@@ -1,0 +1,3 @@
+Line 9: replace "return B" with "return A if B == 0 else B" because the original return statement only returned B, which could be incorrect if A was the greatest common divisor. The new return statement correctly returns the non-zero value after the while loop, which is the GCD of A and B.
+
+# Result cached on: 04/03/2024 - 11:26:33 GMT
