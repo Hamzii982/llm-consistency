@@ -6,6 +6,7 @@ from typing import List
 
 from src.runner.Settings import Settings
 from src.checker.statistical_results.ConsistencyStatistics import Statistics
+from src.utils.FileUtils import delete_file
 
 
 class Checker(ABC):
@@ -44,6 +45,10 @@ class Checker(ABC):
             return 'statistical_results' + '_' + self.type() + '_' + str(self.settings) + '.csv'
         else:
             return 'statistical_results' + '_' + self.type() + '_summary_' + self.settings.llm_model + '.csv'
+
+    def delete_all_statistics(self):
+        delete_file(self.statistics_file_name())
+        delete_file(self.statistics_file_name(summary=True))
 
     @abstractmethod
     def statistics_for_program(self, problem_path, program_path) -> Statistics:

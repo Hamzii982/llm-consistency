@@ -13,7 +13,6 @@ from src.checker.ConsistencyChecker import ConsistencyChecker
 from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 from src.checker.SimilarityChecker import SimilarityChecker
 from src.utils.CheckerUtils import collect_overall_statistics
-from src.utils.FileUtils import delete_file
 
 openai.api_key_path = 'api_key'
 
@@ -136,7 +135,7 @@ def delete_consistency_results(settings: List[Settings], extensions: List[str], 
     for some_settings in settings:
         delete_results(['consistent', 'inconsistent', 'unknown'], some_settings, extensions)
         consistency_checker: ConsistencyChecker = ConsistencyChecker(some_settings, transformation)
-        delete_file(consistency_checker.statistics_file_name())
+        consistency_checker.delete_all_statistics()
 
 
 def rename_consistency_results(settings: Settings, extensions: [str]):
@@ -148,20 +147,28 @@ def delete_correctness_results(settings: List[Settings], extensions: List[str], 
         delete_results(['correct', 'incorrect'], some_settings, extensions)
         if '.py' in extensions:
             program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(some_settings)
-            delete_file(program_correctness_checker.statistics_file_name())
+            program_correctness_checker.delete_all_statistics()
         if '.txt' in extensions:
             fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(some_settings, transformation)
-            delete_file(fixes_correctness_checker.statistics_file_name())
+            fixes_correctness_checker.delete_all_statistics()
 
 
 def rename_correctness_results(settings: Settings, new_settings: Settings):
     rename_results(['correct', 'incorrect'], settings, new_settings)
 
 
+def delete_similarity_results(settings: List[Settings], transformation: Transformation):
+    for some_settings in settings:
+        similarity_checker: SimilarityChecker = SimilarityChecker(some_settings, transformation)
+        similarity_checker.delete_results()
+        similarity_checker.delete_all_statistics()
+
+
 def delete_all_results(settings: List[Settings], extensions: List[str], transformation: Transformation):
     delete_cached_results(settings, extensions)
     delete_consistency_results(settings, extensions, transformation)
     delete_correctness_results(settings, extensions, transformation)
+    delete_similarity_results(settings, transformation)
 
 
 def main():
