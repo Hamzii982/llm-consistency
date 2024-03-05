@@ -15,8 +15,9 @@ class ProgramCorrectnessStatistics(Statistics):
 
     def __str__(self):
         as_string = self.settings_info()
-        as_string += ' Tested fixed programs (original program + variants): ' + str(self.tested_programs)
         as_string += ' Testcases: ' + str(self.testcases)
+        as_string += ' Tested fixed programs (original program + variants): ' + str(self.tested_programs)
+        as_string += ' Correct fixed programs (original program + variants): ' + str(self.correct)
         as_string += ' Correct fixed original program: ' + str(self.correct_fixed_program)
         as_string += ' Incorrect fixed original program: ' + str(self.incorrect_fixed_program)
         as_string += ' Correct fixed variants: ' + str(self.correct - self.correct_fixed_program)
@@ -24,11 +25,12 @@ class ProgramCorrectnessStatistics(Statistics):
         return as_string
 
     def csv_header(self):
-        return super().csv_header() + ['Tested fixed programs (original program + variants)', 'Testcases', 'Correct '
-                                       'fixed original program', 'Incorrect fixed original program',
+        return super().csv_header() + ['Testcases', 'Tested fixed programs (original program + variants)',
+                                       'Correct fixed programs (original program + variants)',
+                                       'Correct fixed original program', 'Incorrect fixed original program',
                                        'Correct fixed variants', 'Incorrect fixed variants']
 
     def as_csv(self):
-        return super().as_csv() + [self.tested_programs, self.testcases, self.correct_fixed_program,
+        return super().as_csv() + [self.testcases, self.tested_programs, self.correct, self.correct_fixed_program,
                                    self.incorrect_fixed_program, self.correct - self.correct_fixed_program,
                                    self.incorrect - self.incorrect_fixed_program]
