@@ -1,0 +1,5 @@
+Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Testcases,Tested fixed programs (original program + variants),Correct fixed programs (original program + variants),Correct fixed original program,Incorrect fixed original program,Correct fixed variants,Incorrect fixed variants
+Overall,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,325,125,97,20,5,77,23
+Overall,,gpt-4_fft50f5,gpt-4,False,False,True,0.5,False,5,170,125,109,22,3,87,13
+Overall,,gpt-4_fff0t5,gpt-4,False,False,False,0.0,True,5,325,125,97,20,5,77,23
+Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,170,125,111,22,3,89,11

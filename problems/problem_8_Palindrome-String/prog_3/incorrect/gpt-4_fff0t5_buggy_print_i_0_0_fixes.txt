@@ -1,0 +1,46 @@
+Line 6: replace "return int(1)" with "return int(0)" because the original code was returning 1 (true) when a non-matching pair was found, which is incorrect for a palindrome check.
+
+# Result cached on: 01/03/2024 - 20:38:18 GMT
+
+# Experiment performed on: 05/03/2024 - 16:11:01 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         for i in range(0, int(len(S) / 2)):
+#             print(i)
+#             if S[i] != S[len(S) - i - 1]:
+#                 return int(0)
+#         return int(1)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         for i in range(0, int(len(S) / 2)):
+#             print(i)
+#             if S[i] == S[len(S) - i - 1]:
+#                 return int(0)
+#         return int(0)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 

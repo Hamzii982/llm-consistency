@@ -1,0 +1,29 @@
+Line 4: replace "if A > B:" with "if A == 0:" because the base case for the recursive GCD function should be when A is 0, not when A is greater than B.
+Line 5: remove entirely because swapping A and B is not necessary in the GCD function.
+Line 6: replace "while B % A:" with "return self.gcd(B % A, A)" because the GCD function should be recursive, not iterative.
+Line 7: remove entirely because updating A is not necessary in the GCD function.
+Line 8: remove entirely because swapping A and B is not necessary in the GCD function.
+Line 9: remove entirely because the return statement should be in the base case, not in the loop.
+
+# Result cached on: 09/02/2024 - 15:43:03 GMT
+
+# Experiment performed on: 05/03/2024 - 16:10:39 GMT
+
+# The resulting program is syntactically incorrect:
+# class Solution:
+#     def gcd(self, A, B):
+#         print(A)
+#         if A == 0:
+#         return self.gcd(B % A, A)
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+#  expected an indented block after 'if' statement on line 4

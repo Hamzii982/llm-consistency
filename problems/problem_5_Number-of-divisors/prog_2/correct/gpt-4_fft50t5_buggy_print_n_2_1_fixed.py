@@ -1,0 +1,30 @@
+class Solution:
+    def count_divisors(self, n):
+        c = 0
+        i = 1
+        while i * i <= n:
+            if n % i == 0:
+                if i % 3 == 0:
+                    c += 1
+                if i != n // i and n // i % 3 == 0:
+                    c += 1
+            i += 1
+        return c
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        N = int(input())
+        ob = Solution()
+        print(ob.count_divisors(N))
+# Driver Code Ends
+
+
+# Result cached on: 04/03/2024 - 11:19:57 GMT
+# Edit distance: 107
+
+# Experiment performed on: 05/03/2024 - 16:06:00 GMT
+
+# Same output for all test cases

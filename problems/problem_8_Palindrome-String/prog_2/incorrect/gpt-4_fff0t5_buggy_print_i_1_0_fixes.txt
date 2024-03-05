@@ -1,0 +1,49 @@
+Line 3: replace "if len(S) % 2 != 0:" with "for i in range(len(S) // 2):" because the original condition was incorrect for checking if a string is a palindrome.
+Line 5: replace "for i in range(len(S)):" with "if S[i] != S[-i - 1]:" because the loop was unnecessary and the condition is needed to check if the string is a palindrome.
+
+# Result cached on: 01/03/2024 - 20:38:54 GMT
+
+# Experiment performed on: 05/03/2024 - 16:11:02 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         for i in range(len(S) // 2):
+#             print(i)
+#             if S[i] != S[-i - 1]:
+#                 return 0
+#         return 1
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         for i in range(len(S) // 2):
+#             return 0
+#         if S[i] != S[-i - 1]:
+#             print(i)
+#             if S[i] != S[-i - 1]:
+#                 return 0
+#         return 1
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 

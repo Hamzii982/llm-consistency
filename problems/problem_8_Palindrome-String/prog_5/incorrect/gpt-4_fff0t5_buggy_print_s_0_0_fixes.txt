@@ -1,0 +1,49 @@
+Line 3: replace "print(s)" with "return True" because the function should return a boolean value, not print the string.
+Line 4: remove entirely because the return statement is not needed after the correct return statement has been added.
+Line 6: replace "check(s, si + 1, ri - 1)" with "return check(s, si + 1, ri - 1)" because the recursive call result should be returned.
+Line 7: replace "return 0" with "return False" because the function should return a boolean value, not an integer.
+
+# Result cached on: 01/03/2024 - 20:39:57 GMT
+
+# Experiment performed on: 05/03/2024 - 16:11:03 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         return check(S, 0, len(S) - 1)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# def check(s, si, ri):
+#     if si >= ri:
+#         return True
+#     if s[si] == s[ri]:
+#         return check(s, si + 1, ri - 1)
+#     return False
+# 
+# 
+# class Solution:
+#     def isPalindrome(self, S):
+#         return check(S, 0, len(S) - 1)
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 

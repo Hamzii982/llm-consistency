@@ -1,0 +1,9 @@
+Line 3: replace "if B == 0:" with "if A == 0:" because the base case of the recursion should check if A is zero, not B.
+Line 4: replace "return A" with "return B" because when A is zero, the GCD is B.
+Line 6: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)" because the recursive call should swap the arguments and take the modulus of B and A, not A and B.
+
+# Result cached on: 04/03/2024 - 12:34:03 GMT
+
+# Experiment performed on: 05/03/2024 - 16:11:21 GMT
+
+# Applying the fixes leads to the fixed program because: The model removed the inserted print statements
