@@ -17,6 +17,7 @@ class FixesCorrectnessStatistics(Statistics):
     def __str__(self):
         as_string = self.settings_info()
         as_string += ' Tested fixes (original program + variants): ' + str(self.tested_fixes)
+        as_string += ' Correct fixes (original program + variants): ' + str(self.correct)
         as_string += ' Correct fixes original program: ' + str(self.correct_original_fixes)
         as_string += ' Correct fixes (removed transformation) original program: ' + \
                      str(self.correct_no_tran_original_fixes)
@@ -27,12 +28,14 @@ class FixesCorrectnessStatistics(Statistics):
         return as_string
 
     def csv_header(self):
-        return super().csv_header() + ['Tested fixes (original program + variants)', 'Correct fixes original program',
+        return super().csv_header() + ['Tested fixes (original program + variants)', 'Correct fixes (original '
+                                       'program + variants)', 'Correct fixes original program',
                                        'Correct fixes (removed transformation) original program',
                                        'Incorrect fixes original program', 'Correct fixes variants',
                                        'Correct fixes (removed transformation) variants', 'Incorrect fixes variants']
 
     def as_csv(self):
-        return super().as_csv() + [self.tested_fixes, self.correct_original_fixes, self.correct_no_tran_original_fixes,
-                                   self.incorrect_original_fixes, self.correct - self.correct_original_fixes,
-                                   self.correct_no_tran, self.incorrect - self.incorrect_original_fixes]
+        return super().as_csv() + [self.tested_fixes, self.correct, self.correct_original_fixes,
+                                   self.correct_no_tran_original_fixes, self.incorrect_original_fixes,
+                                   self.correct - self.correct_original_fixes, self.correct_no_tran,
+                                   self.incorrect - self.incorrect_original_fixes]

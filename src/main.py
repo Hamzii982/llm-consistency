@@ -230,6 +230,7 @@ def main():
     # run_and_check([settings_check_program_and_fixes_4], transformation)
 
     # check(all_settings_35 + all_settings_4, transformation)
+    check_fixes_correctness(all_settings_35, transformation)
     summary_statistics(all_settings_35, transformation)
     # summary_statistics(all_settings_4, transformation)
 
