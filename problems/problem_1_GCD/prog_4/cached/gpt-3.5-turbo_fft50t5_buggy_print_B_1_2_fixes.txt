@@ -1,0 +1,3 @@
+Line 8: replace A = B % A with A, B = (B % A, A) because the original line only updates A but not B, which is incorrect.
+
+# Result cached on: 04/03/2024 - 17:27:00 GMT

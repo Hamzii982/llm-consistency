@@ -1,0 +1,3 @@
+Line 3: replace "return 1" with "return check(s, si + 1, ri - 1)" because the recursive call was missing in the original program.
+
+# Result cached on: 04/03/2024 - 17:25:58 GMT

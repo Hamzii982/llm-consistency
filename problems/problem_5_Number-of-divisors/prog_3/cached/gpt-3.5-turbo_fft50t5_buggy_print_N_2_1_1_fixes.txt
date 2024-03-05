@@ -1,0 +1,3 @@
+Line 15: add return c because the function should return the count of divisors.
+
+# Result cached on: 04/03/2024 - 17:23:55 GMT

@@ -1,0 +1,3 @@
+Line 5: replace a = "" with c = S1 + S2 because the original line was initializing 'a' as an empty string instead of concatenating S1 and S2.
+
+# Result cached on: 04/03/2024 - 17:22:18 GMT

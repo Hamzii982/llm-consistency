@@ -1,0 +1,3 @@
+Line 6: replace for i in range(1, A): with while B != 0: because the original loop structure was incorrect for calculating GCD.
+
+# Result cached on: 04/03/2024 - 17:27:08 GMT

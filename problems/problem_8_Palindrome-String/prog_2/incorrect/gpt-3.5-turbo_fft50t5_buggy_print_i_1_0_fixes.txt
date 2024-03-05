@@ -1,0 +1,47 @@
+Line 4: replace "return 0" with "return 1" because the condition for a palindrome is when the length of S is odd, not even.
+
+# Result cached on: 04/03/2024 - 17:25:43 GMT
+
+# Experiment performed on: 04/03/2024 - 17:30:02 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         for i in range(len(S) // 2):
+#             if S[i] != S[-i - 1]:
+#                 return 0
+#         return 1
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         if len(S) % 2 != 0:
+#             return 1
+#         for i in range(len(S)):
+#             print(i)
+#             if S[i] != S[-i - 1]:
+#                 return 0
+#         return 1
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 

@@ -1,0 +1,3 @@
+Line 4: replace if A >= B: with while B != 0: because the fixed program uses a while loop to calculate the GCD.
+
+# Result cached on: 04/03/2024 - 17:27:29 GMT

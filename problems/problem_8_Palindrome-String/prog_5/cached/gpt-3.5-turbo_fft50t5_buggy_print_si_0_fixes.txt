@@ -1,0 +1,3 @@
+Line 6: create new line and add "    " before "return 0" because the return statement should be indented to be inside the function.
+
+# Result cached on: 04/03/2024 - 17:26:16 GMT

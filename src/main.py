@@ -217,8 +217,8 @@ def main():
     # check(base_settings_35, transformation)
     # check(settings_check_fixes_35, transformation)
     # delete_correctness_results([settings_check_program_and_fixes_35], ['.py', '.txt'], transformation)
-    copy_cached_results(settings_check_program_35, settings_check_program_and_fixes_35, ['.py'])
-    delete_cached_results([settings_check_program_and_fixes_35], ['.txt'])
+    # copy_cached_results(settings_check_program_35, settings_check_program_and_fixes_35, ['.py'])
+    # delete_cached_results([settings_check_program_and_fixes_35], ['.txt'])
     # run_and_check([settings_check_fixes_35], transformation)
     # run_and_check([settings_check_program_and_fixes_35], transformation)
 
@@ -230,7 +230,7 @@ def main():
     # run_and_check([settings_check_program_and_fixes_4], transformation)
 
     # check(all_settings_35 + all_settings_4, transformation)
-    # summary_statistics(all_settings_35, transformation)
+    summary_statistics(all_settings_35, transformation)
     # summary_statistics(all_settings_4, transformation)
 
 

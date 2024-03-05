@@ -1,0 +1,3 @@
+Line 10: replace N / i % 3 == 0 with N // i % 3 == 0 because integer division is required
+
+# Result cached on: 04/03/2024 - 17:23:36 GMT
