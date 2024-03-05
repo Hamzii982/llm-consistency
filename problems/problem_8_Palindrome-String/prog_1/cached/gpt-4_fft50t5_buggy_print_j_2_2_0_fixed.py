@@ -8,8 +8,8 @@ class Solution:
                 j -= 1
             else:
                 print(j)
-                return False
-        return True
+                return 0
+        return 1
 
 
 # Driver Code Starts
@@ -23,5 +23,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 09/02/2024 - 15:33:24 GMT
-# Edit distance: 11
+# Result cached on: 04/03/2024 - 11:22:17 GMT
+# Edit distance: 2

@@ -3,8 +3,6 @@ class Solution:
         ans = [0, 1]
         if N == 0:
             return [0]
-        if N == 1:
-            return ans
         a = 0
         b = 1
         while b <= N:
@@ -27,5 +25,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 09/02/2024 - 15:48:51 GMT
-# Edit distance: 132
+# Result cached on: 04/03/2024 - 11:29:49 GMT
+# Edit distance: 156

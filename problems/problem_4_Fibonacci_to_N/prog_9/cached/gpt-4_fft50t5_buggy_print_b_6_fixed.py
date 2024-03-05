@@ -3,15 +3,13 @@ class Solution:
         ans = [0, 1]
         if N == 0:
             return [0]
-        if N == 1:
-            return ans
-        a = 1
+        a = 0
         b = 1
-        c = a + b
-        while c <= N:
-            ans.append(c)
-            a, b = (b, c)
-            c = a + b
+        while True:
+            a, b = (b, a + b)
+            if b > N:
+                break
+            ans.append(b)
         return ans
 
 
@@ -28,5 +26,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 09/02/2024 - 20:30:01 GMT
-# Edit distance: 96
+# Result cached on: 04/03/2024 - 11:31:42 GMT
+# Edit distance: 160

@@ -6,7 +6,7 @@ class Solution:
             if N % i == 0:
                 if i % 3 == 0:
                     count = count + 1
-                if N / i % 3 == 0 and N / i != i:
+                if N // i % 3 == 0 and N // i != i:
                     count = count + 1
         return count
 
@@ -21,5 +21,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 09/02/2024 - 15:23:36 GMT
-# Edit distance: 148
+# Result cached on: 04/03/2024 - 11:18:12 GMT
+# Edit distance: 150

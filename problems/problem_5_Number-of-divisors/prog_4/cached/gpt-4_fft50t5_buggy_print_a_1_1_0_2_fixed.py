@@ -6,9 +6,8 @@ class Solution:
             if N % i == 0:
                 if i % 3 == 0:
                     count = count + 1
-                if N / i % 3 == 0 and N / i != i:
+                if N // i % 3 == 0 and N // i != i:
                     count = count + 1
-                print(a)
         return count
 
 
@@ -22,5 +21,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 09/02/2024 - 15:24:02 GMT
-# Edit distance: 127
+# Result cached on: 04/03/2024 - 11:18:44 GMT
+# Edit distance: 154

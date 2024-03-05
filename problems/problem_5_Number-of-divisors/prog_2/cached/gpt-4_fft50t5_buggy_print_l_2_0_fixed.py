@@ -1,7 +1,7 @@
 class Solution:
     def count_divisors(self, n):
         c = 0
-        i = 3
+        i = 1
         while i * i <= n:
             if n % i == 0:
                 if i % 3 == 0:
@@ -22,5 +22,5 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 09/02/2024 - 15:28:01 GMT
+# Result cached on: 04/03/2024 - 11:20:19 GMT
 # Edit distance: 126
