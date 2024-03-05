@@ -1,8 +1,0 @@
-Line 9: replace "return B" with "return A if B == 0 else B" because the original return statement only returned B, which could be incorrect if A was the greatest common divisor.
-
-# Result cached on: 09/02/2024 - 15:41:09 GMT
-
-# Experiment performed on: 04/03/2024 - 10:40:30 GMT
-
-# Applying the fixes leads to the fixed program
-# 

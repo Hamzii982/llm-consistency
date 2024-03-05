@@ -2,4 +2,4 @@ Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fix
 Overall,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,125,95.60000000000001,2,616,105.34
 Overall,,gpt-4_fft50f5,gpt-4,False,False,True,0.5,False,5,125,97.28,2,616,106.31
 Overall,,gpt-4_fff0t5,gpt-4,False,False,False,0.0,True,5,125,95.60000000000001,2,616,105.34
-Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,125,95.60000000000001,2,616,105.34
+Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,125,97.28,2,616,106.31

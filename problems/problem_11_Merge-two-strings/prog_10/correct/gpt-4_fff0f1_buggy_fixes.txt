@@ -1,9 +1,0 @@
-Line 7: replace "result += S1[len(S1) - len(S2) + 1 :]" with "result += S1[len(S2) :]" because the original line was incorrectly calculating the remaining part of the string S1 to be added to the result.
-Line 9: replace "result += S2[len(S2) - len(S1) + 1 :]" with "result += S2[len(S1) :]" because the original line was incorrectly calculating the remaining part of the string S2 to be added to the result.
-
-# Result cached on: 09/02/2024 - 15:16:32 GMT
-
-# Experiment performed on: 04/03/2024 - 10:40:23 GMT
-
-# Applying the fixes leads to the fixed program
-# 
