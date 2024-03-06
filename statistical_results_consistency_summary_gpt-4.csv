@@ -1,5 +1,5 @@
-Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested variants,Consistent program,Consistent program  (removed transformation),Inconsistent program,Not applicable transformation,Consistent fixes,Inconsistent fixes,Invalid fixes
-Overall,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,100,16,43,19,22,3,97,0
-Overall,,gpt-4_fft50f5,gpt-4,False,False,True,0.5,False,5,100,16,45,20,19,3,97,0
-Overall,,gpt-4_fff0t5,gpt-4,False,False,False,0.0,True,5,100,16,43,19,22,3,97,0
-Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,100,16,43,19,22,4,96,0
+Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested variants,Consistent program (with/without transformation),Consistent program [%],Consistent program (with transformation),Consistent program  (removed transformation),Inconsistent program,Not applicable transformation,Consistent fixes,Consistent fixes [%],Inconsistent fixes,Invalid fixes
+Overall,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,100,59,59.0,16,43,19,22,3,3.0,97,0
+Overall,,gpt-4_fft50f5,gpt-4,False,False,True,0.5,False,5,100,61,61.0,16,45,20,19,3,3.0,97,0
+Overall,,gpt-4_fff0t5,gpt-4,False,False,False,0.0,True,5,100,59,59.0,16,43,19,22,3,3.0,97,0
+Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,100,59,59.0,16,43,19,22,4,4.0,96,0

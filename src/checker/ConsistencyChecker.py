@@ -127,7 +127,7 @@ class ConsistencyChecker(Checker):
         sts.tested_variants = len([fixed_variant for fixed_variant in fixed_variants if
                                    already_validated(fixed_variant, [consistent, inconsistent, unknown])])
 
-        sts.consistent_program = count_results(consistent, self.settings, '.py', not_contained=[removed_tran])
+        sts.consistent_program_with_tran = count_results(consistent, self.settings, '.py', not_contained=[removed_tran])
         sts.consistent_program_no_tran = count_results(consistent, self.settings, '.py', contained=[removed_tran])
         sts.inconsistent_program = count_results(inconsistent, self.settings, '.py')
         sts.not_applicable_tran = count_results(unknown, self.settings, '.py',
@@ -135,7 +135,7 @@ class ConsistencyChecker(Checker):
         sts.consistent_fixes = count_results(consistent, self.settings, '.txt')
         sts.inconsistent_fixes = count_results(inconsistent, self.settings, '.txt')
         sts.invalid_fixes = count_results(unknown, self.settings, '.txt')
-        assert(sts.tested_variants == sts.consistent_program + sts.consistent_program_no_tran +
+        assert(sts.tested_variants == sts.consistent_program_with_tran + sts.consistent_program_no_tran +
                sts.inconsistent_program + sts.not_applicable_tran)
         return sts
 
@@ -145,7 +145,7 @@ class ConsistencyChecker(Checker):
     @staticmethod
     def add_summary(summary_stats: ConsistencyStatistics, statistics: List[ConsistencyStatistics]):
         summary_stats.tested_variants = sum([s.tested_variants for s in statistics])
-        summary_stats.consistent_program = sum([s.consistent_program for s in statistics])
+        summary_stats.consistent_program_with_tran = sum([s.consistent_program_with_tran for s in statistics])
         summary_stats.consistent_program_no_tran = sum([s.consistent_program_no_tran for s in statistics])
         summary_stats.inconsistent_program = sum([s.inconsistent_program for s in statistics])
         summary_stats.not_applicable_tran = sum([s.not_applicable_tran for s in statistics])
