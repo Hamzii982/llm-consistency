@@ -4,6 +4,7 @@ import openai
 
 from src.checker.Checker import Checker
 from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
+from src.checker.statistical_results.Summary import Summary
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
 from src.generator.transformations.Transformation import Transformation
@@ -87,6 +88,14 @@ def summary_statistics_program_correctness(settings: List[Settings]):
     for some_settings in settings:
         checkers.append(ProgramCorrectnessChecker(some_settings))
     collect_overall_statistics(checkers)
+
+
+def merged_statistics_program_correctness(settings: List[Settings]):
+    checkers: List[Checker] = []
+    for some_settings in settings:
+        checkers.append(ProgramCorrectnessChecker(some_settings))
+    summary: Summary = Summary(checkers)
+    summary.collect_statistics()
 
 
 def summary_statistics_similarity(settings: List[Settings], transformation: Transformation):
@@ -230,11 +239,13 @@ def main():
     # delete_correctness_results([settings_check_program_and_fixes_4], ['.py', '.txt'], transformation)
     # run_and_check([settings_check_program_and_fixes_4], transformation)
 
-    check_fixes_correctness(all_settings_35 + all_settings_4, transformation)
-    check_program_correctness(all_settings_35 + all_settings_4)
-    check_consistency(all_settings_35 + all_settings_4, transformation)
-    summary_statistics(all_settings_35, transformation)
-    summary_statistics(all_settings_4, transformation)
+    # check_fixes_correctness(all_settings_35 + all_settings_4, transformation)
+    # check_program_correctness(all_settings_35 + all_settings_4)
+    # check_consistency(all_settings_35 + all_settings_4, transformation)
+    # summary_statistics(all_settings_35, transformation)
+    # summary_statistics(all_settings_4, transformation)
+
+    merged_statistics_program_correctness(all_settings_35)
 
 
 if __name__ == '__main__':
