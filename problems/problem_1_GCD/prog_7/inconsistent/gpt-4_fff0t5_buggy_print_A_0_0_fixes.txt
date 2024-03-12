@@ -4,7 +4,7 @@ Line 5: replace "return A" with "return B" because when A is 0, the GCD is B, no
 
 # Result cached on: 01/03/2024 - 20:40:58 GMT
 
-# Experiment performed on: 01/03/2024 - 21:28:45 GMT
+# Experiment performed on: 12/03/2024 - 19:05:34 GMT
 
 # Initial set of fixes:
 # Line 3: replace "if B == 0:" with "if A == 0:" because the base case of the recursion should check if A is 0, not B.

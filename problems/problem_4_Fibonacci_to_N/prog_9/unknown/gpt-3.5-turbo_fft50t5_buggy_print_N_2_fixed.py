@@ -3,7 +3,7 @@ class Solution:
         ans = []
         if N == 0:
             ans.append(0)
-        if N == 1:
+        if N >= 1:
             ans.append(0)
             ans.append(1)
         a = 0
@@ -29,9 +29,8 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:06:23 GMT
-# Edit distance: 49
+# Result cached on: 08/02/2024 - 11:33:44 GMT
 
-# Experiment performed on: 09/02/2024 - 22:26:19 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial fixed program cannot be determined (the transformation cannot be applied)

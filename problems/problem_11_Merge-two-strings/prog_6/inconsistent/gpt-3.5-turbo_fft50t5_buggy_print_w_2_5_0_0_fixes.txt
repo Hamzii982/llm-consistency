@@ -2,9 +2,9 @@ Line 9: replace v += j with v += j[0] because we want to merge the characters fr
 Line 19: replace v += j with v += j[0] because we want to merge the characters from S1 and S2 alternatively, so we only need to add the first character from each tuple (i, j) in the loop.
 Line 29: replace v += j with v += j[0] because we want to merge the characters from S1 and S2 alternatively, so we only need to add the first character from each tuple (i, j) in the loop.
 
-# Result cached on: 01/03/2024 - 19:02:12 GMT
+# Result cached on: 04/03/2024 - 17:21:36 GMT
 
-# Experiment performed on: 01/03/2024 - 19:09:47 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial set of fixes:
 # Line 17: replace v += j with v += i[0] because the original code was concatenating both characters from the tuple instead of just the first character.

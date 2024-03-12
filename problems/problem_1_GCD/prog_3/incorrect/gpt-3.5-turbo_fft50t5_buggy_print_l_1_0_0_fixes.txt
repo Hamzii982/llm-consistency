@@ -2,7 +2,7 @@ Line 4: replace if A >= B: with while B != 0: because the fixed program uses a w
 
 # Result cached on: 04/03/2024 - 17:27:29 GMT
 
-# Experiment performed on: 04/03/2024 - 17:30:05 GMT
+# Experiment performed on: 12/03/2024 - 18:47:01 GMT
 
 # Fixed program: 
 # class Solution:

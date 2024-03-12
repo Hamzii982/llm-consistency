@@ -114,44 +114,48 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         correct_folder, incorrect_folder = self.program_to_results[program_path]
 
         fixed_variants = get_fixed_variants(program_path, self.settings)
-        stats.tested_programs = len([fixed_variant for fixed_variant in fixed_variants if
-                                     already_validated(fixed_variant, [correct_folder, incorrect_folder])])
+        stats.data['Tested fixed programs (program + variants)'] = len([fixed_variant for fixed_variant in
+                   fixed_variants if already_validated(fixed_variant, [correct_folder, incorrect_folder])])
         fixed_program = get_llm_fixed_program_path(program_path, self.settings, get_buggy_program_name(program_path))
         if already_validated(fixed_program, [correct_folder, incorrect_folder]):
-            stats.tested_programs += 1
+            stats.data['Tested fixed programs (program + variants)'] += 1
 
         testcases: List = get_testcases(problem_path)
-        stats.testcases = len(testcases) - floor(len(testcases) * self.settings.percentage_for_validation)
+        stats.data['Testcases'] = len(testcases) - floor(len(testcases) * self.settings.percentage_for_validation)
 
-        stats.correct = count_results(correct_folder, self.settings, '.py')
+        stats.data['Correct fixed programs (program + variants)'] = \
+            count_results(correct_folder, self.settings, '.py')
         stats.incorrect = count_results(incorrect_folder, self.settings, '.py')
 
         buggy_program_name = get_buggy_program_name(program_path)
         llm_fixed_program_path = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
         fixed_program_name = os.path.basename(llm_fixed_program_path)
         if fixed_program_name in os.listdir(correct_folder):
-            stats.correct_fixed_program = 1
+            stats.data['Correct fixed program'] = 1
         elif fixed_program_name in os.listdir(incorrect_folder):
-            stats.incorrect_fixed_program = 1
+            stats.data['Incorrect fixed program'] = 1
 
-        assert(stats.tested_programs == stats.correct + stats.incorrect)
+        assert(stats.data['Tested fixed programs (program + variants)'] ==
+               stats.data['Correct fixed programs (program + variants)'] + stats.incorrect)
         return stats
 
     @staticmethod
     def add_summary(summary_stats: ProgramCorrectnessStatistics, statistics: List[ProgramCorrectnessStatistics]):
-        summary_stats.tested_programs = sum([s.tested_programs for s in statistics])
-        summary_stats.testcases = sum([s.testcases for s in statistics])
-        summary_stats.correct = sum([s.correct for s in statistics])
+        summary_stats.data['Tested fixed programs (program + variants)'] = \
+            sum([s.data['Tested fixed programs (program + variants)'] for s in statistics])
+        summary_stats.data['Testcases'] = sum([s.data['Testcases'] for s in statistics])
+        summary_stats.data['Correct fixed programs (program + variants)'] = \
+            sum([s.data['Correct fixed programs (program + variants)'] for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
-        summary_stats.correct_fixed_program = sum([s.correct_fixed_program for s in statistics])
-        summary_stats.incorrect_fixed_program = sum([s.incorrect_fixed_program for s in statistics])
+        summary_stats.data['Correct fixed program'] = sum([s.data['Correct fixed program'] for s in statistics])
+        summary_stats.data['Incorrect fixed program'] = sum([s.data['Incorrect fixed program'] for s in statistics])
 
     def summary(self, statistics: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
-        summary_stats = ProgramCorrectnessStatistics(statistics[0].settings, statistics[0].problem)
+        summary_stats = ProgramCorrectnessStatistics(statistics[0].data['Settings'], statistics[0].data['Problem'])
         self.add_summary(summary_stats, statistics)
         return summary_stats
 
     def overall_summary(self, statistics: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
-        summary_stats: ProgramCorrectnessStatistics = ProgramCorrectnessStatistics(statistics[0].settings)
+        summary_stats: ProgramCorrectnessStatistics = ProgramCorrectnessStatistics(statistics[0].data['Settings'])
         self.add_summary(summary_stats, statistics)
         return summary_stats

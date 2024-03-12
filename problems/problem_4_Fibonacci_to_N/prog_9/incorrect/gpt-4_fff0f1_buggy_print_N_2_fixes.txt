@@ -14,7 +14,7 @@ Line 17: remove entirely because it's unnecessary to calculate c after updating 
 
 # Result cached on: 09/02/2024 - 20:28:22 GMT
 
-# Experiment performed on: 05/03/2024 - 16:10:40 GMT
+# Experiment performed on: 12/03/2024 - 18:47:14 GMT
 
 # The fix Line 5: replace "if N == 0:" with "if N == 0:" and "ans.append(0)" with "return [0]" because if N is 0, we should return [0] immediately. is incorrect: invalid syntax
 # The fix Line 12: replace "b = 1" with "b = 1" because the second number in the Fibonacci series is 1. is incorrect: the lines which remained unchanged should not be listed

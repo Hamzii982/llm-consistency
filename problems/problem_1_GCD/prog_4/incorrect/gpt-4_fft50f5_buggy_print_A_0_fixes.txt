@@ -7,7 +7,7 @@ Line 9: replace "return A" with "return B" because the base case for the recursi
 
 # Result cached on: 04/03/2024 - 11:27:09 GMT
 
-# Experiment performed on: 05/03/2024 - 16:10:51 GMT
+# Experiment performed on: 12/03/2024 - 18:47:26 GMT
 
 # The fix Line 9: replace return A with return B because the base case for the recursive GCD function should return B when A is 0. is incorrect: return A does not exist in line 9. Line 9 of the given Buggy Program is:                 A, B = (B, A)
 # 

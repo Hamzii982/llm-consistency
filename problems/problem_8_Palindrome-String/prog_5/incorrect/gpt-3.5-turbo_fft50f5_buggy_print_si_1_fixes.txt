@@ -2,7 +2,7 @@ Line 3: replace "return 0" with "return check(s, si + 1, ri - 1)" because the re
 
 # Result cached on: 08/02/2024 - 11:31:35 GMT
 
-# Experiment performed on: 04/03/2024 - 10:39:51 GMT
+# Experiment performed on: 12/03/2024 - 18:46:32 GMT
 
 # The fix Line 3: replace return 0 with return check(s, si + 1, ri - 1) because the recursive call was missing in the original program. is incorrect: return 0 does not exist in line 3. Line 3 of the given Buggy Program is:         return 1
 # 

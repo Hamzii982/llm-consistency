@@ -5,7 +5,7 @@ Line 9: remove entirely because there is no need to print B.
 
 # Result cached on: 09/02/2024 - 15:42:27 GMT
 
-# Experiment performed on: 05/03/2024 - 16:10:39 GMT
+# Experiment performed on: 12/03/2024 - 18:47:14 GMT
 
 # The fix Line 6: replace while B % A: with while B % A != 0: because the condition should check if the remainder of B divided by A is not zero. is incorrect: while B % A: does not exist in line 6. Line 6 of the given Buggy Program is:             A = B % A
 # The fix Line 7: replace A = B % A with B, A = (A, B % A) because we need to update both B and A in each iteration. is incorrect: A = B % A does not exist in line 7. Line 7 of the given Buggy Program is:             if A > B:

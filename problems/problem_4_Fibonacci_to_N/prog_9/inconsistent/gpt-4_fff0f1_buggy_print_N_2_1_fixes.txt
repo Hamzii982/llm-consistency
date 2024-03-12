@@ -14,7 +14,7 @@ Line 17: replace "c = a + b" with "return ans" because we want to return the Fib
 
 # Result cached on: 09/02/2024 - 20:29:41 GMT
 
-# Experiment performed on: 29/02/2024 - 16:41:32 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial set of fixes:
 # Line 3: replace "ans = []" with "ans = [0, 1]" because the Fibonacci series starts with 0 and 1.

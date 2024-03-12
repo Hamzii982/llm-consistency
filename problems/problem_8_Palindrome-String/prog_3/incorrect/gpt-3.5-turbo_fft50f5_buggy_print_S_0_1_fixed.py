@@ -20,10 +20,10 @@ if __name__ == "__main__":
 
 # Result cached on: 08/02/2024 - 11:30:40 GMT
 
-# Experiment performed on: 08/02/2024 - 11:45:34 GMT
+# Experiment performed on: 12/03/2024 - 18:50:27 GMT
 
-# Expected output for 12_inp.txt:
-# 1
+# Expected output for 15_inp.txt:
+# 0
 # Actual output:
 # 
 

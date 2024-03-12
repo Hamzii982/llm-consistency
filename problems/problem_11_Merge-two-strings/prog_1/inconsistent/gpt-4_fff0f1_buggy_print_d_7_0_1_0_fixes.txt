@@ -2,7 +2,7 @@ Line 10: replace "if i < n:" with "if i < n:" and "if i < m:" because the origin
 
 # Result cached on: 09/02/2024 - 15:11:37 GMT
 
-# Experiment performed on: 29/02/2024 - 16:41:32 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial set of fixes:
 # Line 11: replace "if i < m:" with "if i < m:" because the original condition was nested inside the previous condition, which caused the second string to be added only if the first string had not yet been fully added. The fix ensures that characters from both strings are added alternatively as long as there are characters left in each string.

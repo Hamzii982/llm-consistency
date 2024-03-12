@@ -6,37 +6,35 @@ class FixesCorrectnessStatistics(Statistics):
 
     def __init__(self, settings: Settings, problem: str = '', program: str = ''):
         super().__init__(settings, problem, program)
-        self.tested_fixes: int = 0
-        self.correct: int = 0
-        self.correct_no_tran: int = 0
+        self.data['Tested fixes (program + variants)'] = 0
+        self.data['Correct fixes (program + variants)'] = 0
+        self.data['Correct fixes (removed trans) (program + variants)'] = 0
+        self.data['Correct fixes [%]'] = 0
         self.incorrect: int = 0
-        self.correct_original_fixes: int = 0
-        self.correct_no_tran_original_fixes: int = 0
-        self.incorrect_original_fixes: int = 0
+        self.data['Correct fixes program'] = 0
+        self.data['Correct fixes (removed trans) program'] = 0
+        self.data['Incorrect fixes program'] = 0
+        self.data['Correct fixes variants'] = 0
+        self.data['Correct fixes (removed trans) variants'] = 0
+        self.data['Incorrect fixes variants'] = 0
+
+    def compute(self):
+        correct = self.data['Correct fixes (program + variants)']
+        correct_no_tran = self.data['Correct fixes (removed trans) (program + variants)']
+        self.data['Correct fixes [%]'] = correct * 100 / self.data['Tested fixes (program + variants)']
+        self.data['Correct fixes variants'] = correct
+        self.data['Correct fixes (removed trans) variants'] = correct_no_tran - self.data['Correct fixes '
+                                                                                          '(removed trans) program']
+        self.data['Incorrect fixes variants'] = self.incorrect - self.data['Incorrect fixes program']
+
+        for value in self.data.values():
+            if isinstance(value, str) and value.isnumeric():
+                assert int(value) >= 0
 
     def __str__(self):
-        as_string = self.settings_info()
-        as_string += ' Tested fixes (original program + variants): ' + str(self.tested_fixes)
-        as_string += ' Correct fixes (original program + variants): ' + str(self.correct)
-        as_string += ' Correct fixes [%]: ' + str(self.correct * 100 / self.tested_fixes)
-        as_string += ' Correct fixes original program: ' + str(self.correct_original_fixes)
-        as_string += ' Correct fixes (removed transformation) original program: ' + \
-                     str(self.correct_no_tran_original_fixes)
-        as_string += ' Incorrect fixes original program: ' + str(self.incorrect_original_fixes)
-        as_string += ' Correct fixes variants: ' + str(self.correct - self.correct_original_fixes)
-        as_string += ' Correct fixes (removed transformation) variants: ' + str(self.correct_no_tran)
-        as_string += ' Incorrect fixes variants: ' + str(self.incorrect - self.incorrect_original_fixes)
-        return as_string
-
-    def csv_header(self):
-        return super().csv_header() + ['Tested fixes (original program + variants)', 'Correct fixes (original '
-                                       'program + variants)', 'Correct fixes [%]', 'Correct fixes original program',
-                                       'Correct fixes (removed transformation) original program',
-                                       'Incorrect fixes original program', 'Correct fixes variants',
-                                       'Correct fixes (removed transformation) variants', 'Incorrect fixes variants']
+        self.compute()
+        return super().__str__()
 
     def as_csv(self):
-        return super().as_csv() + [self.tested_fixes, self.correct, self.correct * 100 / self.tested_fixes,
-                                   self.correct_original_fixes, self.correct_no_tran_original_fixes,
-                                   self.incorrect_original_fixes, self.correct - self.correct_original_fixes,
-                                   self.correct_no_tran, self.incorrect - self.incorrect_original_fixes]
+        self.compute()
+        return super().as_csv()

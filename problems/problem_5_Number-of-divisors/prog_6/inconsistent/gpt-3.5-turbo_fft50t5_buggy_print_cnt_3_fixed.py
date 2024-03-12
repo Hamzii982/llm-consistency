@@ -4,8 +4,10 @@ class Solution:
             return 0
         x = int(N**0.5)
         cnt = 0
-        for i in range(3, x + 1, 3):
-            if N % i == 0:
+        for i in range(3, x + 1):
+            if N % i == 0 and i % 3 == 0:
+                cnt += 1
+            if N % (N // i) == 0 and N // i % 3 == 0 and (i != N // i):
                 cnt += 1
         return cnt + 1
 
@@ -20,10 +22,9 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:57:14 GMT
-# Edit distance: 145
+# Result cached on: 08/02/2024 - 11:26:30 GMT
 
-# Experiment performed on: 09/02/2024 - 22:26:18 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial fixed program:
 # class Solution:
@@ -33,9 +34,10 @@ if __name__ == "__main__":
 #         x = int(N**0.5)
 #         cnt = 0
 #         print(cnt)
-#         for i in range(3, x + 1):
-#             if N % i == 0 and i % 3 == 0:
-#                 cnt += 1
+#         for i in range(1, x + 1):
+#             if N % i == 0:
+#                 if i % 3 == 0:
+#                     cnt += 1
 #                 if i != N // i and N // i % 3 == 0:
 #                     cnt += 1
 #         return cnt

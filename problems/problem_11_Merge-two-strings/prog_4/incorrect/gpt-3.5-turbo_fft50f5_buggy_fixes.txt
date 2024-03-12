@@ -4,7 +4,7 @@ Line 10: replace if len(S1) > len(S2): with if len(S1) >= len(S2): because the c
 
 # Result cached on: 08/02/2024 - 11:24:29 GMT
 
-# Experiment performed on: 04/03/2024 - 10:39:49 GMT
+# Experiment performed on: 12/03/2024 - 18:46:29 GMT
 
 # The fix Line 7: remove tis = len(min([S1, S2])) because it is not needed. is incorrect: only entire lines can be removed
 # 

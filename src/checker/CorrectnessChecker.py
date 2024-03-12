@@ -1,11 +1,12 @@
 import os
+from abc import ABC
 
 from src.checker.Checker import Checker
 from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder
 
 
-class CorrectnessChecker(Checker):
+class CorrectnessChecker(Checker, ABC):
 
     def __init__(self, settings: Settings):
         super().__init__(settings)

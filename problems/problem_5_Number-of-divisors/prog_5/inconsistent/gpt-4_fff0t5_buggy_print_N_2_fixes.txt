@@ -2,7 +2,7 @@ Line 10: replace elif i != N // i and N // i % 3 == 0: with if i != N // i and N
 
 # Result cached on: 01/03/2024 - 20:34:21 GMT
 
-# Experiment performed on: 01/03/2024 - 21:28:45 GMT
+# Experiment performed on: 12/03/2024 - 19:05:34 GMT
 
 # Initial set of fixes:
 # Line 9: replace elif i != N // i and N // i % 3 == 0: with if i != N // i and N // i % 3 == 0: because the original condition was not checking for divisors that are not the square root of N and are divisible by 3.

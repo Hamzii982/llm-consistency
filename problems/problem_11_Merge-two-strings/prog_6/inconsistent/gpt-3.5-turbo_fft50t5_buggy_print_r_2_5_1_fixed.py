@@ -11,8 +11,7 @@ class Solution:
             for i in d:
                 for j in i:
                     v += j
-            print(r)
-            return v + S1[-w:]
+            return v + S1[b:] + S2
         elif a < b:
             v = ""
             w = b - a
@@ -22,8 +21,7 @@ class Solution:
             for i in d:
                 for j in i:
                     v += j
-            print(r)
-            return v + S2[-w:]
+            return v + S2[a:] + S1
         else:
             v = ""
             r = S1[:b]
@@ -32,8 +30,7 @@ class Solution:
             for i in d:
                 for j in i:
                     v += j
-            print(r)
-            return v
+            return v + S1[b:] + S2
 
 
 # Driver Code Starts
@@ -46,10 +43,9 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:55:31 GMT
-# Edit distance: 50
+# Result cached on: 08/02/2024 - 11:23:09 GMT
 
-# Experiment performed on: 09/02/2024 - 22:26:18 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial fixed program:
 # class Solution:

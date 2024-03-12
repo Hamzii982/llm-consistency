@@ -1,8 +1,8 @@
 class Solution:
     def nFibonacci(self, N):
-        ans = [0, 1]
+        ans = [0]
         if N == 0:
-            return [0]
+            return ans
         a = 0
         b = 1
         while b <= N:
@@ -24,10 +24,9 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 09/02/2024 - 20:28:22 GMT
-# Edit distance: 168
+# Result cached on: 04/03/2024 - 11:30:10 GMT
 
-# Experiment performed on: 04/03/2024 - 13:17:56 GMT
+# Experiment performed on: 12/03/2024 - 19:05:34 GMT
 
 # Initial fixed program:
 # class Solution:
@@ -36,8 +35,6 @@ if __name__ == "__main__":
 #         if N == 0:
 #             return [0]
 #         print(N)
-#         if N == 1:
-#             return ans
 #         a = 0
 #         b = 1
 #         while b <= N:

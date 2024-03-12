@@ -1,23 +1,8 @@
 class Solution:
     def gcd(self, A, B):
-        l = []
-        if A >= B:
-            for i in range(1, B + 1):
-                if A % i == 0 and B % i == 0:
-                    l.append(i)
-            if len(l) <= 1:
-                return l[0]
-            else:
-                return l[-1]
-        else:
-            for i in range(1, A + 1):
-                if A % i == 0 and B % i == 0:
-                    l.append(i)
-                    print(B)
-            if len(l) <= 1:
-                return l[0]
-            else:
-                return l[-1]
+        while B != 0:
+            A, B = (B, A % B)
+        return A
 
 
 # Driver Code Starts
@@ -30,9 +15,26 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:05:57 GMT
-# Edit distance: 427
+# Result cached on: 08/02/2024 - 11:33:00 GMT
 
-# Experiment performed on: 09/02/2024 - 22:26:18 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
-# Same fixed program
+# Initial program:
+# class Solution:
+#     def gcd(self, A, B):
+#         while B != 0:
+#             A, B = (B, A % B)
+#         return A
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# 
+
+# Reason: The model removed the inserted print statements

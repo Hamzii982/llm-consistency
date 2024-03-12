@@ -2,7 +2,7 @@ Line 6: replace return int(1) with return int(0) because the condition should re
 
 # Result cached on: 04/03/2024 - 17:25:30 GMT
 
-# Experiment performed on: 04/03/2024 - 17:30:01 GMT
+# Experiment performed on: 12/03/2024 - 18:46:57 GMT
 
 # Fixed program: 
 # class Solution:

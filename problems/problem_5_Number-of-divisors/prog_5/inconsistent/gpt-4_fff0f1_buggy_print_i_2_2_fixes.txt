@@ -2,7 +2,7 @@ Line 9: replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and
 
 # Result cached on: 09/02/2024 - 15:29:55 GMT
 
-# Experiment performed on: 29/02/2024 - 16:41:32 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial set of fixes:
 # Line 9: replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and N // i % 3 == 0:" because the original condition was not checking for divisors that are not the square root of N and are divisible by 3.

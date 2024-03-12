@@ -23,9 +23,8 @@ if __name__ == "__main__":
 
 
 # Result cached on: 09/02/2024 - 15:27:31 GMT
-# Edit distance: 107
 
-# Experiment performed on: 05/03/2024 - 15:55:11 GMT
+# Experiment performed on: 12/03/2024 - 18:53:53 GMT
 
 # Expected output for 10_inp.txt:
 # 12

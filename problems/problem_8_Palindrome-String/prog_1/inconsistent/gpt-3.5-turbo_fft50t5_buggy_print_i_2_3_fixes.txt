@@ -1,8 +1,8 @@
-Line 8: replace j -= 1 with j -= 1 because the index should be decremented correctly.
+Line 5: replace while i < j: with while i <= j: because the condition should include the case where i is equal to j.
 
-# Result cached on: 01/03/2024 - 19:05:56 GMT
+# Result cached on: 04/03/2024 - 17:25:19 GMT
 
-# Experiment performed on: 01/03/2024 - 19:09:47 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial set of fixes:
 # Line 4: replace j = len(S) with j = len(S) - 1 because the index of the last character in the string is len(S) - 1, not len(S)

@@ -6,7 +6,7 @@ Line 17: create new line and add "                if n > N: break" because we ne
 
 # Result cached on: 01/03/2024 - 21:20:09 GMT
 
-# Experiment performed on: 05/03/2024 - 16:11:09 GMT
+# Experiment performed on: 12/03/2024 - 18:47:44 GMT
 
 # The fix Line 17: create new line and add                 if n > N: break because we need to stop generating the Fibonacci sequence when the generated number exceeds N. is incorrect: the line 17 was not changed
 # 

@@ -1,11 +1,10 @@
 Line 9: replace r = S1[:b] with r = S1[:min(a, b)] because it should consider the minimum length between S1 and S2.
 Line 34: replace return v with return v + S1[-w:] because it should return the merged string with the remaining characters of S1.
 Line 39: create new line and add     t = int(input()) because it reads the number of test cases.
-Line 44: remove entirely because it is not needed.
 
-# Result cached on: 01/03/2024 - 19:02:14 GMT
+# Result cached on: 04/03/2024 - 17:21:42 GMT
 
-# Experiment performed on: 01/03/2024 - 19:09:47 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial set of fixes:
 # Line 17: replace v += j with v += i[0] because the original code was concatenating both characters from the tuple instead of just the first character.

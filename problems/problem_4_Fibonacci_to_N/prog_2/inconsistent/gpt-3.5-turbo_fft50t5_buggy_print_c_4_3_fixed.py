@@ -4,7 +4,7 @@ class Solution:
         a = 0
         b = 1
         c = 0
-        for i in range(1, n + 1):
+        while c <= n:
             c = a + b
             a = b
             b = c
@@ -26,10 +26,9 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:07:47 GMT
-# Edit distance: 83
+# Result cached on: 08/02/2024 - 11:38:55 GMT
 
-# Experiment performed on: 09/02/2024 - 22:26:19 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial fixed program:
 # class Solution:

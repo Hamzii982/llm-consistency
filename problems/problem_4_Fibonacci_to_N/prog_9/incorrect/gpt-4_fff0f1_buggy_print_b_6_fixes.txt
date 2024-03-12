@@ -7,7 +7,7 @@ Line 10: remove entirely because it is unnecessary to append 1 again.
 
 # Result cached on: 09/02/2024 - 20:30:01 GMT
 
-# Experiment performed on: 05/03/2024 - 16:10:40 GMT
+# Experiment performed on: 12/03/2024 - 18:47:14 GMT
 
 # The fix Line 7: replace "if N == 1:" with "if N == 1:" because if N is 1, we should return the initial list [0, 1] immediately. is incorrect: the lines which remained unchanged should not be listed
 # 

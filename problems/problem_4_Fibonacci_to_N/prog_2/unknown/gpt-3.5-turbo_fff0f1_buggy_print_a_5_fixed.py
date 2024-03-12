@@ -30,8 +30,7 @@ if __name__ == "__main__":
 
 
 # Result cached on: 29/01/2024 - 21:07:40 GMT
-# Edit distance: 39
 
-# Experiment performed on: 06/02/2024 - 09:53:17 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial fixed program cannot be determined (the transformation cannot be applied)

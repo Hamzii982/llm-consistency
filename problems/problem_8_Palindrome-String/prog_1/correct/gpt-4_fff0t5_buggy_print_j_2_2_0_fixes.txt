@@ -2,7 +2,7 @@ Line 4: replace j = len(S) with j = len(S) - 1 because the index of the last cha
 
 # Result cached on: 01/03/2024 - 20:37:19 GMT
 
-# Experiment performed on: 05/03/2024 - 16:11:00 GMT
+# Experiment performed on: 12/03/2024 - 18:47:35 GMT
 
 # Applying the fixes leads to the fixed program
 # 

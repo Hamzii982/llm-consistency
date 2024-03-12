@@ -75,7 +75,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             actual_fixed_program.check()
         except InvalidFixError as e:
             return CorrectnessResult(CorrectnessStatus.INCORRECT, explanation='The resulting program is syntactically '
-                                     'incorrect:\n' + program_with_fixes + ' ' + e.hint)
+                                                                              'incorrect:\n' + program_with_fixes + ' ' + e.hint)
 
         program_with_fixes = actual_fixed_program.format()
         if fixed_program == program_with_fixes:
@@ -115,44 +115,56 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         variants = get_variants(program_path)
         mutated_fixes = [get_fixes_path(program_path, self.settings, name_without_extension(variant))
                          for variant in variants]
-        stats.tested_fixes = len([mutated_fixes_path for mutated_fixes_path in mutated_fixes if
-                                  already_validated(mutated_fixes_path, [correct_folder, incorrect_folder])])
+        tested_fixes = len([mutated_fixes_path for mutated_fixes_path in mutated_fixes if
+                            already_validated(mutated_fixes_path, [correct_folder, incorrect_folder])])
+        stats.data['Tested fixes (program + variants)'] = tested_fixes
         fixes_path = get_fixes_path(program_path, self.settings, get_buggy_program_name(program_path))
         if already_validated(fixes_path, [correct_folder, incorrect_folder]):
-            stats.tested_fixes += 1
+            stats.data['Tested fixes (program + variants)'] += 1
 
         removed_tran: str = 'The model removed the ' + self.tran.description()
-        stats.correct = count_results(correct_folder, self.settings, '.txt', not_contained=[removed_tran])
-        stats.correct_no_tran = count_results(correct_folder, self.settings, '.txt', contained=[removed_tran])
+        stats.data['Correct fixes (program + variants)'] = count_results(correct_folder, self.settings, '.txt',
+                                                                         not_contained=[removed_tran])
+        stats.data['Correct fixes (removed trans) (program + variants)'] = \
+            count_results(correct_folder, self.settings, '.txt', contained=[removed_tran])
         stats.incorrect = count_results(incorrect_folder, self.settings, '.txt')
 
         fixes = os.path.basename(fixes_path)
-        stats.correct_original_fixes = count_results(correct_folder, self.settings, fixes, not_contained=[removed_tran])
-        stats.correct_no_tran_original_fixes = count_results(correct_folder, self.settings, fixes,
-                                                             contained=[removed_tran])
-        stats.incorrect_original_fixes = count_results(incorrect_folder, self.settings, fixes)
+        stats.data['Correct fixes program'] = count_results(correct_folder, self.settings, fixes,
+                                                                     not_contained=[removed_tran])
+        stats.data['Correct fixes (removed trans) program'] = \
+            count_results(correct_folder, self.settings, fixes, contained=[removed_tran])
+        stats.data['Incorrect fixes program'] = count_results(incorrect_folder, self.settings, fixes)
 
-        assert (stats.tested_fixes == 0 or (stats.correct_original_fixes + stats.correct_no_tran_original_fixes +
-                stats.incorrect_original_fixes == 1))
-        assert (stats.tested_fixes == stats.correct + stats.correct_no_tran + stats.incorrect)
+        assert (stats.data['Tested fixes (program + variants)'] == 0 or
+                (stats.data['Correct fixes program'] + stats.data['Correct fixes (removed trans) program'] +
+                 stats.data['Incorrect fixes program'] == 1))
+        assert (stats.data['Tested fixes (program + variants)'] ==
+                stats.data['Correct fixes (program + variants)'] +
+                stats.data['Correct fixes (removed trans) (program + variants)'] + stats.incorrect)
         return stats
 
     @staticmethod
     def add_summary(summary_stats: FixesCorrectnessStatistics, statistics: List[FixesCorrectnessStatistics]):
-        summary_stats.tested_fixes = sum([s.tested_fixes for s in statistics])
-        summary_stats.correct = sum([s.correct for s in statistics])
-        summary_stats.correct_no_tran = sum([s.correct_no_tran for s in statistics])
+        summary_stats.data['Tested fixes (program + variants)'] = \
+            sum([s.data['Tested fixes (program + variants)'] for s in statistics])
+        summary_stats.data['Correct fixes (program + variants)'] = \
+            sum([s.data['Correct fixes (program + variants)'] for s in statistics])
+        summary_stats.data['Correct fixes (removed trans) (program + variants)'] = \
+            sum([s.data['Correct fixes (removed trans) (program + variants)'] for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
-        summary_stats.correct_original_fixes = sum([s.correct_original_fixes for s in statistics])
-        summary_stats.correct_no_tran_original_fixes = sum([s.correct_no_tran_original_fixes for s in statistics])
-        summary_stats.incorrect_original_fixes = sum([s.incorrect_original_fixes for s in statistics])
+        summary_stats.data['Correct fixes program'] = sum([s.data['Correct fixes program'] for s in statistics])
+        summary_stats.data['Correct fixes (removed trans) program'] = \
+            sum([s.data['Correct fixes (removed trans) program'] for s in statistics])
+        summary_stats.data['Incorrect fixes program'] = sum([s.data['Incorrect fixes program'] for s in statistics])
 
     def summary(self, stats: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
-        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(stats[0].settings, stats[0].problem)
+        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(stats[0].data['Settings'],
+                                                                               stats[0].data['Problem'])
         self.add_summary(summary_stats, stats)
         return summary_stats
 
     def overall_summary(self, statistics: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
-        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(statistics[0].settings)
+        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(statistics[0].data['Settings'])
         self.add_summary(summary_stats, statistics)
         return summary_stats

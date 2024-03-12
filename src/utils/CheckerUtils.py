@@ -92,6 +92,7 @@ def count_results(folder: str, settings: Settings, extension: str, contained=Non
 
 def collect_overall_statistics(checkers: List[Checker]):
     summary_file_name = checkers[0].statistics_file_name(summary=True)
+    print(summary_file_name)
     first = True
     with open(summary_file_name, 'w') as summary_file:
         for checker in checkers:

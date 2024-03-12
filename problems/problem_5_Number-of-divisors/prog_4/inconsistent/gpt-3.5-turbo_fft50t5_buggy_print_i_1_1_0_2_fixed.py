@@ -7,8 +7,8 @@ class Solution:
                 if N % i == 0:
                     if i % 3 == 0:
                         count = count + 1
-                    if N / i % 3 == 0:
-                        if N / i > i:
+                    if N // i % 3 == 0:
+                        if N // i > i:
                             count = count + 1
         else:
             return 2
@@ -25,10 +25,9 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 20:57:24 GMT
-# Edit distance: 55
+# Result cached on: 08/02/2024 - 11:27:01 GMT
 
-# Experiment performed on: 09/02/2024 - 22:26:18 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial fixed program:
 # class Solution:
@@ -40,13 +39,13 @@ if __name__ == "__main__":
 #                 if N % i == 0:
 #                     if i % 3 == 0:
 #                         count = count + 1
-#                     if N / i % 3 == 0:
-#                         if N / i > i:
+#                     if N // i % 3 == 0:
+#                         if N // i > i:
 #                             count = count + 1
 #                     print(i)
 #         else:
 #             count = 2
-#         return count
+#         return count - 1
 # 
 # 
 # # Driver Code Starts

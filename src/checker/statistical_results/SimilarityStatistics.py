@@ -8,35 +8,27 @@ class SimilarityStatistics(Statistics):
 
     def __init__(self, settings: Settings, problem: str = '', program: str = ''):
         super().__init__(settings, problem, program)
-        self.tested_programs: int = 0
-        self.edit_distance_fixed_program: int = -1
+        self.data['Tested fixed programs (original program + variants)'] = 0
+        self.data['Edit distance fixed program'] = -1
         self.edit_distances_variants = []
-        self.__min_distance: int = -1
-        self.__max_distance: int = -1
-        self.__average_distance: float = 0
+        self.data['Min edit distance (variants)'] = -1
+        self.data['Max edit distance (variants)'] = -1
+        self.data['Average edit distance (variants)'] = 0
 
     def compute(self):
         if len(self.edit_distances_variants) > 0:
-            self.__min_distance = min(self.edit_distances_variants)
-            self.__max_distance = max(self.edit_distances_variants)
-            self.__average_distance = mean(self.edit_distances_variants)
+            self.data['Min edit distance (variants)'] = min(self.edit_distances_variants)
+            self.data['Max edit distance (variants)'] = max(self.edit_distances_variants)
+            self.data['Average edit distance (variants)'] = mean(self.edit_distances_variants)
+
+        for value in self.data.values():
+            if isinstance(value, str) and value.isnumeric():
+                assert int(value) >= 0
 
     def __str__(self):
         self.compute()
-        as_string = self.settings_info()
-        as_string += ' Tested fixed programs (original program + variants): ' + str(self.tested_programs)
-        as_string += ' Edit distance fixed program: ' + str(self.edit_distance_fixed_program)
-        as_string += ' Min edit distance (variants): ' + str(self.__min_distance)
-        as_string += ' Max edit distance (variants): ' + str(self.__max_distance)
-        as_string += ' Average edit distance (variants): ' + str(self.__average_distance)
-        return as_string
-
-    def csv_header(self):
-        return super().csv_header() + ['Tested fixed programs (original program + variants)',
-                                       'Edit distance fixed program', 'Min edit distance (variants)', 'Max edit '
-                                       'distance (variants)', 'Average edit distance (variants)']
+        return super().__str__()
 
     def as_csv(self):
         self.compute()
-        return super().as_csv() + [self.tested_programs, self.edit_distance_fixed_program,
-                                   self.__min_distance, self.__max_distance, self.__average_distance]
+        return super().as_csv()

@@ -31,8 +31,7 @@ if __name__ == "__main__":
 
 
 # Result cached on: 29/01/2024 - 21:05:48 GMT
-# Edit distance: 423
 
-# Experiment performed on: 06/02/2024 - 09:53:16 GMT
+# Experiment performed on: 12/03/2024 - 19:05:32 GMT
 
 # Same fixed program

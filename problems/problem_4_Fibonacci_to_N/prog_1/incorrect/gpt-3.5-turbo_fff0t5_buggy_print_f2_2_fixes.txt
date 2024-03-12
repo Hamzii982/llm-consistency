@@ -2,7 +2,7 @@ Line 8: remove entirely because the initialization of the list is not needed.
 
 # Result cached on: 01/03/2024 - 17:54:10 GMT
 
-# Experiment performed on: 04/03/2024 - 10:40:08 GMT
+# Experiment performed on: 12/03/2024 - 18:46:49 GMT
 
 # Fixed program: 
 # class Solution:

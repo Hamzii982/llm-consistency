@@ -1,5 +1,12 @@
 class Solution:
     def isPalindrome(self, S):
+        def check(s, si, ri):
+            if si >= ri:
+                return 1
+            if s[si] == s[ri]:
+                return check(s, si + 1, ri - 1)
+            return 0
+
         return check(S, 0, len(S) - 1)
 
 
@@ -14,14 +21,20 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 29/01/2024 - 21:04:43 GMT
-# Edit distance: 168
+# Result cached on: 08/02/2024 - 11:32:02 GMT
 
-# Experiment performed on: 09/02/2024 - 22:26:18 GMT
+# Experiment performed on: 12/03/2024 - 19:05:33 GMT
 
 # Initial program:
 # class Solution:
 #     def isPalindrome(self, S):
+#         def check(s, si, ri):
+#             if si >= ri:
+#                 return 1
+#             if s[si] == s[ri]:
+#                 return check(s, si + 1, ri - 1)
+#             return 0
+# 
 #         return check(S, 0, len(S) - 1)
 # 
 # 
