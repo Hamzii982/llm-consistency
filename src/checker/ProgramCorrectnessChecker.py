@@ -8,6 +8,7 @@ from typing import List
 from src.checker.CorrectnessChecker import CorrectnessChecker
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
+from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
 from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants
 from src.utils.CheckerUtils import get_testcases, record_result, count_results, already_validated
@@ -114,8 +115,9 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         correct_folder, incorrect_folder = self.program_to_results[program_path]
 
         fixed_variants = get_fixed_variants(program_path, self.settings)
-        stats.data['Tested fixed programs (program + variants)'] = len([fixed_variant for fixed_variant in
-                   fixed_variants if already_validated(fixed_variant, [correct_folder, incorrect_folder])])
+        stats.data['Tested fixed programs (program + variants)'] = \
+            len([fixed_variant for fixed_variant in fixed_variants if
+                 already_validated(fixed_variant, [correct_folder, incorrect_folder])])
         fixed_program = get_llm_fixed_program_path(program_path, self.settings, get_buggy_program_name(program_path))
         if already_validated(fixed_program, [correct_folder, incorrect_folder]):
             stats.data['Tested fixed programs (program + variants)'] += 1
@@ -135,8 +137,8 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         elif fixed_program_name in os.listdir(incorrect_folder):
             stats.data['Incorrect fixed program'] = 1
 
-        assert(stats.data['Tested fixed programs (program + variants)'] ==
-               stats.data['Correct fixed programs (program + variants)'] + stats.incorrect)
+        assert (stats.data['Tested fixed programs (program + variants)'] ==
+                stats.data['Correct fixed programs (program + variants)'] + stats.incorrect)
         return stats
 
     @staticmethod
@@ -150,12 +152,12 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         summary_stats.data['Correct fixed program'] = sum([s.data['Correct fixed program'] for s in statistics])
         summary_stats.data['Incorrect fixed program'] = sum([s.data['Incorrect fixed program'] for s in statistics])
 
-    def summary(self, statistics: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
-        summary_stats = ProgramCorrectnessStatistics(statistics[0].data['Settings'], statistics[0].data['Problem'])
-        self.add_summary(summary_stats, statistics)
+    def summary(self, stats: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
+        summary_stats = ProgramCorrectnessStatistics(stats[0].data[Consts.SETTINGS], stats[0].data[Consts.PROB])
+        self.add_summary(summary_stats, stats)
         return summary_stats
 
     def overall_summary(self, statistics: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
-        summary_stats: ProgramCorrectnessStatistics = ProgramCorrectnessStatistics(statistics[0].data['Settings'])
+        summary_stats: ProgramCorrectnessStatistics = ProgramCorrectnessStatistics(statistics[0].data[Consts.SETTINGS])
         self.add_summary(summary_stats, statistics)
         return summary_stats

@@ -3,6 +3,7 @@ import os
 from typing import List, Dict
 
 from src.checker.Checker import Checker
+from src.checker.statistical_results.Constants import Consts
 from src.checker.statistical_results.Statistics import Statistics
 from src.runner.Settings import Settings
 
@@ -29,7 +30,7 @@ class Overview:
                         checker.create_results_folders(program)
                         stats: Statistics = checker.statistics_for_program(problem, program)
                         header += stats.csv_header()
-                        settings = stats.data['Settings']
+                        settings = stats.data[Consts.SETTINGS]
                         key = (settings, program)
                         if key in statistics_for_problem.keys():
                             statistics_for_problem[key] = statistics_for_problem[key].merge(stats)

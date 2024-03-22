@@ -5,6 +5,7 @@ from typing import List
 
 from Levenshtein import distance
 
+from src.checker.statistical_results.Constants import Consts
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
@@ -109,11 +110,11 @@ class SimilarityChecker(Checker):
             summary_stats.edit_distances_variants += s.edit_distances_variants
 
     def summary(self, statistics: List[SimilarityStatistics]) -> SimilarityStatistics:
-        summary_stats = SimilarityStatistics(statistics[0].data['Settings'], statistics[0].data['Problem'])
+        summary_stats = SimilarityStatistics(statistics[0].data[Consts.SETTINGS], statistics[0].data[Consts.PROB])
         self.add_summary(summary_stats, statistics)
         return summary_stats
 
     def overall_summary(self, statistics: List[SimilarityStatistics]) -> SimilarityStatistics:
-        summary_stats: SimilarityStatistics = SimilarityStatistics(statistics[0].data['Settings'])
+        summary_stats: SimilarityStatistics = SimilarityStatistics(statistics[0].data[Consts.SETTINGS])
         self.add_summary(summary_stats, statistics)
         return summary_stats

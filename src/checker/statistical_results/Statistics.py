@@ -1,19 +1,20 @@
 from abc import ABC
 from typing import Dict
 
+from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
 
 
 class Statistics(ABC):
 
     def __init__(self, settings: Settings, problem: str, program: str = ''):
-        self.data: Dict = {'Problem': problem if problem != '' else 'Overall', 'Program': program,
-                           'Settings': settings, 'LLM': settings.llm_model,
-                           'Independent queries': settings.independent_queries,
-                           'Incremental prompting': settings.incremental_prompting,
-                           'Check fixed program': settings.check_fixed_program,
-                           'Percentage of testcases for validation': settings.percentage_for_validation,
-                           'Check fixes': settings.check_fixes, 'Max attempts': settings.max_attempts}
+        self.data: Dict = {Consts.PROB: problem if problem != '' else Consts.OVERALL, Consts.PROG: program,
+                           Consts.SETTINGS: settings, Consts.LLM: settings.llm_model,
+                           Consts.IND: settings.independent_queries,
+                           Consts.INC: settings.incremental_prompting,
+                           Consts.CHECK_PROG: settings.check_fixed_program,
+                           Consts.TESTCASES_PERCENT: settings.percentage_for_validation,
+                           Consts.CHECK_FIXES: settings.check_fixes, Consts.ATTEMPTS: settings.max_attempts}
 
     def __str__(self) -> str:
         self.compute()
@@ -30,12 +31,12 @@ class Statistics(ABC):
         pass
 
     def merge(self, other_stats: 'Statistics') -> 'Statistics':
-        assert self.data['Settings'] == other_stats.data['Settings']
-        assert self.data['Problem'] == other_stats.data['Problem']
-        assert self.data['Program'] == other_stats.data['Program']
+        assert self.data[Consts.SETTINGS] == other_stats.data[Consts.SETTINGS]
+        assert self.data[Consts.PROB] == other_stats.data[Consts.PROB]
+        assert self.data[Consts.PROG] == other_stats.data[Consts.PROG]
         self.compute()
         other_stats.compute()
-        result = Statistics(self.data['Settings'], self.data['Problem'], self.data['Program'])
+        result = Statistics(self.data[Consts.SETTINGS], self.data[Consts.PROB], self.data[Consts.PROG])
         result.data = self.data.copy()
         result.data.update(other_stats.data)
         return result

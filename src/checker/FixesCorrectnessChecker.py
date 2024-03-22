@@ -4,6 +4,7 @@ from typing import List
 from src.checker.CorrectnessChecker import CorrectnessChecker
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
+from src.checker.statistical_results.Constants import Consts
 from src.checker.statistical_results.FixesCorrectnessStatistics import FixesCorrectnessStatistics
 from src.fixes.Fix import Fix
 from src.fixes.InvalidFixError import InvalidFixError
@@ -159,12 +160,12 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         summary_stats.data['Incorrect fixes program'] = sum([s.data['Incorrect fixes program'] for s in statistics])
 
     def summary(self, stats: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
-        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(stats[0].data['Settings'],
-                                                                               stats[0].data['Problem'])
+        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(stats[0].data[Consts.SETTINGS],
+                                                                               stats[0].data[Consts.PROB])
         self.add_summary(summary_stats, stats)
         return summary_stats
 
     def overall_summary(self, statistics: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
-        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(statistics[0].data['Settings'])
+        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(statistics[0].data[Consts.SETTINGS])
         self.add_summary(summary_stats, statistics)
         return summary_stats
