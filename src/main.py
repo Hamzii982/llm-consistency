@@ -4,7 +4,7 @@ import openai
 
 from src.checker.Checker import Checker
 from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
-from src.checker.statistical_results.Summary import Summary
+from src.checker.statistical_results.Overview import Overview
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
 from src.generator.transformations.Transformation import Transformation
@@ -90,12 +90,15 @@ def summary_statistics_program_correctness(settings: List[Settings]):
     collect_overall_statistics(checkers)
 
 
-def merged_statistics_program_correctness(settings: List[Settings]):
+def merged_statistics(settings: List[Settings], transformation: Transformation):
     checkers: List[Checker] = []
     for some_settings in settings:
         checkers.append(ProgramCorrectnessChecker(some_settings))
-    summary: Summary = Summary(checkers)
-    summary.collect_statistics()
+        checkers.append(FixesCorrectnessChecker(some_settings, transformation))
+        checkers.append(ConsistencyChecker(some_settings, transformation))
+        checkers.append(SimilarityChecker(some_settings, transformation))
+    overview: Overview = Overview(checkers)
+    overview.collect_statistics()
 
 
 def summary_statistics_similarity(settings: List[Settings], transformation: Transformation):
@@ -239,17 +242,17 @@ def main():
     # delete_correctness_results([settings_check_program_and_fixes_4], ['.py', '.txt'], transformation)
     # run_and_check([settings_check_program_and_fixes_4], transformation)
 
-    #delete_correctness_results(all_settings_35 + all_settings_4, ['.py', '.txt'], transformation)
-    #delete_consistency_results(all_settings_35 + all_settings_4, ['.py', '.txt'], transformation)
-    #delete_similarity_results(all_settings_35 + all_settings_4, transformation)
-    #check_fixes_correctness(all_settings_35 + all_settings_4, transformation)
-    #check_program_correctness(all_settings_35 + all_settings_4)
-    #check_consistency(all_settings_35 + all_settings_4, transformation)
-    #check_similarity(all_settings_35 + all_settings_4, transformation)
-    summary_statistics(all_settings_35, transformation)
-    summary_statistics(all_settings_4, transformation)
+    # delete_correctness_results(all_settings_35 + all_settings_4, ['.py', '.txt'], transformation)
+    # delete_consistency_results(all_settings_35 + all_settings_4, ['.py', '.txt'], transformation)
+    # delete_similarity_results(all_settings_35 + all_settings_4, transformation)
+    # check_fixes_correctness(all_settings_35 + all_settings_4, transformation)
+    # check_program_correctness(all_settings_35 + all_settings_4)
+    # check_consistency(all_settings_35 + all_settings_4, transformation)
+    # check_similarity(all_settings_35 + all_settings_4, transformation)
+    # summary_statistics(all_settings_35, transformation)
+    # summary_statistics(all_settings_4, transformation)
 
-    merged_statistics_program_correctness(all_settings_35)
+    merged_statistics(all_settings_35, transformation)
 
 
 if __name__ == '__main__':

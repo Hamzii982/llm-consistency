@@ -23,3 +23,12 @@ class Statistics(ABC):
 
     def as_csv(self):
         return list(self.data.values())
+
+    def merge(self, other_stats: 'Statistics') -> 'Statistics':
+        assert self.data['Settings'] == other_stats.data['Settings']
+        assert self.data['Problem'] == other_stats.data['Problem']
+        assert self.data['Program'] == other_stats.data['Program']
+        result = Statistics(self.data['Settings'], self.data['Problem'], self.data['Program'])
+        result.data = self.data.copy()
+        result.data.update(other_stats.data)
+        return result
