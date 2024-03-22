@@ -22,10 +22,10 @@ class ConsistencyStatistics(Statistics):
     def compute(self):
         with_trans = self.data[Consts.CONSISTENT_PROG_TRANS]
         without_trans = self.data[Consts.CONSISTENT_PROG_NO_TRANS]
+        variants = self.data[Consts.VARIANTS]
         self.data[Consts.CONSISTENT_PROG] = with_trans + without_trans
-        self.data[Consts.CONSISTENT_PROG_PERCENT] = (with_trans + without_trans) * 100 / self.data[Consts.VARIANTS]
-        self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / \
-                                                     self.data[Consts.VARIANTS]
+        self.data[Consts.CONSISTENT_PROG_PERCENT] = (with_trans + without_trans) * 100 / variants
+        self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / variants
 
         for value in self.data.values():
             if isinstance(value, str) and value.isnumeric():

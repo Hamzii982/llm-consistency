@@ -1,3 +1,4 @@
+from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
 from src.checker.statistical_results.Statistics import Statistics
 
@@ -6,8 +7,8 @@ class ProgramCorrectnessStatistics(Statistics):
 
     def __init__(self, settings: Settings, problem: str = '', program: str = ''):
         super().__init__(settings, problem, program)
-        self.data['Testcases'] = 0
-        self.data['Tested fixed programs (program + variants)'] = 0
+        self.data[Consts.TESTCASES] = 0
+        self.data[Consts.TESTED_PROGS] = 0
         self.data['Correct fixed programs (program + variants)'] = 0
         self.data['Correct fixed programs [%]'] = 0
         self.incorrect: int = 0
@@ -18,8 +19,7 @@ class ProgramCorrectnessStatistics(Statistics):
 
     def compute(self):
         correct = self.data['Correct fixed programs (program + variants)']
-        self.data['Correct fixed programs [%]'] = correct * 100 / \
-                                                  self.data['Tested fixed programs (program + variants)']
+        self.data['Correct fixed programs [%]'] = correct * 100 / self.data[Consts.TESTED_PROGS]
         self.data['Correct fixed variants'] = correct - self.data['Correct fixed program']
         self.data['Incorrect fixed variants'] = correct - self.data['Incorrect fixed program']
 

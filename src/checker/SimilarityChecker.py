@@ -103,9 +103,8 @@ class SimilarityChecker(Checker):
 
     @staticmethod
     def add_summary(summary_stats: SimilarityStatistics, statistics: List[SimilarityStatistics]):
-        summary_stats.tested_programs = sum([s.data['Tested fixed programs (original program + variants)'] for
-                                             s in statistics])
-        summary_stats.edit_distance_fixed_program = mean([s.data['Edit distance fixed program'] for s in statistics])
+        summary_stats.data[Consts.TESTED_PROGS] = sum([s.data[Consts.TESTED_PROGS] for s in statistics])
+        summary_stats.data[Consts.DISTANCE_PROG] = mean([s.data[Consts.DISTANCE_PROG] for s in statistics])
         for s in statistics:
             summary_stats.edit_distances_variants += s.edit_distances_variants
 
