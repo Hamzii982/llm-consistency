@@ -1,4 +1,4 @@
-Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Testcases,Tested fixed programs (program + variants),Correct fixed programs (program + variants),Correct fixed programs [%],Correct fixed program,Incorrect fixed program,Correct fixed variants,Incorrect fixed variants
+Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Testcases,Tested fixed programs (program + variants),Correct fixed programs (program + variants),Consistent program [%],Correct fixed program,Incorrect fixed program,Correct fixed variants,Incorrect fixed variants
 problem_11_Merge-two-strings,prog_7,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,13,5,4,80.0,0,1,4,3
 problem_11_Merge-two-strings,prog_6,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,13,5,0,0.0,0,1,0,-1
 problem_11_Merge-two-strings,prog_1,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,13,5,5,100.0,1,0,4,5

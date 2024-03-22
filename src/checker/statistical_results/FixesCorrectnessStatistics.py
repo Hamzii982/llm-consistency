@@ -1,3 +1,4 @@
+from src.checker.statistical_results.Constants import Consts
 from src.checker.statistical_results.Statistics import Statistics
 from src.runner.Settings import Settings
 
@@ -6,26 +7,26 @@ class FixesCorrectnessStatistics(Statistics):
 
     def __init__(self, settings: Settings, problem: str = '', program: str = ''):
         super().__init__(settings, problem, program)
-        self.data['Tested fixes (program + variants)'] = 0
-        self.data['Correct fixes (program + variants)'] = 0
-        self.data['Correct fixes (removed trans) (program + variants)'] = 0
-        self.data['Correct fixes [%]'] = 0
+        self.data[Consts.TESTED_FIXES] = 0
+        self.data[Consts.CORRECT_FIXES] = 0
+        self.data[Consts.CORRECT_FIXES_NO_TRANS] = 0
+        self.data[Consts.CORRECT_FIXES_PERCENT] = 0
         self.incorrect: int = 0
-        self.data['Correct fixes program'] = 0
-        self.data['Correct fixes (removed trans) program'] = 0
-        self.data['Incorrect fixes program'] = 0
-        self.data['Correct fixes variants'] = 0
-        self.data['Correct fixes (removed trans) variants'] = 0
-        self.data['Incorrect fixes variants'] = 0
+        self.data[Consts.CORRECT_FIXES_PROG] = 0
+        self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] = 0
+        self.data[Consts.INCORRECT_FIXES_PROG] = 0
+        self.data[Consts.CORRECT_FIXES_VARIANTS] = 0
+        self.data[Consts.CORRECT_FIXES_NO_TRANS_VARIANTS] = 0
+        self.data[Consts.INCORRECT_FIXES_VARIANTS] = 0
 
     def compute(self):
-        correct = self.data['Correct fixes (program + variants)']
-        correct_no_tran = self.data['Correct fixes (removed trans) (program + variants)']
-        self.data['Correct fixes [%]'] = correct * 100 / self.data['Tested fixes (program + variants)']
-        self.data['Correct fixes variants'] = correct
-        self.data['Correct fixes (removed trans) variants'] = correct_no_tran - self.data['Correct fixes '
-                                                                                          '(removed trans) program']
-        self.data['Incorrect fixes variants'] = self.incorrect - self.data['Incorrect fixes program']
+        correct = self.data[Consts.CORRECT_FIXES]
+        correct_no_tran = self.data[Consts.CORRECT_FIXES_NO_TRANS]
+        self.data[Consts.CORRECT_FIXES_PERCENT] = correct * 100 / self.data[Consts.TESTED_FIXES]
+        self.data[Consts.CORRECT_FIXES_VARIANTS] = correct
+        self.data[Consts.CORRECT_FIXES_NO_TRANS_VARIANTS] = \
+            correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]
+        self.data[Consts.INCORRECT_FIXES_VARIANTS] = self.incorrect - self.data[Consts.INCORRECT_FIXES_PROG]
 
         for value in self.data.values():
             if isinstance(value, str) and value.isnumeric():

@@ -125,32 +125,28 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         testcases: List = get_testcases(problem_path)
         stats.data[Consts.TESTCASES] = len(testcases) - floor(len(testcases) * self.settings.percentage_for_validation)
 
-        stats.data['Correct fixed programs (program + variants)'] = \
-            count_results(correct_folder, self.settings, '.py')
+        stats.data[Consts.CORRECT_PROGS] = count_results(correct_folder, self.settings, '.py')
         stats.incorrect = count_results(incorrect_folder, self.settings, '.py')
 
         buggy_program_name = get_buggy_program_name(program_path)
         llm_fixed_program_path = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
         fixed_program_name = os.path.basename(llm_fixed_program_path)
         if fixed_program_name in os.listdir(correct_folder):
-            stats.data['Correct fixed program'] = 1
+            stats.data[Consts.CORRECT_PROG] = 1
         elif fixed_program_name in os.listdir(incorrect_folder):
-            stats.data['Incorrect fixed program'] = 1
+            stats.data[Consts.INCORRECT_PROG] = 1
 
-        assert (stats.data[Consts.TESTED_PROGS] ==
-                stats.data['Correct fixed programs (program + variants)'] + stats.incorrect)
+        assert (stats.data[Consts.TESTED_PROGS] == stats.data[Consts.CORRECT_PROGS] + stats.incorrect)
         return stats
 
     @staticmethod
     def add_summary(summary_stats: ProgramCorrectnessStatistics, statistics: List[ProgramCorrectnessStatistics]):
-        summary_stats.data[Consts.TESTED_PROGS] = \
-            sum([s.data['Tested fixed programs (program + variants)'] for s in statistics])
+        summary_stats.data[Consts.TESTED_PROGS] = sum([s.data[Consts.TESTED_PROGS] for s in statistics])
         summary_stats.data[Consts.TESTCASES] = sum([s.data[Consts.TESTCASES] for s in statistics])
-        summary_stats.data['Correct fixed programs (program + variants)'] = \
-            sum([s.data['Correct fixed programs (program + variants)'] for s in statistics])
+        summary_stats.data[Consts.CORRECT_PROGS] = sum([s.data[Consts.CORRECT_PROGS] for s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
-        summary_stats.data['Correct fixed program'] = sum([s.data['Correct fixed program'] for s in statistics])
-        summary_stats.data['Incorrect fixed program'] = sum([s.data['Incorrect fixed program'] for s in statistics])
+        summary_stats.data[Consts.CORRECT_PROG] = sum([s.data[Consts.CORRECT_PROG] for s in statistics])
+        summary_stats.data[Consts.INCORRECT_PROG] = sum([s.data[Consts.INCORRECT_PROG] for s in statistics])
 
     def summary(self, stats: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
         summary_stats = ProgramCorrectnessStatistics(stats[0].data[Consts.SETTINGS], stats[0].data[Consts.PROB])

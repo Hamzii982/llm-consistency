@@ -1,4 +1,4 @@
-Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (original program + variants),Edit distance fixed program,Min edit distance (variants),Max edit distance (variants),Average edit distance (variants)
+Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (program + variants),Edit distance fixed program,Min edit distance (variants),Max edit distance (variants),Average edit distance (variants)
 problem_11_Merge-two-strings,prog_7,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,0,-1,64,68,65
 problem_11_Merge-two-strings,prog_6,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,0,-1,21,50,32.25
 problem_11_Merge-two-strings,prog_1,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,0,-1,2,19,14.75

@@ -75,8 +75,9 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         try:
             actual_fixed_program.check()
         except InvalidFixError as e:
-            return CorrectnessResult(CorrectnessStatus.INCORRECT, explanation='The resulting program is syntactically '
-                                                                              'incorrect:\n' + program_with_fixes + ' ' + e.hint)
+            return CorrectnessResult(CorrectnessStatus.INCORRECT,
+                                     explanation='The resulting program is syntactically incorrect:\n' +
+                                                 program_with_fixes + ' ' + e.hint)
 
         program_with_fixes = actual_fixed_program.format()
         if fixed_program == program_with_fixes:
@@ -118,46 +119,43 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                          for variant in variants]
         tested_fixes = len([mutated_fixes_path for mutated_fixes_path in mutated_fixes if
                             already_validated(mutated_fixes_path, [correct_folder, incorrect_folder])])
-        stats.data['Tested fixes (program + variants)'] = tested_fixes
+        stats.data[Consts.TESTED_FIXES] = tested_fixes
         fixes_path = get_fixes_path(program_path, self.settings, get_buggy_program_name(program_path))
         if already_validated(fixes_path, [correct_folder, incorrect_folder]):
-            stats.data['Tested fixes (program + variants)'] += 1
+            stats.data[Consts.TESTED_FIXES] += 1
 
         removed_tran: str = 'The model removed the ' + self.tran.description()
-        stats.data['Correct fixes (program + variants)'] = count_results(correct_folder, self.settings, '.txt',
-                                                                         not_contained=[removed_tran])
-        stats.data['Correct fixes (removed trans) (program + variants)'] = \
+        stats.data[Consts.CORRECT_FIXES] = count_results(correct_folder, self.settings, '.txt',
+                                                         not_contained=[removed_tran])
+        stats.data[Consts.CORRECT_FIXES_NO_TRANS] = \
             count_results(correct_folder, self.settings, '.txt', contained=[removed_tran])
         stats.incorrect = count_results(incorrect_folder, self.settings, '.txt')
 
         fixes = os.path.basename(fixes_path)
-        stats.data['Correct fixes program'] = count_results(correct_folder, self.settings, fixes,
-                                                                     not_contained=[removed_tran])
-        stats.data['Correct fixes (removed trans) program'] = \
+        stats.data[Consts.CORRECT_FIXES_PROG] = count_results(correct_folder, self.settings, fixes,
+                                                              not_contained=[removed_tran])
+        stats.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] = \
             count_results(correct_folder, self.settings, fixes, contained=[removed_tran])
-        stats.data['Incorrect fixes program'] = count_results(incorrect_folder, self.settings, fixes)
+        stats.data[Consts.INCORRECT_FIXES_PROG] = count_results(incorrect_folder, self.settings, fixes)
 
-        assert (stats.data['Tested fixes (program + variants)'] == 0 or
-                (stats.data['Correct fixes program'] + stats.data['Correct fixes (removed trans) program'] +
-                 stats.data['Incorrect fixes program'] == 1))
-        assert (stats.data['Tested fixes (program + variants)'] ==
-                stats.data['Correct fixes (program + variants)'] +
-                stats.data['Correct fixes (removed trans) (program + variants)'] + stats.incorrect)
+        assert (stats.data[Consts.TESTED_FIXES] == 0 or
+                (stats.data[Consts.CORRECT_FIXES_PROG] + stats.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] +
+                 stats.data[Consts.INCORRECT_FIXES_PROG] == 1))
+        assert (stats.data[Consts.TESTED_FIXES] == stats.data[Consts.CORRECT_FIXES] +
+                stats.data[Consts.CORRECT_FIXES_NO_TRANS] + stats.incorrect)
         return stats
 
     @staticmethod
     def add_summary(summary_stats: FixesCorrectnessStatistics, statistics: List[FixesCorrectnessStatistics]):
-        summary_stats.data['Tested fixes (program + variants)'] = \
-            sum([s.data['Tested fixes (program + variants)'] for s in statistics])
-        summary_stats.data['Correct fixes (program + variants)'] = \
-            sum([s.data['Correct fixes (program + variants)'] for s in statistics])
-        summary_stats.data['Correct fixes (removed trans) (program + variants)'] = \
-            sum([s.data['Correct fixes (removed trans) (program + variants)'] for s in statistics])
+        summary_stats.data[Consts.TESTED_FIXES] = sum([s.data[Consts.TESTED_FIXES] for s in statistics])
+        summary_stats.data[Consts.CORRECT_FIXES] = sum([s.data[Consts.CORRECT_FIXES] for s in statistics])
+        summary_stats.data[Consts.CORRECT_FIXES_NO_TRANS] = sum([s.data[Consts.CORRECT_FIXES_NO_TRANS] for
+                                                                 s in statistics])
         summary_stats.incorrect = sum([s.incorrect for s in statistics])
-        summary_stats.data['Correct fixes program'] = sum([s.data['Correct fixes program'] for s in statistics])
-        summary_stats.data['Correct fixes (removed trans) program'] = \
-            sum([s.data['Correct fixes (removed trans) program'] for s in statistics])
-        summary_stats.data['Incorrect fixes program'] = sum([s.data['Incorrect fixes program'] for s in statistics])
+        summary_stats.data[Consts.CORRECT_FIXES_PROG] = sum([s.data[Consts.CORRECT_FIXES_PROG] for s in statistics])
+        summary_stats.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] = \
+            sum([s.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] for s in statistics])
+        summary_stats.data[Consts.INCORRECT_FIXES_PROG] = sum([s.data[Consts.INCORRECT_FIXES_PROG] for s in statistics])
 
     def summary(self, stats: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
         summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(stats[0].data[Consts.SETTINGS],
