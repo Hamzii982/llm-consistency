@@ -30,11 +30,3 @@ class FixesCorrectnessStatistics(Statistics):
         for value in self.data.values():
             if isinstance(value, str) and value.isnumeric():
                 assert int(value) >= 0
-
-    def __str__(self):
-        self.compute()
-        return super().__str__()
-
-    def as_csv(self):
-        self.compute()
-        return super().as_csv()
