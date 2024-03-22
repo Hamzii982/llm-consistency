@@ -245,14 +245,15 @@ def main():
     # delete_correctness_results(all_settings_35 + all_settings_4, ['.py', '.txt'], transformation)
     # delete_consistency_results(all_settings_35 + all_settings_4, ['.py', '.txt'], transformation)
     # delete_similarity_results(all_settings_35 + all_settings_4, transformation)
-    check_fixes_correctness(all_settings_35 + all_settings_4, transformation)
-    check_program_correctness(all_settings_35 + all_settings_4)
-    check_consistency(all_settings_35 + all_settings_4, transformation)
-    check_similarity(all_settings_35 + all_settings_4, transformation)
+    # check_fixes_correctness(all_settings_35 + all_settings_4, transformation)
+    # check_program_correctness(all_settings_35 + all_settings_4)
+    # check_consistency(all_settings_35 + all_settings_4, transformation)
+    # check_similarity(all_settings_35 + all_settings_4, transformation)
     # summary_statistics(all_settings_35, transformation)
     # summary_statistics(all_settings_4, transformation)
 
     merged_statistics(all_settings_35, transformation)
+    merged_statistics(all_settings_4, transformation)
 
 
 if __name__ == '__main__':
