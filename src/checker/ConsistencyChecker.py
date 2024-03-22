@@ -132,16 +132,16 @@ class ConsistencyChecker(Checker):
         without_trans = count_results(consistent, self.settings, '.py', contained=[removed_tran])
         sts.data[Consts.CONSISTENT_PROG_TRANS] = with_trans
         sts.data[Consts.CONSISTENT_PROG_NO_TRANS] = without_trans
-        sts.data['Inconsistent program'] = count_results(inconsistent, self.settings, '.py')
-        sts.data['Not applicable transformation'] = count_results(unknown, self.settings, '.py',
-                                                                  contained=['(the transformation cannot be applied)'])
-        sts.data['Consistent fixes'] = count_results(consistent, self.settings, '.txt')
-        sts.data['Inconsistent fixes'] = count_results(inconsistent, self.settings, '.txt')
-        sts.data['Invalid fixes'] = count_results(unknown, self.settings, '.txt')
+        sts.data[Consts.INCONSISTENT_PROG] = count_results(inconsistent, self.settings, '.py')
+        sts.data[Consts.NOT_APPLICABLE] = count_results(unknown, self.settings, '.py',
+                                                        contained=['(the transformation cannot be applied)'])
+        sts.data[Consts.CONSISTENT_FIXES] = count_results(consistent, self.settings, '.txt')
+        sts.data[Consts.INCONSISTENT_FIXES] = count_results(inconsistent, self.settings, '.txt')
+        sts.data[Consts.INVALID_FIXES] = count_results(unknown, self.settings, '.txt')
 
         assert (sts.data[Consts.VARIANTS] == sts.data[Consts.CONSISTENT_PROG_TRANS] +
                 sts.data[Consts.CONSISTENT_PROG_NO_TRANS] +
-                sts.data['Inconsistent program'] + sts.data['Not applicable transformation'])
+                sts.data[Consts.INCONSISTENT_PROG] + sts.data[Consts.NOT_APPLICABLE])
         return sts
 
     def type(self) -> str:
@@ -154,12 +154,11 @@ class ConsistencyChecker(Checker):
                                                                 statistics])
         summary_stats.data[Consts.CONSISTENT_PROG_NO_TRANS] = sum([s.data[Consts.CONSISTENT_PROG_NO_TRANS] for
                                                                    s in statistics])
-        summary_stats.data['Inconsistent program'] = sum([s.data['Inconsistent program'] for s in statistics])
-        summary_stats.data['Not applicable transformation'] = sum([s.data['Not applicable transformation'] for
-                                                                   s in statistics])
-        summary_stats.data['Consistent fixes'] = sum([s.data['Consistent fixes'] for s in statistics])
-        summary_stats.data['Inconsistent fixes'] = sum([s.data['Inconsistent fixes'] for s in statistics])
-        summary_stats.data['Invalid fixes'] = sum([s.data['Invalid fixes'] for s in statistics])
+        summary_stats.data[Consts.INCONSISTENT_PROG] = sum([s.data[Consts.INCONSISTENT_PROG] for s in statistics])
+        summary_stats.data[Consts.NOT_APPLICABLE] = sum([s.data[Consts.NOT_APPLICABLE] for s in statistics])
+        summary_stats.data[Consts.CONSISTENT_FIXES] = sum([s.data[Consts.CONSISTENT_FIXES] for s in statistics])
+        summary_stats.data[Consts.INCONSISTENT_FIXES] = sum([s.data[Consts.INCONSISTENT_FIXES] for s in statistics])
+        summary_stats.data[Consts.INVALID_FIXES] = sum([s.data[Consts.INVALID_FIXES] for s in statistics])
 
     def summary(self, statistics: List[ConsistencyStatistics]) -> ConsistencyStatistics:
         summary_stats = ConsistencyStatistics(statistics[0].data[Consts.SETTINGS], statistics[0].data[Consts.PROB])

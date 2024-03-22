@@ -12,19 +12,20 @@ class ConsistencyStatistics(Statistics):
         self.data[Consts.CONSISTENT_PROG_PERCENT] = 0
         self.data[Consts.CONSISTENT_PROG_TRANS] = 0
         self.data[Consts.CONSISTENT_PROG_NO_TRANS] = 0
-        self.data['Inconsistent program'] = 0
-        self.data['Not applicable trans'] = 0
-        self.data['Consistent fixes'] = 0
-        self.data['Consistent fixes [%]'] = 0
-        self.data['Inconsistent fixes'] = 0
-        self.data['Invalid fixes'] = 0
+        self.data[Consts.INCONSISTENT_PROG] = 0
+        self.data[Consts.NOT_APPLICABLE] = 0
+        self.data[Consts.CONSISTENT_FIXES] = 0
+        self.data[Consts.CONSISTENT_FIXES_PERCENT] = 0
+        self.data[Consts.INCONSISTENT_FIXES] = 0
+        self.data[Consts.INVALID_FIXES] = 0
 
     def compute(self):
         with_trans = self.data[Consts.CONSISTENT_PROG_TRANS]
         without_trans = self.data[Consts.CONSISTENT_PROG_NO_TRANS]
         self.data[Consts.CONSISTENT_PROG] = with_trans + without_trans
         self.data[Consts.CONSISTENT_PROG_PERCENT] = (with_trans + without_trans) * 100 / self.data[Consts.VARIANTS]
-        self.data['Consistent fixes [%]'] = self.data['Consistent fixes'] * 100 / self.data[Consts.VARIANTS]
+        self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / \
+                                                     self.data[Consts.VARIANTS]
 
         for value in self.data.values():
             if isinstance(value, str) and value.isnumeric():
