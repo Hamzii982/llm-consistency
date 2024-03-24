@@ -90,14 +90,14 @@ def summary_statistics_program_correctness(settings: List[Settings]):
     collect_overall_statistics(checkers)
 
 
-def merged_statistics(settings: List[Settings], transformation: Transformation):
+def merged_statistics(settings: List[Settings], transformation: Transformation, minimal: bool):
     checkers: List[Checker] = []
     for some_settings in settings:
         checkers.append(ProgramCorrectnessChecker(some_settings))
         checkers.append(FixesCorrectnessChecker(some_settings, transformation))
         checkers.append(ConsistencyChecker(some_settings, transformation))
         checkers.append(SimilarityChecker(some_settings, transformation))
-    overview: Overview = Overview(checkers)
+    overview: Overview = Overview(checkers, minimal)
     overview.collect_statistics()
 
 
@@ -248,12 +248,15 @@ def main():
     # check_fixes_correctness(all_settings_35 + all_settings_4, transformation)
     # check_program_correctness(all_settings_35 + all_settings_4)
     # check_consistency(all_settings_35 + all_settings_4, transformation)
-    check_similarity(all_settings_35 + all_settings_4, transformation)
-    summary_statistics(all_settings_35, transformation)
-    summary_statistics(all_settings_4, transformation)
+    # check_similarity(all_settings_35 + all_settings_4, transformation)
+    # summary_statistics(all_settings_35, transformation)
+    # summary_statistics(all_settings_4, transformation)
 
-    merged_statistics(all_settings_35, transformation)
-    merged_statistics(all_settings_4, transformation)
+    merged_statistics(all_settings_35, transformation, minimal=False)
+    merged_statistics(all_settings_4, transformation, minimal=False)
+
+    merged_statistics(all_settings_35, transformation, minimal=True)
+    merged_statistics(all_settings_4, transformation, minimal=True)
 
 
 if __name__ == '__main__':

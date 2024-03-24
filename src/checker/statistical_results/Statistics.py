@@ -1,5 +1,5 @@
 from abc import ABC
-from typing import Dict
+from typing import Dict, List
 
 from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
@@ -20,15 +20,24 @@ class Statistics(ABC):
         self.compute()
         return '\n'.join(self.data.values())
 
-    def csv_header(self):
-        return list(self.data.keys())
+    def csv_header(self, minimal: bool = False):
+        if not minimal:
+            return list(self.data.keys())
+        return [key for key in self.data.keys() if key in self.mandatory_keys()]
 
-    def as_csv(self):
+    def as_csv(self, minimal: bool = False):
         self.compute()
-        return list(self.data.values())
+        if not minimal:
+            return list(self.data.values())
+        return [self.data[key] for key in self.mandatory_keys()]
 
     def compute(self):
         pass
+
+    @staticmethod
+    def mandatory_keys() -> List[Consts]:
+        return [Consts.PROB, Consts.PROG,  Consts.SETTINGS, Consts.LLM, Consts.CHECK_PROG, Consts.CHECK_FIXES,
+                Consts.ATTEMPTS]
 
     def merge(self, other_stats: 'Statistics') -> 'Statistics':
         assert self.data[Consts.SETTINGS] == other_stats.data[Consts.SETTINGS]

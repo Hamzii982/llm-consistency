@@ -10,16 +10,21 @@ from src.runner.Settings import Settings
 
 class Overview:
 
-    def __init__(self, checkers: List[Checker]):
+    def __init__(self, checkers: List[Checker], minimal: bool):
         self.checkers = checkers
         self.llm_model = self.checkers[0].settings.llm_model
+        self.minimal = minimal
 
         # all the checkers should be for the same LLM model
         for checker in self.checkers:
             assert (self.llm_model == checker.settings.llm_model)
 
     def collect_statistics(self):
-        with open('statistical_results_%s.csv' % self.llm_model, 'w') as csv_file:
+        if self.minimal:
+            results_file_name = 'statistical_results_%s_min.csv' % self.llm_model
+        else:
+            results_file_name = 'statistical_results_%s.csv' % self.llm_model
+        with open(results_file_name, 'w') as csv_file:
             writer = csv.writer(csv_file)
             first = True
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
@@ -29,7 +34,7 @@ class Overview:
                     for checker in self.checkers:
                         checker.create_results_folders(program)
                         stats: Statistics = checker.statistics_for_program(problem, program)
-                        header += stats.csv_header()
+                        header += stats.csv_header(minimal=self.minimal)
                         settings = stats.data[Consts.SETTINGS]
                         key = (settings, program)
                         if key in statistics_for_problem.keys():
@@ -41,7 +46,7 @@ class Overview:
                     writer.writerow(header)
                     first = False
                 for statistics in statistics_for_problem.values():
-                    writer.writerow(statistics.as_csv())
+                    writer.writerow(statistics.as_csv(minimal=self.minimal))
                 writer.writerow([])
 
     @staticmethod
