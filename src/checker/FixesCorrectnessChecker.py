@@ -129,7 +129,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                                          not_contained=[removed_tran])
         stats.data[Consts.CORRECT_FIXES_NO_TRANS] = \
             count_results(correct_folder, self.settings, '.txt', contained=[removed_tran])
-        stats.incorrect = count_results(incorrect_folder, self.settings, '.txt')
+        incorrect = count_results(incorrect_folder, self.settings, '.txt')
 
         fixes = os.path.basename(fixes_path)
         stats.data[Consts.CORRECT_FIXES_PROG] = count_results(correct_folder, self.settings, fixes,
@@ -137,33 +137,21 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         stats.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] = \
             count_results(correct_folder, self.settings, fixes, contained=[removed_tran])
         stats.data[Consts.INCORRECT_FIXES_PROG] = count_results(incorrect_folder, self.settings, fixes)
+        stats.data[Consts.INCORRECT_FIXES_VARIANTS] = incorrect - stats.data[Consts.INCORRECT_FIXES_PROG]
 
         assert (stats.data[Consts.TESTED_FIXES] == 0 or
                 (stats.data[Consts.CORRECT_FIXES_PROG] + stats.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] +
                  stats.data[Consts.INCORRECT_FIXES_PROG] == 1))
         assert (stats.data[Consts.TESTED_FIXES] == stats.data[Consts.CORRECT_FIXES] +
-                stats.data[Consts.CORRECT_FIXES_NO_TRANS] + stats.incorrect)
+                stats.data[Consts.CORRECT_FIXES_NO_TRANS] + incorrect)
         return stats
 
-    @staticmethod
-    def add_summary(summary_stats: FixesCorrectnessStatistics, statistics: List[FixesCorrectnessStatistics]):
-        summary_stats.data[Consts.TESTED_FIXES] = sum([s.data[Consts.TESTED_FIXES] for s in statistics])
-        summary_stats.data[Consts.CORRECT_FIXES] = sum([s.data[Consts.CORRECT_FIXES] for s in statistics])
-        summary_stats.data[Consts.CORRECT_FIXES_NO_TRANS] = sum([s.data[Consts.CORRECT_FIXES_NO_TRANS] for
-                                                                 s in statistics])
-        summary_stats.incorrect = sum([s.incorrect for s in statistics])
-        summary_stats.data[Consts.CORRECT_FIXES_PROG] = sum([s.data[Consts.CORRECT_FIXES_PROG] for s in statistics])
-        summary_stats.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] = \
-            sum([s.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] for s in statistics])
-        summary_stats.data[Consts.INCORRECT_FIXES_PROG] = sum([s.data[Consts.INCORRECT_FIXES_PROG] for s in statistics])
-
     def summary(self, stats: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
-        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(stats[0].data[Consts.SETTINGS],
-                                                                               stats[0].data[Consts.PROB])
-        self.add_summary(summary_stats, stats)
+        summary_stats = FixesCorrectnessStatistics(stats[0].data[Consts.SETTINGS], stats[0].data[Consts.PROB])
+        summary_stats.add_summary(stats)
         return summary_stats
 
     def overall_summary(self, statistics: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
-        summary_stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(statistics[0].data[Consts.SETTINGS])
-        self.add_summary(summary_stats, statistics)
+        summary_stats = FixesCorrectnessStatistics(statistics[0].data[Consts.SETTINGS])
+        summary_stats.add_summary(statistics)
         return summary_stats

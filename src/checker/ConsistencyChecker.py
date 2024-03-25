@@ -147,25 +147,12 @@ class ConsistencyChecker(Checker):
     def type(self) -> str:
         return 'consistency'
 
-    @staticmethod
-    def add_summary(summary_stats: ConsistencyStatistics, statistics: List[ConsistencyStatistics]):
-        summary_stats.data[Consts.VARIANTS] = sum([s.data[Consts.VARIANTS] for s in statistics])
-        summary_stats.data[Consts.CONSISTENT_PROG_TRANS] = sum([s.data[Consts.CONSISTENT_PROG_TRANS] for s in
-                                                                statistics])
-        summary_stats.data[Consts.CONSISTENT_PROG_NO_TRANS] = sum([s.data[Consts.CONSISTENT_PROG_NO_TRANS] for
-                                                                   s in statistics])
-        summary_stats.data[Consts.INCONSISTENT_PROG] = sum([s.data[Consts.INCONSISTENT_PROG] for s in statistics])
-        summary_stats.data[Consts.NOT_APPLICABLE] = sum([s.data[Consts.NOT_APPLICABLE] for s in statistics])
-        summary_stats.data[Consts.CONSISTENT_FIXES] = sum([s.data[Consts.CONSISTENT_FIXES] for s in statistics])
-        summary_stats.data[Consts.INCONSISTENT_FIXES] = sum([s.data[Consts.INCONSISTENT_FIXES] for s in statistics])
-        summary_stats.data[Consts.INVALID_FIXES] = sum([s.data[Consts.INVALID_FIXES] for s in statistics])
-
     def summary(self, statistics: List[ConsistencyStatistics]) -> ConsistencyStatistics:
         summary_stats = ConsistencyStatistics(statistics[0].data[Consts.SETTINGS], statistics[0].data[Consts.PROB])
-        self.add_summary(summary_stats, statistics)
+        summary_stats.add_summary(statistics)
         return summary_stats
 
     def overall_summary(self, statistics: List[ConsistencyStatistics]) -> ConsistencyStatistics:
-        summary_stats: ConsistencyStatistics = ConsistencyStatistics(statistics[0].data[Consts.SETTINGS])
-        self.add_summary(summary_stats, statistics)
+        summary_stats = ConsistencyStatistics(statistics[0].data[Consts.SETTINGS])
+        summary_stats.add_summary(statistics)
         return summary_stats

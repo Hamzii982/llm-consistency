@@ -16,8 +16,9 @@ class Statistics(ABC):
                            Consts.CHECK_PROG: settings.check_fixed_program,
                            Consts.TESTCASES_PERCENT: settings.percentage_for_validation,
                            Consts.CHECK_FIXES: settings.check_fixes, Consts.ATTEMPTS: settings.max_attempts}
-        self.mandatory_keys: List[Consts] = [Consts.PROB, Consts.PROG,  Consts.SETTINGS, Consts.LLM, Consts.CHECK_PROG,
+        self.mandatory_keys: List[Consts] = [Consts.PROB, Consts.PROG,  Consts.SETTINGS, Consts.CHECK_PROG,
                                              Consts.CHECK_FIXES, Consts.ATTEMPTS]
+        self.summary_keys: List[Consts] = []
 
     def __str__(self) -> str:
         self.compute()
@@ -41,6 +42,10 @@ class Statistics(ABC):
         for value in self.data.values():
             if isinstance(value, int) or isinstance(value, float):
                 assert value >= 0.0
+
+    def add_summary(self, statistics: List['Statistics']):
+        for key in self.summary_keys:
+            self.data[key] = sum([s.data[key] for s in statistics])
 
     def merge(self, other_stats: 'Statistics') -> 'Statistics':
         assert self.data[Consts.SETTINGS] == other_stats.data[Consts.SETTINGS]

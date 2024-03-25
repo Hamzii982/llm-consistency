@@ -1,5 +1,5 @@
 Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Testcases,Tested fixed programs (program + variants),Correct fixed programs (program + variants),Correct fixed programs [%],Correct fixed program,Incorrect fixed program,Correct fixed variants,Incorrect fixed variants
-Overall,,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,325,125,50,0,10,15,40,35,40.0
-Overall,,gpt-3.5-turbo_fft50f5,gpt-3.5-turbo,False,False,True,0.5,False,5,170,125,84,0,16,9,68,75,67.2
-Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,325,125,50,0,10,15,40,35,40.0
-Overall,,gpt-3.5-turbo_fft50t5,gpt-3.5-turbo,False,False,True,0.5,True,5,170,125,84,0,16,9,68,75,67.2
+Overall,,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,325,125,50,40.0,10,15,40,60
+Overall,,gpt-3.5-turbo_fft50f5,gpt-3.5-turbo,False,False,True,0.5,False,5,170,125,84,67.2,16,9,68,32
+Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,325,125,50,40.0,10,15,40,60
+Overall,,gpt-3.5-turbo_fft50t5,gpt-3.5-turbo,False,False,True,0.5,True,5,170,125,84,67.2,16,9,68,32

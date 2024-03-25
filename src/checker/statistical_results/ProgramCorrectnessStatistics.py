@@ -11,17 +11,19 @@ class ProgramCorrectnessStatistics(Statistics):
         self.data[Consts.TESTED_PROGS] = 0
         self.data[Consts.CORRECT_PROGS] = 0
         self.data[Consts.CORRECT_PROGS_PERCENT] = 0
-        self.incorrect: int = 0
         self.data[Consts.CORRECT_PROG] = 0
         self.data[Consts.INCORRECT_PROG] = 0
         self.data[Consts.CORRECT_VARIANTS] = 0
         self.data[Consts.INCORRECT_VARIANTS] = 0
         self.mandatory_keys += [Consts.TESTED_PROGS, Consts.CORRECT_PROGS]
+        self.summary_keys += [Consts.TESTED_PROGS, Consts.TESTCASES, Consts.CORRECT_PROGS, Consts.CORRECT_PROG,
+                              Consts.INCORRECT_PROG]
 
     def compute(self):
         correct = self.data[Consts.CORRECT_PROGS]
-        self.data[Consts.CONSISTENT_PROG_PERCENT] = max(0, correct * 100 / self.data[Consts.TESTED_PROGS])
+        incorrect = self.data[Consts.TESTED_PROGS] - correct
+        self.data[Consts.CORRECT_PROGS_PERCENT] = max(0, correct * 100 / self.data[Consts.TESTED_PROGS])
         self.data[Consts.CORRECT_VARIANTS] = max(0, correct - self.data[Consts.CORRECT_PROG])
-        self.data[Consts.INCORRECT_VARIANTS] = max(0, correct - self.data[Consts.INCORRECT_PROG])
+        self.data[Consts.INCORRECT_VARIANTS] = max(0, incorrect - self.data[Consts.INCORRECT_PROG])
 
         self.check_non_negative()

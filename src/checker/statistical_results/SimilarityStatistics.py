@@ -1,4 +1,5 @@
 from statistics import mean, stdev
+from typing import List
 
 from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
@@ -26,3 +27,9 @@ class SimilarityStatistics(Statistics):
             self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = mean(self.edit_distances_variants)
 
         self.check_non_negative()
+
+    def add_summary(self, statistics: List['SimilarityStatistics']):
+        self.data[Consts.TESTED_PROGS] = sum([s.data[Consts.TESTED_PROGS] for s in statistics])
+        self.data[Consts.DISTANCE_PROG] = mean([s.data[Consts.DISTANCE_PROG] for s in statistics])
+        for s in statistics:
+            self.edit_distances_variants += s.edit_distances_variants

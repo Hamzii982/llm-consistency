@@ -1,6 +1,5 @@
 import os
 import shutil
-from statistics import mean
 from typing import List
 
 from Levenshtein import distance
@@ -101,19 +100,12 @@ class SimilarityChecker(Checker):
                 stats.edit_distances_variants.append(get_edit_distance(fixed_variant))
         return stats
 
-    @staticmethod
-    def add_summary(summary_stats: SimilarityStatistics, statistics: List[SimilarityStatistics]):
-        summary_stats.data[Consts.TESTED_PROGS] = sum([s.data[Consts.TESTED_PROGS] for s in statistics])
-        summary_stats.data[Consts.DISTANCE_PROG] = mean([s.data[Consts.DISTANCE_PROG] for s in statistics])
-        for s in statistics:
-            summary_stats.edit_distances_variants += s.edit_distances_variants
-
     def summary(self, statistics: List[SimilarityStatistics]) -> SimilarityStatistics:
         summary_stats = SimilarityStatistics(statistics[0].data[Consts.SETTINGS], statistics[0].data[Consts.PROB])
-        self.add_summary(summary_stats, statistics)
+        summary_stats.add_summary(statistics)
         return summary_stats
 
     def overall_summary(self, statistics: List[SimilarityStatistics]) -> SimilarityStatistics:
-        summary_stats: SimilarityStatistics = SimilarityStatistics(statistics[0].data[Consts.SETTINGS])
-        self.add_summary(summary_stats, statistics)
+        summary_stats = SimilarityStatistics(statistics[0].data[Consts.SETTINGS])
+        summary_stats.add_summary(statistics)
         return summary_stats
