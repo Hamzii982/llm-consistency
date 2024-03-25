@@ -3,6 +3,7 @@ from typing import Dict, List
 
 from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
+from src.utils import StatisticsUtils
 
 
 class Statistics(ABC):
@@ -15,6 +16,8 @@ class Statistics(ABC):
                            Consts.CHECK_PROG: settings.check_fixed_program,
                            Consts.TESTCASES_PERCENT: settings.percentage_for_validation,
                            Consts.CHECK_FIXES: settings.check_fixes, Consts.ATTEMPTS: settings.max_attempts}
+        self.mandatory_keys: List[Consts] = [Consts.PROB, Consts.PROG,  Consts.SETTINGS, Consts.LLM, Consts.CHECK_PROG,
+                                             Consts.CHECK_FIXES, Consts.ATTEMPTS]
 
     def __str__(self) -> str:
         self.compute()
@@ -23,21 +26,16 @@ class Statistics(ABC):
     def csv_header(self, minimal: bool = False):
         if not minimal:
             return list(self.data.keys())
-        return [key for key in self.data.keys() if key in self.mandatory_keys()]
+        return [key for key in self.data.keys() if key in self.mandatory_keys]
 
     def as_csv(self, minimal: bool = False):
         self.compute()
         if not minimal:
             return list(self.data.values())
-        return [self.data[key] for key in self.mandatory_keys()]
+        return [self.data[key] for key in self.mandatory_keys]
 
     def compute(self):
         pass
-
-    @staticmethod
-    def mandatory_keys() -> List[Consts]:
-        return [Consts.PROB, Consts.PROG,  Consts.SETTINGS, Consts.LLM, Consts.CHECK_PROG, Consts.CHECK_FIXES,
-                Consts.ATTEMPTS]
 
     def merge(self, other_stats: 'Statistics') -> 'Statistics':
         assert self.data[Consts.SETTINGS] == other_stats.data[Consts.SETTINGS]
@@ -48,4 +46,5 @@ class Statistics(ABC):
         result = Statistics(self.data[Consts.SETTINGS], self.data[Consts.PROB], self.data[Consts.PROG])
         result.data = self.data.copy()
         result.data.update(other_stats.data)
+        result.mandatory_keys = StatisticsUtils.unique(self.mandatory_keys + other_stats.mandatory_keys)
         return result

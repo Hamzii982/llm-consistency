@@ -10,19 +10,20 @@ class ProgramCorrectnessStatistics(Statistics):
         self.data[Consts.TESTCASES] = 0
         self.data[Consts.TESTED_PROGS] = 0
         self.data[Consts.CORRECT_PROGS] = 0
-        self.data[Consts.CONSISTENT_PROG_PERCENT] = 0
+        self.data[Consts.CORRECT_PROGS_PERCENT] = 0
         self.incorrect: int = 0
         self.data[Consts.CORRECT_PROG] = 0
         self.data[Consts.INCORRECT_PROG] = 0
         self.data[Consts.CORRECT_VARIANTS] = 0
         self.data[Consts.INCORRECT_VARIANTS] = 0
+        self.mandatory_keys += [Consts.TESTED_PROGS, Consts.CORRECT_PROGS]
 
     def compute(self):
         correct = self.data[Consts.CORRECT_PROGS]
-        self.data[Consts.CONSISTENT_PROG_PERCENT] = correct * 100 / self.data[Consts.TESTED_PROGS]
-        self.data[Consts.CORRECT_VARIANTS] = correct - self.data[Consts.CORRECT_PROG]
-        self.data[Consts.INCORRECT_VARIANTS] = correct - self.data[Consts.INCORRECT_PROG]
+        self.data[Consts.CONSISTENT_PROG_PERCENT] = max(0, correct * 100 / self.data[Consts.TESTED_PROGS])
+        self.data[Consts.CORRECT_VARIANTS] = max(0, correct - self.data[Consts.CORRECT_PROG])
+        self.data[Consts.INCORRECT_VARIANTS] = max(0, correct - self.data[Consts.INCORRECT_PROG])
 
         for value in self.data.values():
-            if isinstance(value, str) and value.isnumeric():
-                assert int(value) >= 0
+            if isinstance(value, int):
+                assert value >= 0

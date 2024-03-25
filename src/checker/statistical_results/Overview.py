@@ -6,6 +6,7 @@ from src.checker.Checker import Checker
 from src.checker.statistical_results.Constants import Consts
 from src.checker.statistical_results.Statistics import Statistics
 from src.runner.Settings import Settings
+from src.utils import StatisticsUtils
 
 
 class Overview:
@@ -42,14 +43,9 @@ class Overview:
                         else:
                             statistics_for_problem[key] = stats
                 if first:
-                    header = self.unique(header)  # remove duplicated elements
+                    header = StatisticsUtils.unique(header)  # remove duplicated elements
                     writer.writerow(header)
                     first = False
                 for statistics in statistics_for_problem.values():
                     writer.writerow(statistics.as_csv(minimal=self.minimal))
                 writer.writerow([])
-
-    @staticmethod
-    def unique(elements):
-        seen = set()
-        return [x for x in elements if not (x in seen or seen.add(x))]

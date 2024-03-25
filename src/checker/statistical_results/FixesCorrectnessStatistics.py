@@ -18,6 +18,7 @@ class FixesCorrectnessStatistics(Statistics):
         self.data[Consts.CORRECT_FIXES_VARIANTS] = 0
         self.data[Consts.CORRECT_FIXES_NO_TRANS_VARIANTS] = 0
         self.data[Consts.INCORRECT_FIXES_VARIANTS] = 0
+        self.mandatory_keys += [Consts.TESTED_FIXES, Consts.CORRECT_FIXES]
 
     def compute(self):
         correct = self.data[Consts.CORRECT_FIXES]
