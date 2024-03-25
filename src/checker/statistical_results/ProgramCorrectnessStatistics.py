@@ -24,6 +24,4 @@ class ProgramCorrectnessStatistics(Statistics):
         self.data[Consts.CORRECT_VARIANTS] = max(0, correct - self.data[Consts.CORRECT_PROG])
         self.data[Consts.INCORRECT_VARIANTS] = max(0, correct - self.data[Consts.INCORRECT_PROG])
 
-        for value in self.data.values():
-            if isinstance(value, int):
-                assert value >= 0
+        self.check_non_negative()

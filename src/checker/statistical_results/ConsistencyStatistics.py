@@ -29,6 +29,4 @@ class ConsistencyStatistics(Statistics):
         self.data[Consts.CONSISTENT_PROG_PERCENT] = (with_trans + without_trans) * 100 / variants
         self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / variants
 
-        for value in self.data.values():
-            if isinstance(value, str) and value.isnumeric():
-                assert int(value) >= 0
+        self.check_non_negative()

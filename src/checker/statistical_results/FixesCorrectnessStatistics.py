@@ -29,6 +29,4 @@ class FixesCorrectnessStatistics(Statistics):
             correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]
         self.data[Consts.INCORRECT_FIXES_VARIANTS] = self.incorrect - self.data[Consts.INCORRECT_FIXES_PROG]
 
-        for value in self.data.values():
-            if isinstance(value, str) and value.isnumeric():
-                assert int(value) >= 0
+        self.check_non_negative()

@@ -22,6 +22,4 @@ class SimilarityStatistics(Statistics):
             self.data[Consts.MAX_VARIANTS] = max(self.edit_distances_variants)
             self.data[Consts.AVERAGE_VARIANTS] = mean(self.edit_distances_variants)
 
-        for value in self.data.values():
-            if isinstance(value, str) and value.isnumeric():
-                assert int(value) >= 0
+        self.check_non_negative()

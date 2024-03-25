@@ -37,6 +37,11 @@ class Statistics(ABC):
     def compute(self):
         pass
 
+    def check_non_negative(self):
+        for value in self.data.values():
+            if isinstance(value, int) or isinstance(value, float):
+                assert value >= 0.0
+
     def merge(self, other_stats: 'Statistics') -> 'Statistics':
         assert self.data[Consts.SETTINGS] == other_stats.data[Consts.SETTINGS]
         assert self.data[Consts.PROB] == other_stats.data[Consts.PROB]
