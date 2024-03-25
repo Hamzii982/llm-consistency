@@ -1,4 +1,4 @@
-from statistics import mean
+from statistics import mean, stdev
 
 from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
@@ -10,16 +10,19 @@ class SimilarityStatistics(Statistics):
     def __init__(self, settings: Settings, problem: str = '', program: str = ''):
         super().__init__(settings, problem, program)
         self.data[Consts.TESTED_PROGS] = 0
+        self.data[Consts.AVERAGE_DISTANCE] = -1
+        self.data[Consts.ST_DEV_DISTANCE] = -1
         self.data[Consts.DISTANCE_PROG] = -1
         self.edit_distances_variants = []
-        self.data[Consts.MIN_VARIANTS] = -1
-        self.data[Consts.MAX_VARIANTS] = -1
-        self.data[Consts.AVERAGE_VARIANTS] = 0
+        self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = -1
+        self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = 0
+        self.mandatory_keys += [Consts.TESTED_PROGS, Consts.AVERAGE_DISTANCE, Consts.ST_DEV_DISTANCE]
 
     def compute(self):
+        self.data[Consts.AVERAGE_DISTANCE] = mean([self.data[Consts.AVERAGE_DISTANCE]] + self.edit_distances_variants)
+        self.data[Consts.ST_DEV_DISTANCE] = stdev([self.data[Consts.DISTANCE_PROG]] + self.edit_distances_variants)
         if len(self.edit_distances_variants) > 0:
-            self.data[Consts.MIN_VARIANTS] = min(self.edit_distances_variants)
-            self.data[Consts.MAX_VARIANTS] = max(self.edit_distances_variants)
-            self.data[Consts.AVERAGE_VARIANTS] = mean(self.edit_distances_variants)
+            self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = stdev(self.edit_distances_variants)
+            self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = mean(self.edit_distances_variants)
 
         self.check_non_negative()

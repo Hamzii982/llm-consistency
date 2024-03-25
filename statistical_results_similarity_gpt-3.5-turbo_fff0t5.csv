@@ -1,37 +1,37 @@
-Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (program + variants),Edit distance fixed program,Min edit distance (variants),Max edit distance (variants),Average edit distance (variants)
-problem_11_Merge-two-strings,prog_7,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,31,64,68,65
-problem_11_Merge-two-strings,prog_6,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,4,21,50,32.25
-problem_11_Merge-two-strings,prog_1,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,2,2,19,14.75
-problem_11_Merge-two-strings,prog_4,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,15,36,42,38.75
-problem_11_Merge-two-strings,prog_10,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,2,20,24,21.75
-problem_11_Merge-two-strings,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,10.8,2,68,34.5
+Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (program + variants),Average edit distance (program + variants),Standard deviation edit distance (program + variants),Edit distance fixed program,Standard deviation edit distance (variants),Average edit distance (variants)
+problem_11_Merge-two-strings,prog_7,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,51.8,15.303594349041012,31,2.0,65
+problem_11_Merge-two-strings,prog_6,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,25.6,16.831518053936787,4,12.84198842339716,32.25
+problem_11_Merge-two-strings,prog_1,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,11.6,9.311283477587823,2,8.5,14.75
+problem_11_Merge-two-strings,prog_4,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,30.8,10.8397416943394,15,2.5,38.75
+problem_11_Merge-two-strings,prog_10,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,17.2,9.011104260855047,2,2.0615528128088303,21.75
+problem_11_Merge-two-strings,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,32.80952380952381,19.123209533369206,10.8,18.888871689018657,34.5
 
-problem_5_Number-of-divisors,prog_6,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,62,142,148,144.75
-problem_5_Number-of-divisors,prog_4,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,37,47,55,52.25
-problem_5_Number-of-divisors,prog_3,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,28,28,53,38.5
-problem_5_Number-of-divisors,prog_2,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,117,105,130,120.25
-problem_5_Number-of-divisors,prog_5,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,2,19,27,23
-problem_5_Number-of-divisors,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,49.2,19,148,75.75
+problem_5_Number-of-divisors,prog_6,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,115.6,37.07020366817533,62,2.5,144.75
+problem_5_Number-of-divisors,prog_4,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,41.6,7.5630681604756145,37,3.774917217635375,52.25
+problem_5_Number-of-divisors,prog_3,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,30.6,11.84483009586883,28,12.556538801224908,38.5
+problem_5_Number-of-divisors,prog_2,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,96,9.396807968666806,117,10.719919153924002,120.25
+problem_5_Number-of-divisors,prog_5,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,18.2,9.808159868191382,2,3.265986323710904,23
+problem_5_Number-of-divisors,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,72.0952380952381,48.70168668243725,49.2,49.61204756062679,75.75
 
-problem_8_Palindrome-String,prog_6,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,36,54,57,56.25
-problem_8_Palindrome-String,prog_1,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,45,11,66,34.25
-problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,39,39,60,49.5
-problem_8_Palindrome-String,prog_2,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,56,58,77,72.25
-problem_8_Palindrome-String,prog_5,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,154,154,169,161.25
-problem_8_Palindrome-String,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,66,11,169,74.7
+problem_8_Palindrome-String,prog_6,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,44.8,9.148770409186143,36,1.5,56.25
+problem_8_Palindrome-String,prog_1,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,27.2,24.49081460466352,45,27.729346668586814,34.25
+problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,39.4,11.502173707608488,39,12.12435565298214,49.5
+problem_8_Palindrome-String,prog_2,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,57.6,10.977249200050075,56,9.5,72.25
+problem_8_Palindrome-String,prog_5,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,128.8,7.9498427657407165,154,8.381527307120106,161.25
+problem_8_Palindrome-String,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,71.0952380952381,46.766593693728495,66,47.94196052465281,74.7
 
-problem_1_GCD,prog_7,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,2,23,26,24.5
-problem_1_GCD,prog_9,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,9,26,34,29
-problem_1_GCD,prog_4,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,49,36,66,53.75
-problem_1_GCD,prog_3,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,399,385,427,408.5
-problem_1_GCD,prog_2,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,21,38,76,54.75
-problem_1_GCD,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,96,23,427,114.1
+problem_1_GCD,prog_7,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,19.4,10.173494974687902,2,1.7320508075688772,24.5
+problem_1_GCD,prog_9,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,23,9.539392014169456,9,3.8297084310253524,29
+problem_1_GCD,prog_4,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,42.8,12.357184145265458,49,14.056433876817168,53.75
+problem_1_GCD,prog_3,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,326.6,17.798876369029593,399,19.95828983989694,408.5
+problem_1_GCD,prog_2,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,43.6,21.644860821913362,21,17.914147109663542,54.75
+problem_1_GCD,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,108.61904761904762,148.24638436127364,96,152.0435879331284,114.1
 
-problem_4_Fibonacci_to_N,prog_9,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,76,49,88,69.25
-problem_4_Fibonacci_to_N,prog_6,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,124,163,184,172.5
-problem_4_Fibonacci_to_N,prog_1,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,58,64,78,73.25
-problem_4_Fibonacci_to_N,prog_4,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,3,20,24,22.5
-problem_4_Fibonacci_to_N,prog_2,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,22,38,83,49.75
-problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,56.6,20,184,77.45
+problem_4_Fibonacci_to_N,prog_9,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,55.2,15.805062480104278,76,17.914147109663542,69.25
+problem_4_Fibonacci_to_N,prog_6,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,137.8,23.721298446754552,124,11.090536506409418,172.5
+problem_4_Fibonacci_to_N,prog_1,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,58.4,8.729261137118078,58,6.2915286960589585,73.25
+problem_4_Fibonacci_to_N,prog_4,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,17.8,8.87693640846886,3,1.9148542155126762,22.5
+problem_4_Fibonacci_to_N,prog_2,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,39.6,22.862633269157776,22,22.171678631383177,49.75
+problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,25,73.71428571428571,52.428509147491226,56.6,53.58758202576807,77.45
 
-Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,125,55.72,2,427,75.3
+Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,125,74.54455445544555,80.9251864745494,55.72,81.309298485487,75.3

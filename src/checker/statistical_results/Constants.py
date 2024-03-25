@@ -3,7 +3,8 @@ from enum import Enum
 
 class Consts(Enum):
     ATTEMPTS = 'Max attempts'
-    AVERAGE_VARIANTS = 'Average edit distance (variants)'
+    AVERAGE_DISTANCE = 'Average edit distance (program + variants)'
+    AVERAGE_DISTANCE_VARIANTS = 'Average edit distance (variants)'
     CHECK_FIXES = 'Check fixes'
     CHECK_PROG = 'Check fixed program'
     CONSISTENT_FIXES = 'Consistent fixes'
@@ -34,8 +35,8 @@ class Consts(Enum):
     INCORRECT_FIXES_VARIANTS = 'Incorrect fixes variants'
     IND = 'Independent queries'
     LLM = 'LLM'
-    MAX_VARIANTS = 'Max edit distance (variants)'
-    MIN_VARIANTS = 'Min edit distance (variants)'
+    ST_DEV_DISTANCE = 'Standard deviation edit distance (program + variants)'
+    ST_DEV_DISTANCE_VARIANTS = 'Standard deviation edit distance (variants)'
     NOT_APPLICABLE = 'Not applicable trans'
     OVERALL = 'Overall'
     PROB = 'Problem'

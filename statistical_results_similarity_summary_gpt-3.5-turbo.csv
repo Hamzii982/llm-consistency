@@ -1,5 +1,5 @@
-Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (program + variants),Edit distance fixed program,Min edit distance (variants),Max edit distance (variants),Average edit distance (variants)
-Overall,,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,125,55.72,2,427,75.3
-Overall,,gpt-3.5-turbo_fft50f5,gpt-3.5-turbo,False,False,True,0.5,False,5,125,47.0,2,145,60.8
-Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,125,55.72,2,427,75.3
-Overall,,gpt-3.5-turbo_fft50t5,gpt-3.5-turbo,False,False,True,0.5,True,5,125,47.0,2,145,60.8
+Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (program + variants),Average edit distance (program + variants),Standard deviation edit distance (program + variants),Edit distance fixed program,Standard deviation edit distance (variants),Average edit distance (variants)
+Overall,,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,125,74.54455445544555,80.9251864745494,55.72,81.309298485487,75.3
+Overall,,gpt-3.5-turbo_fft50f5,gpt-3.5-turbo,False,False,True,0.5,False,5,125,60.18811881188119,35.131546287552666,47.0,35.28155153600645,60.8
+Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,125,74.54455445544555,80.9251864745494,55.72,81.309298485487,75.3
+Overall,,gpt-3.5-turbo_fft50t5,gpt-3.5-turbo,False,False,True,0.5,True,5,125,60.18811881188119,35.131546287552666,47.0,35.28155153600645,60.8
