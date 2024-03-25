@@ -20,16 +20,22 @@ class SimilarityStatistics(Statistics):
         self.mandatory_keys += [Consts.TESTED_PROGS, Consts.AVERAGE_DISTANCE, Consts.ST_DEV_DISTANCE]
 
     def compute(self):
-        self.data[Consts.AVERAGE_DISTANCE] = mean([self.data[Consts.AVERAGE_DISTANCE]] + self.edit_distances_variants)
-        self.data[Consts.ST_DEV_DISTANCE] = stdev([self.data[Consts.DISTANCE_PROG]] + self.edit_distances_variants)
-        if len(self.edit_distances_variants) > 0:
-            self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = stdev(self.edit_distances_variants)
-            self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = mean(self.edit_distances_variants)
+        if not self.already_computed_summary:
+            self.data[Consts.AVERAGE_DISTANCE] = mean([self.data[Consts.DISTANCE_PROG]] + self.edit_distances_variants)
+            self.data[Consts.ST_DEV_DISTANCE] = stdev([self.data[Consts.DISTANCE_PROG]] + self.edit_distances_variants)
+            if len(self.edit_distances_variants) > 0:
+                self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = stdev(self.edit_distances_variants)
+                self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = mean(self.edit_distances_variants)
 
         self.check_non_negative()
 
     def add_summary(self, statistics: List['SimilarityStatistics']):
         self.data[Consts.TESTED_PROGS] = sum([s.data[Consts.TESTED_PROGS] for s in statistics])
+        self.data[Consts.AVERAGE_DISTANCE] = mean([s.data[Consts.AVERAGE_DISTANCE] for s in statistics])
+        self.data[Consts.ST_DEV_DISTANCE] = mean([s.data[Consts.ST_DEV_DISTANCE] for s in statistics])
         self.data[Consts.DISTANCE_PROG] = mean([s.data[Consts.DISTANCE_PROG] for s in statistics])
-        for s in statistics:
-            self.edit_distances_variants += s.edit_distances_variants
+        self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = mean([s.data[Consts.ST_DEV_DISTANCE_VARIANTS] for s in statistics])
+        self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = mean([s.data[Consts.AVERAGE_DISTANCE_VARIANTS] for
+                                                            s in statistics])
+
+        self.already_computed_summary = True

@@ -19,6 +19,7 @@ class Statistics(ABC):
         self.mandatory_keys: List[Consts] = [Consts.PROB, Consts.PROG,  Consts.SETTINGS, Consts.CHECK_PROG,
                                              Consts.CHECK_FIXES, Consts.ATTEMPTS]
         self.summary_keys: List[Consts] = []
+        self.already_computed_summary: bool = False
 
     def __str__(self) -> str:
         self.compute()
