@@ -2,8 +2,10 @@ import csv
 import os
 
 from abc import ABC, abstractmethod
+from copy import deepcopy
 from typing import List
 
+from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
 from src.checker.statistical_results.ConsistencyStatistics import Statistics
 from src.utils.FileUtils import delete_file
@@ -38,7 +40,7 @@ class Checker(ABC):
                 summaries.append(current_summary)
                 writer.writerow(current_summary.as_csv())
                 writer.writerow([])
-            writer.writerow(self.overall_summary(summaries).as_csv())
+            writer.writerow(self.summary(summaries, overall=True).as_csv())
 
     def statistics_file_name(self, summary: bool = False) -> str:
         if not summary:
@@ -54,13 +56,14 @@ class Checker(ABC):
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
         pass
 
-    @abstractmethod
-    def summary(self, statistics: List[Statistics]) -> Statistics:
-        pass
-
-    @abstractmethod
-    def overall_summary(self, statistics: List[Statistics]) -> Statistics:
-        pass
+    @staticmethod
+    def summary(statistics: List[Statistics], overall: bool = False) -> Statistics:
+        summary_stats = deepcopy(statistics[0])
+        summary_stats.data[Consts.PROG] = ''
+        if overall:
+            summary_stats.data[Consts.PROB] = Consts.OVERALL
+        summary_stats.add_summary(statistics)
+        return summary_stats
 
     # This method is not abstract, as it is not needed by the SimilarityChecker
     def create_results_folders(self, program_path: str):

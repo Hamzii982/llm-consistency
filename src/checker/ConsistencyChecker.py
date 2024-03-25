@@ -1,5 +1,4 @@
 import os
-from typing import List
 
 from src.checker.statistical_results.Constants import Consts
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
@@ -146,13 +145,3 @@ class ConsistencyChecker(Checker):
 
     def type(self) -> str:
         return 'consistency'
-
-    def summary(self, statistics: List[ConsistencyStatistics]) -> ConsistencyStatistics:
-        summary_stats = ConsistencyStatistics(statistics[0].data[Consts.SETTINGS], statistics[0].data[Consts.PROB])
-        summary_stats.add_summary(statistics)
-        return summary_stats
-
-    def overall_summary(self, statistics: List[ConsistencyStatistics]) -> ConsistencyStatistics:
-        summary_stats = ConsistencyStatistics(statistics[0].data[Consts.SETTINGS])
-        summary_stats.add_summary(statistics)
-        return summary_stats

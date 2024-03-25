@@ -145,13 +145,3 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         assert (stats.data[Consts.TESTED_FIXES] == stats.data[Consts.CORRECT_FIXES] +
                 stats.data[Consts.CORRECT_FIXES_NO_TRANS] + incorrect)
         return stats
-
-    def summary(self, stats: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
-        summary_stats = FixesCorrectnessStatistics(stats[0].data[Consts.SETTINGS], stats[0].data[Consts.PROB])
-        summary_stats.add_summary(stats)
-        return summary_stats
-
-    def overall_summary(self, statistics: List[FixesCorrectnessStatistics]) -> FixesCorrectnessStatistics:
-        summary_stats = FixesCorrectnessStatistics(statistics[0].data[Consts.SETTINGS])
-        summary_stats.add_summary(statistics)
-        return summary_stats

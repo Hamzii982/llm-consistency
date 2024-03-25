@@ -8,12 +8,10 @@ from src.utils import StatisticsUtils
 
 class Statistics(ABC):
 
-    def __init__(self, settings: Settings, problem: str, program: str = ''):
-        self.data: Dict = {Consts.PROB: problem if problem != '' else Consts.OVERALL, Consts.PROG: program,
-                           Consts.SETTINGS: settings, Consts.LLM: settings.llm_model,
-                           Consts.IND: settings.independent_queries,
-                           Consts.INC: settings.incremental_prompting,
-                           Consts.CHECK_PROG: settings.check_fixed_program,
+    def __init__(self, settings: Settings, problem: str, program: str):
+        self.data: Dict = {Consts.PROB: problem, Consts.PROG: program, Consts.SETTINGS: settings,
+                           Consts.LLM: settings.llm_model, Consts.IND: settings.independent_queries,
+                           Consts.INC: settings.incremental_prompting, Consts.CHECK_PROG: settings.check_fixed_program,
                            Consts.TESTCASES_PERCENT: settings.percentage_for_validation,
                            Consts.CHECK_FIXES: settings.check_fixes, Consts.ATTEMPTS: settings.max_attempts}
         self.mandatory_keys: List[Consts] = [Consts.PROB, Consts.PROG,  Consts.SETTINGS, Consts.CHECK_PROG,

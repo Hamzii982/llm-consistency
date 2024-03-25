@@ -138,13 +138,3 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
 
         assert (stats.data[Consts.TESTED_PROGS] == stats.data[Consts.CORRECT_PROGS] + stats.incorrect)
         return stats
-
-    def summary(self, stats: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
-        summary_stats = ProgramCorrectnessStatistics(stats[0].data[Consts.SETTINGS], stats[0].data[Consts.PROB])
-        summary_stats.add_summary(stats)
-        return summary_stats
-
-    def overall_summary(self, statistics: List[ProgramCorrectnessStatistics]) -> ProgramCorrectnessStatistics:
-        summary_stats = ProgramCorrectnessStatistics(statistics[0].data[Consts.SETTINGS])
-        summary_stats.add_summary(statistics)
-        return summary_stats

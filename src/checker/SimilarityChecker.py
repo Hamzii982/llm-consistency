@@ -1,6 +1,5 @@
 import os
 import shutil
-from typing import List
 
 from Levenshtein import distance
 
@@ -99,13 +98,3 @@ class SimilarityChecker(Checker):
             if os.path.exists(fixed_variant):
                 stats.edit_distances_variants.append(get_edit_distance(fixed_variant))
         return stats
-
-    def summary(self, statistics: List[SimilarityStatistics]) -> SimilarityStatistics:
-        summary_stats = SimilarityStatistics(statistics[0].data[Consts.SETTINGS], statistics[0].data[Consts.PROB])
-        summary_stats.add_summary(statistics)
-        return summary_stats
-
-    def overall_summary(self, statistics: List[SimilarityStatistics]) -> SimilarityStatistics:
-        summary_stats = SimilarityStatistics(statistics[0].data[Consts.SETTINGS])
-        summary_stats.add_summary(statistics)
-        return summary_stats
