@@ -7,6 +7,7 @@ from src.checker.statistical_results.Constants import Consts
 from src.checker.statistical_results.Statistics import Statistics
 from src.runner.Settings import Settings
 from src.utils import StatisticsUtils
+from src.utils.StatisticsUtils import summary
 
 
 class Overview:
@@ -30,6 +31,7 @@ class Overview:
             first = True
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
                 statistics_for_problem: Dict[(Settings, str), Statistics] = {}
+                settings_to_stats: Dict[Settings, List[Statistics]] = {}
                 for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
                     header = []
                     for checker in self.checkers:
@@ -48,4 +50,11 @@ class Overview:
                     first = False
                 for statistics in statistics_for_problem.values():
                     writer.writerow(statistics.as_csv(minimal=self.minimal))
+                    settings = statistics.data[Consts.SETTINGS]
+                    if settings in settings_to_stats.keys():
+                        settings_to_stats[settings].append(statistics)
+                    else:
+                        settings_to_stats[settings] = [statistics]
+                for statistics in settings_to_stats.values():
+                    writer.writerow(summary(statistics).as_csv(minimal=self.minimal))
                 writer.writerow([])
