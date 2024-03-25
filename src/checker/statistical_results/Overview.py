@@ -29,6 +29,7 @@ class Overview:
         with open(results_file_name, 'w') as csv_file:
             writer = csv.writer(csv_file)
             first = True
+            settings_to_summaries: Dict[Settings, List[Statistics]] = {}
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
                 statistics_for_problem: Dict[(Settings, str), Statistics] = {}
                 settings_to_stats: Dict[Settings, List[Statistics]] = {}
@@ -56,5 +57,14 @@ class Overview:
                     else:
                         settings_to_stats[settings] = [statistics]
                 for statistics in settings_to_stats.values():
-                    writer.writerow(summary(statistics).as_csv(minimal=self.minimal))
+                    current_summary = summary(statistics)
+                    settings = statistics[0].data[Consts.SETTINGS]
+                    if settings in settings_to_summaries.keys():
+                        settings_to_summaries[settings].append(current_summary)
+                    else:
+                        settings_to_summaries[settings] = [current_summary]
+                    writer.writerow(current_summary.as_csv(minimal=self.minimal))
                 writer.writerow([])
+            for summaries in settings_to_summaries.values():
+                writer.writerow(summary(summaries, overall=True).as_csv(minimal=self.minimal))
+

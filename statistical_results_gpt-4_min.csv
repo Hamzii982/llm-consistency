@@ -124,3 +124,7 @@ problem_4_Fibonacci_to_N,,gpt-4_fft50f5,True,False,5,5,5,5,0,4,0,2,0,4,0,157.6,5
 problem_4_Fibonacci_to_N,,gpt-4_fff0t5,False,True,5,5,0,5,1,4,2,1,0,4,0,137.8,26.724520575681055
 problem_4_Fibonacci_to_N,,gpt-4_fft50t5,True,True,5,5,5,5,0,4,0,2,0,4,0,157.6,5.594640292279746
 
+Overall,,gpt-4_fff0f1,False,False,1,5,5,5,1,4,4,0,0,4,0,61.4,8.23407554009556
+Overall,,gpt-4_fft50f5,True,False,5,5,5,5,1,4,4,0,0,4,0,61.4,8.23407554009556
+Overall,,gpt-4_fff0t5,False,True,5,5,5,5,1,4,4,0,0,4,0,61.4,8.23407554009556
+Overall,,gpt-4_fft50t5,True,True,5,5,5,5,1,4,4,0,0,4,0,61.4,8.23407554009556
