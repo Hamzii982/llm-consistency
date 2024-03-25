@@ -2,13 +2,10 @@ import csv
 import os
 
 from abc import ABC, abstractmethod
-from copy import deepcopy
-from typing import List
-
-from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
 from src.checker.statistical_results.ConsistencyStatistics import Statistics
 from src.utils.FileUtils import delete_file
+from src.utils.StatisticsUtils import summary
 
 
 class Checker(ABC):
@@ -36,34 +33,25 @@ class Checker(ABC):
                         writer.writerow(stats.csv_header())
                     writer.writerow(stats.as_csv())
                     statistics_for_problem.append(stats)
-                current_summary = self.summary(statistics_for_problem)
+                current_summary = summary(statistics_for_problem)
                 summaries.append(current_summary)
                 writer.writerow(current_summary.as_csv())
                 writer.writerow([])
-            writer.writerow(self.summary(summaries, overall=True).as_csv())
+            writer.writerow(summary(summaries, overall=True).as_csv())
 
-    def statistics_file_name(self, summary: bool = False) -> str:
-        if not summary:
+    def statistics_file_name(self, summary_file: bool = False) -> str:
+        if not summary_file:
             return 'statistical_results' + '_' + self.type() + '_' + str(self.settings) + '.csv'
         else:
             return 'statistical_results' + '_' + self.type() + '_summary_' + self.settings.llm_model + '.csv'
 
     def delete_all_statistics(self):
         delete_file(self.statistics_file_name())
-        delete_file(self.statistics_file_name(summary=True))
+        delete_file(self.statistics_file_name(summary_file=True))
 
     @abstractmethod
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
         pass
-
-    @staticmethod
-    def summary(statistics: List[Statistics], overall: bool = False) -> Statistics:
-        summary_stats = deepcopy(statistics[0])
-        summary_stats.data[Consts.PROG] = ''
-        if overall:
-            summary_stats.data[Consts.PROB] = Consts.OVERALL
-        summary_stats.add_summary(statistics)
-        return summary_stats
 
     # This method is not abstract, as it is not needed by the SimilarityChecker
     def create_results_folders(self, program_path: str):
