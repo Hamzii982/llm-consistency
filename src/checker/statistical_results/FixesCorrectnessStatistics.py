@@ -18,7 +18,7 @@ class FixesCorrectnessStatistics(Statistics):
         self.data[Consts.CORRECT_FIXES_VARIANTS] = 0
         self.data[Consts.CORRECT_FIXES_NO_TRANS_VARIANTS] = 0
         self.data[Consts.INCORRECT_FIXES_VARIANTS] = 0
-        self.mandatory_keys += [Consts.TESTED_FIXES, Consts.CORRECT_FIXES]
+        self.mandatory_keys += [Consts.TESTED_FIXES, Consts.CORRECT_FIXES_PERCENT]
         self.summary_keys += [Consts.TESTED_FIXES, Consts.CORRECT_FIXES, Consts.CORRECT_FIXES_NO_TRANS,
                               Consts.CORRECT_FIXES_PROG, Consts.CORRECT_FIXES_NO_TRANS_PROG,
                               Consts.INCORRECT_FIXES_PROG, Consts.INCORRECT_FIXES_VARIANTS]

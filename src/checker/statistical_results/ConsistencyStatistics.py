@@ -18,8 +18,7 @@ class ConsistencyStatistics(Statistics):
         self.data[Consts.CONSISTENT_FIXES_PERCENT] = 0
         self.data[Consts.INCONSISTENT_FIXES] = 0
         self.data[Consts.INVALID_FIXES] = 0
-        self.mandatory_keys += [Consts.VARIANTS, Consts.CONSISTENT_PROG, Consts.INCONSISTENT_PROG,
-                                Consts.CONSISTENT_FIXES, Consts.INCONSISTENT_FIXES, Consts.INVALID_FIXES]
+        self.mandatory_keys += [Consts.VARIANTS, Consts.CONSISTENT_PROG_PERCENT, Consts.CONSISTENT_FIXES_PERCENT]
         self.summary_keys += [Consts.VARIANTS, Consts.CONSISTENT_PROG_TRANS, Consts.CONSISTENT_PROG_NO_TRANS,
                               Consts.INCONSISTENT_PROG, Consts.NOT_APPLICABLE, Consts.CONSISTENT_FIXES,
                               Consts.INCONSISTENT_FIXES, Consts.INVALID_FIXES]
