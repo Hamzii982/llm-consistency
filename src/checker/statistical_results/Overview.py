@@ -7,7 +7,7 @@ from src.checker.statistical_results.Constants import Consts
 from src.checker.statistical_results.Statistics import Statistics
 from src.runner.Settings import Settings
 from src.utils import StatisticsUtils
-from src.utils.StatisticsUtils import summary
+from src.utils.StatisticsUtils import summary, merge
 
 
 class Overview:
@@ -42,7 +42,7 @@ class Overview:
                         settings = stats.data[Consts.SETTINGS]
                         key = (settings, program)
                         if key in statistics_for_problem.keys():
-                            statistics_for_problem[key] = statistics_for_problem[key].merge(stats)
+                            statistics_for_problem[key] = merge(statistics_for_problem[key], stats)
                         else:
                             statistics_for_problem[key] = stats
                 if first:

@@ -3,7 +3,6 @@ from typing import Dict, List
 
 from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
-from src.utils import StatisticsUtils
 
 
 class Statistics(ABC):
@@ -45,15 +44,5 @@ class Statistics(ABC):
     def add_summary(self, statistics: List['Statistics']):
         for key in self.summary_keys:
             self.data[key] = sum([s.data[key] for s in statistics])
-
-    def merge(self, other_stats: 'Statistics') -> 'Statistics':
-        assert self.data[Consts.SETTINGS] == other_stats.data[Consts.SETTINGS]
-        assert self.data[Consts.PROB] == other_stats.data[Consts.PROB]
-        assert self.data[Consts.PROG] == other_stats.data[Consts.PROG]
-        self.compute()
-        other_stats.compute()
-        result = Statistics(self.data[Consts.SETTINGS], self.data[Consts.PROB], self.data[Consts.PROG])
-        result.data = self.data.copy()
-        result.data.update(other_stats.data)
-        result.mandatory_keys = StatisticsUtils.unique(self.mandatory_keys + other_stats.mandatory_keys)
-        return result
+        if not self.already_computed_summary:
+            self.compute()

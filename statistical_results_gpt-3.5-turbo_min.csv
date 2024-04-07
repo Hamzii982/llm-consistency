@@ -124,7 +124,7 @@ problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fft50f5,True,False,5,5,40.0,5,0.0,4,50.0
 problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fff0t5,False,True,5,5,0,5,0.0,4,50.0,25.0,70.6,15.805062480104278
 problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fft50t5,True,True,5,5,40.0,5,0.0,4,50.0,0.0,116.8,39.52467583674786
 
-Overall,,gpt-3.5-turbo_fff0f1,False,False,1,5,80.0,5,0.0,4,0.0,0.0,58.2,15.303594349041012
-Overall,,gpt-3.5-turbo_fft50f5,True,False,5,5,100.0,5,0.0,4,100.0,0.0,61.4,8.23407554009556
-Overall,,gpt-3.5-turbo_fff0t5,False,True,5,5,80.0,5,0.0,4,0.0,0.0,58.2,15.303594349041012
-Overall,,gpt-3.5-turbo_fft50t5,True,True,5,5,100.0,5,0.0,4,100.0,0.0,61.4,8.23407554009556
+Overall,,gpt-3.5-turbo_fff0f1,False,False,1,25,80.0,25,0.0,20,0.0,0.0,58.2,15.303594349041012
+Overall,,gpt-3.5-turbo_fft50f5,True,False,5,25,100.0,25,0.0,20,100.0,0.0,61.4,8.23407554009556
+Overall,,gpt-3.5-turbo_fff0t5,False,True,5,25,80.0,25,0.0,20,0.0,0.0,58.2,15.303594349041012
+Overall,,gpt-3.5-turbo_fft50t5,True,True,5,25,100.0,25,0.0,20,100.0,0.0,61.4,8.23407554009556
