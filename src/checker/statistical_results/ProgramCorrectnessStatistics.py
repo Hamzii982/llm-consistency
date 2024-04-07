@@ -27,3 +27,4 @@ class ProgramCorrectnessStatistics(Statistics):
         self.data[Consts.INCORRECT_VARIANTS] = max(0, incorrect - self.data[Consts.INCORRECT_PROG])
 
         self.check_non_negative()
+        self.check_percentage()

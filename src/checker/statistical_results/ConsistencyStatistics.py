@@ -32,3 +32,4 @@ class ConsistencyStatistics(Statistics):
         self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / variants
 
         self.check_non_negative()
+        self.check_percentage()

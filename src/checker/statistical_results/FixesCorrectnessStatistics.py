@@ -32,3 +32,4 @@ class FixesCorrectnessStatistics(Statistics):
             correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]
 
         self.check_non_negative()
+        self.check_percentage()

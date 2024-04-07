@@ -28,6 +28,7 @@ class SimilarityStatistics(Statistics):
                 self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = mean(self.edit_distances_variants)
 
         self.check_non_negative()
+        self.check_percentage()
 
     def add_summary(self, statistics: List['SimilarityStatistics']):
         self.data[Consts.TESTED_PROGS] = sum([s.data[Consts.TESTED_PROGS] for s in statistics])

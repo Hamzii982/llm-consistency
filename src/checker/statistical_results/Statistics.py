@@ -41,6 +41,12 @@ class Statistics(ABC):
             if isinstance(value, int) or isinstance(value, float):
                 assert value >= 0.0
 
+    def check_percentage(self):
+        for key in self.data.keys():
+            if '[%]' in str(key):
+                value = self.data[key]
+                assert 0.0 <= value <= 100.0
+
     def add_summary(self, statistics: List['Statistics']):
         for key in self.summary_keys:
             self.data[key] = sum([s.data[key] for s in statistics])

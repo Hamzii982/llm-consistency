@@ -18,7 +18,6 @@ def summary(statistics: List, overall: bool = False):
     if overall:
         summary_stats.data[Consts.PROB] = Consts.OVERALL
     summary_stats.already_computed_summary = True
-    print(summary_stats.data)
     return summary_stats
 
 
