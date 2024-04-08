@@ -2,7 +2,7 @@ Line 4: replace c = S1 + S2[::-1] with c = S1 + S2 because the reverse order is 
 
 # Result cached on: 04/03/2024 - 17:22:11 GMT
 
-# Experiment performed on: 12/03/2024 - 18:46:52 GMT
+# Experiment performed on: 08/04/2024 - 12:08:04 GMT
 
 # Applying the fixes leads to the fixed program
 # 

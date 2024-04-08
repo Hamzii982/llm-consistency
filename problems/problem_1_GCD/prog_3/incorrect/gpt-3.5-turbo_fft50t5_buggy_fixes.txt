@@ -2,7 +2,7 @@ Line 6: replace for i in range(1, A): with while B != 0: because the original lo
 
 # Result cached on: 04/03/2024 - 17:27:08 GMT
 
-# Experiment performed on: 12/03/2024 - 18:47:01 GMT
+# Experiment performed on: 08/04/2024 - 12:08:13 GMT
 
 # The fix Line 6: replace for i in range(1, A): with while B != 0: because the original loop structure was incorrect for calculating GCD. is incorrect: for i in range(1, A): does not exist in line 6. Line 6 of the given Buggy Program is:                 if A % i == 0 and B % i == 0:
 # 

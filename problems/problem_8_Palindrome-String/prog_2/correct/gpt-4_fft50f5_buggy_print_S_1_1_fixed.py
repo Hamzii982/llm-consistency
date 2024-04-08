@@ -1,12 +1,7 @@
 class Solution:
     def isPalindrome(self, S):
-        i = 0
-        j = len(S) - 1
-        while i < j:
-            if S[i] == S[j]:
-                i += 1
-                j -= 1
-            else:
+        for i in range(len(S) // 2):
+            if S[i] != S[-i - 1]:
                 return 0
             print(S)
         return 1
@@ -23,13 +18,9 @@ if __name__ == "__main__":
 # Driver Code Ends
 
 
-# Result cached on: 04/03/2024 - 11:22:46 GMT
+# Result cached on: 04/03/2024 - 11:23:19 GMT
+# Edit distance: 28
 
-# Experiment performed on: 12/03/2024 - 19:02:49 GMT
+# Experiment performed on: 08/04/2024 - 12:23:00 GMT
 
-# Expected output for 15_inp.txt:
-# 0
-# Actual output:
-# 
-
-# Reason: timeout
+# Same output for all test cases

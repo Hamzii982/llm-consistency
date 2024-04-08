@@ -2,7 +2,7 @@ Line 5: replace "check(s, si + 1, ri - 1)" with "return check(s, si + 1, ri - 1)
 
 # Result cached on: 04/03/2024 - 11:25:22 GMT
 
-# Experiment performed on: 12/03/2024 - 18:47:24 GMT
+# Experiment performed on: 08/04/2024 - 12:08:37 GMT
 
 # Fixed program: 
 # class Solution:

@@ -15,7 +15,7 @@ class Consts(Enum):
     CONSISTENT_PROG_NO_TRANS = 'Consistent program (removed trans)'
     CORRECT_FIXES = 'Correct fixes (program + variants)'
     CORRECT_FIXES_NO_TRANS = 'Correct fixes (removed trans) (program + variants)'
-    CORRECT_FIXES_PERCENT = 'Correct fixes [%]'
+    CORRECT_FIXES_PERCENT = 'Correct fixes (with/without trans) [%]'
     CORRECT_FIXES_PROG = 'Correct fixes program'
     CORRECT_FIXES_NO_TRANS_PROG = 'Correct fixes (removed trans) program'
     CORRECT_FIXES_VARIANTS = 'Correct fixes variants'

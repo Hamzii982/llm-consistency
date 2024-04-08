@@ -4,7 +4,7 @@ Line 14: remove entirely because the special case for N = 6 is not necessary and
 
 # Result cached on: 01/03/2024 - 20:28:10 GMT
 
-# Experiment performed on: 12/03/2024 - 18:47:32 GMT
+# Experiment performed on: 08/04/2024 - 12:08:45 GMT
 
 # Fixed program: 
 # class Solution:

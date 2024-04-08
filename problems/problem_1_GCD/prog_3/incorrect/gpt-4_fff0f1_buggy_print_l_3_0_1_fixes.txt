@@ -19,7 +19,7 @@ Line 20: remove entirely because the list 'l' is not needed in the fixed program
 
 # Result cached on: 09/02/2024 - 15:45:08 GMT
 
-# Experiment performed on: 12/03/2024 - 18:47:14 GMT
+# Experiment performed on: 08/04/2024 - 12:08:27 GMT
 
 # The fix Line 3: replace "def gcd(self, A, B):" with "def gcd(self, A, B):" because the function definition is the same but the implementation is different. is incorrect: the lines which remained unchanged should not be listed
 # 

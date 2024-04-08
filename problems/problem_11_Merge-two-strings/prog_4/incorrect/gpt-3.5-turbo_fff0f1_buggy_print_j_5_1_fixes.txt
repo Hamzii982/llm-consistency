@@ -2,7 +2,7 @@ Line 6: replace c = S1 + S2[::-1] with c = S1 + S2[::-1] + S1[tis:] because the 
 
 # Result cached on: 29/01/2024 - 20:56:27 GMT
 
-# Experiment performed on: 12/03/2024 - 18:46:22 GMT
+# Experiment performed on: 08/04/2024 - 12:07:35 GMT
 
 # The fix Line 6: replace c = S1 + S2[::-1] with c = S1 + S2[::-1] + S1[tis:] because the original line does not handle the case when len(S1) <= len(S2). is incorrect: the line 6 was not changed
 # 

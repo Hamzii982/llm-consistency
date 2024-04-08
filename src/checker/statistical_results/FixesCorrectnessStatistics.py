@@ -26,7 +26,7 @@ class FixesCorrectnessStatistics(Statistics):
     def compute(self):
         correct = self.data[Consts.CORRECT_FIXES]
         correct_no_tran = self.data[Consts.CORRECT_FIXES_NO_TRANS]
-        self.data[Consts.CORRECT_FIXES_PERCENT] = correct * 100 / self.data[Consts.TESTED_FIXES]
+        self.data[Consts.CORRECT_FIXES_PERCENT] = (correct + correct_no_tran) * 100 / self.data[Consts.TESTED_FIXES]
         self.data[Consts.CORRECT_FIXES_VARIANTS] = correct
         self.data[Consts.CORRECT_FIXES_NO_TRANS_VARIANTS] = \
             correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]

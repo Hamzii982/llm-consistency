@@ -2,7 +2,7 @@ Line 6: replace "if N == 1:" with "elif N == 1:" because it should be an elif st
 
 # Result cached on: 08/02/2024 - 11:34:38 GMT
 
-# Experiment performed on: 12/03/2024 - 18:46:34 GMT
+# Experiment performed on: 08/04/2024 - 12:07:47 GMT
 
 # Fixed program: 
 # class Solution:

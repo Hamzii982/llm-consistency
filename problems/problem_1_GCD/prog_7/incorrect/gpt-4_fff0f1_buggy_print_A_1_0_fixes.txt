@@ -4,7 +4,7 @@ Line 5: replace "print(A)" with "print(B)" because the debugging statement shoul
 
 # Result cached on: 09/02/2024 - 15:39:49 GMT
 
-# Experiment performed on: 12/03/2024 - 18:47:13 GMT
+# Experiment performed on: 08/04/2024 - 12:08:25 GMT
 
 # The fix Line 6: replace return self.gcd(A, B % A) with return self.gcd(B % A, A) because the recursive call should swap the arguments and take the modulus of B and A, not A and B. is incorrect: return self.gcd(A, B % A) does not exist in line 6. Line 6 of the given Buggy Program is:             print(A)
 # The fix Line 5: replace print(A) with print(B) because the debugging statement should print B, not A. is incorrect: the line 5 was not changed

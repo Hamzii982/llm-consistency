@@ -8,7 +8,7 @@ Line 8: replace "c += 1" with "i += 1" because we need to increment i in each it
 
 # Result cached on: 04/03/2024 - 11:20:36 GMT
 
-# Experiment performed on: 12/03/2024 - 18:47:20 GMT
+# Experiment performed on: 08/04/2024 - 12:08:33 GMT
 
 # The fix Line 4: replace "for i in range(1, n + 1):" with "i = 1 is incorrect: the explanation is missing
 # The fix Line -1: while i * i <= n:" because the original loop was iterating over all numbers from 1 to n, which does not meet the expected time complexity of O(sqrt(N)). is incorrect: 
