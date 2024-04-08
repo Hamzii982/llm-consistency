@@ -1,4 +1,5 @@
 from src.checker.statistical_results.Constants import Consts
+from src.checker.statistical_results.StatisticsType import StatisticsType
 from src.runner.Settings import Settings
 from src.checker.statistical_results.Statistics import Statistics
 
@@ -22,14 +23,4 @@ class ConsistencyStatistics(Statistics):
         self.summary_keys += [Consts.VARIANTS, Consts.CONSISTENT_PROG_TRANS, Consts.CONSISTENT_PROG_NO_TRANS,
                               Consts.INCONSISTENT_PROG, Consts.NOT_APPLICABLE, Consts.CONSISTENT_FIXES,
                               Consts.INCONSISTENT_FIXES, Consts.INVALID_FIXES]
-
-    def compute(self):
-        with_trans = self.data[Consts.CONSISTENT_PROG_TRANS]
-        without_trans = self.data[Consts.CONSISTENT_PROG_NO_TRANS]
-        variants = self.data[Consts.VARIANTS]
-        self.data[Consts.CONSISTENT_PROG] = with_trans + without_trans
-        self.data[Consts.CONSISTENT_PROG_PERCENT] = (with_trans + without_trans) * 100 / variants
-        self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / variants
-
-        self.check_non_negative()
-        self.check_percentage()
+        self.types.add(StatisticsType.CONSISTENCY)

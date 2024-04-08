@@ -25,6 +25,7 @@ class Consts(Enum):
     CORRECT_PROGS_PERCENT = 'Correct fixed programs [%]'
     CORRECT_VARIANTS = 'Correct fixed variants'
     DISTANCE_PROG = 'Edit distance fixed program'
+    DISTANCE_VARIANTS = 'Edit distance variants'
     INC = 'Incremental prompting'
     INCONSISTENT_FIXES = 'Inconsistent fixes'
     INCONSISTENT_PROG = 'Inconsistent program'

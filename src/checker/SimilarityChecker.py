@@ -96,5 +96,5 @@ class SimilarityChecker(Checker):
 
         for fixed_variant in fixed_variants:
             if os.path.exists(fixed_variant):
-                stats.edit_distances_variants.append(get_edit_distance(fixed_variant))
+                stats.data[Consts.DISTANCE_VARIANTS].append(get_edit_distance(fixed_variant))
         return stats

@@ -2,7 +2,6 @@ from copy import deepcopy
 from typing import List
 
 from src.checker.statistical_results.Constants import Consts
-from src.checker.statistical_results.MergedStatistics import MergedStatistics
 from src.checker.statistical_results.Statistics import Statistics
 
 
@@ -21,12 +20,12 @@ def summary(statistics: List, overall: bool = False):
     return summary_stats
 
 
-def merge(stats: Statistics, other_stats: Statistics) -> MergedStatistics:
+def merge(stats: Statistics, other_stats: Statistics) -> Statistics:
     assert stats.data[Consts.SETTINGS] == other_stats.data[Consts.SETTINGS]
     assert stats.data[Consts.PROB] == other_stats.data[Consts.PROB]
     assert stats.data[Consts.PROG] == other_stats.data[Consts.PROG]
-    result = MergedStatistics(stats.data[Consts.SETTINGS], stats.data[Consts.PROB], stats.data[Consts.PROG],
-                              stats, other_stats)
+    result = Statistics(stats.data[Consts.SETTINGS], stats.data[Consts.PROB], stats.data[Consts.PROG])
+    result.types = result.types.union(stats.types, other_stats.types)
     result.data = stats.data.copy()
     result.data.update(other_stats.data)
     result.mandatory_keys = unique(stats.mandatory_keys + other_stats.mandatory_keys)
