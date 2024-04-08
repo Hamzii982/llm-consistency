@@ -52,3 +52,7 @@ class Statistics(ABC):
             self.data[key] = sum([s.data[key] for s in statistics])
         if not self.already_computed_summary:
             self.compute()
+
+    def new_data(self) -> Dict:
+        return dict([(key, self.data[key]) for key in self.data.keys() if key is not Consts.PROB and
+                     key is not Consts.PROG])

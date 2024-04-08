@@ -9,9 +9,12 @@ class MergedStatistics(Statistics):
         self.stats1 = stats1
         self.stats2 = stats2
 
+    def __str__(self) -> str:
+        return '\n'.join(self.data.values())
+
     def compute(self):
         if not self.already_computed_summary:
             self.stats1.compute()
             self.stats2.compute()
-            self.data = self.stats1.data.copy()
-            self.data.update(self.stats2.data)
+            self.data.update(self.stats1.new_data())
+            self.data.update(self.stats2.new_data())
