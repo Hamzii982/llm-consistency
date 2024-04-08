@@ -133,8 +133,10 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         fixed_program_name = os.path.basename(llm_fixed_program_path)
         if fixed_program_name in os.listdir(correct_folder):
             stats.data[Consts.CORRECT_PROG] = 1
+            stats.data[Consts.INCORRECT_PROG] = 0
         elif fixed_program_name in os.listdir(incorrect_folder):
             stats.data[Consts.INCORRECT_PROG] = 1
+            stats.data[Consts.CORRECT_PROG] = 0
 
         assert (stats.data[Consts.TESTED_PROGS] == stats.data[Consts.CORRECT_PROGS] + stats.incorrect)
         return stats

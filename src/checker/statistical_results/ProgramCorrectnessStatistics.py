@@ -7,14 +7,14 @@ class ProgramCorrectnessStatistics(Statistics):
 
     def __init__(self, settings: Settings, problem: str = '', program: str = ''):
         super().__init__(settings, problem, program)
-        self.data[Consts.TESTCASES] = 0
-        self.data[Consts.TESTED_PROGS] = 0
-        self.data[Consts.CORRECT_PROGS] = 0
-        self.data[Consts.CORRECT_PROGS_PERCENT] = 0
-        self.data[Consts.CORRECT_PROG] = 0
-        self.data[Consts.INCORRECT_PROG] = 0
-        self.data[Consts.CORRECT_VARIANTS] = 0
-        self.data[Consts.INCORRECT_VARIANTS] = 0
+        self.data[Consts.TESTCASES] = -1
+        self.data[Consts.TESTED_PROGS] = -1
+        self.data[Consts.CORRECT_PROGS] = -1
+        self.data[Consts.CORRECT_PROGS_PERCENT] = -1
+        self.data[Consts.CORRECT_PROG] = -1
+        self.data[Consts.INCORRECT_PROG] = -1
+        self.data[Consts.CORRECT_VARIANTS] = -1
+        self.data[Consts.INCORRECT_VARIANTS] = -1
         self.mandatory_keys += [Consts.TESTED_PROGS, Consts.CORRECT_PROGS_PERCENT]
         self.summary_keys += [Consts.TESTED_PROGS, Consts.TESTCASES, Consts.CORRECT_PROGS, Consts.CORRECT_PROG,
                               Consts.INCORRECT_PROG]
