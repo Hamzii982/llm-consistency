@@ -1,18 +1,18 @@
-\section{Overview}
+\section{Overview}\label{Overview}
 
 In this section, we describe the inputs required by our technique (\secref{Inputs}) and give a high level overview of its main components (\secref{Components}). The details follow in \secref{Testing LLMs}.
 
 \subsection{Inputs}\label{Inputs}
 
-Our technique takes as inputs: (1) a problem description given in natural language (i.e., a~Python assignment), (2) a~(potentially incorrect) solution for it (i.e., a~Python program written by a student), (3) a set of test cases (input-output pairs) that a \textit{correct} implementation of the solution should fulfil, and (4) a~grammar in which the fixes proposed by the LLM should be expressed (this is necessary for automatically checking their correctness \textit{without} having to understand the semantics of natural language sentences).
+Our technique takes as inputs: (1) a problem description given in natural language (i.e., a~Python assignment), (2) a~(potentially incorrect) solution for it (i.e., a~Python program written by a student), (3) a set of test cases (input-output pairs) that a \textit{correct} implementation of the solution should fulfil, and (4) a~grammar in which the fixes proposed by the LLM should be expressed (this is necessary for automatically checking their correctness \textit{without} having to understand the semantics of sentences in natural language).
 
 \subsection{Components}\label{Components}
 
-\figref{Overview} presents the main components of our approach.
+\figref{Technique Overview} presents the main components of our approach.
 
 \begin{figure}[t]
 \centering
 \includegraphics[scale=0.27,clip]{figures/overview.pdf}
 \caption{The main components of our approach, represented as dark blue boxes. The arrows depict data and the yellow squares show additional constraints included in the prompts.}
-\label{Overview}
+\label{Technique Overview}
 \end{figure}
