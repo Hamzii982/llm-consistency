@@ -4,19 +4,19 @@
 \begin{array}{@{}lll@{}}
 <\mathtt{output}> & ::= & \text{Line} <\mathtt{number}>:<\mathtt{fix}> \text{because} <\mathtt{reason}>  \\
 <\mathtt{fix}> & ::= & <\mathtt{create}> | <\mathtt{replace}> | <\mathtt{remove}> \\
-<\mathtt{create}> & ::= & \text{create new line and add} <\mathtt{indentation}> <\mathtt{stmt}> \\ 
+<\mathtt{create}> & ::= & \text{create new line and add} <\mathtt{indent}> <\mathtt{stmt}> \\ 
 <\mathtt{replace}> & ::= & \text{replace} <\mathtt{stmt}> \text{with} <\mathtt{stmt}> \\
 <\mathtt{remove}> & ::= & \text{remove entirely} \\
-<\mathtt{indentation}> & ::= & <\mathtt{whitespace}>^* \\
+<\mathtt{indent}> & ::= & <\mathtt{whitespace}>^* \\
 <\mathtt{stmt}> & ::= & \text{while} <\mathtt{expr}> | \: \text{for} <\mathtt{expr}> | \\
 & & \text{if} <\mathtt{expr}> | \: \text{elif} <\mathtt{expr}> | \\
 & & \text{return} <\mathtt{expr}> | \: \text{print(} <\mathtt{expr}>\text{)} \: | \\
 & & \text{class} <\mathtt{name}> | \: \text{def} <\mathtt{expr}> | \\
 & & <\mathtt{var}>^+ <\mathtt{op}> <\mathtt{expr}>^+ | \\
-& & <\mathtt{var}>^+ <\mathtt{op}> <\mathtt{conditional}>^+ | \\ 
+& & <\mathtt{var}>^+ <\mathtt{op}> <\mathtt{cond}>^+ | \\ 
 & & <\mathtt{var}>.<\mathtt{fct \: call}> \\
 <\mathtt{op}> & ::= & = | += | -= \\
-<\mathtt{conditional}> & ::= & \text{if} <\mathtt{expr}> \text{else} <\mathtt{expr}> \\
+<\mathtt{cond}> & ::= & \text{if} <\mathtt{expr}> \text{else} <\mathtt{expr}> \\
 \end{array}
 \]
 \caption{Executable grammar for describing Python fixes, in a notation inspired from EBNF. For presentation purposes, we omit the quotes for the literals.}
