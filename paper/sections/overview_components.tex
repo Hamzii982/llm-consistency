@@ -1,5 +1,12 @@
 \subsection{Components} \label{Components}
 
+\begin{figure}[t]
+\centering
+\includegraphics[scale=0.38,clip]{figures/overview_correctness.pdf}
+\caption{The main components of our technique for checking \textit{correctness}, represented as dark blue boxes. The straight arrows depict data, the curved ones illustrate repetitive actions, and the yellow squares show additional constraints included in the prompts.}
+\label{Overview Correctness}
+\end{figure}
+
 Our framework allows one to perform three types of checks on the output produced by an LLM: \textit{correctness}, \textit{consistency}, and \textit{similarity} checks. These categories are discussed next.
 
 \medskip
@@ -10,15 +17,13 @@ Our framework allows one to perform three types of checks on the output produced
 \noindent
 \textbf{Consistency checking.}
 
-\medskip
-\noindent
-\textbf{Similarity checking.}
-
-
-
 \begin{figure}[t]
 \centering
-\includegraphics[scale=0.38,clip]{figures/overview_correctness.pdf}
-\caption{The main components of our technique for checking \textit{correctness}, represented as dark blue boxes. The straight arrows depict data, the curved ones illustrate repetitive actions, and the yellow squares show additional constraints included in the prompts.}
-\label{Overview Correctness}
+\includegraphics[scale=0.38,trim={600 50 0 350},clip]{figures/overview_similarity.pdf}
+\caption{\textit{Similarity} checker. The arrows depict data.}
+\label{Overview Similarity}
 \end{figure}
+
+\medskip
+\noindent
+\textbf{Similarity checking.} \figref{Overview Similarity} displays our similarity checker.
