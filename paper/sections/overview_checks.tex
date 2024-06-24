@@ -19,13 +19,20 @@ In a second step, the fixes checker tests the \textit{semantics} of the fixes, t
 
 The two correctness checks from \figref{Overview Correctness} can be performed independently or subsequently. In the second case, the "Correct fixed program" resulting from the program correctness check is used as the "Fixed program" for the fixes checker. Our evaluation assesses the impact of these two configurations in increasing the reliability of the LLM's responses (\secref{Evaluation}). 
 
+\begin{figure}[t]
+\centering
+\includegraphics[scale=0.3,trim={80 130 180 0},clip]{figures/overview_consistency.pdf}
+\caption{\textit{Consistency} checker for the fixed program (left) and for the fixes (right). The elements have the same meaning as in \figref{Overview Correctness}.}
+\label{Overview Similarity}
+\end{figure}
+
 \medskip
 \noindent
 \textbf{Consistency checking.}
 
 \begin{figure}[t]
 \centering
-\includegraphics[scale=0.38,trim={0 250 400 50},clip]{figures/overview_similarity.pdf}
+\includegraphics[scale=0.34,trim={0 250 400 50},clip]{figures/overview_similarity.pdf}
 \caption{\textit{Similarity} checker. The elements have the same meaning as in \figref{Overview Correctness}.}
 \label{Overview Similarity}
 \end{figure}
