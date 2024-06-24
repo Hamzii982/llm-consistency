@@ -15,10 +15,9 @@ Our framework allows one to perform three types of checks on the output produced
 
 The \textit{fixes correctness checker} constructs the \textit{fixes prompt}, which asks the LLM to explain all the modifications it made to transform the buggy program into the fixed program. These fixes should be expressed based on the grammar from \figref{Grammar}. For each fix that does not follow the grammar, the checker reports an error to the LLM and provides a \textit{hint}, which describes the problem and suggests a possible rephrasing that would respect the grammar. This process is repeated until a~predefined bound is reached (3 in our evaluation) or until all the fixes fulfil the grammar. Note that the issues summarized by the hints can be seen as \textit{syntactic errors} in the fixes. 
 
+In a second step, the fixes checker tests the \textit{semantics} of the fixes, that is, it \textit{applies} them in the corresponding lines of the buggy program (the grammar is executable, so the fixes refer to actual Python statements) and checks if the resulting program equals the fixed program. More technical details about this phase are given in \secref{Executable Grammar}.
 
-More details about how the grammar is used for actually 
-
-The two correctness checks can be applied independently or subsequently. In the second case, the "Fixed program" from \figref{Overview Correctness} is actually the "Correct fixed program" obtained by first performing the program correctness check. Our evaluation assesses the impact of these two configurations in increasing the reliability of the LLM's responses (\secref{Evaluation}). 
+The two correctness checks from \figref{Overview Correctness} can be performed independently or subsequently. In the second case, the "Correct fixed program" resulting from the program correctness check is used as the "Fixed program" for the fixes checker. Our evaluation assesses the impact of these two configurations in increasing the reliability of the LLM's responses (\secref{Evaluation}). 
 
 \medskip
 \noindent
