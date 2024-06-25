@@ -22,13 +22,15 @@ The two correctness checks from \figref{Overview Correctness} can be performed i
 \begin{figure}[t]
 \centering
 \includegraphics[scale=0.3,trim={60 130 180 0},clip]{figures/overview_consistency.pdf}
-\caption{\textit{Consistency} checker for the fixed program (left) and for the fixes (right). The elements have the same meaning as in \figref{Overview Correctness}.}
-\label{Overview Similarity}
+\caption{Overview of our technique  for checking the \textit{consistency} of the fixed program (left) and of the fixes (right). The notation is similar to \figref{Overview Correctness}.}
+\label{Overview Consistency}
 \end{figure}
 
 \medskip
 \noindent
-\textbf{Consistency checking.} Another important aspect to assess is the consistency of the answers.
+\textbf{Consistency checking.} Another very important aspect that our technique can check is the \textit{consistency} of the answers. That is, for two buggy programs that contain exactly the same errors, we expect the LLM to provide the same fixed program and the same list of fixes. In the area of programming education, if two students submit very similar solutions that have the same mistakes, they both should receive the same feedback (and implicitly the same grade).
+
+\figref{Overview Consistency} differential testing~\cite{McKeeman1998}
 
 \begin{figure}[t]
 \centering
