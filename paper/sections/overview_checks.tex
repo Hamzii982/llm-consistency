@@ -22,15 +22,15 @@ The two correctness checks from \figref{Overview Correctness} can be performed i
 \begin{figure}[t]
 \centering
 \includegraphics[scale=0.3,trim={60 130 180 0},clip]{figures/overview_consistency.pdf}
-\caption{Overview of our technique  for checking the \textit{consistency} of the fixed program (left) and of the fixes (right). The notation is similar to \figref{Overview Correctness}.}
+\caption{Our approach for checking the \textit{consistency} of the fixed program (left) and of the fixes (right). The repair prompt and the fixes prompt are constructed as shown in \figref{Overview Correctness}. The notation is similar to the one from \figref{Overview Correctness}.}
 \label{Overview Consistency}
 \end{figure}
 
 \medskip
 \noindent
-\textbf{Consistency checking.} Another very important aspect that our technique can check is the \textit{consistency} of the answers. That is, for two buggy programs that contain exactly the same errors, we expect the LLM to provide the same fixed program and the same list of fixes. In the area of programming education, if two students submit very similar solutions that have the same mistakes, they both should receive the same feedback (and implicitly the same grade).
+\textbf{Consistency checking.} Another very important aspect that our technique can check is the \textit{consistency} of the answers. That is, for two buggy programs that contain exactly the same errors, we expect the LLM to provide the same fixed program and the same list of fixes. In the context of programming education, if two students submit very similar solutions that have the same mistakes, they should both receive the same feedback (and implicitly the same grade). A student who resubmits a~previous assignment, without fixing the bugs already reported by the teaching assistant, should also obtain a consistent response.
 
-\figref{Overview Consistency} differential testing~\cite{McKeeman1998}
+\figref{Overview Consistency} presents our approach for checking consistency based on differential testing~\cite{McKeeman1998}. Starting from the buggy program, we first generate a set of variants (i.e., modified programs) that all contain the original errors. We obtain these by applying various \textit{error-preserving transformations} that we defined (e.g., inserting print statements --- see \secref{Transformations} for more details on how we construct the test oracles automatically). We then compare the LLM's outputs for the original buggy program and for its modified variant. Our non-ambiguous grammar (from \figref{Grammar}) significantly simplifies the consistency checking for the fixes, as it enables direct equality comparisons.
 
 \begin{figure}[t]
 \centering
