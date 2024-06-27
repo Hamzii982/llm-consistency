@@ -167,6 +167,49 @@ series = {NIPS '20}
   pages={323-325},
   keywords={Chatbots;Task analysis;Feedback Generation;Automated Feedback;Large Language Model;Feedback Effectiveness},
   doi={10.1109/ICALT58122.2023.00100}}
+  
+@article{Leinonen2022,
+  title={Using Large Language Models to Enhance Programming Error Messages},
+  author={Juho Leinonen and Arto Hellas and Sami Sarsa and Brent N. Reeves and Paul Denny and James Prather and Brett A. Becker},
+  journal={Proceedings of the 54th ACM Technical Symposium on Computer Science Education V. 1},
+  year={2022},
+  url={https://api.semanticscholar.org/CorpusID:253080791}
+}
+
+@inproceedings{Li2024,
+author = {Li, Ziyu and Shin, Donghwan},
+title = {Mutation-based Consistency Testing for Evaluating the Code Understanding Capability of LLMs},
+year = {2024},
+isbn = {9798400705915},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3644815.3644946},
+doi = {10.1145/3644815.3644946},
+abstract = {Large Language Models (LLMs) have shown remarkable capabilities in processing both natural and programming languages, which have enabled various applications in software engineering, such as requirement engineering, code generation, and software testing. However, existing code generation benchmarks do not necessarily assess the code understanding performance of LLMs, especially for the subtle inconsistencies that may arise between code and its semantics described in natural language.In this paper, we propose a novel method, called Mutation-based Consistency Testing (MCT), to systematically assess the code understanding performance of LLMs, particularly focusing on subtle differences between code and its descriptions, by introducing code mutations to existing code generation datasets. Code mutations are small changes that alter the semantics of the original code, creating a mismatch with the natural language description. MCT uses different types of code mutations, such as operator replacement and statement deletion, to generate inconsistent code-description pairs. MCT then uses these pairs to test the ability of LLMs to detect the inconsistencies correctly.We conduct a case study on the two popular LLMs, GPT-3.5 and GPT-4, using the state-of-the-art code generation benchmark, HumanEval-X, which consists of 164 programming problems written in six programming languages (Python, C++, Java, Go, JavaScript, and Rust). The results show that the LLMs have significant variations in their code understanding performance and that they have different strengths and weaknesses depending on the mutation type and language. We further explain conditions under which the LLMs result in correct answers using input characteristics (e.g., number of tokens) and investigate to what extent the test results can be improved using one-shot prompts (i.e., providing an additional example). Our MCT method and the case study results provide valuable implications for future research and development of LLM-based software engineering.},
+booktitle = {Proceedings of the IEEE/ACM 3rd International Conference on AI Engineering - Software Engineering for AI},
+pages = {150–159},
+numpages = {10},
+keywords = {large language models, software engineering, mutation analysis},
+location = {Lisbon, Portugal},
+series = {CAIN '24}
+}
+
+@inproceedings{Joshi2023,
+author = {Joshi, Harshit and Sanchez, Jos\'{e} Cambronero and Gulwani, Sumit and Le, Vu and Radi\v{c}ek, Ivan and Verbruggen, Gust},
+title = {Repair is nearly generation: multilingual program repair with LLMs},
+year = {2023},
+isbn = {978-1-57735-880-0},
+publisher = {AAAI Press},
+url = {https://doi.org/10.1609/aaai.v37i4.25642},
+doi = {10.1609/aaai.v37i4.25642},
+abstract = {Most programmers make mistakes when writing code. Some of these mistakes are small and require few edits to the original program - a class of errors recently termed last mile mistakes. These errors break the flow for experienced developers and can stump novice programmers. Existing automated repair techniques targeting this class of errors are language-specific and do not easily carry over to new languages. Transferring symbolic approaches requires substantial engineering and neural approaches require data and retraining. We introduce RING, a multilingual repair engine powered by a large language model trained on code (LLMC) such as Codex. Such a multilingual engine enables a flipped model for programming assistance, one where the programmer writes code and the AI assistance suggests fixes, compared to traditional code suggestion technology. Taking inspiration from the way programmers manually fix bugs, we show that a prompt-based strategy that conceptualizes repair as localization, transformation, and candidate ranking, can successfully repair programs in multiple languages with minimal effort. We present the first results for such a multilingual repair engine by evaluating on 6 different languages and comparing performance to language-specific repair engines. We show that RING can outperform language- specific repair engines for three of these languages.},
+booktitle = {Proceedings of the Thirty-Seventh AAAI Conference on Artificial Intelligence and Thirty-Fifth Conference on Innovative Applications of Artificial Intelligence and Thirteenth Symposium on Educational Advances in Artificial Intelligence},
+articleno = {573},
+numpages = {10},
+series = {AAAI'23/IAAI'23/EAAI'23}
+}
+
+
 
 
 
