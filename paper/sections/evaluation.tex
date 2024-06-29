@@ -4,15 +4,15 @@ In this section, we evaluate our technique on two state-of-the-art LLMs, ChatGPT
 
 \medskip
 \noindent
-\textbf{Benchmarks selection.} We used the same benchmarks as the closest related work~\cite{PhungEDM2023}, i.e., 25 buggy submissions from geeksforgeeks.org~\cite{Geeksforgeeks}, corresponding to five introductory Python programming problems (5 submissions per problem). These problems require one to: compute the greatest common divisor of two positive integers (GCD), calculate the Fibonacci series up to a bound (Fibo), given a~positive integer, compute its number of divisors that are divisible by 3 (Div3), check if a string is palindrome (Palindrom), and merge two strings by alternating their characters (Merge).
+\textbf{Benchmarks selection.} We used the same benchmarks as the closest related work~\cite{PhungEDM2023}, i.e., 25 buggy submissions from geeksforgeeks.org~\cite{Geeksforgeeks} for five Python programming problems (5 submissions per problem). These problems require one to: compute the greatest common divisor of two positive integers (GCD), calculate the Fibonacci series up to a bound (Fibo), given a~positive integer, compute its number of divisors that are divisible by 3 (Div3), check if a string is palindrome (Pali), and merge two strings by alternating their characters (Merge). They are summarized in \tabref{Benchmarks}, columns 1-2.
 
 \input{tables/benchmarks}
 
 \medskip
 \noindent
-\textbf{Experimental setup.} For each of the 25 buggy programs, we exhaustively applied the print transformation (see \secref{Transformations}), i.e., by using \textit{each} local variable and \textit{each} parameter in a~separate print statement. This resulted in a total of \todo{x} variants. However, for evaluation purposes we \textit{randomly} selected only 4 variants per program. geeksforgeeks.org also provides test cases for each problem, so we used in our experiments all the available test cases. \tabref{Benchmarks} provides an overview. 
+\textbf{Experimental setup.} For each of the 25 buggy programs, we exhaustively applied the print transformation (see \secref{Transformations}), i.e., by using \textit{each} local variable and \textit{each} parameter in a~separate print statement. This resulted in a total of 1315 variants. However, due to time constraints, we \textit{randomly} selected only 4 variants per program for our evaluation. geeksforgeeks.org also provides test cases for each problem and we used all of them in our experiments. Columns 3-4 from \tabref{Benchmarks} show the actual number of variants and of tests per program, respectively. 
 
-Our implementation uses ChatGPT's Python API and sets its temperature parameter to 0, to improve predictability. The evaluation was conducted on a machine with Apple M1 and 16 GB of memory, from $29^{th}$ of January until $5^{th}$ of March 2024. The results are publicly available\footnote{The link was removed for double-blind review.} and include the exact dates, to enable the OpenAI developers to identify the actual versions of the tested LLMs. We considered 4 different configurations of our tool, summarized in \tabref{Configurations}.
+Our implementation uses ChatGPT's Python API and sets its temperature parameter to 0, to improve predictability. The evaluation was conducted on a machine with Apple M1 and 16 GB of memory, from $29^{th}$ of January until $5^{th}$ of March 2024. The results are publicly available\footnote{The link was removed for double-blind review.} and include the exact dates, to enable the OpenAI developers to identify the actual versions of the tested LLMs. We considered 4 different configurations of our tool, presented in \tabref{Configurations}.
 
 \medskip
 \noindent
