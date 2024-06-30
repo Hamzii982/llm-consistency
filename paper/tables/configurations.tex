@@ -1,17 +1,18 @@
 \begin{table}
-\caption{Configurations of our tool. C1 is the base configuration.
+\caption{Configurations of our tool. C1 is the baseline. C2-C5 use 5 attempts for checking the fixed program and/or the fixes.
 }
 \label{Configurations}
-\scalebox{0.695}{%
+\scalebox{0.9}{%
 \begin{tabular}{@{}cccc@{}}
 \toprule
-{\thead Configuration} & {\thead ?} & {\thead ?} & {\thead ?} \\[-0.3em] 
+{\thead Configuration} & {\thead Check fixed program} & {\thead Check fixes} & {\thead Incremental prompting} \\[-0.3em] 
 \midrule          
                                     
-C1 & & & \\ 
-C2 & & & \\ 
-C3 & & & \\ 
-C4 & & & \\ 
+C1 & false & false & false\\ 
+C2 & \textbf{true} & false & false \\ 
+C3 & false & \textbf{true} & false \\ 
+C4 & \textbf{true} & \textbf{true} & false \\ 
+C5 & \textbf{true} & \textbf{true} & \textbf{true} \\ 
 
 \bottomrule
 
