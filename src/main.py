@@ -260,11 +260,13 @@ def main():
     # summary_statistics(all_settings_35, transformation)
     # summary_statistics(all_settings_4, transformation)
 
-    merged_statistics(all_settings_35, transformation, minimal=False)
-    merged_statistics(all_settings_4, transformation, minimal=False)
+    # merged_statistics(all_settings_35, transformation, minimal=False)
+    # merged_statistics(all_settings_4, transformation, minimal=False)
 
-    merged_statistics(all_settings_35, transformation, minimal=True)
-    merged_statistics(all_settings_4, transformation, minimal=True)
+    # merged_statistics(all_settings_35, transformation, minimal=True)
+    # merged_statistics(all_settings_4, transformation, minimal=True)
+
+    run_and_check([program_fixes_incremental_35], transformation)
 
 
 if __name__ == '__main__':

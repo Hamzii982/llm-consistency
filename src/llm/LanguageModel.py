@@ -94,7 +94,7 @@ class LanguageModel:
             return gpt_fixed_program
 
         if self.__incremental_prompting:
-            if gpt_fixed_program == 'Impossible':
+            if 'Impossible' in gpt_fixed_program:
                 if counter < self.__max_attempts:
                     counter = counter + 1
                     conversation.append({'role': 'assistant', 'content': gpt_fixed_program})
@@ -112,12 +112,12 @@ class LanguageModel:
         if matched:
             index = matched.start()
             gpt_fixed_program = gpt_fixed_program[index:]
-        else:
+        elif 'class Solution:' in gpt_fixed_program:
             gpt_fixed_program = gpt_fixed_program[gpt_fixed_program.index('class Solution:'):]
         start_index = index_start_driver_code(gpt_fixed_program)
         if start_index != -1:
             gpt_fixed_program = gpt_fixed_program[:start_index]  # remove the driver code and everything after it
-        gpt_fixed_program = gpt_fixed_program.replace('```', '')
+        gpt_fixed_program = gpt_fixed_program.replace('```', '').replace('python\n', '')
 
         program = ast.unparse(ast.parse(gpt_fixed_program))
         program += '\n\n\n' + test_driver  # (re)insert the driver code (the parser removes the comments)
