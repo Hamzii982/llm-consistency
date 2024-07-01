@@ -188,59 +188,67 @@ def main():
     generator: VariantGenerator = VariantGenerator([transformation])
     # generate(generator)
 
-    base_settings_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
-                                          percentage_for_validation=0, check_fixes=False, max_attempts=1)
+    base_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
+                                 percentage_for_validation=0, check_fixes=False, max_attempts=1)
 
-    settings_check_program_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
-                                                   check_fixed_program=True, percentage_for_validation=0.5,
-                                                   check_fixes=False, max_attempts=5)
+    program_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
+                                    check_fixed_program=True, percentage_for_validation=0.5,
+                                    check_fixes=False, max_attempts=5)
 
-    settings_check_fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
-                                                 check_fixed_program=False, percentage_for_validation=0,
-                                                 check_fixes=True, max_attempts=5)
+    fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
+                                  check_fixed_program=False, percentage_for_validation=0,
+                                  check_fixes=True, max_attempts=5)
 
-    settings_check_program_and_fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
-                                                             check_fixed_program=True, percentage_for_validation=0.5,
-                                                             check_fixes=True, max_attempts=5)
+    program_fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
+                                          check_fixed_program=True, percentage_for_validation=0.5,
+                                          check_fixes=True, max_attempts=5)
 
-    base_settings_4: Settings = Settings(model='gpt-4', incremental_prompting=False, check_fixed_program=False,
-                                         percentage_for_validation=0, check_fixes=False, max_attempts=1)
+    program_fixes_incremental_35: Settings = Settings(model='gpt-3.5-turbo',
+                                                      incremental_prompting=True,
+                                                      check_fixed_program=True,
+                                                      percentage_for_validation=0.5,
+                                                      check_fixes=True, max_attempts=5)
 
-    settings_check_program_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
-                                                  check_fixed_program=True, percentage_for_validation=0.5,
-                                                  check_fixes=False, max_attempts=5)
+    base_4: Settings = Settings(model='gpt-4', incremental_prompting=False, check_fixed_program=False,
+                                percentage_for_validation=0, check_fixes=False, max_attempts=1)
 
-    settings_check_fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
-                                                check_fixed_program=False, percentage_for_validation=0,
-                                                check_fixes=True, max_attempts=5)
+    program_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
+                                   check_fixed_program=True, percentage_for_validation=0.5,
+                                   check_fixes=False, max_attempts=5)
 
-    settings_check_program_and_fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
-                                                            check_fixed_program=True, percentage_for_validation=0.5,
-                                                            check_fixes=True, max_attempts=5)
+    fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
+                                 check_fixed_program=False, percentage_for_validation=0,
+                                 check_fixes=True, max_attempts=5)
 
-    all_settings_35: [Settings] = [base_settings_35, settings_check_program_35, settings_check_fixes_35,
-                                   settings_check_program_and_fixes_35]
-    all_settings_4: [Settings] = [base_settings_4, settings_check_program_4, settings_check_fixes_4,
-                                  settings_check_program_and_fixes_4]
+    program_fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
+                                         check_fixed_program=True, percentage_for_validation=0.5,
+                                         check_fixes=True, max_attempts=5)
 
-    # run_and_check(base_settings_35, transformation)
-    # copy_cached_results(base_settings_35, settings_check_fixes_35, ['.py'])
-    # delete_cached_results(settings_check_program_and_fixes_35, ['.txt'])
-    # check(base_settings_35, transformation)
-    # check(settings_check_fixes_35, transformation)
-    # delete_correctness_results([settings_check_program_and_fixes_35], ['.py', '.txt'], transformation)
-    # copy_cached_results(settings_check_program_35, settings_check_program_and_fixes_35, ['.py'])
-    # delete_cached_results([settings_check_program_and_fixes_35], ['.txt'])
-    # run_and_check([settings_check_fixes_35], transformation)
-    # run_and_check([settings_check_program_and_fixes_35], transformation)
+    program_fixes_incremental_4: Settings = Settings(model='gpt-4', incremental_prompting=True,
+                                                     check_fixed_program=True, percentage_for_validation=0.5,
+                                                     check_fixes=True, max_attempts=5)
 
-    # run_and_check([base_settings_4], transformation)
-    # run_and_check([settings_check_program_4], transformation)
-    # copy_cached_results(base_settings_4, settings_check_fixes_4, ['.py'])
-    # run_and_check([settings_check_fixes_4], transformation)
-    # copy_cached_results(settings_check_program_4, settings_check_program_and_fixes_4, ['.py'])
-    # delete_correctness_results([settings_check_program_and_fixes_4], ['.py', '.txt'], transformation)
-    # run_and_check([settings_check_program_and_fixes_4], transformation)
+    all_settings_35: [Settings] = [base_35, program_35, fixes_35, program_fixes_35, program_fixes_incremental_35]
+    all_settings_4: [Settings] = [base_4, program_4, fixes_4, program_fixes_4, program_fixes_incremental_4]
+
+    # run_and_check(base_35, transformation)
+    # copy_cached_results(base_35, fixes_35, ['.py'])
+    # delete_cached_results(program_fixes_35, ['.txt'])
+    # check(base_35, transformation)
+    # check(fixes_35, transformation)
+    # delete_correctness_results([program_fixes_35], ['.py', '.txt'], transformation)
+    # copy_cached_results(program_35, program_fixes_35, ['.py'])
+    # delete_cached_results([program_fixes_35], ['.txt'])
+    # run_and_check([fixes_35], transformation)
+    # run_and_check([program_fixes_35], transformation)
+
+    # run_and_check([base_4], transformation)
+    # run_and_check([program_4], transformation)
+    # copy_cached_results(base_4, fixes_4, ['.py'])
+    # run_and_check([fixes_4], transformation)
+    # copy_cached_results(program_4, program_fixes_4, ['.py'])
+    # delete_correctness_results([program_fixes_4], ['.py', '.txt'], transformation)
+    # run_and_check([program_fixes_4], transformation)
 
     # delete_correctness_results(all_settings_35 + all_settings_4, ['.py', '.txt'], transformation)
     # delete_consistency_results(all_settings_35 + all_settings_4, ['.py', '.txt'], transformation)
