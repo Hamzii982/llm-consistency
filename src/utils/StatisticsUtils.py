@@ -29,5 +29,6 @@ def merge(stats: Statistics, other_stats: Statistics) -> Statistics:
     result.data = stats.data.copy()
     result.data.update(other_stats.data)
     result.mandatory_keys = unique(stats.mandatory_keys + other_stats.mandatory_keys)
+    result.not_show = unique(stats.not_show + other_stats.not_show)
     result.summary_keys = unique(stats.summary_keys + other_stats.summary_keys)
     return result
