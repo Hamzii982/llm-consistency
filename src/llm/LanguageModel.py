@@ -83,7 +83,7 @@ class LanguageModel:
 
     def answer_fixed_program(self, program_path: str, problem_path: str, buggy_program_path: str, conversation: List,
                              test_driver: str, fixed_program: str = '', previous_answer: str = '',
-                             counter: int = 1) -> str:
+                             counter: int = 1, line_counter: int = 1) -> str:
 
         if fixed_program == '':
             gpt_fixed_program: str = self.__ask(conversation)
@@ -95,15 +95,15 @@ class LanguageModel:
 
         if self.__incremental_prompting:
             if 'Impossible' in gpt_fixed_program:
-                if counter < self.__max_attempts:
-                    counter = counter + 1
+                if line_counter < self.__max_attempts:
+                    line_counter = line_counter + 1
                     conversation.append({'role': 'assistant', 'content': gpt_fixed_program})
-                    prompt = PromptGenerator([os.path.join('prompts',
-                                                           'incremental_repair_instructions')]).get_prompt('<x>',
-                                                                                                           str(counter))
+                    prompt = PromptGenerator([os.path.join('prompts', 'incremental_repair_instructions')]). \
+                        get_prompt('<x>', str(line_counter))
                     conversation.append({'role': 'user', 'content': prompt})
                     return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
-                                                     test_driver, previous_answer=gpt_fixed_program, counter=counter)
+                                                     test_driver, previous_answer=gpt_fixed_program, counter=1,
+                                                     line_counter=line_counter)
                 else:
                     return gpt_fixed_program
 
@@ -119,7 +119,10 @@ class LanguageModel:
             gpt_fixed_program = gpt_fixed_program[:start_index]  # remove the driver code and everything after it
         gpt_fixed_program = gpt_fixed_program.replace('```', '').replace('python\n', '')
 
-        program = ast.unparse(ast.parse(gpt_fixed_program))
+        try:
+            program = ast.unparse(ast.parse(gpt_fixed_program))
+        except IndentationError:  # the gpt_fixed_program might not be a syntactically correct program
+            program = gpt_fixed_program
         program += '\n\n\n' + test_driver  # (re)insert the driver code (the parser removes the comments)
 
         tmp = os.path.join(program_path, 'tmp.py')
@@ -148,7 +151,8 @@ class LanguageModel:
                                             'Do not comment, do not explain.'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_program})
                 return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
-                                                 test_driver, previous_answer=gpt_fixed_program, counter=counter + 1)
+                                                 test_driver, previous_answer=gpt_fixed_program, counter=counter + 1,
+                                                 line_counter=line_counter)
         elif self.__independent_queries and counter < self.__max_attempts:
             validation_test_cases, test_testcases = self.__program_checker.program_to_testcases[program_path]
             result: CorrectnessResult = self.__program_checker.validate_file(tmp, validation_test_cases)
@@ -162,7 +166,8 @@ class LanguageModel:
                                                                     'I’m working on a new Python')
             conversation.append({'role': 'user', 'content': prompt_repair})
             return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
-                                             test_driver, previous_answer=gpt_fixed_program, counter=counter + 1)
+                                             test_driver, previous_answer=gpt_fixed_program, counter=counter + 1,
+                                             line_counter=line_counter)
 
         delete_file(tmp)
         return fixed_program
@@ -228,7 +233,7 @@ class LanguageModel:
             if not matched:
                 if self.__check_fixes:
                     prompt_incorrect_fixes += 'The output ' + gpt_fix + ' does not follow the expected format: ' \
-                                              '"Line" <Buggy Program line number>":" <fix> "because" <explanation> \n'
+                                                                        '"Line" <Buggy Program line number>":" <fix> "because" <explanation> \n'
                     continue
                 else:
                     lineno = -1  # default, to mark an error
@@ -242,7 +247,7 @@ class LanguageModel:
             except InvalidFixError as e:
                 if self.__check_fixes:
                     prompt_incorrect_fixes += 'The fix ' + gpt_fix + ' does not follow the expected grammar: ' + \
-                                               e.hint + '\n'
+                                              e.hint + '\n'
 
         if prompt_incorrect_fixes == '' and self.__check_fixes and counter < self.__max_attempts:
             result: CorrectnessResult = self.__fixes_checker.validate_fixes(fixes, buggy_program_path, fixed_program)
@@ -251,7 +256,7 @@ class LanguageModel:
                     prompt_incorrect_fixes += result.explanation
                 else:
                     prompt_incorrect_fixes += 'Applying the changes: \n' + gpt_fixes + '\n to the Buggy Program does ' \
-                                              'not lead to the Fixed Program, but to \n' + result.actual_output + '\n'
+                                                                                       'not lead to the Fixed Program, but to \n' + result.actual_output + '\n'
 
         if self.__check_fixes and prompt_incorrect_fixes != '' and counter < self.__max_attempts:
             prompt_incorrect_fixes += 'Can you provide the minimal list of differences between the Buggy Program and ' \
