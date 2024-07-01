@@ -114,15 +114,21 @@ class LanguageModel:
             gpt_fixed_program = gpt_fixed_program[index:]
         elif 'class Solution:' in gpt_fixed_program:
             gpt_fixed_program = gpt_fixed_program[gpt_fixed_program.index('class Solution:'):]
+        elif self.__check_fixed_program and counter < self.__max_attempts:
+            conversation.append({'role': 'assistant', 'content': gpt_fixed_program})
+            prompt_incorrect_program = 'The previous answer you provided does not contain class Solution!\n'
+            prompt_incorrect_program += '\nCan you provide the correct fixed program? ' \
+                                        'Do not comment, do not explain.'
+            conversation.append({'role': 'user', 'content': prompt_incorrect_program})
+            return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
+                                             test_driver, previous_answer=gpt_fixed_program, counter=counter + 1,
+                                             line_counter=line_counter)
         start_index = index_start_driver_code(gpt_fixed_program)
         if start_index != -1:
             gpt_fixed_program = gpt_fixed_program[:start_index]  # remove the driver code and everything after it
         gpt_fixed_program = gpt_fixed_program.replace('```', '').replace('python\n', '')
 
-        try:
-            program = ast.unparse(ast.parse(gpt_fixed_program))
-        except (IndentationError, SyntaxError):  # the gpt_fixed_program might not be a syntactically correct program
-            program = gpt_fixed_program
+        program = ast.unparse(ast.parse(gpt_fixed_program))
         program += '\n\n\n' + test_driver  # (re)insert the driver code (the parser removes the comments)
 
         tmp = os.path.join(program_path, 'tmp.py')
