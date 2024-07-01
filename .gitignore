@@ -13,3 +13,10 @@ test/__pycache__/
 .idea/
 src/.DS_Store
 *.xlsx
+paper/*.log
+paper/sections/*.log
+paper/*.aux
+paper/*.pdf
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
