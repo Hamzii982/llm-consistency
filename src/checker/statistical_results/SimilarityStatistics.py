@@ -19,6 +19,7 @@ class SimilarityStatistics(Statistics):
         self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = -1
         self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = -1
         self.mandatory_keys += [Consts.TESTED_PROGS, Consts.AVERAGE_DISTANCE, Consts.ST_DEV_DISTANCE]
+        self.not_show += [Consts.DISTANCE_VARIANTS]
         self.types.add(StatisticsType.SIMILARITY)
 
     def add_summary(self, statistics: List['SimilarityStatistics']):

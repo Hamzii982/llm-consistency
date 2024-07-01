@@ -17,6 +17,7 @@ class Statistics(ABC):
                            Consts.CHECK_FIXES: settings.check_fixes, Consts.ATTEMPTS: settings.max_attempts}
         self.mandatory_keys: List[Consts] = [Consts.PROB, Consts.PROG, Consts.SETTINGS, Consts.CHECK_PROG,
                                              Consts.CHECK_FIXES, Consts.ATTEMPTS]
+        self.not_show: List[Consts] = []
         self.summary_keys: List[Consts] = []
         self.already_computed_summary: bool = False
         self.types: Set[StatisticsType] = set()
@@ -27,13 +28,13 @@ class Statistics(ABC):
 
     def csv_header(self, minimal: bool = False):
         if not minimal:
-            return list(self.data.keys())
+            return [key for key in self.data.keys() if key not in self.not_show]
         return [key for key in self.data.keys() if key in self.mandatory_keys]
 
     def as_csv(self, minimal: bool = False):
         self.compute()
         if not minimal:
-            return list(self.data.values())
+            return [self.data[key] for key in self.data.keys() if key not in self.not_show]
         return [self.data[key] for key in self.mandatory_keys]
 
     def compute(self):

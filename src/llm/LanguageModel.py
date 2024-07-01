@@ -121,7 +121,7 @@ class LanguageModel:
 
         try:
             program = ast.unparse(ast.parse(gpt_fixed_program))
-        except IndentationError:  # the gpt_fixed_program might not be a syntactically correct program
+        except (IndentationError, SyntaxError):  # the gpt_fixed_program might not be a syntactically correct program
             program = gpt_fixed_program
         program += '\n\n\n' + test_driver  # (re)insert the driver code (the parser removes the comments)
 

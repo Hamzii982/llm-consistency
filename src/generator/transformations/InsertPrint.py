@@ -140,7 +140,7 @@ class InsertPrint(Transformation):
                 if self.is_exit_statement(last_stmt):
                     raise InvalidTransformationError
             return changed_program
-        except (IndentationError, SyntaxError):
+        except (IndentationError, SyntaxError, AttributeError):
             raise InvalidTransformationError
 
     def apply_to_initial_fixes(self, fixes: List[Fix], variant: str, explanation) -> List[Fix]:
