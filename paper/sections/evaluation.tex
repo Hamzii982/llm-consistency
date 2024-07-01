@@ -14,7 +14,11 @@ In this section, we evaluate our technique on two state-of-the-art LLMs, ChatGPT
 
 \input{tables/configurations}
 
-Our implementation uses ChatGPT's Python API and sets its temperature parameter to 0, to improve predictability. The evaluation was conducted on a machine with Apple M1 and 16 GB of memory, from $29^{th}$ of January until $1^{st}$ of July 2024. The results are publicly available\footnote{The link was removed for double-blind review.} and include the exact dates, to enable the OpenAI developers to identify the actual versions of the tested LLMs. We considered 5 different configurations of our tool, presented in \tabref{Configurations}.
+Our tool uses ChatGPT's Python API and sets its temperature parameter to 0, to improve predictability. However, even in these conditions, we observed that for the exact same prompts, the LLMs may produce \textit{different} answers. The evaluation was conducted on a machine with an Apple M1 chip and 16 GB of memory, from $29^{th}$ of January until $1^{st}$ of July 2024. The results are publicly available\footnote{The link was removed for double-blind review.} and include the exact dates, to enable the OpenAI developers to identify the actual versions of the tested LLMs. To assess the individual impact of each check (described in \secref{Checks}), as well as the importance of their combinations, we considered 5  configurations of our tool, presented in \tabref{Configurations}.
+
+\medskip
+\noindent
+\textbf{Results.}
 
 \medskip
 \noindent

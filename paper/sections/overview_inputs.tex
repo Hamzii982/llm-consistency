@@ -2,10 +2,14 @@
 
 Our approach takes as inputs: (1) a textual problem description in natural language (e.g., "Given two positive integers, return their greatest common divisor"), (2) a~(potentially incorrect) solution for it (i.e., a~buggy Python program that might contain syntax errors, semantic errors, and/or an inefficient implementation of the required algorithms), (3) a set of test cases (input-output pairs) that a~\textit{correct} solution should fulfil, and (4) an \textit{executable} grammar in which the fixes proposed by the LLM should be expressed (the grammar is necessary for automatically checking the correctness of the fixes without having a~test oracle and without understanding their semantics in natural language, as we explain in \secref{Checks}).
 
-We assume that test cases are available for each problem, as this is the common way in which programming assignments are automatically graded. However, if this is not the case, our framework could be extended to also utilize other techniques for validating the generated programs, e.g., a very recent LLM self-refinement method based on verification questions~\cite{Ngassom2024}.
+\medskip
+\noindent
+\textbf{Test cases.} We assume that test cases are available for each problem, as this is the common way of automatically grading programming assignments. However, if this is not the case, our framework could be extended to also utilize other techniques for validating the generated programs, e.g., a very recent LLM self-refinement method based on verification questions~\cite{Ngassom2024}.
 
 \input{figures/grammar}
 
-\figref{Grammar} presents the grammar we used for checking the fixes performed for Python programs. The notation is inspired from the Extended Backus–Naur form (EBNF) and tries to mimic, as close as possible, a \textit{structured} natural language explanation.
+\medskip
+\noindent
+\textbf{Grammar.} \figref{Grammar} presents our grammar for checking the fixes performed for Python programs. The notation is inspired from the Extended Backus–Naur form (EBNF) and tries to mimic, as close as possible, a \textit{structured} natural language explanation.
 
 While the non-terminals $<\mathtt{indent}>$, $<\mathtt{stmt}>$, $<\mathtt{op}>$, and $<\mathtt{cond}>$ are Python specific, all the others are language-independent and represent building blocks that can be reused for other programming languages with minimal human effort. Note that this grammar is incomplete, as it does not expend all the non-terminals and does not describe the entire set of statements and operations supported in Python (including a full Python grammar in a prompt would be unfeasible). However, it does cover all the changes necessary for the programs used in our evaluation (\secref{Evaluation}) and can be easily extended for other benchmarks. Since a fix can be expressed in natural language in multiple, equivalent ways, to avoid ambiguity we allow only three modifications (see the $<\mathtt{fix}>$ non-terminal): create an empty line and add a statement to it, replace a~statement with another statement, and remove an entire line. Directly replacing expressions or operators is not permitted. This effect can be obtained by removing the line with the expression (operator) that should be changed and adding a~new line, with a~statement containing the modified expression (operator).
