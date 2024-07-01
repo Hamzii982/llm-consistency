@@ -10,7 +10,7 @@ from src.utils.FileUtils import delete_file, delete_folder
 class Settings:
 
     def __init__(self, model: str, independent_queries=False, incremental_prompting=False, check_fixed_program=False,
-                 percentage_for_validation=0.0, check_fixes=False, max_attempts=1, random_seed=42):
+                 percentage_for_validation=0.0, check_fixes=False, max_attempts=1, random_seed=42, variants=4):
         self.llm_model: str = model
         self.independent_queries: bool = independent_queries
         self.incremental_prompting: bool = incremental_prompting
@@ -29,6 +29,7 @@ class Settings:
         else:
             self.max_attempts: int = 1
         self.random_seed = random_seed  # used for deterministically sampling the testcases
+        self.variants = variants  # how many variants should be tested (during consistency testing)
 
     def __str__(self):
         as_string = self.llm_model + '_'
@@ -67,7 +68,6 @@ class Settings:
                                 check_fixed_program=self.check_fixed_program,
                                 percentage_for_validation=self.percentage_for_validation,
                                 check_fixes=not self.check_fixes, max_attempts=self.max_attempts)
-        # TODO: handle the remaining combinations
         return None
 
     @staticmethod
