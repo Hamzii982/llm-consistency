@@ -1,6 +1,6 @@
 \section{Evaluation}\label{Evaluation}
 
-In this section, we evaluate our technique on two state-of-the-art LLMs, ChatGPT (based on GPT-3.5 Turbo~\cite{GPT35Turbo}) and GPT-4~\cite{GPT4}. Our experimental results show that \todo{...}.
+In this section, we evaluate our technique on two state-of-the-art LLMs, ChatGPT (based on GPT-3.5 Turbo~\cite{GPT35Turbo}) and GPT-4~\cite{GPT4}. Our experimental results from \secref{Results} show that \todo{...}.
 
 \medskip
 \noindent
@@ -16,10 +16,5 @@ In this section, we evaluate our technique on two state-of-the-art LLMs, ChatGPT
 
 The experiments were conducted on a machine with Apple M1 and 16 GB of memory, in the timespan 29.01-1.07.2024. The results are publicly available\footnote{The link was removed for double-blind review.} and include the exact dates, to enable the OpenAI developers to identify the actual versions of the tested LLMs. Our tool uses ChatGPT's Python API and sets its temperature parameter to 0, to improve predictability. However, we still observed that for the same prompts, the LLMs sometimes produce \textit{different} answers. To assess the individual impact of each type of check (from \secref{Checks}), as well as the importance of their combinations, we considered 5 configurations of our tool (see  \tabref{Configurations}). For a fair comparison between configurations (that takes into account the potential non-determinism mentioned above), C2 uses the same (cached) fixed program as C1 when starting the validation, C3 uses the same (cached) fixes as C1 (and implicitly the same fixed program), and C4 uses C2's fixed program and its fixes for the first iteration of the fixes correctness checks.
 
-\medskip
-\noindent
-\textbf{Results.}
-
-\medskip
-\noindent
-\textbf{Threats to validity.}
+\input{sections/evaluation_results}
+\input{sections/evaluation_threats}
