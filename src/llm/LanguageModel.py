@@ -117,7 +117,8 @@ class LanguageModel:
         elif self.__incremental_prompting and self.__check_fixed_program and counter < self.__max_attempts:
             conversation.append({'role': 'assistant', 'content': gpt_fixed_program})
             prompt_incorrect_program = 'The previous answer you provided does not contain class Solution!\n'
-            prompt_incorrect_program += '\nCan you provide the correct fixed program? ' \
+            prompt_incorrect_program += '\nCan you provide the correct fixed program by changing exactly ' \
+                                        + str(line_counter) + 'line(s) of code? ?\n ' \
                                         'If this is not possible, answer \'Impossible\'. ' \
                                         'Do not comment, do not explain.'
             conversation.append({'role': 'user', 'content': prompt_incorrect_program})
@@ -154,9 +155,12 @@ class LanguageModel:
                                                                                           'terminate within 2s'
                 else:
                     prompt_incorrect_program += result.explanation
-                prompt_incorrect_program += '\nCan you provide the correct fixed program? '
                 if self.__incremental_prompting:
+                    prompt_incorrect_program += '\nCan you provide the correct fixed program by changing exactly ' \
+                                                + str(line_counter) + 'line(s) of code? ? '
                     prompt_incorrect_program += 'If this is not possible, answer \'Impossible\'. '
+                else:
+                    prompt_incorrect_program += '\nCan you provide the correct fixed program? '
                 prompt_incorrect_program += 'Do not comment, do not explain.'
                 conversation.append({'role': 'user', 'content': prompt_incorrect_program})
                 return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
