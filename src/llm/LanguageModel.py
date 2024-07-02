@@ -19,7 +19,7 @@ from src.fixes.InvalidFixError import InvalidFixError
 from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code, \
     format_fixes
 from src.fixes.Fix import Fix
-from src.utils.RunnerUtils import get_list_of_fixes, as_string
+from src.utils.RunnerUtils import get_list_of_fixes, as_string, as_comment
 
 
 class LanguageModel:
@@ -91,6 +91,8 @@ class LanguageModel:
             gpt_fixed_program: str = fixed_program  # we already have a fixed program from the base settings
 
         if gpt_fixed_program == previous_answer:  # the model returned again the same wrong answer
+            if self.__incremental_prompting and 'Impossible' in gpt_fixed_program:
+                return as_comment(gpt_fixed_program)
             return gpt_fixed_program
 
         if self.__incremental_prompting:
@@ -105,7 +107,7 @@ class LanguageModel:
                                                      test_driver, program_length, previous_answer=gpt_fixed_program,
                                                      counter=1, line_counter=line_counter)
                 else:
-                    return gpt_fixed_program
+                    return as_comment(gpt_fixed_program)
 
         # remove additional text (before and after the solution)
         matched = re.search(r"from [a-zA-Z]+ import", gpt_fixed_program)
@@ -130,8 +132,11 @@ class LanguageModel:
             gpt_fixed_program = gpt_fixed_program[:start_index]  # remove the driver code and everything after it
         gpt_fixed_program = gpt_fixed_program.replace('```', '').replace('python\n', '')
 
-        program = ast.unparse(ast.parse(gpt_fixed_program))
-        program += '\n\n\n' + test_driver  # (re)insert the driver code (the parser removes the comments)
+        if self.__incremental_prompting and 'Impossible' in gpt_fixed_program:
+            program = as_comment(gpt_fixed_program)
+        else:
+            program = ast.unparse(ast.parse(gpt_fixed_program))
+            program += '\n\n\n' + test_driver  # (re)insert the driver code (the parser removes the comments)
 
         tmp = os.path.join(program_path, 'tmp.py')
         write_and_format(tmp, program)
@@ -199,6 +204,9 @@ class LanguageModel:
 
     def answer_fixes(self, conversation: List, buggy_program_path: str, fixed_program: str, cached_fixes: str = '',
                      previous_answer: str = '', counter: int = 0) -> List[Fix]:
+
+        if self.__incremental_prompting and 'Impossible' in fixed_program:
+            return []
 
         python_fixed_program: str = 'Fixed Program:\n' + '```' + '\n' + fixed_program + '```' + '\n'
 
@@ -282,7 +290,7 @@ class LanguageModel:
 
     def answer(self, program_path: str, problem_path: str, buggy_program_path: str, test_driver: str,
                fixed_program=None, check_given_program: bool = False, fixes: List[Fix] = None,
-               check_given_fixes: bool = False, attempts: int = 1, changed_lines: int = 1) -> (str, List[Fix]):
+               check_given_fixes: bool = False, attempts: int = 1) -> (str, List[Fix]):
         conversation: List = self.conversation_prompt_repair(problem_path, buggy_program_path, attempts)
 
         buggy_program = get_result_file_content(buggy_program_path, remove_final_comments=True)
@@ -292,7 +300,8 @@ class LanguageModel:
         if fixed_program is None:
             fixed_program = self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
                                                       test_driver, program_length, previous_answer='', counter=attempts)
-        elif check_given_program and self.__check_fixed_program:
+        elif check_given_program and self.__check_fixed_program and \
+                (not self.__incremental_prompting or 'Impossible' not in fixed_program):
             fixed_program = self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
                                                       test_driver, program_length, fixed_program=fixed_program,
                                                       previous_answer='', counter=attempts)
