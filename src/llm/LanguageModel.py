@@ -86,6 +86,10 @@ class LanguageModel:
         return '\nCan you provide the correct fixed program by changing exactly ' + str(line_counter) + \
                'line(s) of code? ?\n If this is not possible, answer \'Impossible\'. Do not comment, do not explain.'
 
+    @staticmethod
+    def __repeat_prompt() -> str:
+        return '\nCan you provide the correct fixed program? Do not comment, do not explain.'
+
     def __incorrect_program(self, program_path: str, problem_path: str, buggy_program_path: str, conversation: List,
                             prompt_incorrect_program: str, test_driver: str, program_length: int,
                             fixed_program: str, counter: int, line_counter: int) -> str:
@@ -144,7 +148,22 @@ class LanguageModel:
         if self.__incremental_prompting and 'Impossible' in gpt_fixed_program:
             program = as_comment(gpt_fixed_program)
         else:
-            program = ast.unparse(ast.parse(gpt_fixed_program))
+            try:
+                program = ast.unparse(ast.parse(gpt_fixed_program))
+            except IndentationError as e:
+                if self.__check_fixed_program and counter < self.__max_attempts:
+                    prompt_incorrect_program = 'The program you provided above is syntactically incorrect: ' + \
+                                               e.text + '!\n'
+                    if self.__incremental_prompting:
+                        prompt_incorrect_program += self.__repeat_incremental_prompt(line_counter)
+                    else:
+                        prompt_incorrect_program += self.__repeat_prompt()
+                    return self.__incorrect_program(program_path, problem_path, buggy_program_path, conversation,
+                                                    prompt_incorrect_program, test_driver, program_length,
+                                                    gpt_fixed_program, counter + 1, line_counter)
+                else:
+                    program = gpt_fixed_program
+
             program += '\n\n\n' + test_driver  # (re)insert the driver code (the parser removes the comments)
 
         tmp = os.path.join(program_path, 'tmp.py')
@@ -171,8 +190,7 @@ class LanguageModel:
                 if self.__incremental_prompting:
                     prompt_incorrect_program += self.__repeat_incremental_prompt(line_counter)
                 else:
-                    prompt_incorrect_program += '\nCan you provide the correct fixed program? ' \
-                                                'Do not comment, do not explain.'
+                    prompt_incorrect_program += self.__repeat_prompt()
                 return self.__incorrect_program(program_path, problem_path, buggy_program_path, conversation,
                                                 prompt_incorrect_program, test_driver, program_length, fixed_program,
                                                 counter + 1, line_counter)
