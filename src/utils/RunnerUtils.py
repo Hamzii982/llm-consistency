@@ -68,7 +68,7 @@ def get_fixes_path(program_path: str, settings: Settings, buggy_program_name: st
 def get_list_of_fixes(fixes_str: str, check: bool) -> (List[Fix], str):
     fixes = []
     if len(fixes_str) == 0:
-        return fixes
+        return fixes, ''
 
     factory = FixesFactory()
     error_message: str = ''
