@@ -81,6 +81,20 @@ class LanguageModel:
         return [{'role': 'system', 'content': 'You are a helpful assistant.'},
                 {'role': 'user', 'content': prompt_repair}]
 
+    @staticmethod
+    def __repeat_incremental_prompt(line_counter: int) -> str:
+        return '\nCan you provide the correct fixed program by changing exactly ' + str(line_counter) + \
+               'line(s) of code? ?\n If this is not possible, answer \'Impossible\'. Do not comment, do not explain.'
+
+    def __incorrect_program(self, program_path: str, problem_path: str, buggy_program_path: str, conversation: List,
+                            prompt_incorrect_program: str, test_driver: str, program_length: int,
+                            fixed_program: str, counter: int, line_counter: int) -> str:
+        conversation.append({'role': 'assistant', 'content': fixed_program})
+        conversation.append({'role': 'user', 'content': prompt_incorrect_program})
+        return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
+                                         test_driver, program_length, previous_answer=fixed_program,
+                                         counter=counter + 1, line_counter=line_counter)
+
     def answer_fixed_program(self, program_path: str, problem_path: str, buggy_program_path: str, conversation: List,
                              test_driver: str, program_length: int, fixed_program: str = '', previous_answer: str = '',
                              counter: int = 1, line_counter: int = 1) -> str:
@@ -117,16 +131,11 @@ class LanguageModel:
         elif 'class Solution:' in gpt_fixed_program:
             gpt_fixed_program = gpt_fixed_program[gpt_fixed_program.index('class Solution:'):]
         elif self.__incremental_prompting and self.__check_fixed_program and counter < self.__max_attempts:
-            conversation.append({'role': 'assistant', 'content': gpt_fixed_program})
             prompt_incorrect_program = 'The previous answer you provided does not contain class Solution!\n'
-            prompt_incorrect_program += '\nCan you provide the correct fixed program by changing exactly ' \
-                                        + str(line_counter) + 'line(s) of code? ?\n ' \
-                                        'If this is not possible, answer \'Impossible\'. ' \
-                                        'Do not comment, do not explain.'
-            conversation.append({'role': 'user', 'content': prompt_incorrect_program})
-            return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
-                                             test_driver, program_length, previous_answer=gpt_fixed_program,
-                                             counter=counter + 1, line_counter=line_counter)
+            prompt_incorrect_program += self.__repeat_incremental_prompt(line_counter)
+            return self.__incorrect_program(program_path, problem_path, buggy_program_path, conversation,
+                                            prompt_incorrect_program, test_driver, program_length, gpt_fixed_program,
+                                            counter + 1, line_counter)
         start_index = index_start_driver_code(gpt_fixed_program)
         if start_index != -1:
             gpt_fixed_program = gpt_fixed_program[:start_index]  # remove the driver code and everything after it
@@ -147,7 +156,6 @@ class LanguageModel:
             result: CorrectnessResult = self.__program_checker.validate_file(tmp, validation_test_cases)
             if result.status is CorrectnessStatus.INCORRECT and counter < self.__max_attempts:
                 delete_file(tmp)
-                conversation.append({'role': 'assistant', 'content': fixed_program})
                 print('Incorrect program: \n' + fixed_program + '\nexpected output: ' + result.expected_output +
                       '\nactual output: ' + result.actual_output + '\nexplanation: ' + result.explanation)
                 prompt_incorrect_program = 'The program you provided above is incorrect!\n'
@@ -161,16 +169,13 @@ class LanguageModel:
                 else:
                     prompt_incorrect_program += result.explanation
                 if self.__incremental_prompting:
-                    prompt_incorrect_program += '\nCan you provide the correct fixed program by changing exactly ' \
-                                                + str(line_counter) + 'line(s) of code? ? '
-                    prompt_incorrect_program += 'If this is not possible, answer \'Impossible\'. '
+                    prompt_incorrect_program += self.__repeat_incremental_prompt(line_counter)
                 else:
-                    prompt_incorrect_program += '\nCan you provide the correct fixed program? '
-                prompt_incorrect_program += 'Do not comment, do not explain.'
-                conversation.append({'role': 'user', 'content': prompt_incorrect_program})
-                return self.answer_fixed_program(program_path, problem_path, buggy_program_path, conversation,
-                                                 test_driver, program_length, previous_answer=gpt_fixed_program,
-                                                 counter=counter + 1, line_counter=line_counter)
+                    prompt_incorrect_program += '\nCan you provide the correct fixed program? ' \
+                                                'Do not comment, do not explain.'
+                return self.__incorrect_program(program_path, problem_path, buggy_program_path, conversation,
+                                                prompt_incorrect_program, test_driver, program_length, fixed_program,
+                                                counter + 1, line_counter)
         elif self.__independent_queries and counter < self.__max_attempts:
             validation_test_cases, test_testcases = self.__program_checker.program_to_testcases[program_path]
             result: CorrectnessResult = self.__program_checker.validate_file(tmp, validation_test_cases)
