@@ -11,7 +11,7 @@ from src.checker.CorrectnessStatus import CorrectnessStatus
 from src.checker.statistical_results.Constants import Consts
 from src.runner.Settings import Settings
 from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants
-from src.utils.CheckerUtils import get_testcases, record_result, count_results, already_validated
+from src.utils.CheckerUtils import get_testcases, record_result, count_results, already_validated, impossible
 from src.checker.statistical_results.ProgramCorrectnessStatistics import ProgramCorrectnessStatistics
 
 
@@ -68,6 +68,9 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
 
     @staticmethod
     def validate_file(file_path: str, testcases: List) -> CorrectnessResult:
+        if impossible(file_path):
+            return CorrectnessResult(CorrectnessStatus.NO_PROGRAM)
+
         for testcase in testcases:
             test_input_path, test_output_path = testcase
             test_input = os.path.basename(test_input_path)
@@ -96,37 +99,41 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         return CorrectnessResult(CorrectnessStatus.CORRECT)
 
     def check_file(self, file_path, program_path, testcases):
-        correct, incorrect = self.program_to_results[program_path]
+        correct, incorrect, no_program = self.program_to_results[program_path]
 
         result = self.validate_file(file_path, testcases)
 
-        if result.status is CorrectnessStatus.INCORRECT:
-            test_input = os.path.basename(result.test_input_path)
-            record_result(file_path, incorrect, as_comment('Expected output for ' + test_input + ':\n' +
-                                                           result.expected_output + '\nActual output:\n' +
-                                                           result.actual_output), explanation=result.explanation)
-        else:
-            record_result(file_path, correct, as_comment('Same output for all test cases'))
+        match result.status:
+            case CorrectnessStatus.INCORRECT:
+                test_input = os.path.basename(result.test_input_path)
+                record_result(file_path, incorrect, as_comment('Expected output for ' + test_input + ':\n' +
+                                                               result.expected_output + '\nActual output:\n' +
+                                                               result.actual_output), explanation=result.explanation)
+            case CorrectnessStatus.CORRECT:
+                record_result(file_path, correct, as_comment('Same output for all test cases'))
+            case CorrectnessStatus.NO_PROGRAM:
+                record_result(file_path, no_program, as_comment('Validation is not applicable'))
 
     def statistics_for_program(self, problem_path, program_path) -> ProgramCorrectnessStatistics:
         stats = ProgramCorrectnessStatistics(self.settings, os.path.basename(problem_path),
                                              os.path.basename(program_path))
 
-        correct_folder, incorrect_folder = self.program_to_results[program_path]
+        correct_folder, incorrect_folder, no_program_folder = self.program_to_results[program_path]
 
         fixed_variants = get_fixed_variants(program_path, self.settings)
         stats.data[Consts.TESTED_PROGS] = \
             len([fixed_variant for fixed_variant in fixed_variants if
-                 already_validated(fixed_variant, [correct_folder, incorrect_folder])])
+                 already_validated(fixed_variant, [correct_folder, incorrect_folder, no_program_folder])])
         fixed_program = get_llm_fixed_program_path(program_path, self.settings, get_buggy_program_name(program_path))
-        if already_validated(fixed_program, [correct_folder, incorrect_folder]):
+        if already_validated(fixed_program, [correct_folder, incorrect_folder, no_program_folder]):
             stats.data[Consts.TESTED_PROGS] += 1
 
         testcases: List = get_testcases(problem_path)
         stats.data[Consts.TESTCASES] = len(testcases) - floor(len(testcases) * self.settings.percentage_for_validation)
 
         stats.data[Consts.CORRECT_PROGS] = count_results(correct_folder, self.settings, '.py')
-        stats.incorrect = count_results(incorrect_folder, self.settings, '.py')
+        incorrect = count_results(incorrect_folder, self.settings, '.py')
+        stats.data[Consts.NO_PROGS] = count_results(no_program_folder, self.settings, '.py')
 
         buggy_program_name = get_buggy_program_name(program_path)
         llm_fixed_program_path = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
@@ -137,6 +144,13 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         elif fixed_program_name in os.listdir(incorrect_folder):
             stats.data[Consts.INCORRECT_PROG] = 1
             stats.data[Consts.CORRECT_PROG] = 0
+        elif fixed_program_name in os.listdir(no_program_folder):
+            stats.data[Consts.INCORRECT_PROG] = 0
+            stats.data[Consts.CORRECT_PROG] = 0
 
-        assert (stats.data[Consts.TESTED_PROGS] == stats.data[Consts.CORRECT_PROGS] + stats.incorrect)
+        if stats.data[Consts.TESTED_PROGS] != stats.data[Consts.CORRECT_PROGS] + incorrect + \
+                stats.data[Consts.NO_PROGS]:
+            print('HERE')
+        assert (stats.data[Consts.TESTED_PROGS] == stats.data[Consts.CORRECT_PROGS] + incorrect +
+                stats.data[Consts.NO_PROGS])
         return stats

@@ -12,11 +12,12 @@ class ProgramCorrectnessStatistics(Statistics):
         self.data[Consts.TESTED_PROGS] = -1
         self.data[Consts.CORRECT_PROGS] = -1
         self.data[Consts.CORRECT_PROGS_PERCENT] = -1
+        self.data[Consts.NO_PROGS] = -1
         self.data[Consts.CORRECT_PROG] = -1
         self.data[Consts.INCORRECT_PROG] = -1
         self.data[Consts.CORRECT_VARIANTS] = -1
         self.data[Consts.INCORRECT_VARIANTS] = -1
-        self.mandatory_keys += [Consts.TESTED_PROGS, Consts.CORRECT_PROGS_PERCENT]
+        self.mandatory_keys += [Consts.TESTED_PROGS, Consts.NO_PROGS, Consts.CORRECT_PROGS_PERCENT]
         self.summary_keys += [Consts.TESTED_PROGS, Consts.TESTCASES, Consts.CORRECT_PROGS, Consts.CORRECT_PROG,
                               Consts.INCORRECT_PROG]
         self.types.add(StatisticsType.PROGRAM_CORRECTNESS)

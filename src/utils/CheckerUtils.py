@@ -10,6 +10,7 @@ from sortedcontainers import SortedSet
 from src.checker.Checker import Checker
 from src.runner.Settings import Settings
 from src.fixes.Fix import Fix
+from src.utils.FileUtils import get_result_file_content
 from src.utils.RunnerUtils import as_comment
 
 
@@ -43,6 +44,11 @@ def already_validated(file_path: str, folders) -> bool:
         if os.path.exists(folder) and file_name in os.listdir(folder):
             return True
     return False
+
+
+def impossible(program_path: str) -> bool:
+    fixed_program = get_result_file_content(program_path)
+    return fixed_program.startswith('# Impossible')
 
 
 def get_testcases(problem_path: str) -> List:

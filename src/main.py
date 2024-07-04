@@ -156,7 +156,7 @@ def rename_consistency_results(settings: Settings, extensions: [str]):
 
 def delete_correctness_results(settings: List[Settings], extensions: List[str], transformation: Transformation):
     for some_settings in settings:
-        delete_results(['correct', 'incorrect'], some_settings, extensions)
+        delete_results(['correct', 'incorrect', 'no_program'], some_settings, extensions)
         if '.py' in extensions:
             program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(some_settings)
             program_correctness_checker.delete_all_statistics()
@@ -259,7 +259,8 @@ def main():
     # check_similarity(all_settings_35 + all_settings_4, transformation)
 
     # delete_all_results([program_fixes_incremental_35], ['.py', '.txt'], transformation)
-    run_and_check([program_fixes_incremental_35], transformation)
+    # delete_correctness_results([program_fixes_incremental_35], ['.py', '.txt'], transformation)
+    check_program_correctness(all_settings_35)
     # summary_statistics(all_settings_35, transformation)
     # summary_statistics(all_settings_4, transformation)
 

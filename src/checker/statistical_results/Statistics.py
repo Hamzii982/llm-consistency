@@ -50,8 +50,10 @@ class Statistics(ABC):
                         correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]
                 case StatisticsType.PROGRAM_CORRECTNESS:
                     correct = self.data[Consts.CORRECT_PROGS]
-                    incorrect = self.data[Consts.TESTED_PROGS] - correct
-                    self.data[Consts.CORRECT_PROGS_PERCENT] = max(0, correct * 100 / self.data[Consts.TESTED_PROGS])
+                    generated_programs = self.data[Consts.TESTED_PROGS] - self.data[Consts.NO_PROGS]
+                    incorrect = generated_programs - correct
+                    self.data[Consts.CORRECT_PROGS_PERCENT] = max(0, correct * 100 / generated_programs) if \
+                        generated_programs > 0 else 0
                     self.data[Consts.CORRECT_VARIANTS] = max(0, correct - self.data[Consts.CORRECT_PROG])
                     self.data[Consts.INCORRECT_VARIANTS] = max(0, incorrect - self.data[Consts.INCORRECT_PROG])
                 case StatisticsType.CONSISTENCY:
@@ -78,6 +80,8 @@ class Statistics(ABC):
     def check_non_negative(self):
         for value in self.data.values():
             if isinstance(value, int) or isinstance(value, float):
+                if value < 0:
+                    print('HERE')
                 assert value >= 0.0
 
     def check_percentage(self):

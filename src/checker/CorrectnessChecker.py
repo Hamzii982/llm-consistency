@@ -15,6 +15,8 @@ class CorrectnessChecker(Checker, ABC):
     def create_results_folders(self, program_path: str):
         correct = os.path.join(program_path, 'correct')
         incorrect = os.path.join(program_path, 'incorrect')
+        no_program = os.path.join(program_path, 'no_program')
         create_folder(correct)
         create_folder(incorrect)
-        self.program_to_results[program_path] = (correct, incorrect)
+        create_folder(no_program)
+        self.program_to_results[program_path] = (correct, incorrect, no_program)
