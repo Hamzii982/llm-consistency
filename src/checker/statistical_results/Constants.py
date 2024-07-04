@@ -36,6 +36,7 @@ class Consts(Enum):
     INCORRECT_FIXES_VARIANTS = 'Incorrect fixes variants'
     IND = 'Independent queries'
     LLM = 'LLM'
+    NO_FIXES = 'No fixes generated (program + variants), due to no program'
     NO_PROGS = 'No fixed programs generated (program + variants)'
     NOT_APPLICABLE = 'Not applicable trans'
     OVERALL = 'Overall'

@@ -43,8 +43,9 @@ class Statistics(ABC):
                 case StatisticsType.FIXES_CORRECTNESS:
                     correct = self.data[Consts.CORRECT_FIXES]
                     correct_no_tran = self.data[Consts.CORRECT_FIXES_NO_TRANS]
-                    self.data[Consts.CORRECT_FIXES_PERCENT] = (correct + correct_no_tran) * 100 / \
-                                                              self.data[Consts.TESTED_FIXES]
+                    generated_fixes = self.data[Consts.TESTED_FIXES] - self.data[Consts.NO_FIXES]
+                    self.data[Consts.CORRECT_FIXES_PERCENT] = (correct + correct_no_tran) * 100 / generated_fixes if \
+                        generated_fixes > 0 else 0
                     self.data[Consts.CORRECT_FIXES_VARIANTS] = correct
                     self.data[Consts.CORRECT_FIXES_NO_TRANS_VARIANTS] = \
                         correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]

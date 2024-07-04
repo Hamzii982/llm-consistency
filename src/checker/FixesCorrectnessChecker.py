@@ -11,7 +11,7 @@ from src.fixes.InvalidFixError import InvalidFixError
 from src.fixes.executable.Program import Program
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.CheckerUtils import already_validated, record_result, count_results
+from src.utils.CheckerUtils import already_validated, record_result, count_results, impossible
 from src.utils.FileUtils import name_without_extension, get_result_file_content
 from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixes_path, get_fixes, get_cached_program, \
     as_comment, get_buggy_program_path
@@ -48,6 +48,9 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                 self.check_fixes(program_path, mutated_fixes_path, variant, fixed_variant)
 
     def validate_fixes(self, fixes: List[Fix], initial_program_path: str, fixed_program: str) -> CorrectnessResult:
+
+        if impossible(initial_program_path):
+            return CorrectnessResult(CorrectnessStatus.NO_PROGRAM)
 
         initial_program = get_result_file_content(initial_program_path, remove_final_comments=True)
 
@@ -92,7 +95,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                      actual_output=program_with_fixes)
 
     def check_fixes(self, program_path: str, fixes_path: str, initial_program_path: str, fixed_program: str):
-        correct, incorrect = self.program_to_results[program_path]
+        correct, incorrect, no_program = self.program_to_results[program_path]
 
         fixes, error_message = get_fixes(fixes_path, check_fixes=True)
         if error_message != '':
@@ -100,28 +103,34 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             return
 
         result: CorrectnessResult = self.validate_fixes(fixes, initial_program_path, fixed_program)
-        if result.status is CorrectnessStatus.CORRECT:
-            record_result(fixes_path, correct, as_comment(result.explanation))
-        elif result.expected_output == '' and result.actual_output == '':
-            record_result(fixes_path, incorrect, as_comment(result.explanation))
-        else:
-            record_result(fixes_path, incorrect, as_comment('Fixed program: \n' + result.expected_output + '\n' +
-                                                            'Program obtained by applying the fixes: \n' +
-                                                            result.actual_output))
+        match result.status:
+            case CorrectnessStatus.CORRECT:
+                record_result(fixes_path, correct, as_comment(result.explanation))
+            case CorrectnessStatus.INCORRECT:
+                if result.expected_output == '' and result.actual_output == '':
+                    record_result(fixes_path, incorrect, as_comment(result.explanation))
+                else:
+                    record_result(fixes_path, incorrect,
+                                  as_comment('Fixed program: \n' + result.expected_output + '\n' +
+                                             'Program obtained by applying the fixes: \n' + result.actual_output))
+            case CorrectnessStatus.NO_PROGRAM:
+                record_result(fixes_path, no_program, 'Validation is not applicable, since the LLM did not generate '
+                                                      'any program')
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),
                                                                        os.path.basename(program_path))
-        correct_folder, incorrect_folder = self.program_to_results[program_path]
+        correct_folder, incorrect_folder, no_program_folder = self.program_to_results[program_path]
 
         variants = get_variants(program_path)
         mutated_fixes = [get_fixes_path(program_path, self.settings, name_without_extension(variant))
                          for variant in variants]
         tested_fixes = len([mutated_fixes_path for mutated_fixes_path in mutated_fixes if
-                            already_validated(mutated_fixes_path, [correct_folder, incorrect_folder])])
+                            already_validated(mutated_fixes_path,
+                                              [correct_folder, incorrect_folder, no_program_folder])])
         stats.data[Consts.TESTED_FIXES] = tested_fixes
         fixes_path = get_fixes_path(program_path, self.settings, get_buggy_program_name(program_path))
-        if already_validated(fixes_path, [correct_folder, incorrect_folder]):
+        if already_validated(fixes_path, [correct_folder, incorrect_folder, no_program_folder]):
             stats.data[Consts.TESTED_FIXES] += 1
 
         removed_tran: str = 'The model removed the ' + self.tran.description()
@@ -130,6 +139,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         stats.data[Consts.CORRECT_FIXES_NO_TRANS] = \
             count_results(correct_folder, self.settings, '.txt', contained=[removed_tran])
         incorrect = count_results(incorrect_folder, self.settings, '.txt')
+        stats.data[Consts.NO_FIXES] = count_results(no_program_folder, self.settings, '.txt')
 
         fixes = os.path.basename(fixes_path)
         stats.data[Consts.CORRECT_FIXES_PROG] = count_results(correct_folder, self.settings, fixes,
@@ -143,5 +153,6 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                 (stats.data[Consts.CORRECT_FIXES_PROG] + stats.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] +
                  stats.data[Consts.INCORRECT_FIXES_PROG] == 1))
         assert (stats.data[Consts.TESTED_FIXES] == stats.data[Consts.CORRECT_FIXES] +
-                stats.data[Consts.CORRECT_FIXES_NO_TRANS] + incorrect)
+                stats.data[Consts.CORRECT_FIXES_NO_TRANS] + incorrect + stats.data[Consts.NO_FIXES])
+
         return stats
