@@ -148,9 +148,6 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
             stats.data[Consts.INCORRECT_PROG] = 0
             stats.data[Consts.CORRECT_PROG] = 0
 
-        if stats.data[Consts.TESTED_PROGS] != stats.data[Consts.CORRECT_PROGS] + incorrect + \
-                stats.data[Consts.NO_PROGS]:
-            print('HERE')
         assert (stats.data[Consts.TESTED_PROGS] == stats.data[Consts.CORRECT_PROGS] + incorrect +
                 stats.data[Consts.NO_PROGS])
         return stats
