@@ -81,8 +81,6 @@ class Statistics(ABC):
     def check_non_negative(self):
         for value in self.data.values():
             if isinstance(value, int) or isinstance(value, float):
-                if value < 0:
-                    print('HERE')
                 assert value >= 0.0
 
     def check_percentage(self):
