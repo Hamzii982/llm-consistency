@@ -260,7 +260,6 @@ def main():
 
     # delete_all_results([program_fixes_incremental_35], ['.py', '.txt'], transformation)
     # delete_correctness_results([program_fixes_incremental_35], ['.py', '.txt'], transformation)
-    check_fixes_correctness(all_settings_35, transformation)
     # summary_statistics(all_settings_35, transformation)
     # summary_statistics(all_settings_4, transformation)
 
