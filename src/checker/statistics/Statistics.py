@@ -1,3 +1,4 @@
+import math
 from abc import ABC
 from statistics import mean, stdev
 from typing import Dict, List, Set
@@ -67,13 +68,14 @@ class Statistics(ABC):
                 case StatisticsType.SIMILARITY:
                     if not self.already_computed_summary:
                         edit_distances_variants = self.data[Consts.DISTANCE_VARIANTS]
-                        self.data[Consts.AVERAGE_DISTANCE] = mean(
-                            [self.data[Consts.DISTANCE_PROG]] + edit_distances_variants)
-                        self.data[Consts.ST_DEV_DISTANCE] = stdev(
-                            [self.data[Consts.DISTANCE_PROG]] + edit_distances_variants)
-                        if len(edit_distances_variants) > 0:
-                            self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = stdev(edit_distances_variants)
-                            self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = mean(edit_distances_variants)
+                        all_edit_distances = [self.data[Consts.DISTANCE_PROG]] + edit_distances_variants
+                        self.data[Consts.AVERAGE_DISTANCE] = mean(all_edit_distances)
+                        self.data[Consts.ST_DEV_DISTANCE] = stdev(all_edit_distances) if len(all_edit_distances) > 1 \
+                            else float('nan')
+                        self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = stdev(edit_distances_variants) if \
+                            len(edit_distances_variants) > 1 else float('nan')
+                        self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = mean(edit_distances_variants) if \
+                            len(edit_distances_variants) > 0 else float('nan')
 
         self.check_non_negative()
         self.check_percentage()
@@ -81,7 +83,7 @@ class Statistics(ABC):
     def check_non_negative(self):
         for value in self.data.values():
             if isinstance(value, int) or isinstance(value, float):
-                assert value >= 0.0
+                assert value >= 0.0 or math.isnan(value)
 
     def check_percentage(self):
         for key in self.data.keys():
