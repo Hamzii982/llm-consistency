@@ -238,7 +238,7 @@ def main():
     # run_and_check([base_35], insert_print, human_solution)
     # copy_cached_results(base_35, fixes_35, ['.py'])
     # delete_cached_results([program_fixes_35], ['.txt'])
-    check_similarity(all_settings_35 + all_settings_4, insert_print, buggy_program)
+    # check_similarity(all_settings_35 + all_settings_4, insert_print, buggy_program)
     # check([base_35], insert_print, buggy_program)
     # check([fixes_35], insert_print, buggy_program)
     # delete_correctness_results([program_fixes_35], ['.py', '.txt'], insert_print)
@@ -263,16 +263,16 @@ def main():
     # check_consistency(all_settings_35 + all_settings_4, insert_print)
     # check_similarity(all_settings_35 + all_settings_4, insert_print, buggy_program)
 
-    # delete_all_results([program_fixes_incremental_35], ['.py', '.txt'], insert_print, buggy_program)
+    delete_all_results([program_fixes_incremental_35], ['.py', '.txt'], insert_print, buggy_program)
     # delete_correctness_results([program_fixes_incremental_35], ['.py', '.txt'], insert_print)
-    summary_statistics(all_settings_35, insert_print, buggy_program)
-    summary_statistics(all_settings_4, insert_print, buggy_program)
+    # summary_statistics(all_settings_35, insert_print, buggy_program)
+    # summary_statistics(all_settings_4, insert_print, buggy_program)
 
-    merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
-    merged_statistics(all_settings_4, insert_print, buggy_program, minimal=False)
+    # merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
+    # merged_statistics(all_settings_4, insert_print, buggy_program, minimal=False)
 
-    merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
-    merged_statistics(all_settings_4, insert_print, buggy_program, minimal=True)
+    # merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
+    # merged_statistics(all_settings_4, insert_print, buggy_program, minimal=True)
 
 
 if __name__ == '__main__':
