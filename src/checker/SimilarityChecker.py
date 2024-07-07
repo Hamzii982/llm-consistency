@@ -3,13 +3,14 @@ import shutil
 
 from Levenshtein import distance
 
+from src.checker.Reference import Reference
 from src.checker.statistics.Constants import Consts
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
 from src.utils.FileUtils import name_without_extension
 from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
-    llm_fixed_program_path, get_variants
+    llm_fixed_program_path, get_variants, get_buggy_program_path
 from src.utils.CheckerUtils import get_edit_distance, already_validated, get_fixed_program_path
 from src.checker.Checker import Checker
 from src.checker.statistics.SimilarityStatistics import SimilarityStatistics
@@ -17,16 +18,23 @@ from src.checker.statistics.SimilarityStatistics import SimilarityStatistics
 
 class SimilarityChecker(Checker):
 
-    def __init__(self, settings: Settings, transformation: Transformation):
+    def __init__(self, settings: Settings, transformation: Transformation, reference: Reference):
         super().__init__(settings)
         self.tran = transformation
+        self.reference = reference
 
     def check_program(self, program_path: str):
-        print(str(self.settings) + ': computing the edit distance between the LLM fixed program and the reference '
-                                   'one for: ' + program_path)
-        manually_fixed_program_path = get_fixed_program_path(program_path)
+        print(str(self.settings) + ': computing the edit distance between the LLM fixed program and the ' +
+              str(self.reference) + ' for: ' + program_path)
 
-        with open(manually_fixed_program_path, 'r') as buggy_program_file:
+        reference_program_path = None
+        match self.reference:
+            case Reference.MANUALLY_WRITTEN_SOLUTION:
+                reference_program_path = get_fixed_program_path(program_path)
+            case Reference.BUGGY_PROGRAM:
+                reference_program_path = get_buggy_program_path(program_path)
+
+        with open(reference_program_path, 'r') as buggy_program_file:
             manually_fixed_program: str = buggy_program_file.read()
 
             # validate the LLM fixed program
@@ -43,20 +51,20 @@ class SimilarityChecker(Checker):
                     fixed_program = manually_fixed_program
                 self.check_file(fixed_program, fixed_variant)
 
-    @staticmethod
-    def check_file(manually_fixed_program: str, fixed_program_path: str):
+    def check_file(self, manually_fixed_program: str, fixed_program_path: str):
         if os.path.exists(fixed_program_path):
             with open(fixed_program_path, 'r+') as fixed_program_file:
                 fixed_program: str = fixed_program_file.read()
-                if '# Edit distance' not in fixed_program:
+                if '# Edit distance to ' + str(self.reference) not in fixed_program:
                     print('Computing the edit distance for the program: ' + fixed_program_path)
                     index_cached_result = fixed_program.index('# Result cached on:')
                     fixed_program = fixed_program[:index_cached_result]
                     edit_distance = distance(fixed_program, manually_fixed_program)
-                    fixed_program_file.write(as_comment('Edit distance: ' + str(edit_distance)))
+                    fixed_program_file.write(as_comment('Edit distance to ' + str(self.reference) + ': ' +
+                                                        str(edit_distance)))
 
     def type(self) -> str:
-        return 'similarity'
+        return 'similarity_' + str(self.reference)
 
     @staticmethod
     def remove_edit_distance(program_path: str, file_path: str):
@@ -92,9 +100,9 @@ class SimilarityChecker(Checker):
         fixed_program = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
         if already_validated(fixed_program, [cached_folder]):
             stats.data[Consts.TESTED_PROGS] += 1
-            stats.data[Consts.DISTANCE_PROG] = get_edit_distance(fixed_program)
+            stats.data[Consts.DISTANCE_PROG] = get_edit_distance(fixed_program, self.reference)
 
         for fixed_variant in fixed_variants:
             if os.path.exists(fixed_variant):
-                stats.data[Consts.DISTANCE_VARIANTS].append(get_edit_distance(fixed_variant))
+                stats.data[Consts.DISTANCE_VARIANTS].append(get_edit_distance(fixed_variant, self.reference))
         return stats

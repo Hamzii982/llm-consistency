@@ -8,6 +8,7 @@ from typing import List
 from sortedcontainers import SortedSet
 
 from src.checker.Checker import Checker
+from src.checker.Reference import Reference
 from src.runner.Settings import Settings
 from src.fixes.Fix import Fix
 from src.utils.FileUtils import get_result_file_content
@@ -31,10 +32,10 @@ def get_fixed_program_path(program_path: str) -> str:
     return os.path.join(program_path, 'fixed.py')
 
 
-def get_edit_distance(file_path: str) -> int:
+def get_edit_distance(file_path: str, reference: Reference) -> int:
     with open(file_path, 'r') as current_file:
         current_program: str = current_file.read()
-        matched = re.search(r"# Edit distance: (\d+)", current_program)
+        matched = re.search(r"# Edit distance to " + str(reference) + ": (\d+)", current_program)
         return int(matched.group(1))
 
 
