@@ -15,15 +15,18 @@ class CorrectnessResult:
                 self.test_inputs = test_input_file.read()
 
     def __str__(self):
-        if self.status is CorrectnessStatus.CORRECT:
-            as_string = 'correct'
-            if self.explanation != '':
-                as_string += ' ' + self.explanation
-            return as_string
-        else:
-            as_string = 'incorrect: expected: [' + self.expected_output + '], actual: [' + self.actual_output + ']'
-            if self.test_inputs != '':
-                as_string += ' for the inputs: ' + self.test_inputs
-            if self.explanation != '':
-                as_string += ' due to: ' + self.explanation
-            return as_string
+        match self.status:
+            case CorrectnessStatus.CORRECT:
+                as_string = 'correct'
+                if self.explanation != '':
+                    as_string += ' ' + self.explanation
+                return as_string
+            case CorrectnessStatus.INCORRECT:
+                as_string = 'incorrect: expected: [' + self.expected_output + '], actual: [' + self.actual_output + ']'
+                if self.test_inputs != '':
+                    as_string += ' for the inputs: ' + self.test_inputs
+                if self.explanation != '':
+                    as_string += ' due to: ' + self.explanation
+                return as_string
+            case CorrectnessStatus.NO_PROGRAM:
+                return 'the LLM could not generate any fixed program'

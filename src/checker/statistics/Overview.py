@@ -3,8 +3,8 @@ import os
 from typing import List, Dict
 
 from src.checker.Checker import Checker
-from src.checker.statistical_results.Constants import Consts
-from src.checker.statistical_results.Statistics import Statistics
+from src.checker.statistics.Constants import Consts
+from src.checker.statistics.Statistics import Statistics
 from src.runner.Settings import Settings
 from src.utils import StatisticsUtils
 from src.utils.StatisticsUtils import summary, merge

@@ -3,7 +3,7 @@ import shutil
 
 from Levenshtein import distance
 
-from src.checker.statistical_results.Constants import Consts
+from src.checker.statistics.Constants import Consts
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
@@ -12,7 +12,7 @@ from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_bu
     llm_fixed_program_path, get_variants
 from src.utils.CheckerUtils import get_edit_distance, already_validated, get_fixed_program_path
 from src.checker.Checker import Checker
-from src.checker.statistical_results.SimilarityStatistics import SimilarityStatistics
+from src.checker.statistics.SimilarityStatistics import SimilarityStatistics
 
 
 class SimilarityChecker(Checker):

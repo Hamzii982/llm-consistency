@@ -1,6 +1,6 @@
 import os
 
-from src.checker.statistical_results.Constants import Consts
+from src.checker.statistics.Constants import Consts
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
@@ -8,7 +8,7 @@ from src.utils.FileUtils import create_folder, name_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name, \
     get_llm_fixed_program_path, get_fixes_path, get_fixed_variants
 from src.utils.CheckerUtils import record_result, same_fixes, count_results, already_validated, get_files
-from src.checker.statistical_results.ConsistencyStatistics import ConsistencyStatistics
+from src.checker.statistics.ConsistencyStatistics import ConsistencyStatistics
 from src.checker.Checker import Checker
 
 

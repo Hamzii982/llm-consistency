@@ -1,6 +1,6 @@
-from src.checker.statistical_results.Constants import Consts
-from src.checker.statistical_results.Statistics import Statistics
-from src.checker.statistical_results.StatisticsType import StatisticsType
+from src.checker.statistics.Constants import Consts
+from src.checker.statistics.Statistics import Statistics
+from src.checker.statistics.StatisticsType import StatisticsType
 from src.runner.Settings import Settings
 
 

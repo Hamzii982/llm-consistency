@@ -4,7 +4,7 @@ import openai
 
 from src.checker.Checker import Checker
 from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
-from src.checker.statistical_results.Overview import Overview
+from src.checker.statistics.Overview import Overview
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
 from src.generator.transformations.Transformation import Transformation

@@ -4,8 +4,8 @@ from typing import List
 from src.checker.CorrectnessChecker import CorrectnessChecker
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
-from src.checker.statistical_results.Constants import Consts
-from src.checker.statistical_results.FixesCorrectnessStatistics import FixesCorrectnessStatistics
+from src.checker.statistics.Constants import Consts
+from src.checker.statistics.FixesCorrectnessStatistics import FixesCorrectnessStatistics
 from src.fixes.Fix import Fix
 from src.fixes.InvalidFixError import InvalidFixError
 from src.fixes.executable.Program import Program

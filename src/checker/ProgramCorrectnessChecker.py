@@ -8,11 +8,11 @@ from typing import List
 from src.checker.CorrectnessChecker import CorrectnessChecker
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
-from src.checker.statistical_results.Constants import Consts
+from src.checker.statistics.Constants import Consts
 from src.runner.Settings import Settings
 from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants
 from src.utils.CheckerUtils import get_testcases, record_result, count_results, already_validated, impossible
-from src.checker.statistical_results.ProgramCorrectnessStatistics import ProgramCorrectnessStatistics
+from src.checker.statistics.ProgramCorrectnessStatistics import ProgramCorrectnessStatistics
 
 
 class ProgramCorrectnessChecker(CorrectnessChecker):

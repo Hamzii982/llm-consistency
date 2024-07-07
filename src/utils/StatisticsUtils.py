@@ -1,8 +1,8 @@
 from copy import deepcopy
 from typing import List
 
-from src.checker.statistical_results.Constants import Consts
-from src.checker.statistical_results.Statistics import Statistics
+from src.checker.statistics.Constants import Consts
+from src.checker.statistics.Statistics import Statistics
 
 
 def unique(elements):

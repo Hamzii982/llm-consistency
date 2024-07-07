@@ -3,7 +3,7 @@ import os
 
 from abc import ABC, abstractmethod
 from src.runner.Settings import Settings
-from src.checker.statistical_results.ConsistencyStatistics import Statistics
+from src.checker.statistics.ConsistencyStatistics import Statistics
 from src.utils.FileUtils import delete_file
 from src.utils.StatisticsUtils import summary
 

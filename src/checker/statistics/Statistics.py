@@ -2,8 +2,8 @@ from abc import ABC
 from statistics import mean, stdev
 from typing import Dict, List, Set
 
-from src.checker.statistical_results.Constants import Consts
-from src.checker.statistical_results.StatisticsType import StatisticsType
+from src.checker.statistics.Constants import Consts
+from src.checker.statistics.StatisticsType import StatisticsType
 from src.runner.Settings import Settings
 
 
