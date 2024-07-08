@@ -30,7 +30,7 @@ def name_without_extension(file_path: str) -> str:
     return os.path.splitext(os.path.basename(file_path))[0]
 
 
-def get_result_file_content(path: str, remove_final_comments: bool = False) -> str | None:
+def get_file_content(path: str, remove_final_comments: bool = False) -> str | None:
     if os.path.isfile(path):
         with open(path, 'r') as cached_result:
             file_content = cached_result.read()

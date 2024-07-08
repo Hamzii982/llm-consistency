@@ -12,7 +12,7 @@ from src.fixes.executable.Program import Program
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
 from src.utils.CheckerUtils import already_validated, record_result, count_results, impossible
-from src.utils.FileUtils import name_without_extension, get_result_file_content
+from src.utils.FileUtils import name_without_extension, get_file_content
 from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixes_path, get_fixes, get_cached_program, \
     as_comment, get_buggy_program_path
 
@@ -52,7 +52,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         if impossible(initial_program_path):
             return CorrectnessResult(CorrectnessStatus.NO_PROGRAM)
 
-        initial_program = get_result_file_content(initial_program_path, remove_final_comments=True)
+        initial_program = get_file_content(initial_program_path, remove_final_comments=True)
 
         stmt = None
         if self.tran.name() in initial_program_path:

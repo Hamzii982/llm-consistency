@@ -6,7 +6,7 @@ from src.fixes.InvalidFixError import InvalidFixError
 from src.fixes.executable.ProgramLine import ProgramLine
 from src.generator.transformations.AdditionalStatement import AdditionalStatement
 from src.utils.DriverCode import DriverCode
-from src.utils.FileUtils import write_and_format, get_result_file_content, delete_file
+from src.utils.FileUtils import write_and_format, get_file_content, delete_file
 
 
 class Program:
@@ -49,7 +49,7 @@ class Program:
                                    (not without_tran or without_tran and not program_line.additional_statement)])
         try:
             write_and_format(tmp, ast.unparse(ast.parse(before_driver)))
-            formatted_program = get_result_file_content(tmp)
+            formatted_program = get_file_content(tmp)
             test_driver = '\n'.join(
                 [str(program_line) for program_line in self.program_lines if not program_line.removed
                  and program_line.test_driver])

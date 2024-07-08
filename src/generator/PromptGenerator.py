@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import List
 
-from src.utils.FileUtils import get_result_file_content
+from src.utils.FileUtils import get_file_content
 
 
 class PromptGenerator:
@@ -12,7 +12,7 @@ class PromptGenerator:
             if path.endswith('.py'):
                 self.prompt += 'Buggy Program:\n'
                 self.prompt += '```' + '\n'
-                self.prompt += get_result_file_content(path, remove_final_comments=True)
+                self.prompt += get_file_content(path, remove_final_comments=True)
                 self.prompt += '```' + '\n'
             else:
                 self.prompt += Path(path).read_text()

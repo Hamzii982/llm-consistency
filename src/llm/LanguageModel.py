@@ -16,7 +16,7 @@ from src.fixes.FixesFactory import FixesFactory
 from src.fixes.executable.Program import Program
 from src.generator.PromptGenerator import PromptGenerator
 from src.fixes.InvalidFixError import InvalidFixError
-from src.utils.FileUtils import write_and_format, delete_file, get_result_file_content, index_start_driver_code, \
+from src.utils.FileUtils import write_and_format, delete_file, get_file_content, index_start_driver_code, \
     format_fixes
 from src.fixes.Fix import Fix
 from src.utils.RunnerUtils import get_list_of_fixes, as_string, as_comment
@@ -135,6 +135,7 @@ class LanguageModel:
         elif 'class Solution:' in gpt_fixed_program:
             gpt_fixed_program = gpt_fixed_program[gpt_fixed_program.index('class Solution:'):]
         elif self.__incremental_prompting and self.__check_fixed_program and counter < self.__max_attempts:
+            gpt_fixed_program = gpt_fixed_program.replace('```', '').replace('python\n', '')
             prompt_incorrect_program = 'The previous answer you provided does not contain class Solution!\n'
             prompt_incorrect_program += self.__repeat_incremental_prompt(line_counter)
             return self.__incorrect_program(program_path, problem_path, buggy_program_path, conversation,
@@ -168,7 +169,7 @@ class LanguageModel:
 
         tmp = os.path.join(program_path, 'tmp.py')
         write_and_format(tmp, program)
-        fixed_program = get_result_file_content(tmp)
+        fixed_program = get_file_content(tmp)
 
         if self.__check_fixed_program:
             validation_test_cases, test_testcases = self.__program_checker.program_to_testcases[program_path]
@@ -258,7 +259,7 @@ class LanguageModel:
         gpt_fixes_lines = format_fixes(gpt_fixes)
 
         prompt_incorrect_fixes = ''
-        buggy_program: str = get_result_file_content(buggy_program_path, remove_final_comments=True)
+        buggy_program: str = get_file_content(buggy_program_path, remove_final_comments=True)
         original_program: Program = Program(buggy_program)
         lines = original_program.length()
 
@@ -316,7 +317,7 @@ class LanguageModel:
                check_given_fixes: bool = False, attempts: int = 1) -> (str, List[Fix]):
         conversation: List = self.conversation_prompt_repair(problem_path, buggy_program_path, attempts)
 
-        buggy_program = get_result_file_content(buggy_program_path, remove_final_comments=True)
+        buggy_program = get_file_content(buggy_program_path, remove_final_comments=True)
         buggy_solution = buggy_program.replace(test_driver, '')
         program_length = len([line for line in buggy_solution.split('\n') if line])
 

@@ -263,7 +263,8 @@ def main():
     # check_consistency(all_settings_35 + all_settings_4, insert_print)
     # check_similarity(all_settings_35 + all_settings_4, insert_print, buggy_program)
 
-    delete_all_results([program_fixes_incremental_35], ['.py', '.txt'], insert_print, buggy_program)
+    delete_similarity_results(all_settings_35 + all_settings_4, insert_print, buggy_program)
+    check_similarity([program_fixes_incremental_35], insert_print, buggy_program)
     # delete_correctness_results([program_fixes_incremental_35], ['.py', '.txt'], insert_print)
     # summary_statistics(all_settings_35, insert_print, buggy_program)
     # summary_statistics(all_settings_4, insert_print, buggy_program)

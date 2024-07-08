@@ -8,7 +8,7 @@ from src.checker.statistics.Constants import Consts
 from src.generator.transformations.InvalidTransformationError import InvalidTransformationError
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.FileUtils import name_without_extension
+from src.utils.FileUtils import name_without_extension, get_file_content
 from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
     llm_fixed_program_path, get_variants, get_buggy_program_path
 from src.utils.CheckerUtils import get_edit_distance, already_validated, get_fixed_program_path
@@ -27,39 +27,42 @@ class SimilarityChecker(Checker):
         print(str(self.settings) + ': computing the edit distance between the LLM fixed program and the ' +
               str(self.reference) + ' for: ' + program_path)
 
-        reference_program_path = None
+        reference_program: str = None
         match self.reference:
             case Reference.MANUALLY_WRITTEN_SOLUTION:
-                reference_program_path = get_fixed_program_path(program_path)
+                reference_program = get_file_content(get_fixed_program_path(program_path), remove_final_comments=True)
             case Reference.BUGGY_PROGRAM:
-                reference_program_path = get_buggy_program_path(program_path)
+                reference_program = get_file_content(get_buggy_program_path(program_path), remove_final_comments=True)
 
-        with open(reference_program_path, 'r') as buggy_program_file:
-            manually_fixed_program: str = buggy_program_file.read()
+        # validate the LLM fixed program
+        fixed_program_path = llm_fixed_program_path(program_path, self.settings)
+        self.check_file(reference_program, fixed_program_path)
 
-            # validate the LLM fixed program
-            fixed_program_path = llm_fixed_program_path(program_path, self.settings)
-            self.check_file(manually_fixed_program, fixed_program_path)
+        # validate the fixed mutated programs
+        variants = get_variants(program_path)
+        for variant in variants:
+            fixed_variant = get_llm_fixed_program_path(program_path, self.settings, name_without_extension(variant))
+            match self.reference:
+                case Reference.MANUALLY_WRITTEN_SOLUTION:
+                    try:
+                        fixed_program = self.tran.apply_to_program(reference_program, variant)
+                    except InvalidTransformationError:
+                        fixed_program = reference_program
+                    self.check_file(fixed_program, fixed_variant)
+                case Reference.BUGGY_PROGRAM:
+                    self.check_file(get_file_content(variant, remove_final_comments=True), fixed_variant)
 
-            # validate the fixed mutated programs
-            variants = get_variants(program_path)
-            for variant in variants:
-                fixed_variant = get_llm_fixed_program_path(program_path, self.settings, name_without_extension(variant))
-                try:
-                    fixed_program = self.tran.apply_to_program(manually_fixed_program, variant)
-                except InvalidTransformationError:
-                    fixed_program = manually_fixed_program
-                self.check_file(fixed_program, fixed_variant)
-
-    def check_file(self, manually_fixed_program: str, fixed_program_path: str):
+    def check_file(self, reference_program: str, fixed_program_path: str):
         if os.path.exists(fixed_program_path):
-            with open(fixed_program_path, 'r+') as fixed_program_file:
-                fixed_program: str = fixed_program_file.read()
-                if '# Edit distance to ' + str(self.reference) not in fixed_program:
+            fixed_program: str = get_file_content(fixed_program_path, remove_final_comments=True)
+            if '# Edit distance to ' + str(self.reference) not in fixed_program:
+                if fixed_program.startswith('# Impossible') or reference_program.startswith('# Impossible'):
+                    print('Cannot compute the edit distance for the program: ' + fixed_program_path)
+                    edit_distance = -1
+                else:
                     print('Computing the edit distance for the program: ' + fixed_program_path)
-                    index_cached_result = fixed_program.index('# Result cached on:')
-                    fixed_program = fixed_program[:index_cached_result]
-                    edit_distance = distance(fixed_program, manually_fixed_program)
+                    edit_distance = distance(fixed_program, reference_program)
+                with open(fixed_program_path, 'r+') as fixed_program_file:
                     fixed_program_file.write(as_comment('Edit distance to ' + str(self.reference) + ': ' +
                                                         str(edit_distance)))
 

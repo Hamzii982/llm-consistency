@@ -27,4 +27,3 @@ if __name__ == "__main__":
 
 
 # Result cached on: 29/01/2024 - 20:55:53 GMT
-# Edit distance to buggy_program: 27

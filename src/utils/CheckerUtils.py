@@ -11,7 +11,7 @@ from src.checker.Checker import Checker
 from src.checker.Reference import Reference
 from src.runner.Settings import Settings
 from src.fixes.Fix import Fix
-from src.utils.FileUtils import get_result_file_content
+from src.utils.FileUtils import get_file_content
 from src.utils.RunnerUtils import as_comment
 
 
@@ -48,7 +48,7 @@ def already_validated(file_path: str, folders) -> bool:
 
 
 def impossible(program_path: str) -> bool:
-    fixed_program = get_result_file_content(program_path)
+    fixed_program = get_file_content(program_path)
     return fixed_program.startswith('# Impossible')
 
 

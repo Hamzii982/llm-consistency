@@ -6,7 +6,7 @@ from src.fixes.Fix import Fix
 from src.fixes.FixesFactory import FixesFactory
 from src.fixes.InvalidFixError import InvalidFixError
 from src.runner.Settings import Settings
-from src.utils.FileUtils import index_start_driver_code, name_without_extension, get_result_file_content
+from src.utils.FileUtils import index_start_driver_code, name_without_extension, get_file_content
 
 
 def get_test_driver(program_path: str) -> str:
@@ -38,7 +38,7 @@ def get_buggy_program_name(program_path: str) -> str:
 
 def get_cached_program(program_path: str, settings: Settings, buggy_program_name: str) -> str | None:
     fixed_program_path = get_llm_fixed_program_path(program_path, settings, buggy_program_name)
-    return get_result_file_content(fixed_program_path)
+    return get_file_content(fixed_program_path)
 
 
 def get_cached_fixes(program_path: str, settings: Settings, buggy_program_name: str) -> List[Fix] | None:
@@ -48,7 +48,7 @@ def get_cached_fixes(program_path: str, settings: Settings, buggy_program_name: 
 
 
 def get_fixes(fixes_path: str, check_fixes=False) -> (List[Fix] | None, str):
-    fixes_file_content = get_result_file_content(fixes_path)
+    fixes_file_content = get_file_content(fixes_path)
     if fixes_file_content is None:
         return None, ''
     return get_list_of_fixes(fixes_file_content, check=check_fixes)
