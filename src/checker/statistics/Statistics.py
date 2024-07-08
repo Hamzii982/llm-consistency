@@ -35,8 +35,8 @@ class Statistics(ABC):
     def as_csv(self, minimal: bool = False):
         self.compute()
         if not minimal:
-            return [self.data[key] for key in self.data.keys() if key not in self.not_show]
-        return [self.data[key] for key in self.mandatory_keys]
+            return self.format_floats([self.data[key] for key in self.data.keys() if key not in self.not_show])
+        return self.format_floats([self.data[key] for key in self.mandatory_keys])
 
     def compute(self):
         for statistics_type in self.types:
@@ -98,6 +98,15 @@ class Statistics(ABC):
     @staticmethod
     def not_nan_values(elements):
         return [x for x in elements if not math.isnan(x)]
+
+    @staticmethod
+    def format_floats(elements: List) -> List:
+        result = []
+        for element in elements:
+            if isinstance(element, float):
+                element = float("{:.2f}".format(element))
+            result.append(element)
+        return result
 
     def add_summary(self, statistics: List['Statistics']):
         for key in self.summary_keys:

@@ -6,7 +6,7 @@ from src.checker.statistics.Constants import Consts
 from src.checker.statistics.Statistics import Statistics
 
 
-def unique(elements):
+def unique(elements: List):
     seen = set()
     return [x for x in elements if not (x in seen or seen.add(x))]
 
