@@ -1,3 +1,4 @@
+import re
 from copy import deepcopy
 from typing import List
 
@@ -8,6 +9,11 @@ from src.checker.statistics.Statistics import Statistics
 def unique(elements):
     seen = set()
     return [x for x in elements if not (x in seen or seen.add(x))]
+
+
+def get_number(file_path: str) -> int:
+    matched = re.search(r'\d+', re.search(r'prog_\d+', file_path).group(0))
+    return int(matched.group(0))
 
 
 def summary(statistics: List, overall: bool = False):
