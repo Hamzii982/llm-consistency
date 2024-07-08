@@ -58,7 +58,7 @@ class SimilarityChecker(Checker):
             fixed_program: str = get_file_content(fixed_program_path, remove_final_comments=True)
             if fixed_program.startswith('# Impossible') or reference_program.startswith('# Impossible'):
                 print('Cannot compute the edit distance for the program: ' + fixed_program_path)
-                edit_distance = -1
+                edit_distance = float('nan')
             else:
                 print('Computing the edit distance for the program: ' + fixed_program_path)
                 edit_distance = distance(fixed_program, reference_program)

@@ -67,9 +67,14 @@ class Statistics(ABC):
                     self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / variants
                 case StatisticsType.SIMILARITY:
                     if not self.already_computed_summary:
-                        edit_distances_variants = self.data[Consts.DISTANCE_VARIANTS]
-                        all_edit_distances = [self.data[Consts.DISTANCE_PROG]] + edit_distances_variants
-                        self.data[Consts.AVERAGE_DISTANCE] = mean(all_edit_distances)
+                        edit_distances_variants = [dist for dist in self.data[Consts.DISTANCE_VARIANTS] if
+                                                   not math.isnan(dist)]
+                        if not math.isnan(self.data[Consts.DISTANCE_PROG]):
+                            all_edit_distances = [self.data[Consts.DISTANCE_PROG]] + edit_distances_variants
+                        else:
+                            all_edit_distances = edit_distances_variants
+                        self.data[Consts.AVERAGE_DISTANCE] = mean(all_edit_distances) if \
+                            len(all_edit_distances) > 0 else float('nan')
                         self.data[Consts.ST_DEV_DISTANCE] = stdev(all_edit_distances) if len(all_edit_distances) > 1 \
                             else float('nan')
                         self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = stdev(edit_distances_variants) if \

@@ -2,4 +2,4 @@
 
 
 # Result cached on: 08/07/2024 - 11:34:43 GMT
-# Edit distance to buggy_program: -1
+# Edit distance to buggy_program: nan

@@ -32,12 +32,12 @@ def get_fixed_program_path(program_path: str) -> str:
     return os.path.join(program_path, 'fixed.py')
 
 
-def get_edit_distance(file_path: str, reference: Reference) -> int:
+def get_edit_distance(file_path: str, reference: Reference) -> float:
     with open(file_path, 'r') as current_file:
         current_program: str = current_file.read()
-        edit_regex = r'# Edit distance to ' + str(reference) + ': (-?\d+)'
+        edit_regex = r'# Edit distance to ' + str(reference) + ': (nan|\d+)'
         matched = re.search(edit_regex, current_program)
-        return int(matched.group(1))
+        return float(matched.group(1))
 
 
 def already_validated(file_path: str, folders) -> bool:
