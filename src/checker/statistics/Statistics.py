@@ -67,8 +67,7 @@ class Statistics(ABC):
                     self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / variants
                 case StatisticsType.SIMILARITY:
                     if not self.already_computed_summary:
-                        edit_distances_variants = [dist for dist in self.data[Consts.DISTANCE_VARIANTS] if
-                                                   not math.isnan(dist)]
+                        edit_distances_variants = self.not_nan_values(self.data[Consts.DISTANCE_VARIANTS])
                         if not math.isnan(self.data[Consts.DISTANCE_PROG]):
                             all_edit_distances = [self.data[Consts.DISTANCE_PROG]] + edit_distances_variants
                         else:
@@ -95,6 +94,10 @@ class Statistics(ABC):
             if '[%]' in str(key):
                 value = self.data[key]
                 assert 0.0 <= value <= 100.0
+
+    @staticmethod
+    def not_nan_values(elements):
+        return [x for x in elements if not math.isnan(x)]
 
     def add_summary(self, statistics: List['Statistics']):
         for key in self.summary_keys:

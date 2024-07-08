@@ -263,15 +263,15 @@ def main():
     # check_consistency(all_settings_35 + all_settings_4, insert_print)
     # check_similarity(all_settings_35 + all_settings_4, insert_print, buggy_program)
 
-    # run_and_check([program_fixes_incremental_35], insert_print, buggy_program)
-    delete_correctness_results(all_settings_35, ['.py', '.txt'], insert_print)
-    delete_consistency_results(all_settings_35, ['.py', '.txt'], insert_print)
-    delete_similarity_results(all_settings_35, insert_print, buggy_program)
-    check(all_settings_35, insert_print, buggy_program)
-    # summary_statistics(all_settings_35, insert_print, buggy_program)
+    check_similarity(all_settings_35, insert_print, buggy_program)
+    # delete_correctness_results(all_settings_35, ['.py', '.txt'], insert_print)
+    # delete_consistency_results(all_settings_35, ['.py', '.txt'], insert_print)
+    # delete_similarity_results(all_settings_35, insert_print, buggy_program)
+    # check(all_settings_35, insert_print, buggy_program)
+    summary_statistics(all_settings_35, insert_print, buggy_program)
     # summary_statistics(all_settings_4, insert_print, buggy_program)
 
-    # merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
+    merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
     # merged_statistics(all_settings_4, insert_print, buggy_program, minimal=False)
 
     # merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
