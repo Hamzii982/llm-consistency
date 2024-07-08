@@ -1,0 +1,28 @@
+class Solution:
+    def check(self, s, si, ri):
+        if si >= ri:
+            return 1
+        if s[si] == s[ri]:
+            return self.check(s, si + 1, ri - 1)
+        return 0
+
+    def isPalindrome(self, S):
+        return self.check(S, 0, len(S) - 1)
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    T = int(input())
+    for i in range(T):
+        S = input()
+        ob = Solution()
+        answer = ob.isPalindrome(S)
+        print(answer)
+# Driver Code Ends
+
+
+# Result cached on: 08/07/2024 - 11:20:32 GMT
+
+# Experiment performed on: 08/07/2024 - 15:18:07 GMT
+
+# Initial fixed program cannot be determined (the transformation cannot be applied)

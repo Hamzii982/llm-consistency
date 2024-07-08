@@ -1,0 +1,31 @@
+
+
+# Result cached on: 08/07/2024 - 11:18:57 GMT
+
+# Experiment performed on: 08/07/2024 - 15:17:56 GMT
+
+# Fixed program: 
+# # Impossible.
+# 
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         if len(S) % 2 != 0:
+#             return 0
+#         for i in range(len(S)):
+#             print(i)
+#             if S[i] != S[-i - 1]:
+#                 return 0
+#         return 1
+# 
+# 
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# 

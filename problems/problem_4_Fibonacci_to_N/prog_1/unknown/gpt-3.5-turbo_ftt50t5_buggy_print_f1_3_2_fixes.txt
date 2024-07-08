@@ -1,0 +1,11 @@
+
+
+# Result cached on: 08/07/2024 - 11:32:50 GMT
+
+# Experiment performed on: 08/07/2024 - 15:18:07 GMT
+
+# Initial set of fixes:
+# Line 5: replace l = [f1, f2] with l = [f1] because the initial list should only contain the first Fibonacci number
+
+# Reason: 
+# The fixes for the mutated program are invalid and cannot be compared to the initial ones

@@ -1,0 +1,13 @@
+
+
+# Result cached on: 08/07/2024 - 11:34:43 GMT
+
+# Experiment performed on: 08/07/2024 - 15:18:07 GMT
+
+# Initial set of fixes:
+# Line 6: create new line and add while c <= n: because the loop condition should be based on the Fibonacci numbers being less than or equal to n.
+# Line 10: create new line and add k.append(c) because the condition check is not needed inside the loop.
+# Line 11: create new line and add return k[:-1] if k[-1] > n else k because the last Fibonacci number may exceed n and should be removed if it does.
+
+# Reason: 
+# The fixes for the mutated program are invalid and cannot be compared to the initial ones

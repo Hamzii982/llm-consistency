@@ -1,0 +1,8 @@
+Line 4: replace while B: with for i in range(a, 0, -1): because the while loop should be replaced with a for loop to iterate over the range of values for calculating GCD.
+
+# Result cached on: 08/07/2024 - 11:25:07 GMT
+
+# Experiment performed on: 08/07/2024 - 15:18:01 GMT
+
+# The fix Line 4: replace while B: with for i in range(a, 0, -1): because the while loop should be replaced with a for loop to iterate over the range of values for calculating GCD. is incorrect: while B: does not exist in line 4. Line 4 of the given Buggy Program is:         a = min(A, B)
+# 

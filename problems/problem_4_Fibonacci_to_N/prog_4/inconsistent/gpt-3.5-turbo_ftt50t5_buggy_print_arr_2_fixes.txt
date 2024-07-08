@@ -1,0 +1,8 @@
+Line 4: replace if arr[i - 1] + arr[i - 2] <= N: with while arr[-1] <= N because the condition should be based on the last element of the array.
+
+# Result cached on: 08/07/2024 - 11:34:01 GMT
+
+# Experiment performed on: 08/07/2024 - 15:18:07 GMT
+
+# Initial set of fixes:
+# Line 4: replace for i in range(2, N + 1): with i = 2 because using while loop is more appropriate for this scenario.

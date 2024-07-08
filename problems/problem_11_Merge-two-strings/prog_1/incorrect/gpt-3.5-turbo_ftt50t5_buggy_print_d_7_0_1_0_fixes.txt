@@ -1,0 +1,8 @@
+Line 12: replace c += b[i] with c += b[i] because the original code was adding b[i] only if i < m inside the if block.
+
+# Result cached on: 08/07/2024 - 11:07:29 GMT
+
+# Experiment performed on: 08/07/2024 - 15:17:47 GMT
+
+# The fix Line 12: replace c += b[i] with c += b[i] because the original code was adding b[i] only if i < m inside the if block. is incorrect: the lines which remained unchanged should not be listed
+# 

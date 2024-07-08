@@ -1,0 +1,10 @@
+Line 6: replace for i in range(1, a + 1): with for i in range(1, a): because the loop should iterate up to but not including the square root of N.
+
+# Result cached on: 08/07/2024 - 11:12:21 GMT
+
+# Experiment performed on: 08/07/2024 - 15:18:06 GMT
+
+# Initial set of fixes: None
+# 
+
+# Reason: The fixes for the initial program are invalid and cannot be used to validate the mutation

@@ -1,0 +1,9 @@
+Line 4: replace A, B = B, A with A, B = (B, A) because tuple assignment is needed
+Line 6: replace A = B % A with A, B = (B % A, A) because tuple assignment is needed
+
+# Result cached on: 08/07/2024 - 11:21:53 GMT
+
+# Experiment performed on: 08/07/2024 - 15:17:58 GMT
+
+# Applying the fixes leads to the fixed program
+# 
