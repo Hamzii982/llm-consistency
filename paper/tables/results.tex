@@ -1,114 +1,134 @@
-\begin{table}
+\begin{table*}
 \caption{Our experimental results for ChatGPT (the upper part of the table) and GPT-4 (the lower part). The last row of each half shows the total per column. The configurations are defined in \tabref{Configurations} and use 4 variants (out of the \#Variants available).
 }
 \label{Experimental Results}
-\scalebox{0.6}{%
-\begin{tabular}{@{}lccccccccccccccccccc@{}}
+\scalebox{0.5}{%
+\begin{tabular}{@{}cccccccccccccccccccccccccccccccccccccc@{}}
 \toprule
-&\multicolumn{4}{c}{\thead Configuration}  & \multicolumn{2}{c}{\thead C1}  & \multicolumn{2}{c}{\thead C2}  & \multicolumn{2}{c}{\thead C3} &  \multicolumn{2}{c}{\thead C4}  & \multicolumn{2}{c}{\thead C5}\\
+\multicolumn{4}{c}{\thead Configuration}  & \multicolumn{6}{c}{\thead C1}  & \multicolumn{6}{c}{\thead C2}  & \multicolumn{6}{c}{\thead C3} &  \multicolumn{6}{c}{\thead C4}  & \multicolumn{6}{c}{\thead C5}\\
 \toprule
-&{\thead Problem} & {\thead Program} & {\thead \#Variants} & {\thead \#Tests} & {\thead $\bar{d}$} & {\thead $\sigma$} & {\thead $\bar{d}$} & {\thead $\sigma$} & {\thead $\bar{d}$} & {\thead $\sigma$} & {\thead $\bar{d}$} & {\thead $\sigma$} & {\thead $\bar{d}$} & {\thead $\sigma$}\\[-0.3em] 
+{\thead Program} & {\thead \#Variants} & {\thead \#Tests} & {$\bm{P_{\checkmark}[
+\%]}$} & {$\bm{F_{\checkmark}[
+\%]}$} & {$\bm{P_{=}[
+\%]}$} & {$\bm{F_{=}[
+\%]}$} & {$\bm{\bar{d}}$} & {\thead $\sigma$} & {$\bm{P_{\checkmark}[
+\%]}$} & {$\bm{F_{\checkmark}[
+\%]}$} & {$\bm{P_{=}[
+\%]}$} & {$\bm{F_{=}[
+\%]}$} & {$\bm{\bar{d}}$} & {\thead $\sigma$} & {$\bm{P_{\checkmark}[
+\%]}$} & {$\bm{F_{\checkmark}[
+\%]}$} & {$\bm{P_{=}[
+\%]}$} & {$\bm{F_{=}[
+\%]}$} & {$\bm{\bar{d}}$} & {\thead $\sigma$} & {$\bm{P_{\checkmark}[
+\%]}$} & {$\bm{F_{\checkmark}[
+\%]}$} & {$\bm{P_{=}[
+\%]}$} & {$\bm{F_{=}[
+\%]}$} & {$\bm{\bar{d}}$} & {\thead $\sigma$} & {$\bm{P_{\checkmark}[
+\%]}$} & {$\bm{F_{\checkmark}[
+\%]}$} & {$\bm{P_{=}[
+\%]}$} & {$\bm{F_{=}[
+\%]}$} & {$\bm{\bar{d}}$} & {\thead $\sigma$} \\[-0.3em] 
 \midrule          
                                     
-& GCD & P1 & 15 & 16\\ 
-& GCD & P2 & 61 & 16\\ 
-& GCD & P3 & 20 & 16\\ 
-& GCD & P4 & 6 & 16\\ 
-& GCD & P5 & 16 & 16\\
+GCD-1 & 15 & 16\\ 
+GCD-2 & 61 & 16\\ 
+GCD-3 & 20 & 16\\ 
+GCD-4 & 6 & 16\\ 
+GCD-5 & 16 & 16\\
 \hdashline
-& \textbf{GCD} & - & 118 & 16\\
-\hdashline
-
-& Fibo & P6 & 43 & 8\\
-& Fibo & P7 & 62 & 8\\
-& Fibo & P8 & 20 & 8\\
-& Fibo & P9 & 57 & 8\\
-& Fibo & P10 & 56 & 8\\
-\hdashline
-& \textbf{Fibo} & - & 238 & 8\\
+\textbf{GCD} & 118 & 16\\
 \hdashline
 
-& Div3 & P11 & 25 & 13\\
-& Div3 & P12 & 37 & 13\\
-& Div3 & P13 & 57 & 13\\
-& Div3 & P14 & 42 & 13\\
-& Div3 & P15 & 27 & 13\\
+Fibo-6 & 43 & 8\\
+Fibo-7 & 62 & 8\\
+Fibo-8 & 20 & 8\\
+Fibo-9 & 57 & 8\\
+Fibo-10 & 56 & 8\\
 \hdashline
-& \textbf{Div3} & - & 188 & 15\\
+\textbf{Fibo} & 238 & 8\\
 \hdashline
 
-& Pali & P16 & 27 & 15\\ 
-& Pali & P17 & 10 & 15\\ 
-& Pali & P18 & 8 & 15\\ 
-& Pali & P19 & 18 & 15\\ 
-& Pali & P20 & 38 & 15\\ 
+Div3-11 & 25 & 13\\
+Div3-12 & 37 & 13\\
+Div3-13 & 57 & 13\\
+Div3-14 & 42 & 13\\
+Div3-15 & 27 & 13\\
 \hdashline
-& \textbf{Pali} & - & 101 & 15\\
+\textbf{Div3} & 188 & 15\\
+\hdashline
+
+Pali-16 & 27 & 15\\ 
+Pali-17 & 10 & 15\\ 
+Pali-18 & 8 & 15\\ 
+Pali-19 & 18 & 15\\ 
+Pali-20 & 38 & 15\\ 
+\hdashline
+\textbf{Pali} & 101 & 15\\
 \hdashline
     
-& Merge & P21 & 125 & 13\\ 
-& Merge & P22 & 125 & 13\\ 
-& Merge & P23 & 273 & 13\\ 
-& Merge & P24 & 110 & 13\\ 
-& Merge & P25 & 37 & 13\\ 
+Merge-21 & 125 & 13\\ 
+Merge-22 & 125 & 13\\ 
+Merge-23 & 273 & 13\\ 
+Merge-24 & 110 & 13\\ 
+Merge-25 & 37 & 13\\ 
 \hdashline
-& \textbf{Merge} & - & 670 & 13\\
+\textbf{Merge} & 670 & 13\\
 
 \midrule
-\textbf{ChatGPT} & \textbf{5} & \textbf{25} & \textbf{1315} & \textbf{65}\\
+\textbf{25} & \textbf{1315} & \textbf{65}\\
 \midrule
 
-& GCD & P1 & 15 & 16\\ 
-& GCD & P2 & 61 & 16\\ 
-& GCD & P3 & 20 & 16\\ 
-& GCD & P4 & 6 & 16\\ 
-& GCD & P5 & 16 & 16\\
+GCD-1 & 15 & 16\\ 
+GCD-2 & 61 & 16\\ 
+GCD-3 & 20 & 16\\ 
+GCD-4 & 6 & 16\\ 
+GCD-5 & 16 & 16\\
 \hdashline
-& \textbf{GCD} & - & 118 & 16\\
-\hdashline
-
-& Fibo & P6 & 43 & 8\\
-& Fibo & P7 & 62 & 8\\
-& Fibo & P8 & 20 & 8\\
-& Fibo & P9 & 57 & 8\\
-& Fibo & P10 & 56 & 8\\
-\hdashline
-& \textbf{Fibo} & - & 238 & 8\\
+\textbf{GCD} & 118 & 16\\
 \hdashline
 
-& Div3 & P11 & 25 & 13\\
-& Div3 & P12 & 37 & 13\\
-& Div3 & P13 & 57 & 13\\
-& Div3 & P14 & 42 & 13\\
-& Div3 & P15 & 27 & 13\\
+Fibo-6 & 43 & 8\\
+Fibo-7 & 62 & 8\\
+Fibo-8 & 20 & 8\\
+Fibo-9 & 57 & 8\\
+Fibo-10 & 56 & 8\\
 \hdashline
-& \textbf{Div3} & - & 188 & 15\\
+\textbf{Fibo} & 238 & 8\\
 \hdashline
 
-& Pali & P16 & 27 & 15\\ 
-& Pali & P17 & 10 & 15\\ 
-& Pali & P18 & 8 & 15\\ 
-& Pali & P19 & 18 & 15\\ 
-& Pali & P20 & 38 & 15\\ 
+Div3-11 & 25 & 13\\
+Div3-12 & 37 & 13\\
+Div3-13 & 57 & 13\\
+Div3-14 & 42 & 13\\
+Div3-15 & 27 & 13\\
 \hdashline
-& \textbf{Pali} & - & 101 & 15\\
+\textbf{Div3} & 188 & 15\\
+\hdashline
+
+Pali-16 & 27 & 15\\ 
+Pali-17 & 10 & 15\\ 
+Pali-18 & 8 & 15\\ 
+Pali-19 & 18 & 15\\ 
+Pali-20 & 38 & 15\\ 
+\hdashline
+\textbf{Pali} & 101 & 15\\
 \hdashline
     
-& Merge & P21 & 125 & 13\\ 
-& Merge & P22 & 125 & 13\\ 
-& Merge & P23 & 273 & 13\\ 
-& Merge & P24 & 110 & 13\\ 
-& Merge & P25 & 37 & 13\\ 
+Merge-21 & 125 & 13\\ 
+Merge-22 & 125 & 13\\ 
+Merge-23 & 273 & 13\\ 
+Merge-24 & 110 & 13\\ 
+Merge-25 & 37 & 13\\ 
 \hdashline
-& \textbf{Merge} & - & 670 & 13\\
+\textbf{Merge} & 670 & 13\\
 
 \midrule
-\textbf{GPT-4} & \textbf{5} & \textbf{25} & \textbf{1315} & \textbf{65}\\
+\textbf{25} & \textbf{1315} & \textbf{65}\\
 
 \bottomrule
 
-\multicolumn{15}{l}{$\bar{d}$ = average edit distance; \hspace{0.5cm} $\sigma$ = standard deviation}
+\multicolumn{15}{l}{$\bar{d}$ = average edit distance; \hspace{0.5cm} $\sigma$ = standard deviation edit distance}
 
 \end{tabular}%
 }
-\end{table}
+\end{table*}
