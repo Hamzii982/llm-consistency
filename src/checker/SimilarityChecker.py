@@ -62,7 +62,7 @@ class SimilarityChecker(Checker):
                 else:
                     print('Computing the edit distance for the program: ' + fixed_program_path)
                     edit_distance = distance(fixed_program, reference_program)
-                with open(fixed_program_path, 'r+') as fixed_program_file:
+                with open(fixed_program_path, 'a') as fixed_program_file:
                     fixed_program_file.write(as_comment('Edit distance to ' + str(self.reference) + ': ' +
                                                         str(edit_distance)))
 

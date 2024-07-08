@@ -1,0 +1,3 @@
+Line 7: replace if len(S1) > len(S2): with if len(S1) > len(S2): because the original condition was incorrect.
+
+# Result cached on: 08/07/2024 - 11:10:17 GMT

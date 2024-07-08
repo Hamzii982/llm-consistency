@@ -1,0 +1,4 @@
+Line 6: replace for i in range(1, a + 1): with for i in range(1, a) because the loop should iterate up to 'a' only
+Line 9: replace if N / i % 3 == 0 with if N / i % 3 == 0 and N / i != i because we need to check if N / i is not equal to i
+
+# Result cached on: 08/07/2024 - 11:12:36 GMT

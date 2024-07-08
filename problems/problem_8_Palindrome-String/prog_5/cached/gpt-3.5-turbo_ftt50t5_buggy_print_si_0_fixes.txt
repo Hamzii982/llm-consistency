@@ -1,0 +1,3 @@
+Line -1: Line3: replace check(s, si, ri) with return self.check(s, si, ri) because the check function needs to return the recursive call result.
+
+# Result cached on: 08/07/2024 - 11:20:47 GMT

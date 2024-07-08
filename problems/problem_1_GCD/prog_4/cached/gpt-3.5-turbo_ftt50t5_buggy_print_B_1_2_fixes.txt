@@ -1,0 +1,3 @@
+Line 6: replace A = B % A with A, B = (B % A, A) because it correctly updates both A and B in one step.
+
+# Result cached on: 08/07/2024 - 11:22:19 GMT

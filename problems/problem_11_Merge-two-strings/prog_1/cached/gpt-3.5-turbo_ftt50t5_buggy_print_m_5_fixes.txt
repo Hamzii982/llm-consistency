@@ -1,0 +1,3 @@
+Line 9: replace c += b[i] with c += b[i] because the original code did not include the second string character when i was less than n.
+
+# Result cached on: 08/07/2024 - 11:07:42 GMT

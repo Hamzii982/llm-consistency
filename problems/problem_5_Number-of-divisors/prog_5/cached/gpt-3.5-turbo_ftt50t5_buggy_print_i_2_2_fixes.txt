@@ -1,0 +1,3 @@
+Line 8: replace i % 3 == 0 with N % i == 0 because the condition should check if the divisor i is divisible by 3.
+
+# Result cached on: 08/07/2024 - 11:14:57 GMT

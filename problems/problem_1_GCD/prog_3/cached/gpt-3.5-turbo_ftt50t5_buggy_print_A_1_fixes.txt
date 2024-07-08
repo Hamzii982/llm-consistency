@@ -1,0 +1,4 @@
+Line 3: remove entirely because unnecessary list initialization
+Line 6: replace for i in range(1, A): with while B != 0: because incorrect loop condition
+
+# Result cached on: 08/07/2024 - 11:23:02 GMT
