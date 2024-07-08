@@ -1,10 +1,10 @@
 \subsection{Threats to validity}\label{Threats}
 
-Next, we discuss the threats to the validity of our experiments that we identified and our solutions to mitigate them.
+In the following, we discuss the main threats to the validity of our experiments, as well as solutions to mitigate them.
 
 \medskip
 \noindent
-\textbf{Non-determinism.}
+\textbf{Non-determinism.} As mentioned in the experimental setup, we observed that both tested LLMs provide non-deterministic responses. The standard way to address this issue for \textit{regular} software systems is to perform the experiments multiple times and to report average results. However, for LLMs this solution is not applicable, due to the costs of the experiments and to the API usage limits that they enforce. Nonetheless, we did set the temperate parameter (i.e., the only \textit{external} parameter that can be used to control the reproducibility of the answers) and we recorded the date and time of each cached result, to enable one to determine the corresponding versions of the LLMs.
 
 \medskip
 \noindent
