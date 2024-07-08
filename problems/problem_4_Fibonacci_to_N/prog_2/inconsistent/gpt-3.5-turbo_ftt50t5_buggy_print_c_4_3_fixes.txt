@@ -2,7 +2,7 @@ Line 6: replace for i in range(1, n + 1): with for i in range(2, n + 1) because 
 
 # Result cached on: 08/07/2024 - 11:35:52 GMT
 
-# Experiment performed on: 08/07/2024 - 15:18:07 GMT
+# Experiment performed on: 08/07/2024 - 15:42:24 GMT
 
 # Initial set of fixes:
 # Line 5: create new line and add while c <= n: because the loop condition should be based on the Fibonacci numbers being less than or equal to n.

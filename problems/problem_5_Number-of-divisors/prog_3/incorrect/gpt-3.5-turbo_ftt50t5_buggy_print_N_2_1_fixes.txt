@@ -2,7 +2,7 @@ Line 11: remove entirely because the print statement was unnecessary.
 
 # Result cached on: 08/07/2024 - 11:13:26 GMT
 
-# Experiment performed on: 08/07/2024 - 15:17:52 GMT
+# Experiment performed on: 08/07/2024 - 15:42:09 GMT
 
 # Fixed program: 
 # from math import sqrt

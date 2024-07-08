@@ -2,7 +2,7 @@ Line 9: replace arr with arr[-1] because we need to access the last element of t
 
 # Result cached on: 08/02/2024 - 11:38:34 GMT
 
-# Experiment performed on: 12/03/2024 - 19:05:33 GMT
+# Experiment performed on: 08/07/2024 - 15:42:23 GMT
 
 # Initial set of fixes:
 # Line 8: replace arr.append(N) with arr.pop() because the original program appends N to the array even if it is not part of the Fibonacci series.

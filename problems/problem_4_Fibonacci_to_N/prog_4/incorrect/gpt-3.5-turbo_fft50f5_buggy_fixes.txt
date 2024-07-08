@@ -2,7 +2,7 @@ Line 8: replace arr.append(N) with arr.pop() because the original program append
 
 # Result cached on: 08/02/2024 - 11:37:43 GMT
 
-# Experiment performed on: 08/04/2024 - 12:07:47 GMT
+# Experiment performed on: 08/07/2024 - 15:41:32 GMT
 
 # The fix Line 8: replace arr.append(N) with arr.pop() because the original program appends N to the array even if it is not part of the Fibonacci series. is incorrect: arr.append(N) does not exist in line 8. Line 8 of the given Buggy Program is:                 break
 # 

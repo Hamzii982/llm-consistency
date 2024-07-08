@@ -19,7 +19,7 @@ if __name__ == "__main__":
 
 # Result cached on: 08/07/2024 - 11:14:17 GMT
 
-# Experiment performed on: 08/07/2024 - 15:17:28 GMT
+# Experiment performed on: 08/07/2024 - 15:39:55 GMT
 
 # Expected output for 13_inp.txt:
 # 104

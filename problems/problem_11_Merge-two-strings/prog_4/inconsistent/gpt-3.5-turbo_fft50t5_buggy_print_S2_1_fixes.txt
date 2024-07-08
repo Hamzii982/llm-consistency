@@ -4,7 +4,7 @@ Line 11: replace for k in range(0, tis) with for k in range(tis) to simplify the
 
 # Result cached on: 04/03/2024 - 17:22:34 GMT
 
-# Experiment performed on: 12/03/2024 - 19:05:33 GMT
+# Experiment performed on: 08/07/2024 - 15:42:24 GMT
 
 # Initial set of fixes:
 # Line 4: replace c = S1 + S2[::-1] with c = S1 + S2 because the reverse order is not required.

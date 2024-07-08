@@ -15,10 +15,10 @@ problem_5_Number-of-divisors,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,Tru
 
 problem_8_Palindrome-String,prog_6,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,8,5,4,100.0,1,1,0,3,0
 problem_8_Palindrome-String,prog_1,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,8,5,0,0,5,0,0,0,0
-problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,8,5,4,80.0,0,1,0,3,1
+problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,8,5,5,100.0,0,1,0,4,0
 problem_8_Palindrome-String,prog_2,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,8,5,2,100.0,3,1,0,1,0
 problem_8_Palindrome-String,prog_5,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,8,5,0,0,2,0,0,0,3
-problem_8_Palindrome-String,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,40,25,10,41.666666666666664,1,3,0,7,14
+problem_8_Palindrome-String,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,40,25,11,45.833333333333336,1,3,0,8,13
 
 problem_1_GCD,prog_7,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,8,5,5,100.0,0,1,0,4,0
 problem_1_GCD,prog_9,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,8,5,5,100.0,0,1,0,4,0
@@ -34,4 +34,4 @@ problem_4_Fibonacci_to_N,prog_4,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,T
 problem_4_Fibonacci_to_N,prog_2,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,4,5,2,100.0,3,1,0,1,0
 problem_4_Fibonacci_to_N,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,20,25,7,35.0,5,3,1,4,12
 
-Overall,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,170,125,67,53.6,0,16,1,51,57
+Overall,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,170,125,68,54.4,0,16,1,52,56
