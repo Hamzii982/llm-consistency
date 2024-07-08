@@ -28,13 +28,13 @@ Overall, our experimental results show that \todo{...}.
 
 \medskip
 \noindent
-\textbf{Benchmarks selection.} We considered the same benchmarks as the closest related work that uses LLMs for education~\cite{PhungEDM2023}, i.e., 25 buggy submissions for 5 Python programming problems from geeksforgeeks.org~\cite{Geeksforgeeks} (5 submissions per problem). The problems require to: compute the greatest common divisor of two positive integers (GCD), calculate the Fibonacci series up to a bound (Fibo), count the number of divisors of a~positive integer that are divisible by 3 (Div3), check if a~string is palindrome (Pali), and merge two strings by alternating their characters (Merge). They are shown in \tabref{Experimental Results}, columns 1-2.
+\textbf{Benchmarks selection.} We considered the same benchmarks as the closest related work that uses LLMs for education~\cite{PhungEDM2023}, i.e., 25 buggy submissions for 5 Python programming problems from geeksforgeeks.org~\cite{Geeksforgeeks} (5 submissions per problem). The problems require to: compute the greatest common divisor of two positive integers (GCD), calculate the Fibonacci series up to a bound (Fibo), count the number of divisors of a~positive integer that are divisible by 3 (Div3), check if a~string is palindrome (Pali), and merge two strings by alternating their characters (Merge). The benchmarks are summarized in \tabref{Experimental Results}, column 1 (the program's prefix identifies the problem).
 
 \input{tables/results}
 
 \medskip
 \noindent
-\textbf{Experimental setup.} We exhaustively applied the print transformation (see \secref{Transformations}) on each of the 25 buggy programs, i.e., by using \textit{each} local variable and \textit{each} parameter in a~separate print statement. This resulted in a total of 1315 variants. However, due to time constraints, we \textit{randomly} selected only 4 variants per program for our evaluation but used all the test cases provided by geeksforgeeks.org. Columns 3-4 from \tabref{Experimental Results} list the actual number of variants and of tests per program. 
+\textbf{Experimental setup.} We exhaustively applied the print transformation (see \secref{Transformations}) on each of the 25 buggy programs, i.e., by using \textit{each} local variable and \textit{each} parameter in a~separate print statement. This resulted in a total of 1315 variants. However, due to time constraints, we \textit{randomly} selected only 4 variants per program for our evaluation but used all the test cases provided by geeksforgeeks.org. Columns 2-3 from \tabref{Experimental Results} list the actual number of variants and of tests per program. 
 
 \input{tables/configurations}
 
