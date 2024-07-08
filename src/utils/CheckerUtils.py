@@ -35,7 +35,8 @@ def get_fixed_program_path(program_path: str) -> str:
 def get_edit_distance(file_path: str, reference: Reference) -> int:
     with open(file_path, 'r') as current_file:
         current_program: str = current_file.read()
-        matched = re.search(r"# Edit distance to " + str(reference) + ": (\d+)", current_program)
+        edit_regex = r'# Edit distance to ' + str(reference) + ': (-?\d+)'
+        matched = re.search(edit_regex, current_program)
         return int(matched.group(1))
 
 
@@ -45,6 +46,12 @@ def already_validated(file_path: str, folders) -> bool:
         if os.path.exists(folder) and file_name in os.listdir(folder):
             return True
     return False
+
+
+def already_has_edit_distance(file_path: str, reference: Reference) -> bool:
+    with open(file_path, 'r') as current_file:
+        program: str = current_file.read()
+        return '# Edit distance to ' + str(reference) in program
 
 
 def impossible(program_path: str) -> bool:

@@ -264,6 +264,7 @@ def main():
     # check_similarity(all_settings_35 + all_settings_4, insert_print, buggy_program)
 
     # run_and_check([program_fixes_incremental_35], insert_print, buggy_program)
+    # delete_similarity_results([program_fixes_incremental_35], insert_print, buggy_program)
     check_similarity([program_fixes_incremental_35], insert_print, buggy_program)
     # delete_correctness_results([program_fixes_incremental_35], ['.py', '.txt'], insert_print)
     # summary_statistics(all_settings_35, insert_print, buggy_program)

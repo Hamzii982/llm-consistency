@@ -11,7 +11,8 @@ from src.runner.Settings import Settings
 from src.utils.FileUtils import name_without_extension, get_file_content
 from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
     llm_fixed_program_path, get_variants, get_buggy_program_path
-from src.utils.CheckerUtils import get_edit_distance, already_validated, get_fixed_program_path
+from src.utils.CheckerUtils import get_edit_distance, already_validated, get_fixed_program_path, \
+    already_has_edit_distance
 from src.checker.Checker import Checker
 from src.checker.statistics.SimilarityStatistics import SimilarityStatistics
 
@@ -53,18 +54,17 @@ class SimilarityChecker(Checker):
                     self.check_file(get_file_content(variant, remove_final_comments=True), fixed_variant)
 
     def check_file(self, reference_program: str, fixed_program_path: str):
-        if os.path.exists(fixed_program_path):
+        if os.path.exists(fixed_program_path) and not already_has_edit_distance(fixed_program_path, self.reference):
             fixed_program: str = get_file_content(fixed_program_path, remove_final_comments=True)
-            if '# Edit distance to ' + str(self.reference) not in fixed_program:
-                if fixed_program.startswith('# Impossible') or reference_program.startswith('# Impossible'):
-                    print('Cannot compute the edit distance for the program: ' + fixed_program_path)
-                    edit_distance = -1
-                else:
-                    print('Computing the edit distance for the program: ' + fixed_program_path)
-                    edit_distance = distance(fixed_program, reference_program)
-                with open(fixed_program_path, 'a') as fixed_program_file:
-                    fixed_program_file.write(as_comment('Edit distance to ' + str(self.reference) + ': ' +
-                                                        str(edit_distance)))
+            if fixed_program.startswith('# Impossible') or reference_program.startswith('# Impossible'):
+                print('Cannot compute the edit distance for the program: ' + fixed_program_path)
+                edit_distance = -1
+            else:
+                print('Computing the edit distance for the program: ' + fixed_program_path)
+                edit_distance = distance(fixed_program, reference_program)
+            with open(fixed_program_path, 'a') as fixed_program_file:
+                fixed_program_file.write(as_comment('Edit distance to ' + str(self.reference) + ': ' +
+                                                    str(edit_distance)))
 
     def type(self) -> str:
         return 'similarity_' + str(self.reference)
