@@ -2,7 +2,7 @@ Line 13: replace "c += a[i]" with "if i < m: c += b[i]" because the logic to mer
 
 # Result cached on: 01/03/2024 - 17:47:33 GMT
 
-# Experiment performed on: 08/07/2024 - 15:41:34 GMT
+# Experiment performed on: 09/07/2024 - 14:10:21 GMT
 
 # Fixed program: 
 # class Solution:

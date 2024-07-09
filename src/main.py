@@ -274,7 +274,7 @@ def main():
     merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
     # merged_statistics(all_settings_4, insert_print, buggy_program, minimal=False)
 
-    # merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
+    merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
     # merged_statistics(all_settings_4, insert_print, buggy_program, minimal=True)
 
 

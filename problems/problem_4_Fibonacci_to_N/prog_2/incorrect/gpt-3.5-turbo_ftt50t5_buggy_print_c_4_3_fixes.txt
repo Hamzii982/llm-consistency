@@ -2,7 +2,7 @@ Line 6: replace for i in range(1, n + 1): with for i in range(2, n + 1) because 
 
 # Result cached on: 08/07/2024 - 11:35:52 GMT
 
-# Experiment performed on: 08/07/2024 - 15:42:23 GMT
+# Experiment performed on: 09/07/2024 - 14:11:13 GMT
 
 # The fix Line 6: replace for i in range(1, n + 1): with for i in range(2, n + 1) because the loop should start from index 2. is incorrect: expected ':'
 # 

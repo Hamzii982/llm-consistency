@@ -2,7 +2,7 @@ Line 3: replace "return 1" with "return check(s, si + 1, ri - 1)" because the or
 
 # Result cached on: 04/03/2024 - 17:26:11 GMT
 
-# Experiment performed on: 08/07/2024 - 15:41:56 GMT
+# Experiment performed on: 09/07/2024 - 14:10:45 GMT
 
 # Fixed program: 
 # class Solution:

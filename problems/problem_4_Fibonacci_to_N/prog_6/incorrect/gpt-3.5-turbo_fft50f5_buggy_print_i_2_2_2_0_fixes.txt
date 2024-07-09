@@ -4,7 +4,7 @@ Line 15: create new line and add "A.append(n2)" because the original code does n
 
 # Result cached on: 08/02/2024 - 11:35:44 GMT
 
-# Experiment performed on: 08/07/2024 - 15:41:31 GMT
+# Experiment performed on: 09/07/2024 - 14:10:18 GMT
 
 # The fix Line 9: replace "A.append(1)" with "A.append(0)\n            A.append(1)" because the original code only appends 1 to the list A when N is equal to 1, but it should also append 0. is incorrect: unexpected character after line continuation character
 # 

@@ -2,7 +2,7 @@ Line 6: remove entirely because the print statement is not necessary for the fin
 
 # Result cached on: 04/03/2024 - 17:24:17 GMT
 
-# Experiment performed on: 08/07/2024 - 15:41:53 GMT
+# Experiment performed on: 09/07/2024 - 14:10:41 GMT
 
 # Fixed program: 
 # class Solution:
@@ -29,6 +29,7 @@ Line 6: remove entirely because the print statement is not necessary for the fin
 # 
 # Program obtained by applying the fixes: 
 # class Solution:
+# 
 #     def count_divisors(self, n):
 #         c = 0
 #         l = []
@@ -36,7 +37,6 @@ Line 6: remove entirely because the print statement is not necessary for the fin
 #             if n % i == 0 and i % 3 == 0:
 #                 c += 1
 #         return c
-# 
 # 
 # # Driver Code Starts
 # if __name__ == "__main__":
