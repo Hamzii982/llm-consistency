@@ -7,7 +7,7 @@ from src.checker.statistics.Constants import Consts
 from src.checker.statistics.Statistics import Statistics
 from src.runner.Settings import Settings
 from src.utils import StatisticsUtils
-from src.utils.StatisticsUtils import summary, merge
+from src.utils.StatisticsUtils import summary, merge, sorted_programs
 
 
 class Overview:
@@ -33,7 +33,8 @@ class Overview:
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
                 statistics_for_problem: Dict[(Settings, str), Statistics] = {}
                 settings_to_stats: Dict[Settings, List[Statistics]] = {}
-                for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
+                programs = [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']
+                for program in sorted_programs(programs):
                     header = []
                     for checker in self.checkers:
                         checker.create_results_folders(program)
@@ -67,4 +68,3 @@ class Overview:
                 writer.writerow([])
             for summaries in settings_to_summaries.values():
                 writer.writerow(summary(summaries, overall=True).as_csv(minimal=self.minimal))
-

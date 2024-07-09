@@ -16,6 +16,10 @@ def get_number(file_path: str) -> int:
     return int(matched.group(0))
 
 
+def sorted_programs(programs: List) -> List:
+    return sorted(programs, key=lambda prog: get_number(prog))
+
+
 def summary(statistics: List, overall: bool = False):
     summary_stats: Statistics = deepcopy(statistics[0])
     summary_stats.add_summary(statistics)

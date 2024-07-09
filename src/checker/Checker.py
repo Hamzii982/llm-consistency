@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 from src.runner.Settings import Settings
 from src.checker.statistics.ConsistencyStatistics import Statistics
 from src.utils.FileUtils import delete_file
-from src.utils.StatisticsUtils import summary, get_number
+from src.utils.StatisticsUtils import summary, sorted_programs
 
 
 class Checker(ABC):
@@ -26,7 +26,7 @@ class Checker(ABC):
             for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
                 statistics_for_problem = []
                 programs = [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']
-                for program in sorted(programs, key=lambda prog: get_number(prog)):
+                for program in sorted_programs(programs):
                     self.create_results_folders(program)
                     stats: Statistics = self.statistics_for_program(problem, program)
                     if first:
