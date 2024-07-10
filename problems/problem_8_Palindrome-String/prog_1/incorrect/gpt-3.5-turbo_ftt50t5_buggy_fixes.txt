@@ -2,14 +2,12 @@
 
 # Result cached on: 08/07/2024 - 11:16:25 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:44 GMT
+# Experiment performed on: 10/07/2024 - 14:54:50 GMT
 
 # Fixed program: 
 # # Impossible.
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
-# 
 #     def isPalindrome(self, S):
 #         i = 0
 #         j = len(S)
@@ -20,7 +18,6 @@
 #             else:
 #                 return False
 #         return True
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -30,4 +27,3 @@
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 

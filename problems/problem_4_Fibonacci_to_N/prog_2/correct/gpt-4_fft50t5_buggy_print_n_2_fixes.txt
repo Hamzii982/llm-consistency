@@ -2,6 +2,6 @@ Line 8: replace for i in range(1, n + 1): with while c <= n: because the Fibonac
 
 # Result cached on: 04/03/2024 - 12:55:39 GMT
 
-# Experiment performed on: 08/04/2024 - 12:09:15 GMT
+# Experiment performed on: 10/07/2024 - 14:55:58 GMT
 
 # Applying the fixes leads to the fixed program because: The model removed the inserted print statements

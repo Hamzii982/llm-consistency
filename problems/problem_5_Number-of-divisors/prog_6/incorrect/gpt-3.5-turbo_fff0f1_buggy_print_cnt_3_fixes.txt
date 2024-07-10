@@ -2,7 +2,7 @@ Line 6: replace cnt = 1 with cnt = 0 because we need to count the number of divi
 
 # Result cached on: 29/01/2024 - 20:57:14 GMT
 
-# Experiment performed on: 10/07/2024 - 07:03:49 GMT
+# Experiment performed on: 10/07/2024 - 14:54:03 GMT
 
 # Fixed program: 
 # class Solution:
@@ -15,8 +15,6 @@ Line 6: replace cnt = 1 with cnt = 0 because we need to count the number of divi
 #             if N % i == 0:
 #                 cnt += 1
 #         return cnt + 1
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -25,7 +23,6 @@ Line 6: replace cnt = 1 with cnt = 0 because we need to count the number of divi
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def count_divisors(self, N):
@@ -38,8 +35,6 @@ Line 6: replace cnt = 1 with cnt = 0 because we need to count the number of divi
 #             if N % i == 0:
 #                 cnt += 1
 #         return cnt
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -48,4 +43,3 @@ Line 6: replace cnt = 1 with cnt = 0 because we need to count the number of divi
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

@@ -2,11 +2,10 @@
 
 # Result cached on: 08/07/2024 - 11:23:42 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:50 GMT
+# Experiment performed on: 10/07/2024 - 14:54:56 GMT
 
 # Fixed program: 
 # # Impossible.
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -28,8 +27,6 @@
 #                 return l[0]
 #             else:
 #                 return l[-1]
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -38,4 +35,3 @@
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

@@ -2,7 +2,7 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the original code assig
 
 # Result cached on: 08/02/2024 - 11:32:22 GMT
 
-# Experiment performed on: 10/07/2024 - 07:03:59 GMT
+# Experiment performed on: 10/07/2024 - 14:54:11 GMT
 
 # Fixed program: 
 # class Solution:
@@ -13,8 +13,6 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the original code assig
 #             A, B = (B % A, A)
 #         print(B)
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -23,7 +21,6 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the original code assig
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -35,8 +32,6 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the original code assig
 #                 A, B = (B, A)
 #         print(B)
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -45,4 +40,3 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the original code assig
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

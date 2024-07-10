@@ -2,7 +2,7 @@ Line 4: replace print(a) with a = "" because the original line was printing the 
 
 # Result cached on: 01/03/2024 - 17:47:36 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:03 GMT
+# Experiment performed on: 10/07/2024 - 14:54:15 GMT
 
 # Fixed program: 
 # class Solution:
@@ -23,8 +23,6 @@ Line 4: replace print(a) with a = "" because the original line was printing the 
 #         else:
 #             a = a + S2[tis:]
 #         return a
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -33,7 +31,6 @@ Line 4: replace print(a) with a = "" because the original line was printing the 
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def merge(self, S1, S2):
@@ -54,8 +51,6 @@ Line 4: replace print(a) with a = "" because the original line was printing the 
 #         else:
 #             a = a + S2[tis:]
 #         return a
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -64,4 +59,3 @@ Line 4: replace print(a) with a = "" because the original line was printing the 
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 

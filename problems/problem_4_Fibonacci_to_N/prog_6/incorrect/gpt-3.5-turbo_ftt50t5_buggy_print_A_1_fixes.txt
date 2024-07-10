@@ -2,11 +2,10 @@
 
 # Result cached on: 08/07/2024 - 11:28:06 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:53 GMT
+# Experiment performed on: 10/07/2024 - 14:54:59 GMT
 
 # Fixed program: 
 # # Impossible.
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def nFibonacci(self, N):
@@ -26,8 +25,6 @@
 #                 n1 = n2
 #                 n2 = n
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -39,4 +36,3 @@
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 

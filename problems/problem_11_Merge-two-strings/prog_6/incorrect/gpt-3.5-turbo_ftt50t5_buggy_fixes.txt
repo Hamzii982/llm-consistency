@@ -2,14 +2,12 @@
 
 # Result cached on: 08/07/2024 - 11:04:48 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:35 GMT
+# Experiment performed on: 10/07/2024 - 14:54:42 GMT
 
 # Fixed program: 
 # # Impossible.
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
-# 
 #     def merge(self, S1, S2):
 #         a = len(S1)
 #         b = len(S2)
@@ -42,7 +40,6 @@
 #                 for j in i:
 #                     v += j
 #             return v
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -51,4 +48,3 @@
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 

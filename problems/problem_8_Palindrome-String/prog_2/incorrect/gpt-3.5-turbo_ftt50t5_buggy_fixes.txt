@@ -2,7 +2,7 @@ Line 3: replace if len(S) % 2 != 0: with for i in range(len(S) // 2): because th
 
 # Result cached on: 08/07/2024 - 11:18:41 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:45 GMT
+# Experiment performed on: 10/07/2024 - 14:54:52 GMT
 
 # Fixed program: 
 # class Solution:
@@ -11,8 +11,6 @@ Line 3: replace if len(S) % 2 != 0: with for i in range(len(S) // 2): because th
 #             if S[i] != S[-i - 1]:
 #                 return 0
 #         return 1
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -22,7 +20,6 @@ Line 3: replace if len(S) % 2 != 0: with for i in range(len(S) // 2): because th
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def isPalindrome(self, S):
@@ -32,8 +29,6 @@ Line 3: replace if len(S) % 2 != 0: with for i in range(len(S) // 2): because th
 #             if S[i] != S[-i - 1]:
 #                 return 0
 #         return 1
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -43,4 +38,3 @@ Line 3: replace if len(S) % 2 != 0: with for i in range(len(S) // 2): because th
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 

@@ -55,6 +55,8 @@ class Program:
                  and program_line.test_driver])
             delete_file(tmp)
             formatted_program += '\n\n' + test_driver + '\n'
+            # remove empty lines (that might be non-deterministically introduced by formatting)
+            formatted_program = os.linesep.join([s for s in formatted_program.splitlines() if s])
             return formatted_program
         except (IndentationError, SyntaxError):
             return ''

@@ -9,7 +9,7 @@ Line 9: replace "c += 1" with "i += 1" because the increment of i is moved to th
 
 # Result cached on: 05/03/2024 - 15:33:13 GMT
 
-# Experiment performed on: 12/03/2024 - 19:05:34 GMT
+# Experiment performed on: 10/07/2024 - 14:56:00 GMT
 
 # Initial set of fixes:
 # Line 5: replace "for i in range(1, n + 1):" with "for i in range(1, int(n**0.5) + 1):" because the range of the loop needs to be reduced to sqrt(n) to meet the expected time complexity.

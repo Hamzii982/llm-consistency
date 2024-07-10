@@ -2,7 +2,7 @@ Line 8: replace B = B % A with A = A % B because the calculation of GCD should b
 
 # Result cached on: 08/07/2024 - 11:21:44 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:48 GMT
+# Experiment performed on: 10/07/2024 - 14:54:54 GMT
 
 # Fixed program: 
 # class Solution:
@@ -13,8 +13,6 @@ Line 8: replace B = B % A with A = A % B because the calculation of GCD should b
 #             else:
 #                 B = B % A
 #         return A + B
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -23,7 +21,6 @@ Line 8: replace B = B % A with A = A % B because the calculation of GCD should b
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -34,8 +31,6 @@ Line 8: replace B = B % A with A = A % B because the calculation of GCD should b
 #             else:
 #                 A = A % B
 #         return B
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -44,4 +39,3 @@ Line 8: replace B = B % A with A = A % B because the calculation of GCD should b
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

@@ -4,7 +4,7 @@ Line 7: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)" bec
 
 # Result cached on: 04/03/2024 - 11:26:09 GMT
 
-# Experiment performed on: 08/04/2024 - 12:08:38 GMT
+# Experiment performed on: 10/07/2024 - 14:55:23 GMT
 
 # Fixed program: 
 # class Solution:
@@ -14,8 +14,6 @@ Line 7: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)" bec
 #         else:
 #             print(B)
 #             return self.gcd(B % A, A)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -24,7 +22,6 @@ Line 7: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)" bec
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -33,8 +30,6 @@ Line 7: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)" bec
 #         else:
 #             print(B)
 #             return self.gcd(B % A, A)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -43,4 +38,3 @@ Line 7: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)" bec
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

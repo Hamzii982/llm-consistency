@@ -8,7 +8,7 @@ Line 9: remove entirely because returning A is not necessary in the GCD function
 
 # Result cached on: 01/03/2024 - 21:06:01 GMT
 
-# Experiment performed on: 08/04/2024 - 12:08:54 GMT
+# Experiment performed on: 10/07/2024 - 14:55:39 GMT
 
 # Fixed program: 
 # class Solution:
@@ -16,8 +16,6 @@ Line 9: remove entirely because returning A is not necessary in the GCD function
 #         if A == 0:
 #             return B
 #         return self.gcd(B % A, A)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -26,7 +24,6 @@ Line 9: remove entirely because returning A is not necessary in the GCD function
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -34,8 +31,6 @@ Line 9: remove entirely because returning A is not necessary in the GCD function
 #             return B
 #         return self.gcd(B % A, A)
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -44,4 +39,3 @@ Line 9: remove entirely because returning A is not necessary in the GCD function
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

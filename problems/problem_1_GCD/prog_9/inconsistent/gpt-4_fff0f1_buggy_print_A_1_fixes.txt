@@ -7,7 +7,7 @@ Line 8: replace "return B" with "return A" because the GCD is stored in variable
 
 # Result cached on: 09/02/2024 - 15:40:37 GMT
 
-# Experiment performed on: 12/03/2024 - 19:05:33 GMT
+# Experiment performed on: 10/07/2024 - 14:55:59 GMT
 
 # Initial set of fixes:
 # Line 3: replace "while A != 0 and B != 0:" with "while B != 0:" because the original condition was unnecessarily complex and could lead to incorrect results if A becomes 0 first.

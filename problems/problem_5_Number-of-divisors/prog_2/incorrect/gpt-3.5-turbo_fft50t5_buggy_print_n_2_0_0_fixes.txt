@@ -2,7 +2,7 @@ Line 5: replace "range(1, n + 1)" with "range(1, int(n**0.5) + 1)" because the l
 
 # Result cached on: 04/03/2024 - 17:24:21 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:24 GMT
+# Experiment performed on: 10/07/2024 - 14:54:33 GMT
 
 # Fixed program: 
 # class Solution:
@@ -16,8 +16,6 @@ Line 5: replace "range(1, n + 1)" with "range(1, int(n**0.5) + 1)" because the l
 #                 if i != n // i and n // i % 3 == 0:
 #                     c += 1
 #         return c
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -26,7 +24,6 @@ Line 5: replace "range(1, n + 1)" with "range(1, int(n**0.5) + 1)" because the l
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def count_divisors(self, n):
@@ -37,8 +34,6 @@ Line 5: replace "range(1, n + 1)" with "range(1, int(n**0.5) + 1)" because the l
 #                 print(n)
 #                 c += 1
 #         return c
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -47,4 +42,3 @@ Line 5: replace "range(1, n + 1)" with "range(1, int(n**0.5) + 1)" because the l
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

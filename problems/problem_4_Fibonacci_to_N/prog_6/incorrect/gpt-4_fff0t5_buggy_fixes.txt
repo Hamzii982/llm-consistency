@@ -5,7 +5,7 @@ Line 14: create new line and add "                if n > N: break" because we ne
 
 # Result cached on: 01/03/2024 - 21:18:02 GMT
 
-# Experiment performed on: 08/04/2024 - 12:08:57 GMT
+# Experiment performed on: 10/07/2024 - 14:55:41 GMT
 
 # Fixed program: 
 # class Solution:
@@ -26,8 +26,6 @@ Line 14: create new line and add "                if n > N: break" because we ne
 #                 n1 = n2
 #                 n2 = n
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -39,7 +37,6 @@ Line 14: create new line and add "                if n > N: break" because we ne
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def nFibonacci(self, N):
@@ -60,8 +57,6 @@ Line 14: create new line and add "                if n > N: break" because we ne
 #                 n1 = n2
 #                 n2 = n
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -73,4 +68,3 @@ Line 14: create new line and add "                if n > N: break" because we ne
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 

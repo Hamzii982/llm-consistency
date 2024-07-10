@@ -2,7 +2,7 @@ Line 6: remove entirely because the debugging statement is not needed in the fix
 
 # Result cached on: 01/03/2024 - 17:47:56 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:04 GMT
+# Experiment performed on: 10/07/2024 - 14:54:16 GMT
 
 # Fixed program: 
 # class Solution:
@@ -15,8 +15,6 @@ Line 6: remove entirely because the debugging statement is not needed in the fix
 #         elif len(S1) < len(S2):
 #             result += S2[len(S1) :]
 #         return result
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -25,7 +23,6 @@ Line 6: remove entirely because the debugging statement is not needed in the fix
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def merge(self, S1, S2):
@@ -37,8 +34,6 @@ Line 6: remove entirely because the debugging statement is not needed in the fix
 #         elif len(S1) < len(S2):
 #             result += S2[len(S2) - len(S1) + 1 :]
 #         return result
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -47,4 +42,3 @@ Line 6: remove entirely because the debugging statement is not needed in the fix
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 

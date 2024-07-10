@@ -2,7 +2,7 @@ Line 4: replace "if S[i] == S[len(S) - i - 1]:" with "if S[i] != S[len(S) - i - 
 
 # Result cached on: 04/03/2024 - 11:22:49 GMT
 
-# Experiment performed on: 08/04/2024 - 12:08:34 GMT
+# Experiment performed on: 10/07/2024 - 14:55:19 GMT
 
 # Fixed program: 
 # class Solution:
@@ -11,8 +11,6 @@ Line 4: replace "if S[i] == S[len(S) - i - 1]:" with "if S[i] != S[len(S) - i - 
 #             if S[i] != S[len(S) - i - 1]:
 #                 return int(0)
 #         return int(1)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -22,16 +20,13 @@ Line 4: replace "if S[i] == S[len(S) - i - 1]:" with "if S[i] != S[len(S) - i - 
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
-# 
 #     def isPalindrome(self, S):
 #         for i in range(0, int(len(S) / 2)):
 #             if S[i] != S[len(S) - i - 1]:
 #                 return int(1)
 #         return int(0)
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -41,4 +36,3 @@ Line 4: replace "if S[i] == S[len(S) - i - 1]:" with "if S[i] != S[len(S) - i - 
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 

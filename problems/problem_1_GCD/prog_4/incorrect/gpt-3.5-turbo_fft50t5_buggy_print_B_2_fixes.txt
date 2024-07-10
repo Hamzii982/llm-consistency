@@ -2,7 +2,7 @@ Line 10: replace return A with return B because the original code returns the va
 
 # Result cached on: 04/03/2024 - 17:26:55 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:30 GMT
+# Experiment performed on: 10/07/2024 - 14:54:37 GMT
 
 # Fixed program: 
 # class Solution:
@@ -13,8 +13,6 @@ Line 10: replace return A with return B because the original code returns the va
 #             A, B = (B % A, A)
 #         print(B)
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -23,7 +21,6 @@ Line 10: replace return A with return B because the original code returns the va
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -35,8 +32,6 @@ Line 10: replace return A with return B because the original code returns the va
 #                 A, B = (B, A)
 #         print(B)
 #         return B
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -45,4 +40,3 @@ Line 10: replace return A with return B because the original code returns the va
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

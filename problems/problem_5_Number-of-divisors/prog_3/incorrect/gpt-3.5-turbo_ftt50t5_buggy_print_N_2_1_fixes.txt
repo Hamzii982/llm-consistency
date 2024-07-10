@@ -2,12 +2,10 @@ Line 11: remove entirely because the print statement was unnecessary.
 
 # Result cached on: 08/07/2024 - 11:13:26 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:42 GMT
+# Experiment performed on: 10/07/2024 - 14:54:48 GMT
 
 # Fixed program: 
 # from math import sqrt
-# 
-# 
 # class Solution:
 #     def count_divisors(self, N):
 #         s = int(sqrt(N))
@@ -18,8 +16,6 @@ Line 11: remove entirely because the print statement was unnecessary.
 #             if i != N // i and N % (N // i) == 0 and (N // i % 3 == 0):
 #                 c += 1
 #         return c
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -28,11 +24,8 @@ Line 11: remove entirely because the print statement was unnecessary.
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # from math import sqrt
-# 
-# 
 # class Solution:
 #     def count_divisors(self, N):
 #         s = int(sqrt(N))
@@ -43,8 +36,6 @@ Line 11: remove entirely because the print statement was unnecessary.
 #             if i != N // i and N // i % 3 == 0:
 #                 c += 1
 #         return
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -53,4 +44,3 @@ Line 11: remove entirely because the print statement was unnecessary.
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

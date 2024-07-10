@@ -26,9 +26,8 @@ if __name__ == "__main__":
 
 
 # Result cached on: 29/01/2024 - 20:57:34 GMT
-# Edit distance to buggy_program: 44
 
-# Experiment performed on: 09/07/2024 - 17:43:01 GMT
+# Experiment performed on: 10/07/2024 - 14:30:46 GMT
 
 # Expected output for 6_inp.txt:
 # 4

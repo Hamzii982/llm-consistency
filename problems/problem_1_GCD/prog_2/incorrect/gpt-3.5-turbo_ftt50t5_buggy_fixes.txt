@@ -2,7 +2,7 @@ Line 4: replace for i in range(a + 1, 1, -1): with while B: because the original
 
 # Result cached on: 08/07/2024 - 11:24:19 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:50 GMT
+# Experiment performed on: 10/07/2024 - 14:54:57 GMT
 
 # Fixed program: 
 # class Solution:
@@ -10,8 +10,6 @@ Line 4: replace for i in range(a + 1, 1, -1): with while B: because the original
 #         while B:
 #             A, B = (B, A % B)
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -20,7 +18,6 @@ Line 4: replace for i in range(a + 1, 1, -1): with while B: because the original
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -28,8 +25,6 @@ Line 4: replace for i in range(a + 1, 1, -1): with while B: because the original
 #         while B:
 #             if A % i == 0 and B % i == 0:
 #                 return i
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -38,4 +33,3 @@ Line 4: replace for i in range(a + 1, 1, -1): with while B: because the original
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

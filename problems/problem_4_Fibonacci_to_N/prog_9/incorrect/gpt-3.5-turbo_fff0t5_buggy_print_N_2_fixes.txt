@@ -2,7 +2,7 @@ Line 11: replace a = 1 with a = 0 because the Fibonacci series starts with 0.
 
 # Result cached on: 01/03/2024 - 17:53:45 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:14 GMT
+# Experiment performed on: 10/07/2024 - 14:54:25 GMT
 
 # Fixed program: 
 # class Solution:
@@ -21,8 +21,6 @@ Line 11: replace a = 1 with a = 0 because the Fibonacci series starts with 0.
 #             a, b = (b, c)
 #             c = a + b
 #         return ans
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -34,7 +32,6 @@ Line 11: replace a = 1 with a = 0 because the Fibonacci series starts with 0.
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def nFibonacci(self, N):
@@ -54,8 +51,6 @@ Line 11: replace a = 1 with a = 0 because the Fibonacci series starts with 0.
 #             a, b = (b, c)
 #             c = a + b
 #         return ans
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -67,4 +62,3 @@ Line 11: replace a = 1 with a = 0 because the Fibonacci series starts with 0.
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 

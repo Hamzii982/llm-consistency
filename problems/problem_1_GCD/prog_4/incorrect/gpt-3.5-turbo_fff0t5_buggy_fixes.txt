@@ -2,7 +2,7 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment
 
 # Result cached on: 01/03/2024 - 17:51:23 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:13 GMT
+# Experiment performed on: 10/07/2024 - 14:54:24 GMT
 
 # Fixed program: 
 # class Solution:
@@ -12,8 +12,6 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment
 #         while B % A:
 #             A, B = (B % A, A)
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -22,7 +20,6 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -33,8 +30,6 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment
 #             if A > B:
 #                 A, B = (B, A)
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -43,4 +38,3 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

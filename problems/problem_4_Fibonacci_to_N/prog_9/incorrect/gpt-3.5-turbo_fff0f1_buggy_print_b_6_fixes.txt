@@ -2,7 +2,7 @@ Line 6: replace "if N == 1:" with "elif N == 1:" because it should be an elif st
 
 # Result cached on: 29/01/2024 - 21:06:34 GMT
 
-# Experiment performed on: 10/07/2024 - 07:03:54 GMT
+# Experiment performed on: 10/07/2024 - 14:54:07 GMT
 
 # Fixed program: 
 # class Solution:
@@ -25,8 +25,6 @@ Line 6: replace "if N == 1:" with "elif N == 1:" because it should be an elif st
 #                 a, b = (b, c)
 #                 c = a + b
 #         return ans
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -38,7 +36,6 @@ Line 6: replace "if N == 1:" with "elif N == 1:" because it should be an elif st
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def nFibonacci(self, N):
@@ -58,8 +55,6 @@ Line 6: replace "if N == 1:" with "elif N == 1:" because it should be an elif st
 #             a, b = (b, c)
 #             c = a + b
 #         return ans
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -71,4 +66,3 @@ Line 6: replace "if N == 1:" with "elif N == 1:" because it should be an elif st
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 

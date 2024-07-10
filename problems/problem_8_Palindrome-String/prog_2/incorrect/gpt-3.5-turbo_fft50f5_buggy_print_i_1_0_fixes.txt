@@ -2,7 +2,7 @@ Line 4: replace "return 0" with "return 1" because the condition for a palindrom
 
 # Result cached on: 08/02/2024 - 11:30:58 GMT
 
-# Experiment performed on: 10/07/2024 - 07:03:58 GMT
+# Experiment performed on: 10/07/2024 - 14:54:10 GMT
 
 # Fixed program: 
 # class Solution:
@@ -11,8 +11,6 @@ Line 4: replace "return 0" with "return 1" because the condition for a palindrom
 #             if S[i] != S[-i - 1]:
 #                 return 0
 #         return 1
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -22,7 +20,6 @@ Line 4: replace "return 0" with "return 1" because the condition for a palindrom
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def isPalindrome(self, S):
@@ -33,8 +30,6 @@ Line 4: replace "return 0" with "return 1" because the condition for a palindrom
 #             if S[i] != S[-i - 1]:
 #                 return 0
 #         return 1
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -44,4 +39,3 @@ Line 4: replace "return 0" with "return 1" because the condition for a palindrom
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 

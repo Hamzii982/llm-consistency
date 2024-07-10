@@ -4,7 +4,7 @@ Line 39: create new line and add     t = int(input()) because it reads the numbe
 
 # Result cached on: 04/03/2024 - 17:21:42 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:19 GMT
+# Experiment performed on: 10/07/2024 - 14:54:29 GMT
 
 # Fixed program: 
 # class Solution:
@@ -40,8 +40,6 @@ Line 39: create new line and add     t = int(input()) because it reads the numbe
 #                 for j in i:
 #                     v += j
 #             return v
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -50,7 +48,6 @@ Line 39: create new line and add     t = int(input()) because it reads the numbe
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def merge(self, S1, S2):
@@ -86,8 +83,6 @@ Line 39: create new line and add     t = int(input()) because it reads the numbe
 #                 for j in i:
 #                     v += j
 #             return v + S1[-w:]
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -97,4 +92,3 @@ Line 39: create new line and add     t = int(input()) because it reads the numbe
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 

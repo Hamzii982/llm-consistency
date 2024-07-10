@@ -3,7 +3,7 @@ Line 6: replace for i in range(1, A): with while B != 0: because incorrect loop 
 
 # Result cached on: 08/07/2024 - 11:23:02 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:49 GMT
+# Experiment performed on: 10/07/2024 - 14:54:56 GMT
 
 # Fixed program: 
 # class Solution:
@@ -11,8 +11,6 @@ Line 6: replace for i in range(1, A): with while B != 0: because incorrect loop 
 #         if B == 0:
 #             return A
 #         return self.gcd(B, A % B)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -21,7 +19,6 @@ Line 6: replace for i in range(1, A): with while B != 0: because incorrect loop 
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -42,8 +39,6 @@ Line 6: replace for i in range(1, A): with while B != 0: because incorrect loop 
 #                 return l[0]
 #             else:
 #                 return l[-1]
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -52,4 +47,3 @@ Line 6: replace for i in range(1, A): with while B != 0: because incorrect loop 
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

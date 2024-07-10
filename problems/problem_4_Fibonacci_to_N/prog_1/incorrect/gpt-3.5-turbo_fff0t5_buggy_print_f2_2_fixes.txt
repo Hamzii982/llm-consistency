@@ -2,7 +2,7 @@ Line 8: remove entirely because the initialization of the list is not needed.
 
 # Result cached on: 01/03/2024 - 17:54:10 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:17 GMT
+# Experiment performed on: 10/07/2024 - 14:54:27 GMT
 
 # Fixed program: 
 # class Solution:
@@ -16,8 +16,6 @@ Line 8: remove entirely because the initialization of the list is not needed.
 #             f1 = f2
 #             f2 = sum
 #         return l
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -29,7 +27,6 @@ Line 8: remove entirely because the initialization of the list is not needed.
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def nFibonacci(self, N):
@@ -42,8 +39,6 @@ Line 8: remove entirely because the initialization of the list is not needed.
 #             f1 = f2
 #             f2 = sum
 #         return l
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -55,4 +50,3 @@ Line 8: remove entirely because the initialization of the list is not needed.
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 

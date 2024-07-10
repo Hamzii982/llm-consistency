@@ -2,7 +2,7 @@ Line 3: remove entirely because the print statement is not necessary.
 
 # Result cached on: 04/03/2024 - 17:26:28 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:29 GMT
+# Experiment performed on: 10/07/2024 - 14:54:36 GMT
 
 # Fixed program: 
 # class Solution:
@@ -11,8 +11,6 @@ Line 3: remove entirely because the print statement is not necessary.
 #             return B
 #         else:
 #             return self.gcd(B % A, A)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -21,16 +19,13 @@ Line 3: remove entirely because the print statement is not necessary.
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
-# 
 #     def gcd(self, A, B):
 #         if B == 0:
 #             return A
 #         else:
 #             return self.gcd(A, B % A)
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -39,4 +34,3 @@ Line 3: remove entirely because the print statement is not necessary.
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

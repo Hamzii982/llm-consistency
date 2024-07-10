@@ -5,14 +5,12 @@ Line 7: replace "return 0" with "else: return 0" because we should return 0 only
 
 # Result cached on: 01/03/2024 - 20:40:04 GMT
 
-# Experiment performed on: 08/04/2024 - 12:08:51 GMT
+# Experiment performed on: 10/07/2024 - 14:55:36 GMT
 
 # Fixed program: 
 # class Solution:
 #     def isPalindrome(self, S):
 #         return check(S, 0, len(S) - 1)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -22,7 +20,6 @@ Line 7: replace "return 0" with "else: return 0" because we should return 0 only
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # def check(s, si, ri):
 #     if si > ri:
@@ -31,13 +28,9 @@ Line 7: replace "return 0" with "else: return 0" because we should return 0 only
 #         return check(s, si + 1, ri - 1)
 #     else:
 #         return 0
-# 
-# 
 # class Solution:
 #     def isPalindrome(self, S):
 #         return check(S, 0, len(S) - 1)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -47,4 +40,3 @@ Line 7: replace "return 0" with "else: return 0" because we should return 0 only
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 

@@ -2,7 +2,7 @@ Line 14: replace "if i < m:" with "if i < n:" because it should check the length
 
 # Result cached on: 01/03/2024 - 17:47:27 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:03 GMT
+# Experiment performed on: 10/07/2024 - 14:54:14 GMT
 
 # Fixed program: 
 # class Solution:
@@ -21,8 +21,6 @@ Line 14: replace "if i < m:" with "if i < n:" because it should check the length
 #                 c += b[i]
 #             i += 1
 #         return c
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -31,7 +29,6 @@ Line 14: replace "if i < m:" with "if i < n:" because it should check the length
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def merge(self, S1, S2):
@@ -50,8 +47,6 @@ Line 14: replace "if i < m:" with "if i < n:" because it should check the length
 #                     c += b[i]
 #             i += 1
 #         return c
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -60,4 +55,3 @@ Line 14: replace "if i < m:" with "if i < n:" because it should check the length
 #         ob = Solution()
 #         print(ob.merge(S1, S2))
 # # Driver Code Ends
-# 

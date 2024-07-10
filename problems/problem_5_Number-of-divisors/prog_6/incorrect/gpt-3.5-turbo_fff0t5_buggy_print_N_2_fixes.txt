@@ -2,7 +2,7 @@ Line 6: replace print(N) with cnt = 0 because the initial count should be 0, not
 
 # Result cached on: 01/03/2024 - 17:48:13 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:05 GMT
+# Experiment performed on: 10/07/2024 - 14:54:17 GMT
 
 # Fixed program: 
 # class Solution:
@@ -15,8 +15,6 @@ Line 6: replace print(N) with cnt = 0 because the initial count should be 0, not
 #             if N % i == 0:
 #                 cnt += 1
 #         return cnt
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -25,7 +23,6 @@ Line 6: replace print(N) with cnt = 0 because the initial count should be 0, not
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def count_divisors(self, N):
@@ -38,8 +35,6 @@ Line 6: replace print(N) with cnt = 0 because the initial count should be 0, not
 #             if N % i == 0:
 #                 cnt += 1
 #         return cnt
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -48,4 +43,3 @@ Line 6: replace print(N) with cnt = 0 because the initial count should be 0, not
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

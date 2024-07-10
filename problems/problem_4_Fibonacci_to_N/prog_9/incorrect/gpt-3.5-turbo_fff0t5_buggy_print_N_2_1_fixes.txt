@@ -2,7 +2,7 @@ Line 6: replace if N == 1: with elif N == 1: because the condition should be exc
 
 # Result cached on: 01/03/2024 - 17:53:51 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:15 GMT
+# Experiment performed on: 10/07/2024 - 14:54:25 GMT
 
 # Fixed program: 
 # class Solution:
@@ -24,8 +24,6 @@ Line 6: replace if N == 1: with elif N == 1: because the condition should be exc
 #                 a, b = (b, c)
 #                 c = a + b
 #         return ans
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -37,7 +35,6 @@ Line 6: replace if N == 1: with elif N == 1: because the condition should be exc
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def nFibonacci(self, N):
@@ -57,8 +54,6 @@ Line 6: replace if N == 1: with elif N == 1: because the condition should be exc
 #             a, b = (b, c)
 #             c = a + b
 #         return ans
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -70,4 +65,3 @@ Line 6: replace if N == 1: with elif N == 1: because the condition should be exc
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 

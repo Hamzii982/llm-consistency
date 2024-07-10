@@ -2,7 +2,7 @@ Line 9: replace "print(N)" with "print(i)" because it should print the Fibonacci
 
 # Result cached on: 08/02/2024 - 11:38:21 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:01 GMT
+# Experiment performed on: 10/07/2024 - 14:54:13 GMT
 
 # Fixed program: 
 # class Solution:
@@ -15,8 +15,6 @@ Line 9: replace "print(N)" with "print(i)" because it should print the Fibonacci
 #         else:
 #             arr.pop()
 #             return arr
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -28,7 +26,6 @@ Line 9: replace "print(N)" with "print(i)" because it should print the Fibonacci
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def nFibonacci(self, N):
@@ -40,8 +37,6 @@ Line 9: replace "print(N)" with "print(i)" because it should print the Fibonacci
 #                 break
 #             print(i)
 #         return arr
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -53,4 +48,3 @@ Line 9: replace "print(N)" with "print(i)" because it should print the Fibonacci
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 

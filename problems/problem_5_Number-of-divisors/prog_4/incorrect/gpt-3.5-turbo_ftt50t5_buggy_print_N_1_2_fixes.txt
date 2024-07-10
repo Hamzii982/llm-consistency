@@ -2,7 +2,7 @@ Line 6: replace for i in range(1, a + 1): with for i in range(1, a): because the
 
 # Result cached on: 08/07/2024 - 11:12:21 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:41 GMT
+# Experiment performed on: 10/07/2024 - 14:54:47 GMT
 
 # Fixed program: 
 # class Solution:
@@ -19,8 +19,6 @@ Line 6: replace for i in range(1, a + 1): with for i in range(1, a): because the
 #             return count
 #         else:
 #             return 2
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -29,7 +27,6 @@ Line 6: replace for i in range(1, a + 1): with for i in range(1, a): because the
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def count_divisors(self, N):
@@ -47,8 +44,6 @@ Line 6: replace for i in range(1, a + 1): with for i in range(1, a): because the
 #             return count
 #         else:
 #             return 2
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -57,4 +52,3 @@ Line 6: replace for i in range(1, a + 1): with for i in range(1, a): because the
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

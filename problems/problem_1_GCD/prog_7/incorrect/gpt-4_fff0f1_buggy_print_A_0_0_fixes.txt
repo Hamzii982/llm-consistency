@@ -4,7 +4,7 @@ Line 6: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)" bec
 
 # Result cached on: 09/02/2024 - 15:39:31 GMT
 
-# Experiment performed on: 08/04/2024 - 12:08:25 GMT
+# Experiment performed on: 10/07/2024 - 14:55:10 GMT
 
 # The fix Line 6: replace return self.gcd(A, B % A) with return self.gcd(B % A, A) because the recursive call should swap the arguments and take the modulus of B and A, not A and B. is incorrect: the line 6 was not changed
 # 

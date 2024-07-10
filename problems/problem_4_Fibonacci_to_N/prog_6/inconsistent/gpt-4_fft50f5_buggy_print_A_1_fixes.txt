@@ -19,7 +19,7 @@ Line 20: remove entirely because the action is already covered by the while loop
 
 # Result cached on: 04/03/2024 - 11:32:14 GMT
 
-# Experiment performed on: 12/03/2024 - 19:05:34 GMT
+# Experiment performed on: 10/07/2024 - 14:55:59 GMT
 
 # Initial set of fixes:
 # Line 3: replace "A = []" with "A = [0, 1]" because the initial list should contain the first two numbers of the Fibonacci series.

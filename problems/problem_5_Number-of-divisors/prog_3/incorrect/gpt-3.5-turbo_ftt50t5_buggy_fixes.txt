@@ -2,15 +2,12 @@
 
 # Result cached on: 08/07/2024 - 11:12:56 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:41 GMT
+# Experiment performed on: 10/07/2024 - 14:54:48 GMT
 
 # Fixed program: 
 # # Impossible.
-# 
 # Program obtained by applying the fixes: 
 # from math import sqrt
-# 
-# 
 # class Solution:
 #     def count_divisors(self, N):
 #         s = int(sqrt(N))
@@ -21,8 +18,6 @@
 #             if i != N // i and N // i % 3 == 0:
 #                 c += 1
 #         return
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -31,4 +26,3 @@
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

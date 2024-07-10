@@ -9,7 +9,7 @@ Line 16: remove entirely because c is not used in the fixed program.
 
 # Result cached on: 01/03/2024 - 21:14:42 GMT
 
-# Experiment performed on: 08/04/2024 - 12:08:55 GMT
+# Experiment performed on: 10/07/2024 - 14:55:40 GMT
 
 # Fixed program: 
 # class Solution:
@@ -26,8 +26,6 @@ Line 16: remove entirely because c is not used in the fixed program.
 #             if b <= N:
 #                 ans.append(b)
 #         return ans
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -39,7 +37,6 @@ Line 16: remove entirely because c is not used in the fixed program.
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def nFibonacci(self, N):
@@ -57,8 +54,6 @@ Line 16: remove entirely because c is not used in the fixed program.
 #                 ans.append(b)
 #             a, b = (b, a + b)
 #         return ans
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -70,4 +65,3 @@ Line 16: remove entirely because c is not used in the fixed program.
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 

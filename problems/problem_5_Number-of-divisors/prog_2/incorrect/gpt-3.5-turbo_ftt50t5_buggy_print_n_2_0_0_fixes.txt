@@ -2,7 +2,7 @@ Line 4: remove entirely because it is not used in the fixed program.
 
 # Result cached on: 08/07/2024 - 11:14:23 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:43 GMT
+# Experiment performed on: 10/07/2024 - 14:54:50 GMT
 
 # Fixed program: 
 # class Solution:
@@ -15,8 +15,6 @@ Line 4: remove entirely because it is not used in the fixed program.
 #                 if i != n // i and n // i % 3 == 0:
 #                     c += 1
 #         return c
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -25,7 +23,6 @@ Line 4: remove entirely because it is not used in the fixed program.
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def count_divisors(self, n):
@@ -35,8 +32,6 @@ Line 4: remove entirely because it is not used in the fixed program.
 #                 print(n)
 #                 c += 1
 #         return c
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -45,4 +40,3 @@ Line 4: remove entirely because it is not used in the fixed program.
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

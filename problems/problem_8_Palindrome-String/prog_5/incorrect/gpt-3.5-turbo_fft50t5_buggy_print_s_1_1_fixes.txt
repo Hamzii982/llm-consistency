@@ -2,7 +2,7 @@ Line 3: replace "return 1" with "return check(s, si + 1, ri - 1)" because the or
 
 # Result cached on: 04/03/2024 - 17:26:11 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:28 GMT
+# Experiment performed on: 10/07/2024 - 14:54:36 GMT
 
 # Fixed program: 
 # class Solution:
@@ -13,10 +13,7 @@ Line 3: replace "return 1" with "return check(s, si + 1, ri - 1)" because the or
 #             if s[si] != s[ri]:
 #                 return 0
 #             return check(s, si + 1, ri - 1)
-# 
 #         return check(S, 0, len(S) - 1)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -26,7 +23,6 @@ Line 3: replace "return 1" with "return check(s, si + 1, ri - 1)" because the or
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # def check(s, si, ri):
 #     if si >= ri:
@@ -35,13 +31,9 @@ Line 3: replace "return 1" with "return check(s, si + 1, ri - 1)" because the or
 #         check(s, si + 1, ri - 1)
 #         print(s)
 #     return 0
-# 
-# 
 # class Solution:
 #     def isPalindrome(self, S):
 #         return check(S, 0, len(S) - 1)
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -51,4 +43,3 @@ Line 3: replace "return 1" with "return check(s, si + 1, ri - 1)" because the or
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 

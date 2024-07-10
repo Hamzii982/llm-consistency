@@ -2,7 +2,7 @@ Line 5: replace l = [f1, f2] with l = [f1] because the initial list should only 
 
 # Result cached on: 08/07/2024 - 11:31:23 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:53 GMT
+# Experiment performed on: 10/07/2024 - 14:55:00 GMT
 
 # Fixed program: 
 # class Solution:
@@ -14,8 +14,6 @@ Line 5: replace l = [f1, f2] with l = [f1] because the initial list should only 
 #             l.append(f2)
 #             f1, f2 = (f2, f1 + f2)
 #         return l
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -27,7 +25,6 @@ Line 5: replace l = [f1, f2] with l = [f1] because the initial list should only 
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def nFibonacci(self, N):
@@ -40,8 +37,6 @@ Line 5: replace l = [f1, f2] with l = [f1] because the initial list should only 
 #             f1 = f2
 #             f2 = sum
 #         return l
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -53,4 +48,3 @@ Line 5: replace l = [f1, f2] with l = [f1] because the initial list should only 
 #             print(i, end=" ")
 #         print()
 # # Driver Code Ends
-# 

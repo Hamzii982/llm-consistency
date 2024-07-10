@@ -2,7 +2,7 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the variables A and B n
 
 # Result cached on: 08/07/2024 - 11:22:10 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:48 GMT
+# Experiment performed on: 10/07/2024 - 14:54:55 GMT
 
 # Fixed program: 
 # class Solution:
@@ -13,8 +13,6 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the variables A and B n
 #             A, B = (B % A, A)
 #         print(B)
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -23,7 +21,6 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the variables A and B n
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def gcd(self, A, B):
@@ -35,8 +32,6 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the variables A and B n
 #                 A, B = (B, A)
 #         print(B)
 #         return A
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -45,4 +40,3 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the variables A and B n
 #         ob = Solution()
 #         print(ob.gcd(A, B))
 # # Driver Code Ends
-# 

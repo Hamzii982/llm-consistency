@@ -3,7 +3,7 @@ Line 10: replace "return False" with "return 0" because the expected output is 0
 
 # Result cached on: 05/03/2024 - 15:33:58 GMT
 
-# Experiment performed on: 08/04/2024 - 12:09:05 GMT
+# Experiment performed on: 10/07/2024 - 14:55:49 GMT
 
 # Fixed program: 
 # class Solution:
@@ -17,8 +17,6 @@ Line 10: replace "return False" with "return 0" because the expected output is 0
 #             else:
 #                 return 0
 #         return 1
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -28,10 +26,8 @@ Line 10: replace "return False" with "return 0" because the expected output is 0
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
-# 
 #     def isPalindrome(self, S):
 #         i = 0
 #         j = len(S) - 1
@@ -42,7 +38,6 @@ Line 10: replace "return False" with "return 0" because the expected output is 0
 #             else:
 #                 return 0
 #         return True
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -52,4 +47,3 @@ Line 10: replace "return False" with "return 0" because the expected output is 0
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 

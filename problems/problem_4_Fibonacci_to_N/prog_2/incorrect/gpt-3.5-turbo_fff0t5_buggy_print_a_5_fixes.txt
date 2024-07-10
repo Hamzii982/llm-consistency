@@ -2,7 +2,7 @@ Line 8: replace k.append(c) with k.append(c) because the condition c <= n should
 
 # Result cached on: 01/03/2024 - 17:54:26 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:18 GMT
+# Experiment performed on: 10/07/2024 - 14:54:27 GMT
 
 # The fix Line 8: replace k.append(c) with k.append(c) because the condition c <= n should be checked before appending c to the list. is incorrect: the lines which remained unchanged should not be listed
 # 

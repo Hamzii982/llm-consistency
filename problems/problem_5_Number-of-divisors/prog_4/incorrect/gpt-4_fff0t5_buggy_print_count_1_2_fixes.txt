@@ -4,7 +4,7 @@ Line 14: remove entirely because the special case for N = 6 is not necessary and
 
 # Result cached on: 01/03/2024 - 20:28:10 GMT
 
-# Experiment performed on: 08/04/2024 - 12:08:45 GMT
+# Experiment performed on: 10/07/2024 - 14:55:30 GMT
 
 # Fixed program: 
 # class Solution:
@@ -18,8 +18,6 @@ Line 14: remove entirely because the special case for N = 6 is not necessary and
 #                 if N / i % 3 == 0 and N / i != i:
 #                     count = count + 1
 #         return count
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -28,7 +26,6 @@ Line 14: remove entirely because the special case for N = 6 is not necessary and
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def count_divisors(self, N):
@@ -44,8 +41,6 @@ Line 14: remove entirely because the special case for N = 6 is not necessary and
 #             print(count)
 #         else:
 #             return 2
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -54,4 +49,3 @@ Line 14: remove entirely because the special case for N = 6 is not necessary and
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

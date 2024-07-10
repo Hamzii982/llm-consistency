@@ -2,7 +2,7 @@ Line 5: replace while i < j: with while i <= j: because the condition should inc
 
 # Result cached on: 04/03/2024 - 17:25:19 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:26 GMT
+# Experiment performed on: 10/07/2024 - 14:54:34 GMT
 
 # Fixed program: 
 # class Solution:
@@ -15,8 +15,6 @@ Line 5: replace while i < j: with while i <= j: because the condition should inc
 #             i += 1
 #             j -= 1
 #         return 1
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -26,7 +24,6 @@ Line 5: replace while i < j: with while i <= j: because the condition should inc
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def isPalindrome(self, S):
@@ -40,8 +37,6 @@ Line 5: replace while i < j: with while i <= j: because the condition should inc
 #                 return False
 #             print(i)
 #         return True
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -51,4 +46,3 @@ Line 5: replace while i < j: with while i <= j: because the condition should inc
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 

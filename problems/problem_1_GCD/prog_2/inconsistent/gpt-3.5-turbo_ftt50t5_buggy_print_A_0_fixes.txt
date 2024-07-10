@@ -2,7 +2,7 @@ Line 4: replace while B: with for i in range(a, 0, -1): because the while loop s
 
 # Result cached on: 08/07/2024 - 11:25:07 GMT
 
-# Experiment performed on: 08/07/2024 - 15:42:24 GMT
+# Experiment performed on: 10/07/2024 - 14:55:59 GMT
 
 # Initial set of fixes:
 # Line 4: replace for i in range(a + 1, 1, -1): with while B: because the original loop structure is inefficient for finding GCD.

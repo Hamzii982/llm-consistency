@@ -49,6 +49,9 @@ class FixesCorrectnessChecker(CorrectnessChecker):
 
     def validate_fixes(self, fixes: List[Fix], initial_program_path: str, fixed_program: str) -> CorrectnessResult:
 
+        # remove empty lines (that might be non-deterministically introduced by formatting)
+        fixed_program = os.linesep.join([s for s in fixed_program.splitlines() if s])
+
         if impossible(initial_program_path):
             return CorrectnessResult(CorrectnessStatus.NO_PROGRAM)
 

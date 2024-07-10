@@ -2,7 +2,7 @@ Line 14: remove entirely because it is not necessary to print the count.
 
 # Result cached on: 01/03/2024 - 17:48:32 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:07 GMT
+# Experiment performed on: 10/07/2024 - 14:54:18 GMT
 
 # Fixed program: 
 # class Solution:
@@ -20,8 +20,6 @@ Line 14: remove entirely because it is not necessary to print the count.
 #         else:
 #             count = 2
 #         return count
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -30,7 +28,6 @@ Line 14: remove entirely because it is not necessary to print the count.
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def count_divisors(self, N):
@@ -47,8 +44,6 @@ Line 14: remove entirely because it is not necessary to print the count.
 #             print(count)
 #         else:
 #             return 2
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -57,4 +52,3 @@ Line 14: remove entirely because it is not necessary to print the count.
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

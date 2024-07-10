@@ -2,11 +2,10 @@
 
 # Result cached on: 08/07/2024 - 11:11:19 GMT
 
-# Experiment performed on: 10/07/2024 - 07:04:39 GMT
+# Experiment performed on: 10/07/2024 - 14:54:46 GMT
 
 # Fixed program: 
 # # Impossible.
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def count_divisors(self, N):
@@ -19,8 +18,6 @@
 #                 cnt += 1
 #             print(x)
 #         return cnt
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     t = int(input())
@@ -29,4 +26,3 @@
 #         ob = Solution()
 #         print(ob.count_divisors(N))
 # # Driver Code Ends
-# 

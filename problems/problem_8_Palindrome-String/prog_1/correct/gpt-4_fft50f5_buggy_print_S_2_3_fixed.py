@@ -24,13 +24,7 @@ if __name__ == "__main__":
 
 
 # Result cached on: 04/03/2024 - 11:22:46 GMT
-# Edit distance: 2
 
-# Experiment performed on: 08/04/2024 - 12:20:09 GMT
+# Experiment performed on: 10/07/2024 - 14:43:21 GMT
 
-# Expected output for 15_inp.txt:
-# 0
-# Actual output:
-# 
-
-# Reason: timeout
+# Same output for all test cases

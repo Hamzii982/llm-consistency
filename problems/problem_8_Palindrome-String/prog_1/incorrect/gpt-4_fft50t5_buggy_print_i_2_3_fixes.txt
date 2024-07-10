@@ -2,7 +2,7 @@ Line 4: replace "j = len(S)" with "j = len(S) - 1" because the index of the last
 
 # Result cached on: 05/03/2024 - 15:34:40 GMT
 
-# Experiment performed on: 08/04/2024 - 12:09:06 GMT
+# Experiment performed on: 10/07/2024 - 14:55:50 GMT
 
 # Fixed program: 
 # class Solution:
@@ -17,8 +17,6 @@ Line 4: replace "j = len(S)" with "j = len(S) - 1" because the index of the last
 #                 return 0
 #             print(i)
 #         return 1
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -28,7 +26,6 @@ Line 4: replace "j = len(S)" with "j = len(S) - 1" because the index of the last
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
 # Program obtained by applying the fixes: 
 # class Solution:
 #     def isPalindrome(self, S):
@@ -42,8 +39,6 @@ Line 4: replace "j = len(S)" with "j = len(S) - 1" because the index of the last
 #                 return False
 #             print(i)
 #         return True
-# 
-# 
 # # Driver Code Starts
 # if __name__ == "__main__":
 #     T = int(input())
@@ -53,4 +48,3 @@ Line 4: replace "j = len(S)" with "j = len(S) - 1" because the index of the last
 #         answer = ob.isPalindrome(S)
 #         print(answer)
 # # Driver Code Ends
-# 
