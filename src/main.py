@@ -264,10 +264,10 @@ def main():
     # check_similarity(all_settings_35 + all_settings_4, insert_print, buggy_program)
 
     # check_similarity(all_settings_35, insert_print, buggy_program)
-    # delete_correctness_results(all_settings_35, ['.py', '.txt'], insert_print)
+    # delete_correctness_results(all_settings_35, ['.txt'], insert_print)
     # delete_consistency_results(all_settings_35, ['.py', '.txt'], insert_print)
     # delete_similarity_results(all_settings_35, insert_print, buggy_program)
-    # check(all_settings_35, insert_print, buggy_program)
+    # check_fixes_correctness(all_settings_35, insert_print)
     # summary_statistics(all_settings_35, insert_print, buggy_program)
     # summary_statistics(all_settings_4, insert_print, buggy_program)
 

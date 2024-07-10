@@ -2,7 +2,7 @@ Line 6: replace self.gcd(A, B % A) with self.gcd(B, A % B) because the arguments
 
 # Result cached on: 08/02/2024 - 11:32:04 GMT
 
-# Experiment performed on: 09/07/2024 - 14:10:16 GMT
+# Experiment performed on: 10/07/2024 - 07:03:59 GMT
 
 # Fixed program: 
 # class Solution:

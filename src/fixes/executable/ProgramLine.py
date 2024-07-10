@@ -10,6 +10,9 @@ class ProgramLine:
     def __str__(self):
         return self.content
 
+    def is_empty(self) -> bool:
+        return len(self.content) == 0
+
     def __eq__(self, other):
         if isinstance(other, ProgramLine):
             if self.lineno != other.lineno:

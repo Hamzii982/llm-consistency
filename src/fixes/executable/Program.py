@@ -45,7 +45,7 @@ class Program:
         tmp = os.path.join(os.getcwd(), 'tmp.py')
 
         before_driver = '\n'.join([str(program_line) for program_line in self.program_lines if not program_line.removed
-                                   and not program_line.test_driver and
+                                   and not program_line.test_driver and not program_line.is_empty() and
                                    (not without_tran or without_tran and not program_line.additional_statement)])
         try:
             write_and_format(tmp, ast.unparse(ast.parse(before_driver)))

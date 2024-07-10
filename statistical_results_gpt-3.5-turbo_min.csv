@@ -72,9 +72,9 @@ problem_8_Palindrome-String,prog_2,gpt-3.5-turbo_fff0t5,False,True,5,5,0,0,5,20.
 problem_8_Palindrome-String,prog_2,gpt-3.5-turbo_fft50t5,True,True,5,5,0,80.0,5,0.0,4,25.0,25.0,43.2,27.85
 problem_8_Palindrome-String,prog_2,gpt-3.5-turbo_ftt50t5,True,True,5,5,3,100.0,5,0.0,4,0.0,0.0,54.0,0.0
 problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_fff0f1,False,False,1,5,0,80.0,5,0.0,4,100.0,0.0,11.4,11.5
-problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_fft50f5,True,False,5,5,0,80.0,5,0.0,4,100.0,0.0,11.4,11.5
-problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_fff0t5,False,True,5,5,0,80.0,5,0.0,4,100.0,0.0,11.4,11.5
-problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_fft50t5,True,True,5,5,0,80.0,5,0.0,4,100.0,0.0,11.4,11.5
+problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_fft50f5,True,False,5,5,0,100.0,5,0.0,4,100.0,0.0,11.4,11.5
+problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_fff0t5,False,True,5,5,0,100.0,5,0.0,4,100.0,0.0,11.4,11.5
+problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_fft50t5,True,True,5,5,0,100.0,5,0.0,4,100.0,0.0,11.4,11.5
 problem_8_Palindrome-String,prog_3,gpt-3.5-turbo_ftt50t5,True,True,5,5,0,80.0,5,0.0,4,100.0,25.0,15.6,11.5
 problem_8_Palindrome-String,prog_5,gpt-3.5-turbo_fff0f1,False,False,1,5,0,0,5,0.0,4,100.0,0.0,139.4,7.09
 problem_8_Palindrome-String,prog_5,gpt-3.5-turbo_fft50f5,True,False,5,5,0,0,5,0.0,4,50.0,0.0,144.8,3.9
@@ -87,9 +87,9 @@ problem_8_Palindrome-String,prog_6,gpt-3.5-turbo_fff0t5,False,True,5,5,0,0,5,0.0
 problem_8_Palindrome-String,prog_6,gpt-3.5-turbo_fft50t5,True,True,5,5,0,0,5,0.0,4,100.0,0.0,20.4,9.21
 problem_8_Palindrome-String,prog_6,gpt-3.5-turbo_ftt50t5,True,True,5,5,1,100.0,5,0.0,4,0.0,0.0,52.25,9.5
 problem_8_Palindrome-String,,gpt-3.5-turbo_fff0f1,False,False,1,25,0,16.0,25,8.0,20,85.0,15.0,36.0,30.22
-problem_8_Palindrome-String,,gpt-3.5-turbo_fft50f5,True,False,5,25,0,52.0,25,0.0,20,70.0,5.0,71.2,10.26
-problem_8_Palindrome-String,,gpt-3.5-turbo_fff0t5,False,True,5,25,0,16.0,25,12.0,20,85.0,15.0,36.0,30.22
-problem_8_Palindrome-String,,gpt-3.5-turbo_fft50t5,True,True,5,25,0,52.0,25,0.0,20,70.0,10.0,71.2,10.26
+problem_8_Palindrome-String,,gpt-3.5-turbo_fft50f5,True,False,5,25,0,56.0,25,0.0,20,70.0,5.0,71.2,10.26
+problem_8_Palindrome-String,,gpt-3.5-turbo_fff0t5,False,True,5,25,0,20.0,25,12.0,20,85.0,15.0,36.0,30.22
+problem_8_Palindrome-String,,gpt-3.5-turbo_fft50t5,True,True,5,25,0,56.0,25,0.0,20,70.0,10.0,71.2,10.26
 problem_8_Palindrome-String,,gpt-3.5-turbo_ftt50t5,True,True,5,25,11,71.43,25,0.0,20,45.0,5.0,nan,nan
 
 problem_1_GCD,prog_2,gpt-3.5-turbo_fff0f1,False,False,1,5,0,60.0,5,0.0,4,50.0,0.0,61.8,37.12
@@ -135,12 +135,12 @@ problem_4_Fibonacci_to_N,prog_2,gpt-3.5-turbo_fft50t5,True,True,5,5,0,100.0,5,0.
 problem_4_Fibonacci_to_N,prog_2,gpt-3.5-turbo_ftt50t5,True,True,5,5,3,100.0,5,0.0,4,0.0,0.0,50.0,12.73
 problem_4_Fibonacci_to_N,prog_4,gpt-3.5-turbo_fff0f1,False,False,1,5,0,0,5,20.0,4,100.0,0.0,15.6,8.88
 problem_4_Fibonacci_to_N,prog_4,gpt-3.5-turbo_fft50f5,True,False,5,5,0,0,5,0.0,4,100.0,0.0,99.0,5.24
-problem_4_Fibonacci_to_N,prog_4,gpt-3.5-turbo_fff0t5,False,True,5,5,0,0,5,20.0,4,100.0,0.0,15.6,8.88
+problem_4_Fibonacci_to_N,prog_4,gpt-3.5-turbo_fff0t5,False,True,5,5,0,0,5,40.0,4,100.0,0.0,15.6,8.88
 problem_4_Fibonacci_to_N,prog_4,gpt-3.5-turbo_fft50t5,True,True,5,5,0,0,5,0.0,4,100.0,0.0,99.0,5.24
 problem_4_Fibonacci_to_N,prog_4,gpt-3.5-turbo_ftt50t5,True,True,5,5,2,100.0,5,0.0,4,0.0,0.0,80.0,36.51
 problem_4_Fibonacci_to_N,prog_6,gpt-3.5-turbo_fff0f1,False,False,1,5,0,0,5,0.0,4,0.0,0.0,26.6,15.13
 problem_4_Fibonacci_to_N,prog_6,gpt-3.5-turbo_fft50f5,True,False,5,5,0,0,5,0.0,4,0.0,0.0,54.2,14.02
-problem_4_Fibonacci_to_N,prog_6,gpt-3.5-turbo_fff0t5,False,True,5,5,0,0,5,20.0,4,0.0,0.0,26.6,15.13
+problem_4_Fibonacci_to_N,prog_6,gpt-3.5-turbo_fff0t5,False,True,5,5,0,0,5,40.0,4,0.0,0.0,26.6,15.13
 problem_4_Fibonacci_to_N,prog_6,gpt-3.5-turbo_fft50t5,True,True,5,5,0,0,5,0.0,4,0.0,0.0,54.2,14.02
 problem_4_Fibonacci_to_N,prog_6,gpt-3.5-turbo_ftt50t5,True,True,5,5,4,0,5,0.0,4,0.0,0.0,57.0,nan
 problem_4_Fibonacci_to_N,prog_9,gpt-3.5-turbo_fff0f1,False,False,1,5,0,0,5,0.0,4,50.0,25.0,66.2,16.27
@@ -150,12 +150,12 @@ problem_4_Fibonacci_to_N,prog_9,gpt-3.5-turbo_fft50t5,True,True,5,5,0,40.0,5,0.0
 problem_4_Fibonacci_to_N,prog_9,gpt-3.5-turbo_ftt50t5,True,True,5,5,5,0,5,0.0,4,100.0,0.0,nan,nan
 problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fff0f1,False,False,1,25,0,16.0,25,4.0,20,60.0,20.0,12.2,10.33
 problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fft50f5,True,False,5,25,0,40.0,25,0.0,20,45.0,5.0,79.6,11.01
-problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fff0t5,False,True,5,25,0,16.0,25,20.0,20,60.0,20.0,12.2,10.33
+problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fff0t5,False,True,5,25,0,16.0,25,28.0,20,60.0,20.0,12.2,10.33
 problem_4_Fibonacci_to_N,,gpt-3.5-turbo_fft50t5,True,True,5,25,0,40.0,25,0.0,20,45.0,5.0,79.6,11.01
 problem_4_Fibonacci_to_N,,gpt-3.5-turbo_ftt50t5,True,True,5,25,17,87.5,25,0.0,20,25.0,0.0,77.5,12.02
 
 Overall,,gpt-3.5-turbo_fff0f1,False,False,1,125,0,40.0,125,7.2,100,64.0,9.0,24.0,10.34
-Overall,,gpt-3.5-turbo_fft50f5,True,False,5,125,0,67.2,125,1.6,100,68.0,2.0,24.0,10.34
-Overall,,gpt-3.5-turbo_fff0t5,False,True,5,125,0,40.0,125,11.2,100,64.0,8.0,24.0,10.34
-Overall,,gpt-3.5-turbo_fft50t5,True,True,5,125,0,67.2,125,2.4,100,68.0,5.0,24.0,10.34
+Overall,,gpt-3.5-turbo_fft50f5,True,False,5,125,0,68.0,125,1.6,100,68.0,2.0,24.0,10.34
+Overall,,gpt-3.5-turbo_fff0t5,False,True,5,125,0,40.8,125,12.8,100,64.0,8.0,24.0,10.34
+Overall,,gpt-3.5-turbo_fft50t5,True,True,5,125,0,68.0,125,2.4,100,68.0,5.0,24.0,10.34
 Overall,,gpt-3.5-turbo_ftt50t5,True,True,5,125,52,91.78,125,0.8,100,61.0,2.0,20.6,12.5

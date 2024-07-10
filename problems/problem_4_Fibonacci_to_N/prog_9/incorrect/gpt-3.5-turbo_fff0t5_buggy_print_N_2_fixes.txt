@@ -2,7 +2,7 @@ Line 11: replace a = 1 with a = 0 because the Fibonacci series starts with 0.
 
 # Result cached on: 01/03/2024 - 17:53:45 GMT
 
-# Experiment performed on: 09/07/2024 - 14:10:32 GMT
+# Experiment performed on: 10/07/2024 - 07:04:14 GMT
 
 # Fixed program: 
 # class Solution:

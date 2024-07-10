@@ -3,7 +3,7 @@ Line 6: replace for i in range(1, A): with while B != 0: because incorrect loop 
 
 # Result cached on: 08/07/2024 - 11:23:02 GMT
 
-# Experiment performed on: 09/07/2024 - 14:11:06 GMT
+# Experiment performed on: 10/07/2024 - 07:04:49 GMT
 
 # Fixed program: 
 # class Solution:
