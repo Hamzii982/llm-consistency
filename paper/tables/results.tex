@@ -1,5 +1,5 @@
 \begin{table*}
-\caption{Our experimental results for ChatGPT (the upper half of the table) and GPT-4 (the lower half). The last row of each half shows the total per column, while dashed lines mark summaries per problem. The configurations are defined in \tabref{Configurations}. All of them use 4 variants (out of the \#Variants available).
+\caption{Our experimental results for ChatGPT (the upper half of the table) and GPT-4 (the lower half). The last row of each half shows the total per column, while dashed lines mark summaries per problem. The configurations are defined in \tabref{Configurations}. All the configurations use the same \textbf{4} randomly-selected variants (out of the \#Variants available).
 }
 \label{Experimental Results}
 \scalebox{0.5}{%
@@ -66,11 +66,11 @@ Pali-20 & 38 & 15 & & & & & & & & & & & & & & & & & & & & & & &\\
 \textbf{Pali} & \textbf{101} & \textbf{15} & & & & & & & & & & & & & & & & & & & & & & &\\
 \hdashline
     
-Merge-21 & 125 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
-Merge-22 & 125 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
-Merge-23 & 273 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
-Merge-24 & 110 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
-Merge-25 & 37 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
+Merge-21 & 125 & 13 & 100 & & & & & & 100 & & & & & & 100 & & & & & & 100 & & & & & & 100 \\ 
+Merge-22 & 125 & 13 & 0 & & & & & & 0 & & & & & & 0 & & & & & & 0 & & & & & & 100\\ 
+Merge-23 & 273 & 13 & 0 & & & & & & 0 & & & & & & 0 & & & & & & 0 & & & & & & 0\\ 
+Merge-24 & 110 & 13 & 80 & & & & & & 100 & & & & & & 80 & & & & & & 100 & & & & & & 100\\ 
+Merge-25 & 37 & 13 & 100 & & & & & & 100 & & & & & & 100 & & & & & & 100 & & & & & & 100 \\ 
 %\hdashline
 \textbf{Merge} & \textbf{670} & \textbf{13} & & & & & & & & & & & & & & & & & & & & & & &\\
 
@@ -114,8 +114,8 @@ Pali-20 & 38 & 15 & & & & & & & & & & & & & & & & & & & & & & &\\
 \textbf{Pali} & \textbf{101} & \textbf{15} & & & & & & & & & & & & & & & & & & & & & & &\\
 \hdashline
     
-Merge-21 & 125 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
-Merge-22 & 125 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
+Merge-21 & 125 & 13 & & & & & & & & & & & & &  & & & & & & & & & & & & \\ 
+Merge-22 & 125 & 13 & & & & & & & & & & & & & & & & & & & & & & & & & \\ 
 Merge-23 & 273 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
 Merge-24 & 110 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
 Merge-25 & 37 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\ 
