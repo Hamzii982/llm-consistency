@@ -36,7 +36,7 @@ class Statistics(ABC):
         self.compute()
         if not minimal:
             return self.format_floats([self.data[key] for key in self.data.keys() if key not in self.not_show])
-        return self.format_floats([self.data[key] for key in self.mandatory_keys])
+        return self.format_floats([self.data[key] for key in self.data.keys() if key in self.mandatory_keys])
 
     def compute(self):
         for statistics_type in self.types:
