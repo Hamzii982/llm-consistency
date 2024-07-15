@@ -1,0 +1,8 @@
+Line 6: replace for i in range(1, N + 1): with while f2 + f1 <= N: because the loop should continue until the sum of the last two Fibonacci numbers is less than or equal to N.
+
+# Result cached on: 15/07/2024 - 14:05:15 GMT
+
+# Experiment performed on: 15/07/2024 - 14:15:07 GMT
+
+# Applying the fixes leads to the fixed program
+# 

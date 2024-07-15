@@ -1,0 +1,42 @@
+Line 6: replace "A = B % A" with "A, B = (B % A, A)" because the original line was not updating the value of B correctly for the next iteration of the while loop.
+
+# Result cached on: 15/07/2024 - 12:15:05 GMT
+
+# Experiment performed on: 15/07/2024 - 14:15:04 GMT
+
+# Fixed program: 
+# class Solution:
+#     def gcd(self, A, B):
+#         if A > B:
+#             A, B = (B, A)
+#         while B % A:
+#             A, B = (B % A, A)
+#             print(B)
+#         return A
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def gcd(self, A, B):
+#         if A > B:
+#             A, B = (B, A)
+#         while B % A:
+#             A, B = (B % A, A)
+#             if A > B:
+#                 A, B = (B, A)
+#             print(B)
+#         return A
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         A, B = list(map(int, input().strip().split()))
+#         ob = Solution()
+#         print(ob.gcd(A, B))
+# # Driver Code Ends

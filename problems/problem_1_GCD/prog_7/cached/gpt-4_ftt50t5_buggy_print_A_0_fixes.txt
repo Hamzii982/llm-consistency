@@ -1,0 +1,3 @@
+Line 4: replace "if B == 0:" with "if A == 0:" because the base case of the recursion should check if A is 0, not B.
+
+# Result cached on: 15/07/2024 - 12:11:43 GMT

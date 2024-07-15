@@ -1,0 +1,8 @@
+Line 8: replace return B with return A if B == 0 else B because the original line only returned B, which could be incorrect if A was the last non-zero remainder in the GCD calculation.
+
+# Result cached on: 15/07/2024 - 12:13:04 GMT
+
+# Experiment performed on: 15/07/2024 - 14:15:02 GMT
+
+# Applying the fixes leads to the fixed program
+# 

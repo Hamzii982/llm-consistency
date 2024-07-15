@@ -230,7 +230,7 @@ def main():
                                                      check_fixes=True, max_attempts=5)
 
     all_settings_35: [Settings] = [base_35, program_35, fixes_35, program_fixes_35, program_fixes_incremental_35]
-    all_settings_4: [Settings] = [base_4, program_4, fixes_4, program_fixes_4]
+    all_settings_4: [Settings] = [base_4, program_4, fixes_4, program_fixes_4, program_fixes_incremental_4]
 
     human_solution: Reference = Reference.MANUALLY_WRITTEN_SOLUTION
     buggy_program: Reference = Reference.BUGGY_PROGRAM
@@ -267,15 +267,15 @@ def main():
     # delete_correctness_results(all_settings_35 + all_settings_4, ['.py', '.txt'], insert_print)
     # delete_consistency_results(all_settings_35 + all_settings_4, ['.py', '.txt'], insert_print)
     # delete_similarity_results(all_settings_35 + all_settings_4, insert_print, buggy_program)
-    # run_and_check(all_settings_35 + all_settings_4, insert_print, buggy_program)
+    run_and_check(all_settings_4, insert_print, buggy_program)
 
-    # summary_statistics(all_settings_35, insert_print, buggy_program)
-    # summary_statistics(all_settings_4, insert_print, buggy_program)
+    #summary_statistics(all_settings_35, insert_print, buggy_program)
+    summary_statistics(all_settings_4, insert_print, buggy_program)
 
-    # merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
-    # merged_statistics(all_settings_4, insert_print, buggy_program, minimal=False)
+    #merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
+    merged_statistics(all_settings_4, insert_print, buggy_program, minimal=False)
 
-    merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
+    #merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
     merged_statistics(all_settings_4, insert_print, buggy_program, minimal=True)
 
 

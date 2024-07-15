@@ -1,0 +1,36 @@
+class Solution:
+    def nFibonacci(self, N):
+        A = [0, 1]
+        if N == 0:
+            return [0]
+        elif N == 1:
+            return A
+        else:
+            n1 = 0
+            n2 = 1
+            while n2 <= N:
+                A.append(n2)
+                n = n1 + n2
+                n1 = n2
+                n2 = n
+        return A
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        N = int(input())
+        ob = Solution()
+        ans = ob.nFibonacci(N)
+        for i in ans:
+            print(i, end=" ")
+        print()
+# Driver Code Ends
+
+
+# Result cached on: 15/07/2024 - 14:05:02 GMT
+
+# Experiment performed on: 15/07/2024 - 14:15:12 GMT
+
+# Initial fixed program cannot be determined (the transformation cannot be applied)

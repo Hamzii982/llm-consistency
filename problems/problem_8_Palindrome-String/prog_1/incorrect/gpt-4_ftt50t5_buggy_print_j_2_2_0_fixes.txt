@@ -1,0 +1,50 @@
+Line 12: replace "return True" with "return 1" because the expected output is in integer format, not boolean.
+
+# Result cached on: 15/07/2024 - 12:04:19 GMT
+
+# Experiment performed on: 15/07/2024 - 14:14:58 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         i = 0
+#         j = len(S) - 1
+#         while i < j:
+#             if S[i] == S[j]:
+#                 i += 1
+#                 j -= 1
+#             else:
+#                 print(j)
+#                 return 0
+#         return 1
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         i = 0
+#         j = len(S)
+#         while i < j:
+#             if S[i] == S[j]:
+#                 i += 1
+#                 j -= 1
+#             else:
+#                 print(j)
+#                 return False
+#         return 1
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends

@@ -1,0 +1,32 @@
+class Solution:
+    def merge(self, S1, S2):
+        a = ""
+        i = 0
+        j = 0
+        while i < len(S1) and j < len(S2):
+            a += S1[i]
+            a += S2[j]
+            i += 1
+            j += 1
+        if len(S1) > len(S2):
+            a = a + S1[i:]
+        else:
+            a = a + S2[j:]
+        return a
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        S1, S2 = map(str, input().strip().split())
+        ob = Solution()
+        print(ob.merge(S1, S2))
+# Driver Code Ends
+
+
+# Result cached on: 15/07/2024 - 11:41:57 GMT
+
+# Experiment performed on: 15/07/2024 - 14:15:12 GMT
+
+# Initial fixed program cannot be determined (the transformation cannot be applied)

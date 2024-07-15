@@ -1,0 +1,3 @@
+Line 9: replace return B with return A if B == 0 else B because the original line did not account for the case where A is the GCD and B has been reduced to 0.
+
+# Result cached on: 15/07/2024 - 12:13:40 GMT

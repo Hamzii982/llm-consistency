@@ -1,0 +1,26 @@
+class Solution:
+    def isPalindrome(self, S):
+        i = 0
+        j = len(S) - 1
+        while i < j:
+            if S[i] == S[j]:
+                i += 1
+                j -= 1
+            else:
+                return 0
+        return 1
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    T = int(input())
+    for i in range(T):
+        S = input()
+        ob = Solution()
+        answer = ob.isPalindrome(S)
+        print(answer)
+# Driver Code Ends
+
+
+# Result cached on: 15/07/2024 - 12:03:55 GMT
+# Edit distance to buggy_program: 13

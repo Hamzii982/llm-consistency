@@ -1,0 +1,40 @@
+Line 5: replace "if S[i] == S[len(S) - i - 1]:" with "if S[i] != S[len(S) - i - 1]:" because the original condition was checking for equality instead of inequality.
+
+# Result cached on: 15/07/2024 - 12:07:33 GMT
+
+# Experiment performed on: 15/07/2024 - 14:15:00 GMT
+
+# Fixed program: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         for i in range(0, int(len(S) / 2)):
+#             print(i)
+#             if S[i] != S[len(S) - i - 1]:
+#                 return int(0)
+#         return int(1)
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def isPalindrome(self, S):
+#         for i in range(0, int(len(S) / 2)):
+#             print(i)
+#             if S[i] != S[len(S) - i - 1]:
+#                 return int(1)
+#         return int(0)
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     T = int(input())
+#     for i in range(T):
+#         S = input()
+#         ob = Solution()
+#         answer = ob.isPalindrome(S)
+#         print(answer)
+# # Driver Code Ends

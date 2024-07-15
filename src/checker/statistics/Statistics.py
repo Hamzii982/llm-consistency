@@ -54,7 +54,7 @@ class Statistics(ABC):
                     correct = self.data[Consts.CORRECT_PROGS]
                     generated_programs = self.data[Consts.TESTED_PROGS] - self.data[Consts.NO_PROGS]
                     incorrect = generated_programs - correct
-                    self.data[Consts.CORRECT_PROGS_PERCENT] = max(0, correct * 100 / generated_programs) if \
+                    self.data[Consts.CORRECT_PROGS_PERCENT] = correct * 100 / generated_programs if \
                         generated_programs > 0 else 0
                     self.data[Consts.CORRECT_VARIANTS] = max(0, correct - self.data[Consts.CORRECT_PROG])
                     self.data[Consts.INCORRECT_VARIANTS] = max(0, incorrect - self.data[Consts.INCORRECT_PROG])

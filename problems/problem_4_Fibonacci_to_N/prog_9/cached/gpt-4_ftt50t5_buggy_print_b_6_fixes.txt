@@ -1,0 +1,3 @@
+Line 17: create new line and add         if N == b and ans[-1] != b: because the original program was missing a condition to check if N is already part of the series before appending it.
+
+# Result cached on: 15/07/2024 - 14:00:55 GMT

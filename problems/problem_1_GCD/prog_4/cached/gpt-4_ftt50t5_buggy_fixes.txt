@@ -1,0 +1,3 @@
+Line 6: replace "A = B % A" with "A, B = B % A, A" because the original line does not correctly implement the Euclidean algorithm for finding the greatest common divisor.
+
+# Result cached on: 15/07/2024 - 12:14:09 GMT

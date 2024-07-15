@@ -1,0 +1,5 @@
+Line 5: replace "cnt = 1" with "cnt = 0" because the initial count of divisors should be zero.
+Line 6: replace "for i in range(3, x + 1, 3):" with "for i in range(1, x + 1):" because we need to check all numbers up to the square root of N, not just those divisible by 3.
+Line 7: replace "if N % i == 0:" with "if N % i == 0: if i % 3 == 0: cnt += 1 if N // i != i and N // i % 3 == 0: cnt += 1" because we need to check both the divisor and the quotient for divisibility by 3, and avoid counting the square root twice if it is divisible by 3.
+
+# Result cached on: 15/07/2024 - 11:45:15 GMT

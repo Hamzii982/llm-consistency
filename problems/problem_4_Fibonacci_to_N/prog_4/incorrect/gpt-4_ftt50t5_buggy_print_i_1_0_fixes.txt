@@ -1,0 +1,47 @@
+Line 4: replace "for i in range(2, N + 1):" with "while arr[-1] + arr[-2] <= N:" because the Fibonacci sequence should continue until the sum of the last two numbers is greater than N, not until the index reaches N.
+Line 5: replace "print(i)" with "arr.append(arr[-1] + arr[-2])" because we need to append the sum of the last two numbers in the list to generate the Fibonacci sequence.
+
+# Result cached on: 15/07/2024 - 14:08:27 GMT
+
+# Experiment performed on: 15/07/2024 - 14:15:09 GMT
+
+# Fixed program: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         arr = [0, 1]
+#         while arr[-1] + arr[-2] <= N:
+#             arr.append(arr[-1] + arr[-2])
+#         return arr
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends
+# Program obtained by applying the fixes: 
+# class Solution:
+#     def nFibonacci(self, N):
+#         arr = [0, 1]
+#         while arr[-1] + arr[-2] <= N:
+#             arr.append(arr[-1] + arr[-2])
+#             if arr[i - 1] + arr[i - 2] <= N:
+#                 arr.append(arr[i - 1] + arr[i - 2])
+#             else:
+#                 break
+#         return arr
+# # Driver Code Starts
+# if __name__ == "__main__":
+#     t = int(input())
+#     for _ in range(t):
+#         N = int(input())
+#         ob = Solution()
+#         ans = ob.nFibonacci(N)
+#         for i in ans:
+#             print(i, end=" ")
+#         print()
+# # Driver Code Ends

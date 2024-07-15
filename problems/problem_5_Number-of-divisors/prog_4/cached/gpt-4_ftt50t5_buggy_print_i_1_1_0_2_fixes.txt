@@ -1,0 +1,3 @@
+Line 10: replace "if N / i > i:" with "if N / i != i:" because the original condition was counting the divisor twice when it was the square root of N and divisible by 3.
+
+# Result cached on: 15/07/2024 - 11:49:42 GMT

@@ -1,0 +1,5 @@
+Line 4: replace j = len(S) with j = len(S) - 1 because the index in Python starts from 0.
+Line 10: replace return False with return 0 because the expected output is 0 for False.
+Line 11: replace return True with return 1 because the expected output is 1 for True.
+
+# Result cached on: 15/07/2024 - 12:03:55 GMT
