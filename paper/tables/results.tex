@@ -2,7 +2,7 @@
 \caption{Our experimental results for ChatGPT (the upper half of the table) and GPT-4 (the lower half). The last row of each half shows the total per column, while dashed lines mark summaries per problem. The configurations are defined in \tabref{Configurations}. All the configurations use the same \textbf{4} randomly-selected variants (out of the \#Variants available).
 }
 \label{Experimental Results}
-\scalebox{0.5}{%
+\scalebox{0.465}{%
 \begin{tabular}{@{}ccc|cccccc|cccccc|cccccc|cccccc|cccccc@{}}
 \toprule
 \multicolumn{3}{c}{\thead Configuration}  & \multicolumn{6}{c}{\thead C1}  & \multicolumn{6}{c}{\thead C2}  & \multicolumn{6}{c}{\thead C3} &  \multicolumn{6}{c}{\thead C4}  & \multicolumn{6}{c}{\thead C5}\\
@@ -66,11 +66,11 @@ Pali-20 & 38 & 15 & & & & & & & & & & & & & & & & & & & & & & &\\
 \textbf{Pali} & \textbf{101} & \textbf{15} & & & & & & & & & & & & & & & & & & & & & & &\\
 \hdashline
     
-Merge-21 & 125 & 13 & 100 & 0 & 100 & & & & 100 & 0 & 100 & & & & 100 & 0 & 100 & & & & 100 & 0 & 100 & & & & 100 & 0 & 100\\ 
-Merge-22 & 125 & 13 & 0 & 40 & & & & & 0 & 20 & & & & & 0 & 40 & & & & & 0 & 40 & & & & & 100 & 0\\ 
-Merge-23 & 273 & 13 & 0 & 20 & & & & & 0 & 40 & & & & & 0 & 20 & & & & & 0 & 20 & & & & & 0 & 0\\ 
-Merge-24 & 110 & 13 & 80 & 20 & & & & & 100 & 0 & & & & & 80 & 20 & & & & & 100 & 0 & & & & & 100 & 0\\ 
-Merge-25 & 37 & 13 & 100 & 0 & & & & & 100 & 0 & & & & & 100 & 0 & & & & & 100 & 0 & & & & & 100 & 0\\ 
+Merge-21 & 125 & 13 & 100 & 0 & 100 & 0 & 24 & 10.34 & 100 & 0 & 100 & 0 & 24 & 10.34 & 100 & 0 & 100 & 0 & 24 & 10.34 & 100 & 0 & 100 & 0 & 24 & 10.34 & 100 & 0 & 100 & 0 & 20.6 & 12.5\\ 
+Merge-22 & 125 & 13 & 0 & 40 & 25 & & & & 0 & 20 & 75 & & & & 0 & 40 & 25 & & & & 0 & 40 & 75 & & & & 100 & 0 & 75\\ 
+Merge-23 & 273 & 13 & 0 & 20 & 75 & & & & 0 & 40 & 75 & & & & 0 & 20 & 75 & & & & 0 & 20 & 75 & & & & 0 & 0 & 100\\ 
+Merge-24 & 110 & 13 & 80 & 20 & 0 & & & & 100 & 0 & 100 & & & & 80 & 20 & 0 & & & & 100 & 0 & 100 & & & & 100 & 0 & 75\\ 
+Merge-25 & 37 & 13 & 100 & 0 & 100 & & & & 100 & 0 & 100 & & & & 100 & 0 & 100 & & & & 100 & 0 & 100 & & & & 100 & 0 & 100\\ 
 %\hdashline
 \textbf{Merge} & \textbf{670} & \textbf{13} & & & & & & & & & & & & & & & & & & & & & & &\\
 
@@ -128,16 +128,16 @@ Merge-25 & 37 & 13 & & & & & & & & & & & & & & & & & & & & & & &\\
 \bottomrule
 
 \multicolumn{33}{l}{$P_{\checkmark}[
-\%]$ = correctly-fixed programs (in \%) \hspace{2.1cm}
+\%]$ = correctly-fixed programs (in \%) \hspace{1.6cm}
 $F_{\checkmark}[
 \%]$ = correct fixes (in \%) 
-\hspace{2.1cm}
+\hspace{1.6cm}
 $P_{=}[
-\%]$ = consistently-fixed programs (in \%) \hspace{2.1cm}
+\%]$ = consistently-fixed programs (in \%) \hspace{1.6cm}
 $F_{=}[
 \%]$ = consistent fixes (in \%) 
-\hspace{2.1cm}
-$\bar{d}$ = average edit distance \hspace{2.1cm} $\sigma$ = standard deviation edit distance}
+\hspace{1.6cm}
+$\bar{d}$ = average edit distance (lower is better) \hspace{1.6cm} $\sigma$ = standard deviation edit distance (lower is better)}
 
 \end{tabular}%
 }
