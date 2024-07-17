@@ -142,7 +142,8 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         stats.data[Consts.CORRECT_FIXES_NO_TRANS] = \
             count_results(correct_folder, self.settings, '.txt', contained=[removed_tran])
         incorrect = count_results(incorrect_folder, self.settings, '.txt')
-        stats.data[Consts.NO_FIXES] = count_results(no_program_folder, self.settings, '.txt')
+        stats.data[Consts.GEN_FIXES] = stats.data[Consts.TESTED_FIXES] - \
+            count_results(no_program_folder, self.settings, '.txt')
 
         fixes = os.path.basename(fixes_path)
         stats.data[Consts.CORRECT_FIXES_PROG] = count_results(correct_folder, self.settings, fixes,
@@ -155,7 +156,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         assert (stats.data[Consts.TESTED_FIXES] == 0 or
                 (stats.data[Consts.CORRECT_FIXES_PROG] + stats.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] +
                  stats.data[Consts.INCORRECT_FIXES_PROG] == 1))
-        assert (stats.data[Consts.TESTED_FIXES] == stats.data[Consts.CORRECT_FIXES] +
-                stats.data[Consts.CORRECT_FIXES_NO_TRANS] + incorrect + stats.data[Consts.NO_FIXES])
+        assert (stats.data[Consts.GEN_FIXES] == stats.data[Consts.CORRECT_FIXES] +
+                stats.data[Consts.CORRECT_FIXES_NO_TRANS] + incorrect)
 
         return stats

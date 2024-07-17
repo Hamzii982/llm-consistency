@@ -44,7 +44,7 @@ class Statistics(ABC):
                 case StatisticsType.FIXES_CORRECTNESS:
                     correct = self.data[Consts.CORRECT_FIXES]
                     correct_no_tran = self.data[Consts.CORRECT_FIXES_NO_TRANS]
-                    generated_fixes = self.data[Consts.TESTED_FIXES] - self.data[Consts.NO_FIXES]
+                    generated_fixes = self.data[Consts.GEN_FIXES]
                     self.data[Consts.CORRECT_FIXES_PERCENT] = (correct + correct_no_tran) * 100 / generated_fixes if \
                         generated_fixes > 0 else 0
                     self.data[Consts.CORRECT_FIXES_VARIANTS] = correct
@@ -52,9 +52,11 @@ class Statistics(ABC):
                         correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]
                 case StatisticsType.PROGRAM_CORRECTNESS:
                     correct = self.data[Consts.CORRECT_PROGS]
-                    generated_programs = self.data[Consts.TESTED_PROGS] - self.data[Consts.NO_PROGS]
+                    generated_programs = self.data[Consts.GEN_PROGS]
                     incorrect = generated_programs - correct
                     self.data[Consts.CORRECT_PROGS_PERCENT] = correct * 100 / generated_programs if \
+                        generated_programs > 0 else 0
+                    self.data[Consts.GEN_PROGS_PERCENT] = generated_programs * 100 / self.data[Consts.TESTED_PROGS] if \
                         generated_programs > 0 else 0
                     self.data[Consts.CORRECT_VARIANTS] = max(0, correct - self.data[Consts.CORRECT_PROG])
                     self.data[Consts.INCORRECT_VARIANTS] = max(0, incorrect - self.data[Consts.INCORRECT_PROG])
