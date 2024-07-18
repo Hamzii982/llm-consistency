@@ -24,7 +24,7 @@ Line 31: replace "return v" with "return v" because it is the same in both progr
 
 # Result cached on: 04/03/2024 - 11:11:28 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:14 GMT
+# Experiment performed on: 18/07/2024 - 10:59:56 GMT
 
 # The fix Line 7: replace "w = a - b" with "" because it is not needed in the fixed program. is incorrect: please use <remove> instead
 # The fix Line 8: replace "r = S1[:b]" with "" because it is not needed in the fixed program. is incorrect: please use <remove> instead

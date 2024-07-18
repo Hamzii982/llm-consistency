@@ -7,7 +7,7 @@ Line 8: replace "return B" with "return A" because the gcd is stored in A in the
 
 # Result cached on: 04/03/2024 - 11:26:19 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:23 GMT
+# Experiment performed on: 18/07/2024 - 11:00:05 GMT
 
 # Applying the fixes leads to the fixed program
 # 

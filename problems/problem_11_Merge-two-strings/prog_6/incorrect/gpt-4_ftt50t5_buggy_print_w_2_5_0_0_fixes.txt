@@ -25,7 +25,7 @@ Line 26: replace "return v + S2[-w:]" with "return v" because the return stateme
 
 # Result cached on: 15/07/2024 - 11:31:12 GMT
 
-# Experiment performed on: 15/07/2024 - 14:14:52 GMT
+# Experiment performed on: 18/07/2024 - 11:00:46 GMT
 
 # The fix Line 3: replace "def merge(self, S1, S2):" with "def merge(self, S1, S2):" because the function definition is the same in both programs. is incorrect: the lines which remained unchanged should not be listed
 # The fix Line 4: replace "a = len(S1)" with "a = len(S1)" because the length of the first string is calculated in both programs. is incorrect: the lines which remained unchanged should not be listed

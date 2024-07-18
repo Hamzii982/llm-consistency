@@ -2,7 +2,7 @@ Line 9: replace return B with return A if B == 0 else B because the original ret
 
 # Result cached on: 01/03/2024 - 20:42:02 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:38 GMT
+# Experiment performed on: 18/07/2024 - 11:00:22 GMT
 
 # Applying the fixes leads to the fixed program
 # 

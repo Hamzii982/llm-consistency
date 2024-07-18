@@ -2,7 +2,7 @@ Line 4: replace "if B == 0:" with "if A == 0:" because the base case of the recu
 
 # Result cached on: 15/07/2024 - 12:11:43 GMT
 
-# Experiment performed on: 15/07/2024 - 14:15:02 GMT
+# Experiment performed on: 18/07/2024 - 11:00:57 GMT
 
 # Fixed program: 
 # class Solution:

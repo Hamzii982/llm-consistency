@@ -11,7 +11,7 @@ from src.fixes.InvalidFixError import InvalidFixError
 from src.fixes.executable.Program import Program
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.CheckerUtils import already_validated, record_result, count_results, impossible
+from src.utils.CheckerUtils import already_validated, record_result, count_results, no_program
 from src.utils.FileUtils import name_without_extension, get_file_content
 from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixes_path, get_fixes, get_cached_program, \
     as_comment, get_buggy_program_path
@@ -49,11 +49,11 @@ class FixesCorrectnessChecker(CorrectnessChecker):
 
     def validate_fixes(self, fixes: List[Fix], initial_program_path: str, fixed_program: str) -> CorrectnessResult:
 
+        if no_program(fixed_program):
+            return CorrectnessResult(CorrectnessStatus.NO_PROGRAM)
+
         # remove empty lines (that might be non-deterministically introduced by formatting)
         fixed_program = os.linesep.join([s for s in fixed_program.splitlines() if s])
-
-        if impossible(initial_program_path):
-            return CorrectnessResult(CorrectnessStatus.NO_PROGRAM)
 
         initial_program = get_file_content(initial_program_path, remove_final_comments=True)
 
@@ -153,9 +153,6 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         stats.data[Consts.INCORRECT_FIXES_PROG] = count_results(incorrect_folder, self.settings, fixes)
         stats.data[Consts.INCORRECT_FIXES_VARIANTS] = incorrect - stats.data[Consts.INCORRECT_FIXES_PROG]
 
-        assert (stats.data[Consts.TESTED_FIXES] == 0 or
-                (stats.data[Consts.CORRECT_FIXES_PROG] + stats.data[Consts.CORRECT_FIXES_NO_TRANS_PROG] +
-                 stats.data[Consts.INCORRECT_FIXES_PROG] == 1))
         assert (stats.data[Consts.GEN_FIXES] == stats.data[Consts.CORRECT_FIXES] +
                 stats.data[Consts.CORRECT_FIXES_NO_TRANS] + incorrect)
 

@@ -6,7 +6,7 @@ Line 16: create new line and add "                j += 1" because we need to inc
 
 # Result cached on: 04/03/2024 - 11:13:16 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:15 GMT
+# Experiment performed on: 18/07/2024 - 10:59:57 GMT
 
 # The fix Line 9: replace d = n + m with j = 0 because we need to initialize a separate counter for the second string. is incorrect: the line 9 was not changed
 # The fix Line 10: replace while len(c) < d: with while i < n or j < m: because we need to iterate until we have processed all characters of both strings. is incorrect: while len(c) < d: does not exist in line 10. Line 10 of the given Buggy Program is:         d = n + m

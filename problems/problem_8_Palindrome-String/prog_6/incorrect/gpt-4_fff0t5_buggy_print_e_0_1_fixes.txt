@@ -2,7 +2,7 @@ Line 13: replace "rev = ob.Reverse(start, end, S)" with "rev = self.Reverse(star
 
 # Result cached on: 01/03/2024 - 20:35:07 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:32 GMT
+# Experiment performed on: 18/07/2024 - 11:00:16 GMT
 
 # The fix Line 13: replace rev = ob.Reverse(start, end, S) with rev = self.Reverse(start, end, S.copy()) because the method Reverse should be called on self and a copy of the list S should be passed to avoid modifying the original list. is incorrect: rev = ob.Reverse(start, end, S) does not exist in line 13. Line 13 of the given Buggy Program is:         S = list(S)
 # 

@@ -2,7 +2,7 @@ Line 6: replace A = B % A with A, B = (B % A, A) because the variables A and B n
 
 # Result cached on: 08/07/2024 - 11:22:10 GMT
 
-# Experiment performed on: 10/07/2024 - 14:54:55 GMT
+# Experiment performed on: 18/07/2024 - 10:55:11 GMT
 
 # Fixed program: 
 # class Solution:

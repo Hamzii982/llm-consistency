@@ -2,7 +2,7 @@ Line 8: replace elif len(S1) < len(S2): with elif len(S1) < len(S2): because fix
 
 # Result cached on: 08/07/2024 - 11:09:44 GMT
 
-# Experiment performed on: 10/07/2024 - 14:54:45 GMT
+# Experiment performed on: 18/07/2024 - 10:55:07 GMT
 
 # The fix Line 8: replace elif len(S1) < len(S2): with elif len(S1) < len(S2): because fixing the condition for slicing. is incorrect: the lines which remained unchanged should not be listed
 # 

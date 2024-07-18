@@ -22,7 +22,7 @@ Line 23: replace range(1, B) with range(1, B + 1) because the original program d
 
 # Result cached on: 08/02/2024 - 11:32:48 GMT
 
-# Experiment performed on: 10/07/2024 - 14:54:12 GMT
+# Experiment performed on: 18/07/2024 - 10:54:33 GMT
 
 # The fix Line -1:  is incorrect: the explanation is missing
 # The fix Line 6: replace l.append(i) with l.append(B) is incorrect: the explanation is missing

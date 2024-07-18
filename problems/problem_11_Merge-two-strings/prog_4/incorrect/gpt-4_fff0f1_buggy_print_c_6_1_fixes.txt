@@ -11,7 +11,7 @@ Line 16: replace "a = a + S2[tis:]" with "a = a + S2[j:]" because we need to add
 
 # Result cached on: 09/02/2024 - 15:15:30 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:03 GMT
+# Experiment performed on: 18/07/2024 - 10:59:45 GMT
 
 # The fix Line 7: replace for k in range(0, tis): with while i < len(S1) and j < len(S2): because we need to iterate while both strings have characters left. is incorrect: for k in range(0, tis): does not exist in line 7. Line 7 of the given Buggy Program is:         tis = len(min([S1, S2]))
 # The fix Line 9: replace a += c[i] with a += S1[i] because we need to add characters from S1 to 'a'. is incorrect: a += c[i] does not exist in line 9. Line 9 of the given Buggy Program is:             if i != j:

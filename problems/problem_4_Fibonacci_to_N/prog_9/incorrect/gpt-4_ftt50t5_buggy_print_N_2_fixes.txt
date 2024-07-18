@@ -2,7 +2,7 @@ Line 6: replace "ans.append(0)" with "ans = [0, 1]" because the initial list sho
 
 # Result cached on: 15/07/2024 - 13:57:35 GMT
 
-# Experiment performed on: 15/07/2024 - 14:15:06 GMT
+# Experiment performed on: 18/07/2024 - 11:01:01 GMT
 
 # The fix Line 6: replace ans.append(0) with ans = [0, 1] because the initial list should contain the first two numbers of the Fibonacci series. is incorrect: ans.append(0) does not exist in line 6. Line 6 of the given Buggy Program is:         print(N)
 # 

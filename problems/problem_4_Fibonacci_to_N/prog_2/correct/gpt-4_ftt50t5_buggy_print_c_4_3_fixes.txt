@@ -2,7 +2,7 @@ Line 7: replace for i in range(1, n + 1): with while c <= n: because the loop sh
 
 # Result cached on: 15/07/2024 - 14:11:00 GMT
 
-# Experiment performed on: 15/07/2024 - 14:15:10 GMT
+# Experiment performed on: 18/07/2024 - 11:01:06 GMT
 
 # Applying the fixes leads to the fixed program
 # 

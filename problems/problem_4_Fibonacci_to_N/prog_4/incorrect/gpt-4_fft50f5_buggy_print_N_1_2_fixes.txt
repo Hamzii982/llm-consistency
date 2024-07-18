@@ -8,7 +8,7 @@ Line 10: remove entirely because the print statement is not necessary and does n
 
 # Result cached on: 04/03/2024 - 11:33:39 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:25 GMT
+# Experiment performed on: 18/07/2024 - 11:00:07 GMT
 
 # The fix Line 6: replace if arr[i - 1] + arr[i - 2] <= N: with next_val = arr[i - 1] + arr[i - 2] because we need to calculate the next value in the Fibonacci sequence before checking if it exceeds N. is incorrect: if arr[i - 1] + arr[i - 2] <= N: does not exist in line 6. Line 6 of the given Buggy Program is:                 arr.append(arr[i - 1] + arr[i - 2])
 # The fix Line 7: replace arr.append(arr[i - 1] + arr[i - 2]) with if next_val <= N: because we need to check if the next value exceeds N before appending it to the sequence. is incorrect: arr.append(arr[i - 1] + arr[i - 2]) does not exist in line 7. Line 7 of the given Buggy Program is:             else:

@@ -6,7 +6,7 @@ Line 13: remove entirely because the increment of c should be inside the conditi
 
 # Result cached on: 15/07/2024 - 11:55:13 GMT
 
-# Experiment performed on: 15/07/2024 - 14:14:55 GMT
+# Experiment performed on: 18/07/2024 - 11:00:49 GMT
 
 # The resulting program is syntactically incorrect:
 # from math import sqrt

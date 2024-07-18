@@ -4,7 +4,7 @@ Line 15: replace "A.append(n)" with "n = n1 + n2" because we need to calculate t
 
 # Result cached on: 15/07/2024 - 14:05:02 GMT
 
-# Experiment performed on: 15/07/2024 - 14:15:07 GMT
+# Experiment performed on: 18/07/2024 - 11:01:02 GMT
 
 # Fixed program: 
 # class Solution:

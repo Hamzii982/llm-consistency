@@ -3,7 +3,7 @@ Line 15: remove print(i) because the line was not necessary and not present in t
 
 # Result cached on: 29/01/2024 - 20:57:24 GMT
 
-# Experiment performed on: 10/07/2024 - 14:54:03 GMT
+# Experiment performed on: 18/07/2024 - 10:54:24 GMT
 
 # The fix Line 9: replace a = int(N**0.5) + 1 with a = int(N**0.5) + 1 because the line was missing in the Buggy Program. is incorrect: the lines which remained unchanged should not be listed
 # The fix Line 15: remove print(i) because the line was not necessary and not present in the Fixed Program. is incorrect: only entire lines can be removed

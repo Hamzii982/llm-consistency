@@ -5,7 +5,7 @@ Line 8: create new line and add "                if n // i != i and n // i % 3 =
 
 # Result cached on: 04/03/2024 - 11:19:24 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:18 GMT
+# Experiment performed on: 18/07/2024 - 10:59:59 GMT
 
 # The fix Line 4: replace for i in range(1, n + 1): with for i in range(1, int(n**0.5) + 1): because the range of the loop needs to be reduced to sqrt(n) to meet the expected time complexity. is incorrect: for i in range(1, n + 1): does not exist in line 4. Line 4 of the given Buggy Program is:         l = []
 # 

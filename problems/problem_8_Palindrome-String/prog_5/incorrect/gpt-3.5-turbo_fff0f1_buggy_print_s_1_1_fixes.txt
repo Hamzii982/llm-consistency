@@ -2,7 +2,7 @@ Line 3: remove entirely because the check function is not defined in the Fixed P
 
 # Result cached on: 29/01/2024 - 21:03:44 GMT
 
-# Experiment performed on: 10/07/2024 - 14:54:05 GMT
+# Experiment performed on: 18/07/2024 - 10:54:26 GMT
 
 # The resulting program is syntactically incorrect:
 # def check(s, si, ri):

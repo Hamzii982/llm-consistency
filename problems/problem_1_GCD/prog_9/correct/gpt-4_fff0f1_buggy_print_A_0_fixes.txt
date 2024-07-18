@@ -2,7 +2,7 @@ Line 9: replace "return B" with "return A if B == 0 else B" because the original
 
 # Result cached on: 09/02/2024 - 15:41:09 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:11 GMT
+# Experiment performed on: 18/07/2024 - 10:59:53 GMT
 
 # Applying the fixes leads to the fixed program
 # 

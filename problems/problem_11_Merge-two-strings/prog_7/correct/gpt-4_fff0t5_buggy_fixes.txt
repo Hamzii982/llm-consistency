@@ -3,7 +3,7 @@ Line 17: replace ans = ans + S2[-(m - n) :] with ans = ans + S2[n:] because the 
 
 # Result cached on: 01/03/2024 - 13:37:54 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:26 GMT
+# Experiment performed on: 18/07/2024 - 11:00:08 GMT
 
 # Applying the fixes leads to the fixed program
 # 

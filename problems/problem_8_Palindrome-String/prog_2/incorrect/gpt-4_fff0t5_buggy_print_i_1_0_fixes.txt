@@ -3,7 +3,7 @@ Line 5: replace "for i in range(len(S)):" with "if S[i] != S[-i - 1]:" because t
 
 # Result cached on: 01/03/2024 - 20:38:54 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:34 GMT
+# Experiment performed on: 18/07/2024 - 11:00:19 GMT
 
 # Fixed program: 
 # class Solution:

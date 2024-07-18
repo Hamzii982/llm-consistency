@@ -2,7 +2,7 @@ Line 4: replace "return 0" with "return 1" because the condition for a palindrom
 
 # Result cached on: 08/02/2024 - 11:30:58 GMT
 
-# Experiment performed on: 10/07/2024 - 14:54:10 GMT
+# Experiment performed on: 18/07/2024 - 10:54:31 GMT
 
 # Fixed program: 
 # class Solution:

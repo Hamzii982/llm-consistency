@@ -3,7 +3,7 @@ Line 12: replace "result += S2[len(S2) - len(S1) + 1 :]" with "result += S2[len(
 
 # Result cached on: 15/07/2024 - 11:44:01 GMT
 
-# Experiment performed on: 15/07/2024 - 14:14:53 GMT
+# Experiment performed on: 18/07/2024 - 11:00:47 GMT
 
 # The fix Line 10: replace result += S1[len(S1) - len(S2) + 1 :] with result += S1[len(S2) :] because the original line was incorrectly calculating the remaining part of the string to append. is incorrect: result += S1[len(S1) - len(S2) + 1 :] does not exist in line 10. Line 10 of the given Buggy Program is:             result += S2[len(S2) - len(S1) + 1 :]
 # The fix Line 12: replace result += S2[len(S2) - len(S1) + 1 :] with result += S2[len(S1) :] because the original line was incorrectly calculating the remaining part of the string to append. is incorrect: result += S2[len(S2) - len(S1) + 1 :] does not exist in line 12. Line 12 of the given Buggy Program is: 

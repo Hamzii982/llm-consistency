@@ -9,7 +9,7 @@ Line -1: i += 1" because the original line was part of the for loop, but in the 
 
 # Result cached on: 04/03/2024 - 11:19:37 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:18 GMT
+# Experiment performed on: 18/07/2024 - 10:59:59 GMT
 
 # The fix Line 4: replace "for i in range(1, n + 1):" with "i = 1 is incorrect: the explanation is missing
 # The fix Line -1: while i * i <= n:" is incorrect: the explanation is missing

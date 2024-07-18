@@ -54,9 +54,13 @@ def already_has_edit_distance(file_path: str, reference: Reference) -> bool:
         return '# Edit distance to ' + str(reference) in program
 
 
+def no_program(fixed_program: str) -> bool:
+    return fixed_program.startswith('# Impossible')
+
+
 def impossible(program_path: str) -> bool:
     fixed_program = get_file_content(program_path)
-    return fixed_program.startswith('# Impossible')
+    return no_program(fixed_program)
 
 
 def get_testcases(problem_path: str) -> List:
