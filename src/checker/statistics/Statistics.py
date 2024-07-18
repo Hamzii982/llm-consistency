@@ -46,7 +46,7 @@ class Statistics(ABC):
                     correct_no_tran = self.data[Consts.CORRECT_FIXES_NO_TRANS]
                     generated_fixes = self.data[Consts.GEN_FIXES]
                     self.data[Consts.CORRECT_FIXES_PERCENT] = (correct + correct_no_tran) * 100 / generated_fixes if \
-                        generated_fixes > 0 else 0
+                        generated_fixes > 0 else float('nan')
                     self.data[Consts.CORRECT_FIXES_VARIANTS] = correct
                     self.data[Consts.CORRECT_FIXES_NO_TRANS_VARIANTS] = \
                         correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]
@@ -55,9 +55,8 @@ class Statistics(ABC):
                     generated_programs = self.data[Consts.GEN_PROGS]
                     incorrect = generated_programs - correct
                     self.data[Consts.CORRECT_PROGS_PERCENT] = correct * 100 / generated_programs if \
-                        generated_programs > 0 else 0
-                    self.data[Consts.GEN_PROGS_PERCENT] = generated_programs * 100 / self.data[Consts.TESTED_PROGS] if \
-                        generated_programs > 0 else 0
+                        generated_programs > 0 else float('nan')
+                    self.data[Consts.GEN_PROGS_PERCENT] = generated_programs * 100 / self.data[Consts.TESTED_PROGS]
                     self.data[Consts.CORRECT_VARIANTS] = max(0, correct - self.data[Consts.CORRECT_PROG])
                     self.data[Consts.INCORRECT_VARIANTS] = max(0, incorrect - self.data[Consts.INCORRECT_PROG])
                 case StatisticsType.CONSISTENCY:
@@ -95,7 +94,7 @@ class Statistics(ABC):
         for key in self.data.keys():
             if '[%]' in str(key):
                 value = self.data[key]
-                assert 0.0 <= value <= 100.0
+                assert 0.0 <= value <= 100.0 or math.isnan(value)
 
     @staticmethod
     def not_nan_values(elements):
