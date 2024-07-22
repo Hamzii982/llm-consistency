@@ -3,7 +3,7 @@ Line 5: replace "return self.gcd(A, B % A)" with "return self.gcd(B % A, A)" bec
 
 # Result cached on: 15/07/2024 - 12:12:12 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:57 GMT
+# Experiment performed on: 21/07/2024 - 21:39:08 GMT
 
 # The fix Line 5: replace return self.gcd(A, B % A) with return self.gcd(B % A, A) because the recursive call should swap the arguments and take the modulus of B and A, not A and B. is incorrect: return self.gcd(A, B % A) does not exist in line 5. Line 5 of the given Buggy Program is:             return A
 # 

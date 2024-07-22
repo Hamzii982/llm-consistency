@@ -12,7 +12,7 @@ Line 18: replace "return ans" with "if b <= N: ans.append(b)" because we should 
 
 # Result cached on: 01/03/2024 - 21:16:26 GMT
 
-# Experiment performed on: 10/07/2024 - 14:56:00 GMT
+# Experiment performed on: 22/07/2024 - 12:59:31 GMT
 
 # Initial set of fixes:
 # Line 3: replace "ans = []" with "ans = [0, 1]" because the initial list should contain the first two numbers of the Fibonacci series.

@@ -7,7 +7,7 @@ Line 8: replace return B with return A because the gcd is stored in A in the fix
 
 # Result cached on: 01/03/2024 - 20:41:25 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:21 GMT
+# Experiment performed on: 21/07/2024 - 21:38:32 GMT
 
 # Applying the fixes leads to the fixed program
 # 

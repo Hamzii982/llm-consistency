@@ -6,7 +6,7 @@ Line 14: create new line and add "if n > N: break" because we need to stop gener
 
 # Result cached on: 04/03/2024 - 11:32:23 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:59 GMT
+# Experiment performed on: 22/07/2024 - 12:59:31 GMT
 
 # Initial set of fixes:
 # Line 3: replace "A = []" with "A = [0, 1]" because the initial list should contain the first two numbers of the Fibonacci series.

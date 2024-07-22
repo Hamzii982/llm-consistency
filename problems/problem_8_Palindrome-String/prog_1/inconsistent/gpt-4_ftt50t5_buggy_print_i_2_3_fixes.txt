@@ -2,7 +2,7 @@ Line 4: replace "j = len(S)" with "j = len(S) - 1" because the index of the stri
 
 # Result cached on: 15/07/2024 - 12:04:45 GMT
 
-# Experiment performed on: 15/07/2024 - 14:15:12 GMT
+# Experiment performed on: 22/07/2024 - 12:59:31 GMT
 
 # Initial set of fixes:
 # Line 4: replace j = len(S) with j = len(S) - 1 because the index in Python starts from 0.

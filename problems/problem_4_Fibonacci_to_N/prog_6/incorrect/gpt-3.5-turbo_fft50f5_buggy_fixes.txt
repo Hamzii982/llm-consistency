@@ -2,7 +2,7 @@ Line 10: replace A.append(n) with A.append(n) because it is missing the conditio
 
 # Result cached on: 08/02/2024 - 11:34:53 GMT
 
-# Experiment performed on: 18/07/2024 - 10:54:34 GMT
+# Experiment performed on: 21/07/2024 - 21:37:11 GMT
 
 # The fix Line 10: replace A.append(n) with A.append(n) because it is missing the condition to check if n is less than or equal to N. is incorrect: the lines which remained unchanged should not be listed
 # 

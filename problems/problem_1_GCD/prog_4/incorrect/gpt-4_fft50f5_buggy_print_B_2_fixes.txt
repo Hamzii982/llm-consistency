@@ -6,7 +6,7 @@ Line 9: replace "return A" with "return A" because the gcd is A, not B.
 
 # Result cached on: 04/03/2024 - 11:26:54 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:05 GMT
+# Experiment performed on: 21/07/2024 - 21:38:18 GMT
 
 # The fix Line 9: replace "return A" with "return A" because the gcd is A, not B. is incorrect: the lines which remained unchanged should not be listed
 # 

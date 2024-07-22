@@ -63,9 +63,12 @@ class Statistics(ABC):
                     with_trans = self.data[Consts.CONSISTENT_PROG_TRANS]
                     without_trans = self.data[Consts.CONSISTENT_PROG_NO_TRANS]
                     variants = self.data[Consts.VARIANTS]
+                    generated_programs = variants - self.data[Consts.NO_PROGRAM]
                     self.data[Consts.CONSISTENT_PROG] = with_trans + without_trans
-                    self.data[Consts.CONSISTENT_PROG_PERCENT] = (with_trans + without_trans) * 100 / variants
-                    self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / variants
+                    self.data[Consts.CONSISTENT_PROG_PERCENT] = (with_trans + without_trans) * 100 / \
+                        generated_programs if generated_programs > 0 else float('nan')
+                    self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / \
+                        generated_programs if generated_programs > 0 else float('nan')
                 case StatisticsType.SIMILARITY:
                     if not self.already_computed_summary:
                         edit_distances_variants = self.not_nan_values(self.data[Consts.DISTANCE_VARIANTS])

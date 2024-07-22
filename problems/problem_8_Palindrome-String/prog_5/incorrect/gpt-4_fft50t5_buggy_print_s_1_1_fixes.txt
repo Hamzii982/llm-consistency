@@ -4,7 +4,7 @@ Line 7: replace "return 0" with "return 0 if s[si] != s[ri] else check(s, si + 1
 
 # Result cached on: 04/03/2024 - 12:33:45 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:38 GMT
+# Experiment performed on: 21/07/2024 - 21:38:49 GMT
 
 # Fixed program: 
 # class Solution:

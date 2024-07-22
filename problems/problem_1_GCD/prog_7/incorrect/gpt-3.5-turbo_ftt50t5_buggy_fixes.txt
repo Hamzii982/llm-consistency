@@ -2,7 +2,7 @@ Line 4: replace self.gcd(A, B % A) with self.gcd(B, A % B) because the order of 
 
 # Result cached on: 08/07/2024 - 11:20:52 GMT
 
-# Experiment performed on: 18/07/2024 - 10:55:09 GMT
+# Experiment performed on: 21/07/2024 - 21:37:52 GMT
 
 # The fix Line 4: replace self.gcd(A, B % A) with self.gcd(B, A % B) because the order of arguments passed to the recursive call needs to be swapped. is incorrect: the line 4 was not changed
 # 

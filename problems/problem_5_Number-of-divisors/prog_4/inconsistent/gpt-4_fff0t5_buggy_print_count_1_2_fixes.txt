@@ -4,7 +4,7 @@ Line 14: remove entirely because the special case for N = 6 is not necessary and
 
 # Result cached on: 01/03/2024 - 20:28:10 GMT
 
-# Experiment performed on: 10/07/2024 - 14:56:00 GMT
+# Experiment performed on: 22/07/2024 - 12:59:31 GMT
 
 # Initial set of fixes:
 # Line 4: remove entirely because the condition is not necessary and it's causing the function to return incorrect results for N = 6.

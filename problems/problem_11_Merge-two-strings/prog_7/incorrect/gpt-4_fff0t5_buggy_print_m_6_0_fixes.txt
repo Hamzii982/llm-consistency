@@ -4,7 +4,7 @@ Line 18: replace "ans = ans + S2[-(m - n) :]" with "ans = ans + S2[n:]" because 
 
 # Result cached on: 01/03/2024 - 20:02:59 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:09 GMT
+# Experiment performed on: 21/07/2024 - 21:38:21 GMT
 
 # Fixed program: 
 # class Solution:

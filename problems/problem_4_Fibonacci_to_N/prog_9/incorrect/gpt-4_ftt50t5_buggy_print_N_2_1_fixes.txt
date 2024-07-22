@@ -5,7 +5,7 @@ Line 18: replace "return ans" with "return ans[:-1] if b > N else ans" because t
 
 # Result cached on: 15/07/2024 - 13:59:55 GMT
 
-# Experiment performed on: 18/07/2024 - 11:01:01 GMT
+# Experiment performed on: 21/07/2024 - 21:39:12 GMT
 
 # Fixed program: 
 # class Solution:

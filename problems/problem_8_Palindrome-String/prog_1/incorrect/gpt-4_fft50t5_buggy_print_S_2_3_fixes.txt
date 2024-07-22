@@ -2,7 +2,7 @@ Line 4: replace "j = len(S)" with "j = len(S) - 1" because the index of the last
 
 # Result cached on: 05/03/2024 - 15:35:15 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:35 GMT
+# Experiment performed on: 21/07/2024 - 21:38:46 GMT
 
 # Fixed program: 
 # class Solution:

@@ -6,7 +6,7 @@ Line 9: create new line and add "i += 1" because we need to increment the index 
 
 # Result cached on: 04/03/2024 - 11:33:26 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:07 GMT
+# Experiment performed on: 21/07/2024 - 21:38:20 GMT
 
 # The fix Line 7: replace if arr[i - 1] + arr[i - 2] <= N: with next_val = arr[i - 1] + arr[i - 2] because we need to calculate the next value in the Fibonacci series before checking if it exceeds N. is incorrect: if arr[i - 1] + arr[i - 2] <= N: does not exist in line 7. Line 7 of the given Buggy Program is:                 arr.append(arr[i - 1] + arr[i - 2])
 # The fix Line 8: replace arr.append(arr[i - 1] + arr[i - 2]) with if next_val <= N: arr.append(next_val) because we only want to append the next value to the series if it does not exceed N. is incorrect: arr.append(arr[i - 1] + arr[i - 2]) does not exist in line 8. Line 8 of the given Buggy Program is:             else:

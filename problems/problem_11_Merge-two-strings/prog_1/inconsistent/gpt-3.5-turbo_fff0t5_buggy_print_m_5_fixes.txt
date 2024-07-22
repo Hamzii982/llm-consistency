@@ -2,7 +2,7 @@ Line 13: replace "c += a[i]" with "if i < m: c += b[i]" because the logic to mer
 
 # Result cached on: 01/03/2024 - 17:47:33 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:59 GMT
+# Experiment performed on: 22/07/2024 - 12:59:30 GMT
 
 # Initial set of fixes:
 # Line 9: replace "if i < m:" with "if i < n:" because the condition should be based on the length of string S1, not S2.

@@ -3,7 +3,7 @@ Line 12: replace "if N / i > i:" with "and N / i != i" because we need to avoid 
 
 # Result cached on: 09/02/2024 - 15:24:02 GMT
 
-# Experiment performed on: 18/07/2024 - 10:59:46 GMT
+# Experiment performed on: 21/07/2024 - 21:37:58 GMT
 
 # The fix Line 12: replace "if N / i > i:" with "and N / i != i" because we need to avoid counting the same divisor twice when i equals sqrt(N). is incorrect: invalid syntax
 # 

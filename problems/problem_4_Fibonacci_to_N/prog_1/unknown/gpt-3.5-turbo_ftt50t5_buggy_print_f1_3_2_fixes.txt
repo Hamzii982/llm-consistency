@@ -2,7 +2,7 @@
 
 # Result cached on: 08/07/2024 - 11:32:50 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:59 GMT
+# Experiment performed on: 22/07/2024 - 12:59:30 GMT
 
 # Initial set of fixes:
 # Line 5: replace l = [f1, f2] with l = [f1] because the initial list should only contain the first Fibonacci number

@@ -2,7 +2,7 @@ Line 5: replace j = len(S) with j = len(S) - 1 because the index of the last cha
 
 # Result cached on: 04/03/2024 - 17:25:23 GMT
 
-# Experiment performed on: 18/07/2024 - 10:54:58 GMT
+# Experiment performed on: 21/07/2024 - 21:37:40 GMT
 
 # The fix Line 5: replace j = len(S) with j = len(S) - 1 because the index of the last character in the string is len(S) - 1, not len(S). is incorrect: the line 5 was not changed
 # 

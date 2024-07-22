@@ -2,7 +2,7 @@ Line 9: replace "print(N)" with "print(i)" because it should print the Fibonacci
 
 # Result cached on: 08/02/2024 - 11:38:21 GMT
 
-# Experiment performed on: 10/07/2024 - 14:55:59 GMT
+# Experiment performed on: 22/07/2024 - 12:59:30 GMT
 
 # Initial set of fixes:
 # Line 8: replace arr.append(N) with arr.pop() because the original program appends N to the array even if it is not part of the Fibonacci series.

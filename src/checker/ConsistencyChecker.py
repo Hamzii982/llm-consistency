@@ -7,7 +7,7 @@ from src.runner.Settings import Settings
 from src.utils.FileUtils import create_folder, name_without_extension
 from src.utils.RunnerUtils import get_variants, as_string, as_comment, get_cached_results, get_buggy_program_name, \
     get_llm_fixed_program_path, get_fixes_path, get_fixed_variants
-from src.utils.CheckerUtils import record_result, same_fixes, count_results, already_validated, get_files
+from src.utils.CheckerUtils import record_result, same_fixes, count_results, already_validated, get_files, no_program
 from src.checker.statistics.ConsistencyStatistics import ConsistencyStatistics
 from src.checker.Checker import Checker
 
@@ -93,11 +93,15 @@ class ConsistencyChecker(Checker):
                     if fixed_variant_full_name in files_removed_trans:
                         expl = removed_tran
                 else:  # no cached results
-                    if initial_program == mutated_program:  # the model removed the transformation
-                        expl = removed_tran
-                        record_result(fixed_variant, consistent,
-                                      as_comment('Initial program:\n' + initial_program),
-                                      explanation=expl)
+                    if initial_program == mutated_program:
+                        if no_program(initial_program):
+                            record_result(fixed_variant, unknown, as_comment('Validation is not applicable, since the '
+                                                                             'LLM did not generate any program'))
+                        else:  # the model removed the transformation
+                            expl = removed_tran
+                            record_result(fixed_variant, consistent,
+                                          as_comment('Initial program:\n' + initial_program),
+                                          explanation=expl)
                     else:
                         try:
                             expected_program = self.tran.apply_to_program(initial_program, variant)
@@ -120,6 +124,7 @@ class ConsistencyChecker(Checker):
 
     def statistics_for_program(self, problem_path, program_path) -> ConsistencyStatistics:
         removed_tran: str = 'The model removed the ' + self.tran.description()
+        no_gen_program: str = 'Validation is not applicable, since the LLM did not generate any program'
         sts = ConsistencyStatistics(self.settings, os.path.basename(problem_path), os.path.basename(program_path))
 
         consistent, inconsistent, unknown = self.program_to_results[program_path]
@@ -134,13 +139,18 @@ class ConsistencyChecker(Checker):
         sts.data[Consts.INCONSISTENT_PROG] = count_results(inconsistent, self.settings, '.py')
         sts.data[Consts.NOT_APPLICABLE] = count_results(unknown, self.settings, '.py',
                                                         contained=['(the transformation cannot be applied)'])
+        sts.data[Consts.NO_PROGRAM] = count_results(unknown, self.settings, '.py', contained=[no_gen_program])
         sts.data[Consts.CONSISTENT_FIXES] = count_results(consistent, self.settings, '.txt')
         sts.data[Consts.INCONSISTENT_FIXES] = count_results(inconsistent, self.settings, '.txt')
         sts.data[Consts.INVALID_FIXES] = count_results(unknown, self.settings, '.txt')
 
         assert (sts.data[Consts.VARIANTS] == sts.data[Consts.CONSISTENT_PROG_TRANS] +
-                sts.data[Consts.CONSISTENT_PROG_NO_TRANS] +
-                sts.data[Consts.INCONSISTENT_PROG] + sts.data[Consts.NOT_APPLICABLE])
+                sts.data[Consts.CONSISTENT_PROG_NO_TRANS] + sts.data[Consts.INCONSISTENT_PROG] +
+                sts.data[Consts.NOT_APPLICABLE] + sts.data[Consts.NO_PROGRAM])
+
+        assert (sts.data[Consts.VARIANTS] == sts.data[Consts.CONSISTENT_FIXES] +
+                sts.data[Consts.INCONSISTENT_FIXES] + sts.data[Consts.INVALID_FIXES])
+
         return sts
 
     def type(self) -> str:

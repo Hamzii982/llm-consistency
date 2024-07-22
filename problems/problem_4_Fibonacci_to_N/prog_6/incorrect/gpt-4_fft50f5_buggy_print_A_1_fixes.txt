@@ -19,7 +19,7 @@ Line 20: remove entirely because the action is already covered by the while loop
 
 # Result cached on: 04/03/2024 - 11:32:14 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:06 GMT
+# Experiment performed on: 21/07/2024 - 21:38:19 GMT
 
 # The fix Line 15: replace for i in range(2, N + 1): with while A[-1] + A[-2] <= N: because we need to generate Fibonacci numbers until we reach or exceed N, not just N numbers. is incorrect: for i in range(2, N + 1): does not exist in line 15. Line 15 of the given Buggy Program is:                 A.append(n)
 # 

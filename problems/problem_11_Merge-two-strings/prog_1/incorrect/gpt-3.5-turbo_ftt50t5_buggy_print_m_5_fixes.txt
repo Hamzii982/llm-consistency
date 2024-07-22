@@ -2,7 +2,7 @@ Line 9: replace c += b[i] with c += b[i] because the original code did not inclu
 
 # Result cached on: 08/07/2024 - 11:07:42 GMT
 
-# Experiment performed on: 18/07/2024 - 10:55:07 GMT
+# Experiment performed on: 21/07/2024 - 21:37:48 GMT
 
 # The fix Line 9: replace c += b[i] with c += b[i] because the original code did not include the second string character when i was less than n. is incorrect: the lines which remained unchanged should not be listed
 # 

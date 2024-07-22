@@ -6,7 +6,7 @@ Line 10: remove entirely because it is unnecessary to append 1 again.
 
 # Result cached on: 01/03/2024 - 21:17:36 GMT
 
-# Experiment performed on: 10/07/2024 - 14:56:00 GMT
+# Experiment performed on: 22/07/2024 - 12:59:31 GMT
 
 # Initial set of fixes:
 # Line 3: replace "ans = []" with "ans = [0, 1]" because the initial list should contain the first two numbers of the Fibonacci series.

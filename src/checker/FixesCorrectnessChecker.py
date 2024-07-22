@@ -117,8 +117,8 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                   as_comment('Fixed program: \n' + result.expected_output + '\n' +
                                              'Program obtained by applying the fixes: \n' + result.actual_output))
             case CorrectnessStatus.NO_PROGRAM:
-                record_result(fixes_path, no_program, 'Validation is not applicable, since the LLM did not generate '
-                                                      'any program')
+                record_result(fixes_path, no_program, as_comment('Validation is not applicable, since the LLM did not '
+                                                                 'generate any program'))
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),

@@ -3,7 +3,7 @@ Line 19: replace "ans = ans + S1[-(p - n) :]" with "ans = ans + S1[n:]" because 
 
 # Result cached on: 15/07/2024 - 10:28:01 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:44 GMT
+# Experiment performed on: 21/07/2024 - 21:38:55 GMT
 
 # The fix Line 19: replace ans = ans + S1[-(p - n) :] with ans = ans + S1[n:] because the original code incorrectly slices from the end of the string instead of continuing from where the merging left off. is incorrect: ans = ans + S1[-(p - n) :] does not exist in line 19. Line 19 of the given Buggy Program is: 
 # 

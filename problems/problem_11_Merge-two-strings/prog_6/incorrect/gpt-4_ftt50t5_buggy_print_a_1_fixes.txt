@@ -8,7 +8,7 @@ Line 35: create new line and add "        return v" because we need to return th
 
 # Result cached on: 15/07/2024 - 10:36:08 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:45 GMT
+# Experiment performed on: 21/07/2024 - 21:38:56 GMT
 
 # The fix Line 15: replace "return v + S1[-w:]" with "for i in range(min(a, b)):\n            v += S1[i] + S2[i]" because we need to merge the strings alternatively. is incorrect: unexpected character after line continuation character
 # 

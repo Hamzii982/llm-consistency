@@ -2,7 +2,7 @@ Line 4: remove entirely because the list l is not used in the fixed program.
 
 # Result cached on: 08/07/2024 - 11:14:12 GMT
 
-# Experiment performed on: 18/07/2024 - 10:55:08 GMT
+# Experiment performed on: 21/07/2024 - 21:37:50 GMT
 
 # Fixed program: 
 # class Solution:

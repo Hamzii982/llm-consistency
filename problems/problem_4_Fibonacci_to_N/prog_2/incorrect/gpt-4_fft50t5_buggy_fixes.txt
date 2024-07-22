@@ -7,7 +7,7 @@ Line 12: replace "k.append(c)" with "k.append(b)" because we are now using varia
 
 # Result cached on: 04/03/2024 - 12:55:36 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:44 GMT
+# Experiment performed on: 21/07/2024 - 21:38:54 GMT
 
 # Fixed program: 
 # class Solution:

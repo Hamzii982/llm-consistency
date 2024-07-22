@@ -7,7 +7,7 @@ Line 12: replace "if c <= n:" with "k.append(b)" because we need to append the n
 
 # Result cached on: 01/03/2024 - 21:24:53 GMT
 
-# Experiment performed on: 18/07/2024 - 11:00:28 GMT
+# Experiment performed on: 21/07/2024 - 21:38:38 GMT
 
 # The resulting program is syntactically incorrect:
 # class Solution:
