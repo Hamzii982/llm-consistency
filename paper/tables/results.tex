@@ -1,5 +1,5 @@
 \begin{table*}
-\caption{Our experimental results for GPT-3.5 (the upper half of the table) and GPT-4 (the lower half). The last row of each half shows the total per column, while dashed lines mark summaries per problem. The configurations are defined in \tabref{Configurations}. All the configurations use the same \textbf{4} randomly-selected variants (out of the \#Variants available, summarized in \tabref{Benchmarks}).
+\caption{Our experimental results for GPT-3.5 (the upper half of the table) and GPT-4 (the lower half). The last row of each half shows the total per column, while dashed lines mark summaries per problem. The configurations are defined in \tabref{Configurations}. All of them use the same \textbf{4} randomly-selected variants (out of the \#Variants available, see \tabref{Benchmarks}) for each buggy program.
 }
 \label{Experimental Results}
 \scalebox{0.53}{%
@@ -107,20 +107,24 @@ Merge-25 & 100 &  40 &  100 &  0 &  31.6 &  8.05  &  100 &  60 &  100 &  0 &  31
 
 \bottomrule
 
-\multicolumn{32}{l}{$P_{\checkmark}$ = correctly-fixed programs (in \%) \hspace{2.5cm}
+\multicolumn{32}{l}{$P_{\checkmark}$ = correctly-fixed programs (in \%) \hspace{2.1cm}
 $F_{\checkmark}$ = correct fixes (in \%) 
-\hspace{5.1cm}
-$P_{=}$ = consistently-fixed programs (in \%) 
-\hspace{2.5cm}
+\hspace{2.1cm}
+$P_{=}$ = consistently-fixed pairs of programs (in \%) 
+\hspace{2.1cm}
+$F_{=}$ = consistent pairs of fixes (in \%) 
+\hspace{2.1cm}
 $P$ = fixed programs, i.e., the LLM did not abstain (in \%)
 }\\
 
 \multicolumn{32}{l}
-{$\bar{d}$ = average edit distance (lower is better) 
-\hspace{2.1cm} 
-$\sigma$ = standard deviation edit distance (lower is better)
-\hspace{1.9cm} 
-NaN = not a number (the result is undefined because the LLM abstained)
+{$PV$ = pairs of fixed programs, i.e., the LLM did not abstain for the program or its variant (in \%)
+\hspace{0.5cm} 
+$\bar{d}$ = average edit distance
+\hspace{4.9cm} 
+$\sigma$ = standard deviation edit distance
+\hspace{2.2cm} 
+NaN = not a number (undefined as the LLM abstained)
 }
 
 \end{tabular}%
