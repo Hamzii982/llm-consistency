@@ -20,7 +20,7 @@ def sorted_programs(programs: List) -> List:
     return sorted(programs, key=lambda prog: get_number(prog))
 
 
-def summary(statistics: List, overall: bool = False):
+def summary(statistics: List[Statistics], overall: bool = False):
     summary_stats: Statistics = deepcopy(statistics[0])
     summary_stats.add_summary(statistics)
     summary_stats.data[Consts.PROG] = ''
@@ -40,5 +40,6 @@ def merge(stats: Statistics, other_stats: Statistics) -> Statistics:
     result.data.update(other_stats.data)
     result.mandatory_keys = unique(stats.mandatory_keys + other_stats.mandatory_keys)
     result.not_show = unique(stats.not_show + other_stats.not_show)
-    result.summary_keys = unique(stats.summary_keys + other_stats.summary_keys)
+    result.sum_keys = unique(stats.sum_keys + other_stats.sum_keys)
+    result.mean_keys = unique(stats.mean_keys + other_stats.mean_keys)
     return result

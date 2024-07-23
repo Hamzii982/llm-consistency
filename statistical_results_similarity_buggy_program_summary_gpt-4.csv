@@ -1,6 +1,6 @@
 Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (program + variants),Average edit distance (program + variants),Standard deviation edit distance (program + variants),Edit distance fixed program,Standard deviation edit distance (variants),Average edit distance (variants)
-Overall,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,125,112.14,21.5,105.4,21.54,113.83
-Overall,,gpt-4_fft50f5,gpt-4,False,False,True,0.5,False,5,125,114.06,20.29,107.84,20.21,115.62
-Overall,,gpt-4_fff0t5,gpt-4,False,False,False,0.0,True,5,125,112.14,21.5,105.4,21.54,113.83
-Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,125,114.06,20.29,107.84,20.21,115.62
-Overall,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,125,94.42,14.07,100.36,10.2,93.03
+Overall,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,5,112.14,21.5,105.4,21.54,113.83
+Overall,,gpt-4_fft50f5,gpt-4,False,False,True,0.5,False,5,5,114.06,20.29,107.84,20.21,115.62
+Overall,,gpt-4_fff0t5,gpt-4,False,False,False,0.0,True,5,5,112.14,21.5,105.4,21.54,113.83
+Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,114.06,20.29,107.84,20.21,115.62
+Overall,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,5,94.42,14.07,100.36,10.2,93.03

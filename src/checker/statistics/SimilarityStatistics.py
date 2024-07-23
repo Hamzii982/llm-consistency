@@ -20,18 +20,6 @@ class SimilarityStatistics(Statistics):
         self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = -1
         self.mandatory_keys += [Consts.TESTED_PROGS, Consts.AVERAGE_DISTANCE, Consts.ST_DEV_DISTANCE]
         self.not_show += [Consts.DISTANCE_VARIANTS]
+        self.mean_keys += [Consts.AVERAGE_DISTANCE, Consts.ST_DEV_DISTANCE, Consts.DISTANCE_PROG,
+                           Consts.ST_DEV_DISTANCE_VARIANTS, Consts.AVERAGE_DISTANCE_VARIANTS]
         self.types.add(StatisticsType.SIMILARITY)
-
-    def add_summary(self, statistics: List['SimilarityStatistics']):
-        self.data[Consts.TESTED_PROGS] = sum([s.data[Consts.TESTED_PROGS] for s in statistics])
-        self.data[Consts.AVERAGE_DISTANCE] = mean(self.not_nan_values([s.data[Consts.AVERAGE_DISTANCE]
-                                                                       for s in statistics]))
-        self.data[Consts.ST_DEV_DISTANCE] = mean(self.not_nan_values([s.data[Consts.ST_DEV_DISTANCE]
-                                                                      for s in statistics]))
-        self.data[Consts.DISTANCE_PROG] = mean(self.not_nan_values([s.data[Consts.DISTANCE_PROG]
-                                                                    for s in statistics]))
-        self.data[Consts.ST_DEV_DISTANCE_VARIANTS] = mean(self.not_nan_values([s.data[Consts.ST_DEV_DISTANCE_VARIANTS]
-                                                                               for s in statistics]))
-        self.data[Consts.AVERAGE_DISTANCE_VARIANTS] = mean(self.not_nan_values([s.data[Consts.AVERAGE_DISTANCE_VARIANTS]
-                                                                                for s in statistics]))
-        self.already_computed_summary = True

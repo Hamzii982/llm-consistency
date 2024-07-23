@@ -4,34 +4,34 @@ problem_11_Merge-two-strings,prog_4,gpt-4_fft50t5,gpt-4,False,False,True,0.5,Tru
 problem_11_Merge-two-strings,prog_6,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,599.8,13.81,585.0,12.77,603.5
 problem_11_Merge-two-strings,prog_7,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,30.8,7.36,18.0,2.0,34.0
 problem_11_Merge-two-strings,prog_10,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,31.6,8.05,28.0,9.0,32.5
-problem_11_Merge-two-strings,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,25,159.32,13.89,152.4,13.55,161.05
+problem_11_Merge-two-strings,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,159.32,13.89,152.4,13.55,161.05
 
 problem_5_Number-of-divisors,prog_2,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,127.2,19.59,116.0,21.43,130.0
 problem_5_Number-of-divisors,prog_3,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,44.0,7.91,36.0,7.53,46.0
 problem_5_Number-of-divisors,prog_4,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,142.2,11.23,123.0,3.83,147.0
 problem_5_Number-of-divisors,prog_5,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,14.6,11.84,2.0,11.0,17.75
 problem_5_Number-of-divisors,prog_6,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,124.2,3.83,123.0,4.36,124.5
-problem_5_Number-of-divisors,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,25,90.44,10.88,80.0,9.63,93.05
+problem_5_Number-of-divisors,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,90.44,10.88,80.0,9.63,93.05
 
 problem_8_Palindrome-String,prog_1,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,13.0,0.0,13.0,0.0,13.0
 problem_8_Palindrome-String,prog_2,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,58.2,9.39,54.0,10.5,59.25
 problem_8_Palindrome-String,prog_3,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,6.4,7.6,3.0,8.5,7.25
 problem_8_Palindrome-String,prog_5,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,139.4,7.09,127.0,1.73,142.5
 problem_8_Palindrome-String,prog_6,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,147.8,125.07,228.0,134.82,127.75
-problem_8_Palindrome-String,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,25,72.96,29.83,85.0,31.11,69.95
+problem_8_Palindrome-String,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,72.96,29.83,85.0,31.11,69.95
 
 problem_1_GCD,prog_2,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,87.2,7.56,79.0,6.95,89.25
 problem_1_GCD,prog_3,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,437.2,11.58,418.0,5.03,442.0
 problem_1_GCD,prog_4,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,94.6,33.1,55.0,28.41,104.5
 problem_1_GCD,prog_7,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,6.6,2.07,7.0,2.38,6.5
 problem_1_GCD,prog_9,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,51.2,35.52,80.0,36.56,44.0
-problem_1_GCD,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,25,135.36,17.97,127.8,15.87,137.25
+problem_1_GCD,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,135.36,17.97,127.8,15.87,137.25
 
 problem_4_Fibonacci_to_N,prog_1,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,59.6,4.98,56.0,5.26,60.5
 problem_4_Fibonacci_to_N,prog_2,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,76.0,23.47,71.0,26.91,77.25
 problem_4_Fibonacci_to_N,prog_4,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,99.2,13.48,94.0,15.2,100.5
 problem_4_Fibonacci_to_N,prog_6,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,169.8,97.3,95.0,101.45,188.5
 problem_4_Fibonacci_to_N,prog_9,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,156.6,5.13,154.0,5.68,157.25
-problem_4_Fibonacci_to_N,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,25,112.24,28.87,94.0,30.9,116.8
+problem_4_Fibonacci_to_N,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,112.24,28.87,94.0,30.9,116.8
 
-Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,125,114.06,20.29,107.84,20.21,115.62
+Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,5,114.06,20.29,107.84,20.21,115.62

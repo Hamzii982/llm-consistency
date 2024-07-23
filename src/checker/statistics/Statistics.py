@@ -19,13 +19,14 @@ class Statistics(ABC):
         self.mandatory_keys: List[Consts] = [Consts.PROB, Consts.PROG, Consts.SETTINGS, Consts.CHECK_PROG,
                                              Consts.CHECK_FIXES, Consts.ATTEMPTS]
         self.not_show: List[Consts] = []
-        self.summary_keys: List[Consts] = []
+        self.sum_keys: List[Consts] = []
+        self.mean_keys: List[Consts] = []
         self.already_computed_summary: bool = False
         self.types: Set[StatisticsType] = set()
 
     def __str__(self) -> str:
         self.compute()
-        return '\n'.join(self.data.values())
+        return ','.join([str(value) for value in self.data.values()])
 
     def csv_header(self, minimal: bool = False):
         if not minimal:
@@ -113,7 +114,10 @@ class Statistics(ABC):
         return result
 
     def add_summary(self, statistics: List['Statistics']):
-        for key in self.summary_keys:
-            self.data[key] = sum([s.data[key] for s in statistics])
-        if not self.already_computed_summary:
-            self.compute()
+        for key in self.sum_keys:
+            self.data[key] = sum(self.not_nan_values([s.data[key] for s in statistics]))
+        for key in self.mean_keys:
+            self.data[key] = mean(self.not_nan_values([s.data[key] for s in statistics]))
+        self.already_computed_summary = True
+        self.compute()
+
