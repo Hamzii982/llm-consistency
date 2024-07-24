@@ -1,10 +1,11 @@
 \section{Introduction}
 
-As a motivating example, let us consider that for an Introduction to Programming class, the students have to determine the Fibonacci numbers up to a given integer bound $N$. A possible, incorrect Python implementation is shown in \lstref{Buggy Fibo}. For $N=1$, this buggy method returns [0, 1] instead of [0, 1, 1]. The for loop is never executed due to an off-by-one error in line 3: the range should be $(2, N+2)$ instead of $(2, N+1)$.
+As a motivating example, let us consider that for an Introduction to Programming class, the students have to determine the Fibonacci numbers up to a given integer bound $N$. A possible, incorrect Python implementation is shown in \lstref{Buggy Fibo}. For $N=1$, this buggy method returns [0, 1] instead of [0, 1, 1]. The for loop is never executed due to an off-by-one error in line 3: the range should be $(2, N+2)$ instead of $(2, N+1)$. If we ask GPT-3.5 (a state-of-the-art LLM) to fix this program, it produces the exact same output (that is, it considers the given implementation to be already correct). \lstref{Buggy Fibo} thus illustrates a \textit{correctness bug} our technique can automatically detect.
 
 % problem_4_Fibonacci_to_N/prog_4/buggy.py
+\begin{figure}[b]
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
-xleftmargin=2em, caption={Buggy implementation of the Fibonacci series},captionpos=b, label={Buggy Fibo}]
+xleftmargin=2em, caption={Buggy implementation of the Fibonacci series. GPT-3.5 \\incorrectly produces the same program when asked to fix this one.},captionpos=b, label={Buggy Fibo}]
 def nFibonacci(self, N):
     arr = [0, 1]
     for i in range(2, N + 1):
@@ -14,7 +15,9 @@ def nFibonacci(self, N):
            break
     return arr
 \end{lstlisting}
+\end{figure}
 
+\medskip
 \noindent
 \textbf{Contributions.} Our main contributions are:
 \begin{itemize}
