@@ -34,4 +34,4 @@ problem_4_Fibonacci_to_N,prog_6,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,4
 problem_4_Fibonacci_to_N,prog_9,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,4,5,3,60.0,5,100.0,1,0,2,2
 problem_4_Fibonacci_to_N,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,20,25,19,76.0,25,100.0,5,0,14,6
 
-Overall,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,170,125,110,88.71,124,99.2,23,2,87,12
+Overall,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,170,125,110,88.8,124,99.2,23,2,87,12

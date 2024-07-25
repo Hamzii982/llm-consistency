@@ -40,38 +40,38 @@ class Statistics(ABC):
         return self.format_floats([self.data[key] for key in self.data.keys() if key in self.mandatory_keys])
 
     def compute(self):
-        for statistics_type in self.types:
-            match statistics_type:
-                case StatisticsType.FIXES_CORRECTNESS:
-                    correct = self.data[Consts.CORRECT_FIXES]
-                    correct_no_tran = self.data[Consts.CORRECT_FIXES_NO_TRANS]
-                    generated_fixes = self.data[Consts.GEN_FIXES]
-                    self.data[Consts.CORRECT_FIXES_PERCENT] = (correct + correct_no_tran) * 100 / generated_fixes if \
-                        generated_fixes > 0 else float('nan')
-                    self.data[Consts.CORRECT_FIXES_VARIANTS] = correct
-                    self.data[Consts.CORRECT_FIXES_NO_TRANS_VARIANTS] = \
-                        correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]
-                case StatisticsType.PROGRAM_CORRECTNESS:
-                    correct = self.data[Consts.CORRECT_PROGS]
-                    generated_programs = self.data[Consts.GEN_PROGS]
-                    incorrect = generated_programs - correct
-                    self.data[Consts.CORRECT_PROGS_PERCENT] = correct * 100 / generated_programs if \
-                        generated_programs > 0 else float('nan')
-                    self.data[Consts.GEN_PROGS_PERCENT] = generated_programs * 100 / self.data[Consts.TESTED_PROGS]
-                    self.data[Consts.CORRECT_VARIANTS] = max(0, correct - self.data[Consts.CORRECT_PROG])
-                    self.data[Consts.INCORRECT_VARIANTS] = max(0, incorrect - self.data[Consts.INCORRECT_PROG])
-                case StatisticsType.CONSISTENCY:
-                    with_trans = self.data[Consts.CONSISTENT_PROG_TRANS]
-                    without_trans = self.data[Consts.CONSISTENT_PROG_NO_TRANS]
-                    generated_pairs = self.data[Consts.GEN_PAIRS]
-                    self.data[Consts.GEN_PAIRS_PERCENT] = generated_pairs * 100 / self.data[Consts.VARIANTS]
-                    self.data[Consts.CONSISTENT_PROG] = with_trans + without_trans
-                    self.data[Consts.CONSISTENT_PROG_PERCENT] = self.data[Consts.CONSISTENT_PROG] * 100 / \
-                        generated_pairs if generated_pairs > 0 else float('nan')
-                    self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / \
-                        generated_pairs if generated_pairs > 0 else float('nan')
-                case StatisticsType.SIMILARITY:
-                    if not self.already_computed_summary:
+        if not self.already_computed_summary:
+            for statistics_type in self.types:
+                match statistics_type:
+                    case StatisticsType.FIXES_CORRECTNESS:
+                        correct = self.data[Consts.CORRECT_FIXES]
+                        correct_no_tran = self.data[Consts.CORRECT_FIXES_NO_TRANS]
+                        generated_fixes = self.data[Consts.GEN_FIXES]
+                        self.data[Consts.CORRECT_FIXES_PERCENT] = (correct + correct_no_tran) * 100 / generated_fixes \
+                            if generated_fixes > 0 else float('nan')
+                        self.data[Consts.CORRECT_FIXES_VARIANTS] = correct
+                        self.data[Consts.CORRECT_FIXES_NO_TRANS_VARIANTS] = \
+                            correct_no_tran - self.data[Consts.CORRECT_FIXES_NO_TRANS_PROG]
+                    case StatisticsType.PROGRAM_CORRECTNESS:
+                        correct = self.data[Consts.CORRECT_PROGS]
+                        generated_programs = self.data[Consts.GEN_PROGS]
+                        incorrect = generated_programs - correct
+                        self.data[Consts.CORRECT_PROGS_PERCENT] = correct * 100 / generated_programs if \
+                            generated_programs > 0 else float('nan')
+                        self.data[Consts.GEN_PROGS_PERCENT] = generated_programs * 100 / self.data[Consts.TESTED_PROGS]
+                        self.data[Consts.CORRECT_VARIANTS] = max(0, correct - self.data[Consts.CORRECT_PROG])
+                        self.data[Consts.INCORRECT_VARIANTS] = max(0, incorrect - self.data[Consts.INCORRECT_PROG])
+                    case StatisticsType.CONSISTENCY:
+                        with_trans = self.data[Consts.CONSISTENT_PROG_TRANS]
+                        without_trans = self.data[Consts.CONSISTENT_PROG_NO_TRANS]
+                        generated_pairs = self.data[Consts.GEN_PAIRS]
+                        self.data[Consts.GEN_PAIRS_PERCENT] = generated_pairs * 100 / self.data[Consts.VARIANTS]
+                        self.data[Consts.CONSISTENT_PROG] = with_trans + without_trans
+                        self.data[Consts.CONSISTENT_PROG_PERCENT] = self.data[Consts.CONSISTENT_PROG] * 100 / \
+                            generated_pairs if generated_pairs > 0 else float('nan')
+                        self.data[Consts.CONSISTENT_FIXES_PERCENT] = self.data[Consts.CONSISTENT_FIXES] * 100 / \
+                            generated_pairs if generated_pairs > 0 else float('nan')
+                    case StatisticsType.SIMILARITY:
                         edit_distances_variants = self.not_nan_values(self.data[Consts.DISTANCE_VARIANTS])
                         if not math.isnan(self.data[Consts.DISTANCE_PROG]):
                             all_edit_distances = [self.data[Consts.DISTANCE_PROG]] + edit_distances_variants
@@ -119,5 +119,3 @@ class Statistics(ABC):
         for key in self.mean_keys:
             self.data[key] = mean(self.not_nan_values([s.data[key] for s in statistics]))
         self.already_computed_summary = True
-        self.compute()
-

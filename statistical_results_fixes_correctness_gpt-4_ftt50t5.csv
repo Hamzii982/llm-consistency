@@ -25,7 +25,7 @@ problem_1_GCD,prog_3,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,5,0,4,0,0.0,
 problem_1_GCD,prog_4,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,5,0,5,0,0.0,0,0,1,0,0,4
 problem_1_GCD,prog_7,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,5,1,5,0,20.0,0,0,1,1,0,3
 problem_1_GCD,prog_9,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,5,5,5,0,100.0,1,0,0,5,0,0
-problem_1_GCD,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,25,7,24,0,29.17,1,0,4,7,0,13
+problem_1_GCD,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,25,7,24,0,28.0,1,0,4,7,0,13
 
 problem_4_Fibonacci_to_N,prog_1,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,5,3,5,1,80.0,1,0,0,3,1,1
 problem_4_Fibonacci_to_N,prog_2,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,5,2,5,3,100.0,1,0,0,2,3,0
@@ -34,4 +34,4 @@ problem_4_Fibonacci_to_N,prog_6,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,5
 problem_4_Fibonacci_to_N,prog_9,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,5,0,5,0,0.0,0,0,1,0,0,4
 problem_4_Fibonacci_to_N,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,25,5,25,5,40.0,2,0,3,5,5,12
 
-Overall,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,125,24,124,9,26.61,8,0,17,24,9,74
+Overall,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,125,24,124,9,26.4,8,0,17,24,9,74

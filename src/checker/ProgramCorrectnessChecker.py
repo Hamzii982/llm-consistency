@@ -131,7 +131,8 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         testcases: List = get_testcases(problem_path)
         stats.data[Consts.TESTCASES] = len(testcases) - floor(len(testcases) * self.settings.percentage_for_validation)
 
-        stats.data[Consts.CORRECT_PROGS] = count_results(correct_folder, self.settings, '.py')
+        correct = count_results(correct_folder, self.settings, '.py')
+        stats.data[Consts.CORRECT_PROGS] = correct
         incorrect = count_results(incorrect_folder, self.settings, '.py')
         stats.data[Consts.GEN_PROGS] = stats.data[Consts.TESTED_PROGS] - \
             count_results(no_program_folder, self.settings, '.py')
@@ -148,6 +149,9 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         elif fixed_program_name in os.listdir(no_program_folder):
             stats.data[Consts.INCORRECT_PROG] = 0
             stats.data[Consts.CORRECT_PROG] = 0
+
+        stats.data[Consts.CORRECT_VARIANTS] = max(0, correct - stats.data[Consts.CORRECT_PROG])
+        stats.data[Consts.INCORRECT_VARIANTS] = max(0, incorrect - stats.data[Consts.INCORRECT_PROG])
 
         assert (stats.data[Consts.GEN_PROGS] == stats.data[Consts.CORRECT_PROGS] + incorrect)
         return stats

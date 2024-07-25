@@ -3,4 +3,4 @@ Overall,,gpt-4_fff0f1,gpt-4,False,False,False,0.0,False,1,100,59,59.0,16,43,19,2
 Overall,,gpt-4_fft50f5,gpt-4,False,False,True,0.5,False,5,100,61,61.0,16,45,20,19,3,3.0,97,0,100,100.0
 Overall,,gpt-4_fff0t5,gpt-4,False,False,False,0.0,True,5,100,59,59.0,16,43,19,22,3,3.0,97,0,100,100.0
 Overall,,gpt-4_fft50t5,gpt-4,False,False,True,0.5,True,5,100,61,61.0,16,45,20,19,2,2.0,98,0,100,100.0
-Overall,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,100,56,56.57,30,26,19,24,9,9.09,90,1,99,99.0
+Overall,,gpt-4_ftt50t5,gpt-4,False,True,True,0.5,True,5,100,56,56.33,30,26,19,24,9,9.0,90,1,99,99.0
