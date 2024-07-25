@@ -4,7 +4,7 @@ Line 15: replace "A.append(n)" with "n = n1 + n2" because we need to calculate t
 
 # Result cached on: 15/07/2024 - 14:05:02 GMT
 
-# Experiment performed on: 22/07/2024 - 12:59:32 GMT
+# Experiment performed on: 25/07/2024 - 10:28:22 GMT
 
 # Initial set of fixes:
 # Line 3: replace "A = []" with "A = [0, 1]" because the initial list should contain the first two numbers of the Fibonacci series.

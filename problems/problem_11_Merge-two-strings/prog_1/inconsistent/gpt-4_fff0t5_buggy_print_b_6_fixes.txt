@@ -8,7 +8,7 @@ Line -1: c += b[i]" because the second if statement should not be nested within 
 
 # Result cached on: 01/03/2024 - 20:13:21 GMT
 
-# Experiment performed on: 22/07/2024 - 12:59:31 GMT
+# Experiment performed on: 25/07/2024 - 10:28:22 GMT
 
 # Initial set of fixes:
 # Line 12: replace "if i < m:\n                    c += b[i]" with "if i < m:\n                c += b[i]" because the original condition was nested inside the previous condition, which caused the second string to be added only if the first string had not yet been fully added. The fix ensures that characters from both strings are added alternatively as long as there are characters left in each string.

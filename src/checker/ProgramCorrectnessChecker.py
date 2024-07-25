@@ -134,7 +134,7 @@ class ProgramCorrectnessChecker(CorrectnessChecker):
         stats.data[Consts.CORRECT_PROGS] = count_results(correct_folder, self.settings, '.py')
         incorrect = count_results(incorrect_folder, self.settings, '.py')
         stats.data[Consts.GEN_PROGS] = stats.data[Consts.TESTED_PROGS] - \
-                                       count_results(no_program_folder, self.settings, '.py')
+            count_results(no_program_folder, self.settings, '.py')
 
         buggy_program_name = get_buggy_program_name(program_path)
         llm_fixed_program_path = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)

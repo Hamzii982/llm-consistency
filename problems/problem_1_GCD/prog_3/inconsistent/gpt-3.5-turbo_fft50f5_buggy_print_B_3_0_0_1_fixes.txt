@@ -5,7 +5,7 @@ Line 17: remove print(B) because it is a debugging statement that is not needed 
 
 # Result cached on: 08/02/2024 - 11:33:00 GMT
 
-# Experiment performed on: 22/07/2024 - 12:59:30 GMT
+# Experiment performed on: 25/07/2024 - 10:28:21 GMT
 
 # Initial set of fixes:
 # Line 6: replace l.append(i) with l.append(A) because the original program was appending the wrong variable to the list.

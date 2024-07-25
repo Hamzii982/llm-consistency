@@ -2,7 +2,7 @@ Line 4: replace if A >= B: with while B != 0: because the fixed program uses a w
 
 # Result cached on: 04/03/2024 - 17:27:29 GMT
 
-# Experiment performed on: 22/07/2024 - 12:59:30 GMT
+# Experiment performed on: 25/07/2024 - 10:28:21 GMT
 
 # Initial set of fixes:
 # Line 6: replace for i in range(1, A): with while B != 0: because the original loop structure was incorrect for calculating GCD.

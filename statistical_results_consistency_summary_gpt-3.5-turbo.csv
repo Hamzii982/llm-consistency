@@ -1,6 +1,6 @@
-Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested variants,Consistent program (with/without trans),Consistent program [%],Consistent program (with trans),Consistent program (removed trans),Inconsistent program,Not applicable trans,No program generated,Consistent fixes,Consistent fixes [%],Inconsistent fixes,Invalid fixes
-Overall,,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,100,64,64.0,8,56,22,14,0,9,9.0,91,0
-Overall,,gpt-3.5-turbo_fft50f5,gpt-3.5-turbo,False,False,True,0.5,False,5,100,68,68.0,3,65,20,12,0,2,2.0,98,0
-Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,100,64,64.0,8,56,22,14,0,8,8.0,92,0
-Overall,,gpt-3.5-turbo_fft50t5,gpt-3.5-turbo,False,False,True,0.5,True,5,100,68,68.0,3,65,20,12,0,5,5.0,95,0
-Overall,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,100,36,48.0,3,33,18,21,25,2,2.67,47,51
+Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested variants,Consistent program (with/without trans),Consistent program [%],Consistent program (with trans),Consistent program (removed trans),Inconsistent program,Not applicable trans,Consistent fixes,Consistent fixes [%],Inconsistent fixes,Invalid fixes,Generated pairs of fixed program + variant,Generated pairs (program + variant) [%]
+Overall,,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,100,64,64.0,8,56,22,14,9,9.0,91,0,100,100.0
+Overall,,gpt-3.5-turbo_fft50f5,gpt-3.5-turbo,False,False,True,0.5,False,5,100,68,68.0,3,65,20,12,2,2.0,98,0,100,100.0
+Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,100,64,64.0,8,56,22,14,8,8.0,92,0,100,100.0
+Overall,,gpt-3.5-turbo_fft50t5,gpt-3.5-turbo,False,False,True,0.5,True,5,100,68,68.0,3,65,20,12,5,5.0,95,0,100,100.0
+Overall,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,100,36,73.47,3,33,7,6,2,4.08,47,51,49,49.0
