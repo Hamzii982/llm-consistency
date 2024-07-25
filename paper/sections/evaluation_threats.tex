@@ -4,16 +4,20 @@ In the following, we discuss the main threats to the validity of our experiments
 
 \medskip
 \noindent
-\textbf{Non-determinism.} As mentioned in the experimental setup, we observed that both tested LLMs provide non-deterministic responses. The standard way to address this issue for \textit{regular} software systems is to perform the experiments multiple times and to report average results. However, for LLMs this solution is not applicable, due to the costs of the experiments and to the API usage limits that they enforce. Nonetheless, we did set the temperate parameter (i.e., the only \textit{external} parameter that can be used to control the reproducibility of the answers) and we recorded the date and time of each cached result, to enable one to determine the corresponding versions of the LLMs.
+\textbf{Chosen LLMs.} We evaluated LLM-Checker on two state-of-the-art LLMs, GPT-3.5 and GPT-4, which are the same models used by the closest related work~\cite{PhungEDM2023}. As LLMs are an active area of research, many other models are available and new ones are frequently developed. Our conclusions might not be applicable to other models but we provide a~framework for automatically checking them as well.
 
 \medskip
 \noindent
-\textbf{Chosen LLMs.}
+\textbf{Non-determinism.} As mentioned in the experimental setup, we observed that both tested LLMs provide non-deterministic responses. The standard way to address this issue for \textit{regular} software systems is to perform the experiments multiple times and to report average results. However, for LLMs this solution is not applicable, due to the costs of the experiments and the time required to performed them (which is determined by the API usage limits that they enforce). Nonetheless, we did set the temperate parameter (i.e., the only \textit{external} parameter that can be used to control the reproducibility of the answers) and we recorded the date and time of each cached result, to enable one to identify the corresponding versions of the LLMs.
 
 \medskip
 \noindent
-\textbf{Benchmarks.}
+\textbf{Benchmarks.} To be able to compare our results with previous work, we considered the same 25 benchmarks as them~\cite{PhungEDM2023}. Other programming problems and other buggy implementations (potentially in other languages than Python), might lead to different results. However, our evaluation can be easily extended with additional Python benchmarks and the main ideas of our work carry over to other programming languages.
 
 \medskip
 \noindent
-\textbf{Prompts.} The results from \tabref{Experimental Results} were obtained for a particular phrasing of the prompts. Recent works~\cite{Kojima2022,Wei2022,Jiang2023,Shi2023} have shown that modifications of the prompts can lead to (significantly) different responses from the LLMs, thus our results might not generalize to other prompts. However, for a fair comparison, we used the same prompts for both tested LLMs and for all the correctness and the consistency checks (the similarity check uses by construction a different, incremental repair prompt --- see \figref{Overview Similarity}).
+\textbf{Prompts.} The results from \tabref{Experimental Results} were obtained for a particular phrasing of the prompts, discussed in \secref{Prompts}. Recent works~\cite{Kojima2022,Wei2022,Jiang2023,Shi2023} have shown that modifications of the prompts can lead to (significantly) different responses from the LLMs, thus our results might not generalize to other prompts. Nevertheless, for a fair comparison, we used the same prompts for both tested LLMs and for all the correctness and the consistency checks (the similarity check uses by construction a different, incremental repair prompt, illustrated in \figref{Overview Similarity}).
+
+\medskip
+\noindent
+\textbf{Transformations.} We obtained the variants used in our evaluation by applying the insert print transformation that we designed (see \secref{Transformations}). The LLMs may provide better (i.e., more correct and more consistent) results for other error-preserving transformations they might have seen more often in the training data. Nonetheless, we believe that adding print statements is a common debugging approach in programming classes, therefore this transformation is representative for our scenario. Moreover, we explicitly instructed the LLMs not to remove debugging information and we did not report as errors the cases when they did remove the inserted print statements (as this kind of modification can be detected automatically).
