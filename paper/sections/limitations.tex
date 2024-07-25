@@ -1,9 +1,11 @@
 \section{Limitations}\label{Limitations}
 
-\medskip
-\noindent
-\textbf{Executable semantics.}
+Next, we present the conceptual limitations of our work.
 
 \medskip
 \noindent
-\textbf{Bounds.} (on the number of attempts)
+\textbf{Executable semantics.} One of the main components of LLM-Checker is the executable grammar, which requires the LLMs to phrase natural language responses as statements with an executable semantics, which can be then checked automatically. This idea is particularly suited for programming tasks but might not be applicable to arbitrary queries (e.g., history or geography-related questions). However, we believe there are many other types of tasks that require structured output (e.g., code completion, solving mathematical formulas, navigation, etc.) that can benefit from our technical insights. Extending our framework to other classes of problems is future work.
+
+\medskip
+\noindent
+\textbf{Bounds.} The iterative correctness checking of the programs/fixes requires bounds on the number of possible attempts (or time bounds, but we did not use those in our experiments for a~fair comparison between the two LLMs, which have different response times due to the API usage limits). Our experimental results were obtained for a bound of 5. Higher bounds might lead to better results but too many hints may cause the LLMs' responses to diverge. The bounds are configurable in our tool but choosing optimal ones is still an open research problem.
