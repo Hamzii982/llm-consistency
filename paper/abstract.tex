@@ -3,8 +3,7 @@ There are proposals to use large language models (LLMs) as automated tutors for 
 We present and evaluate a framework for automatically identifying \textit{correctness} and \textit{consistency} issues in the LLM-generated feedback for programming education tasks.
 %
 We consider the scenario in which an LLM is used to correct student assignments. 
-The input to the LLM is a Python programming problem (in natural language) and a potentially incorrect implementation for it;
-the LLM's task is to fix all its syntax, semantics, and performance errors, and to provide a textual description for each change it made.
+The input to the LLM is a Python programming problem (in natural language) and a potentially incorrect implementation for it. The LLM's task is to fix all its syntax, semantics, and performance errors, and to provide a textual description for each change it made.
 %
 Particularly important are the correctness and the consistency of the LLM's output. \textit{Correctness} means that the LLM's response indeed produces a correct program for the assignment and that the textual descriptions match the changes made to the original program. \textit{Consistency} means that fixes to closely related incorrect programs are the same. Consistency is relevant in programming classes, where a student can resubmit slightly modified versions of an assignment. 
 To be useful also in such cases, the tutor's feedback has to be consistent.
