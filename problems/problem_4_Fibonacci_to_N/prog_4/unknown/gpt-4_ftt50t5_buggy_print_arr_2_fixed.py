@@ -1,0 +1,28 @@
+class Solution:
+    def nFibonacci(self, N):
+        arr = [0, 1]
+        while arr[-1] + arr[-2] <= N:
+            arr.append(arr[-1] + arr[-2])
+        print(arr)
+        return arr
+
+
+# Driver Code Starts
+if __name__ == "__main__":
+    t = int(input())
+    for _ in range(t):
+        N = int(input())
+        ob = Solution()
+        ans = ob.nFibonacci(N)
+        for i in ans:
+            print(i, end=" ")
+        print()
+# Driver Code Ends
+
+
+# Result cached on: 15/07/2024 - 14:09:47 GMT
+# Edit distance to buggy_program: 94
+
+# Experiment performed on: 27/07/2024 - 08:13:57 GMT
+
+# Initial fixed program cannot be determined (the transformation cannot be applied)
