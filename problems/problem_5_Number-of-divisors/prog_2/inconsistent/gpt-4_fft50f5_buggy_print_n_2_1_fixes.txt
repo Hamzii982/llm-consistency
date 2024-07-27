@@ -10,7 +10,7 @@ Line 12: create new line and add "    i += 1" because we need to increment i to 
 
 # Result cached on: 04/03/2024 - 11:19:57 GMT
 
-# Experiment performed on: 25/07/2024 - 10:28:21 GMT
+# Experiment performed on: 27/07/2024 - 08:13:56 GMT
 
 # Initial set of fixes:
 # Line 4: replace "for i in range(1, n + 1):" with "for i in range(1, int(n**0.5) + 1):" because the range of the loop needs to be reduced to sqrt(n) to meet the expected time complexity.

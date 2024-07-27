@@ -3,7 +3,7 @@ Line 5: replace "print(i)" with "arr.append(arr[-1] + arr[-2])" because we need 
 
 # Result cached on: 15/07/2024 - 14:08:27 GMT
 
-# Experiment performed on: 25/07/2024 - 10:28:22 GMT
+# Experiment performed on: 27/07/2024 - 08:13:57 GMT
 
 # Initial set of fixes:
 # Line 4: replace "for i in range(2, N + 1):" with "while arr[-1] + arr[-2] <= N:" because the Fibonacci sequence should continue until the sum of the last two numbers is greater than N, not until the index reaches N.

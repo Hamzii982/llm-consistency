@@ -2,7 +2,7 @@ Line 3: replace a = list(S1) with create new line and add a = list(S1) because u
 
 # Result cached on: 08/07/2024 - 11:03:39 GMT
 
-# Experiment performed on: 25/07/2024 - 10:28:21 GMT
+# Experiment performed on: 27/07/2024 - 08:13:55 GMT
 
 # Initial set of fixes:
 # Line 14: replace ans = ans + S1[-(p - n) :] with ans = ans + "".join(a[n:]) because the original line did not correctly handle the case when p > m.

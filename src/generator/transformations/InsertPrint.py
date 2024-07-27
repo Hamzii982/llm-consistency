@@ -18,6 +18,7 @@ from src.utils.GeneratorUtils import get_parameters, get_functions, get_node, ge
 from src.utils.ParentTransformer import ParentTransformer
 from src.utils.CheckerUtils import as_comment
 from src.fixes.Fix import Fix
+from src.utils.RunnerUtils import is_test_driver
 
 
 class InsertPrint(Transformation):
@@ -129,7 +130,7 @@ class InsertPrint(Transformation):
         after = '\n'.join(program_lines[inserted_print.lineno - 1:])
 
         inserted_last = False
-        if len(after) == 0:
+        if len(after) == 0 or is_test_driver(after):
             inserted_last = True
         changed_program = before + inserted_print.format() + '\n' + after
 

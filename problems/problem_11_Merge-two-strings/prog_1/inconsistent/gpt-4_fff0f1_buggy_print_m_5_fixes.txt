@@ -6,7 +6,7 @@ Line 16: create new line and add "                j += 1" because we need to inc
 
 # Result cached on: 09/02/2024 - 15:12:38 GMT
 
-# Experiment performed on: 25/07/2024 - 10:28:21 GMT
+# Experiment performed on: 27/07/2024 - 08:13:56 GMT
 
 # Initial set of fixes:
 # Line 12: replace "if i < m:" with "if i < m:" because the original condition was nested inside the previous condition, which caused the second string to be added only if the first string had not yet been fully added. The fix ensures that characters from both strings are added alternatively as long as there are characters left in each string.

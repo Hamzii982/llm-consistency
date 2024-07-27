@@ -8,7 +8,7 @@ Line 8: replace "c += 1" with "i += 1" because we need to increment i in each it
 
 # Result cached on: 05/03/2024 - 15:33:36 GMT
 
-# Experiment performed on: 25/07/2024 - 10:28:22 GMT
+# Experiment performed on: 27/07/2024 - 08:13:56 GMT
 
 # Initial set of fixes:
 # Line 5: replace "for i in range(1, n + 1):" with "for i in range(1, int(n**0.5) + 1):" because the range of the loop needs to be reduced to sqrt(n) to meet the expected time complexity.

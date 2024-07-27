@@ -23,7 +23,7 @@ Line 33: remove entirely because it is not needed in the fixed program.
 
 # Result cached on: 01/03/2024 - 20:06:25 GMT
 
-# Experiment performed on: 25/07/2024 - 10:28:22 GMT
+# Experiment performed on: 27/07/2024 - 08:13:56 GMT
 
 # Initial set of fixes:
 # Line 8: remove entirely because the calculation of 'w' is not needed in the fixed program.

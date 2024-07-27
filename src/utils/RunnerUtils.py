@@ -16,6 +16,12 @@ def get_test_driver(program_path: str) -> str:
         return file_content[index:]
 
 
+def is_test_driver(program_code: str) -> bool:
+    program_code = program_code.replace('\n', '')  # remove empty lines
+    index = index_start_driver_code(program_code)
+    return index == 0
+
+
 def get_llm_fixed_program_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:
     return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixed.py')
 
