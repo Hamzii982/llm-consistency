@@ -4,4 +4,6 @@ With respect to GPT-4, this model produces incorrect programs in 22.4\% of the c
 
 \textit{LLM-Checker can automatically detect consistency errors in the output of both LLMs.} As not consistent programs/fixes (i.e., the complement of the columns $P_{=}$ and $F_{=}$ in \tabref{Experimental Results}) can be either inconsistent or unknown (that is, our tool cannot classify them automatically), we further detail the consistency results for C1 in \tabref{Consistency Results}. This shows that 21\% of the programs and 91\% of GPT-3.5's fixes are inconsistent. For GPT-4 the percentages are: 18\% of the programs and 97\% of the fixes.
 
+A common behavior we observed for both LLMs is that they often remove the inserted print statements from the variants (even if our prompts explicitly instruct them not to do so). Depending on their position, this can affect the reported line numbers from the fixes. Since this change can be handled by post-processing the LLM's output, in \tabref{Experimental Results} and \tabref{Consistency Results} we report as \textit{consistent} the pairs where the transformation was removed, as long as the other consistency conditions hold.
+
 \input{tables/consistency_c1}
