@@ -30,9 +30,7 @@ $PV =\frac{\mathtt{generated\_fixed\_pairs\_of\_programs}}{4} * 100$
 
 \smallskip
 \noindent
-where $\mathtt{generated\_fixed\_programs} \le 5$, that is, one buggy program and 4 of its variants (as specified in our experimental setup). A pair of programs consists of a~fixed buggy program and one of its fixed variants. Therefore $\mathtt{generated\_fixed\_pairs\_of\_programs} \le 4$.
-
-By reporting "Not a number" (NaN) in \tabref{Experimental Results} we express that the value is not defined: if $P=0\%$ then $P_{\checkmark}$, $F_{\checkmark}$, and $\bar{d}$ cannot be computed. Similarly, if $PV=0\%$ then $P_{=}$ and $F_{=}$ cannot be calculated. If $\mathtt{generated\_fixed\_programs} \le 1$, then the standard deviation is not defined.
+where $\mathtt{generated\_fixed\_programs} \le 5$ (one buggy program and its 4 variants, see our experimental setup). A pair of programs contains a~fixed buggy program and one of its fixed variants, thus $\mathtt{generated\_fixed\_pairs\_of\_programs} \le 4$. By reporting "Not a number" (NaN) in \tabref{Experimental Results} we express that the value is not defined: if $P=0\%$ then $P_{\checkmark}$, $F_{\checkmark}$, and $\bar{d}$ cannot be computed. Similarly, if $PV=0\%$ then $P_{=}$ and $F_{=}$ cannot be calculated. If $\mathtt{generated\_fixed\_programs} \le 1$, then the standard deviation is not defined.
 
 $P_{\checkmark}$ and $F_{\checkmark}$ represent the percentages of programs, respectively fixes that LLM-Checker can guarantee to be correct. The remaining ones are guaranteed to be incorrect, and our tool can provide a witness for this (i.e., a failed test case, the grammar rule that is not satisfied by a particular fix, or the program obtained by applying the fixes that differs from the LLM's generated fixed program). Similarly, $P_{=}$ and $F_{=}$ are the percentages of programs/fixes that are definitely consistent. However, the remaining percentages are either provably inconsistent or unknown, i.e., our technique cannot show their (in)consistency automatically.
 
