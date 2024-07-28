@@ -2,9 +2,9 @@
 
 Our experimental results are presented in \tabref{Experimental Results}, columns C1-C5. The upper half of the table corresponds to GPT-3.5, the lower half to GPT-4. For each configuration we show: (1) $P_{\checkmark}$~- the percentage of correctly-fixed programs (including the original buggy program and the buggy variants), (2) $F_{\checkmark}$~- the percentage of correct fixes (for the buggy program and its variants), (3) $P_{=}$ - the percentage of consistently-fixed pairs of programs (i.e., buggy program and its variants), (4) $F_{=}$ - the percentage of consistent pairs of fixes (for the buggy program and its variants), (5) $\bar{d}$ - the average edit distance between the LLM fixed program and its original buggy program or version, (6) $\sigma$ - the standard deviation of the edit distance. 
 
-As C5 allows the LLM to abstain (i.e., to reply "impossible" instead of providing a~fixed program), for this configuration we report both \textit{precision} ($P_{\checkmark}$, $F_{\checkmark}$, $P_{=}$, and $F_{=}$) and \textit{recall} ($P$ and $PV$, also in percentages), using the following definitions:
+As C5 uses incremental prompting and the minimum number of lines that have to be changed to fix an arbitrary buggy program is not know by construction, this configuration allows the LLM to abstain (i.e., to reply "impossible" instead of providing a~fixed program). For C5 we thus report both \textit{precision} ($P_{\checkmark}$, $F_{\checkmark}$, $P_{=}$, and $F_{=}$) and \textit{recall} ($P$ and $PV$, in percentages). These are computed using the following definitions:
 
-\smallskip
+\medskip
 
 $P_{\checkmark}=\frac{\mathtt{correctly\_fixed\_programs}}{\mathtt{generated\_fixed\_programs}} * 100$
 
@@ -33,6 +33,8 @@ $PV =\frac{\mathtt{generated\_fixed\_pairs\_of\_programs}}{4} * 100$
 where $\mathtt{generated\_fixed\_programs} \le 5$, that is, one buggy program and 4 of its variants (as specified in our experimental setup). A pair of programs consists of a~fixed buggy program and one of its fixed variants. Therefore $\mathtt{generated\_fixed\_pairs\_of\_programs} \le 4$.
 
 By reporting "Not a number" (NaN) in \tabref{Experimental Results} we express that the value is not defined: if $P=0\%$ then $P_{\checkmark}$, $F_{\checkmark}$, and $\bar{d}$ cannot be computed. Similarly, if $PV=0\%$ then $P_{=}$ and $F_{=}$ cannot be calculated. If $\mathtt{generated\_fixed\_programs} \le 1$, then the standard deviation is not defined.
+
+$P_{\checkmark}$ and $F_{\checkmark}$ represent the percentages of programs, respectively fixes that LLM-Checker can guarantee to be correct. The remaining ones are guaranteed to be incorrect, and our tool can provide a witness for this (i.e., a failed test case, the grammar rule that is not satisfied by a particular fix, or the program obtained by applying the fixes that differs from the LLM's generated fixed program). Similarly, $P_{=}$ and $F_{=}$ are the percentages of programs/fixes that are definitely consistent. However, the remaining percentages are either provably inconsistent or unknown, i.e., our technique cannot show their (in)consistency automatically.
 
 \medskip
 
