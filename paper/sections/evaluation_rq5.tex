@@ -1,6 +1,10 @@
-\textbf{RQ5 Accuracy.} LLM-Checker is designed to be \textit{sound} (conservative), i.e., to label as correct only those results for which it can provide strong guarantees: a set of passed test cases for validating the fixed program or an identical program obtained by applying the fixes. These LLM outputs can be directly used as student feedback, without requiring any human in the loop.
+\textbf{RQ5 Accuracy.} LLM-Checker is designed to be \textit{sound}, i.e., to label as correct only those results for which it can provide strong guarantees: a set of passed test cases for validating the fixed program or an identical program obtained by applying the fixes. These LLM outputs can be directly used as student feedback, without requiring any human in the loop.
 
-Our technique thus considers an \textit{incomplete} list of fixes as \textit{incorrect}. \figref{Fixes Fibo GPT-4} shows the fixes provided by GPT-4 when explaining the changes made on the program from \figref{Buggy Fibo} to obtain the one from \figref{Correct Fibo GPT-4}. This answer does not include the removal of the \texttt{if-else} block, nor the updated array indices.      
+LLM-Checker thus considers an \textit{incomplete} list of fixes as \textit{incorrect}. \figref{Fixes Fibo GPT-4} shows the fixes provided by GPT-4 when explaining the changes made on the program from \figref{Buggy Fibo} to obtain the one from \figref{Correct Fibo GPT-4}. This answer does not include the removal of the \texttt{if-else} block, nor the updated array indices.     
+
+Modulo the semantic correctness of the \texttt{<reason>} from \figref{Grammar}, which is currently not checked automatically (see \secref{Limitations}), \textit{LLM-Checker does not produce false positives}. 
+
+As detailed for RQ1, ...
 
 \begin{figure}
 \footnotesize{\textit{Line 3: replace "for i in range(2, N + 1):" with 

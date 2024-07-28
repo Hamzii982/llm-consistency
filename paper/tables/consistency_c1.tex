@@ -1,0 +1,51 @@
+\begin{table}
+\caption{Consistency results with C1 for GPT-3.5 (the upper half of the table) and GPT-4 (the lower half), summarized per problem. The columns $P_{=}$ and $F_{=}$ have the meaning from \tabref{Experimental Results}.}
+\label{Consistency Results}
+\centering
+\scalebox{0.65}{%
+\begin{tabular}{@{}c|cccccc@{}}
+\toprule
+{\thead Configuration}  & \multicolumn{6}{c}{\thead C1}\\
+\toprule
+{\thead Program} & {$\bm{P_{=}}$} & {$\bm{P_{\ne}}$} & {$\bm{P_{=U}}$} & {$\bm{F_{=}}$} & {$\bm{F_{\ne}}$} & {$\bm{F_{=U}}$} \\[-0.3em] 
+\midrule          
+                                    
+GCD-[1-5] & 70 & 15 & 15 & 10 & 90 & 0\\
+
+Fibo-[7-10] & 60 & 20 & 20 & 20 & 80 & 0\\
+
+Div3-[11-15] & 45 & 30 & 25 & 0 & 100 & 0\\
+
+Pali-[16-20] & 85 & 0 & 15 & 15 & 85 & 0\\
+    
+Merge-[21-25] & 60 & 40 & 0 & 0 & 100 & 0\\
+
+\midrule
+\textbf{25} & \textbf{64} & \textbf{21} & \textbf{15} & \textbf{9} & \textbf{91} & \textbf{0}\\
+\midrule
+
+GCD-[1-5] & 45 & & & 0\\
+
+Fibo-[7-10] & 50 & & & 0\\
+
+Div3-[11-15] & 50 & & & 5\\
+
+Pali-[16-20] & 70 & & & 10\\
+    
+Merge-[21-25] & 80 & & & 0\\
+
+\midrule
+\textbf{25} & \textbf{59} & & &  \textbf{3} \\
+
+\bottomrule
+\multicolumn{7}{l}{
+$P/F_=$ = consistent
+\hspace{0.15cm}
+$P/F_{\ne}$ = inconsistent 
+\hspace{0.15cm}
+$P/F_{=U}$ = unknown
+}\\
+
+\end{tabular}%
+}
+\end{table}
