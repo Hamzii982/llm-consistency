@@ -1,1 +1,5 @@
-\textbf{RQ4 Sensitivity.}
+\textbf{RQ4 Sensitivity.} Here we focus on C4 and C5, as we aim to obtain feedback from the LLMs that is correct, consistent, and similar to the given buggy program. For GPT-3.5, C4 is as effective as C2 in improving the correctness and consistency of the fixed programs but is outperformed by C3 for the fixes. This result implies that it is harder for the model to explain the changes required for producing a correct fixed program than those for an arbitrary program. When GPT-3.5 does not abstain, C5 achieves higher program correctness, even if the generated fixed programs are not necessary more similar (see the discussion for RQ3). This result suggests that incremental prompting can also positively influence program correctness.
+
+For GPT-4, C4 (which integrates both correctness checks and provides stronger guarantees) achieves almost the same program and fixes correctness rates as C2, respectively C3. The correctness results of C5 are comparable with the ones of C4 but C5 also offers higher similarity and fixes consistency.
+
+\textit{For GPT-4, the combination of the three checks is the most effective in increasing the reliability of the LLM's feedback.}
