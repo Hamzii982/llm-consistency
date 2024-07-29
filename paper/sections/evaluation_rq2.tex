@@ -1,1 +1,3 @@
-\textbf{RQ2 Increased Reliability.}
+\textbf{RQ2 Increased Reliability.} We assess the impact of reporting failed test cases and of providing hints for rephrasing the fixes to the LLMs by comparing the results of C2 and C3 with C1. For GPT-3.5, which has a low base program correctness rate, C2 (the configuration that uses test cases) leads to an increase in program correctness of 28\%. For GPT-4 the improvement is smaller (12\%) but from 0\% to 100\% for the programs Fibo-10 and Pali-16. With C3, the fixes correctness improves for both LLMs, from 8\% to 16.8\% for GPT-3.5 and from 6.4\% to 28\% for GPT-4, thus more significantly for GPT-4. Even if our feedback loop does not target consistency, we observe a~slight increase in program consistency with C2 for both LLMs.
+
+\textit{The feedback reported by LLM-Checker to the models does improve the reliability of their answers to subsequent queries.}
