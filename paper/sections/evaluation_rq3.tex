@@ -1,10 +1,10 @@
 \textbf{RQ3 Higher Similarity.} For this research question, we compare the results of C5 and C2. We do not consider C1, since it does not provide feedback to the LLM about the correctness of the fixed programs. We aim to obtain ~\textit{correctly}-fixed programs similar to the original ones, and not \textit{arbitrary} similar programs (the second option is not useful for our programming task).
 
-As \tabref{Experimental Results} shows, \textit{incremental prompting does help GPT-4 to produce correctly-fixed programs, which are more similar to the given buggy programs/variants}. The average edit distance is smaller with C5 than with C2 for 80\% of the 25 programs. An example where incremental prompting had a~significant impact for GPT-4 is given in \figref{Similarity GCD} and corresponds to GCD-5. For C2's fixed program $d=80$ (\figref{Similarity GCD}, center), while when incremental prompting is used $d=17$ (\figref{Similarity GCD}, right). C5 is, however, not always better. One of the exceptions if Fibo-8.
+As \tabref{Experimental Results} shows, \textit{incremental prompting does help GPT-4 to produce correctly-fixed programs, which are more similar to the given buggy programs/variants}. The average edit distance is smaller with C5 than with C2 for 80\% of the 25 programs. An example where incremental prompting had a~significant impact for GPT-4 is given in \figref{Similarity GCD} and corresponds to GCD-5. For C2's fixed program $d=80$ (\figref{Similarity GCD}, center), while with incremental prompting the model changes only one line and $d=17$ (\figref{Similarity GCD}, right). However, C5 is not always better. An exception is Fibo-8: for the buggy variant from \figref{Buggy Fibo Variant}, GPT-4 with C5 produces the fixed program from \figref{Correct Fibo GPT-4} ($d=115$), while with C2 the more similar program from \figref{Correct Fibo GPT-4 Variant} ($d=80$).
 
 %20 out of 25 for GPT-4 and 9 out of 21 for GPT-3.5
 
-9 programs produced by GPT-3.5 (out of 21 for which it could be computed, as the model did not abstain).
+For GPT-3.5, incremental prompting has less impact: $\bar{d}$ decreased only for 42.85\% of the programs for which the model did not abstain. We further discuss this result in \secref{Discussion}.
 
 %Left: problem_1_GCD/prog_9/buggy.py
 %Center: problem_1_GCD/prog_9/cached/gpt-4_fft50f5_buggy_fixed.py
