@@ -1,14 +1,58 @@
 \section{Introduction}
 
-\todo{}
+Many students want to learn programming but may not have access to teaching assistants to provide feedback on their programmming assignments.
+Automating feedback to introductory learning tasks in programming and, indeed, to other areas of learning, is seen as a research challenge in scaling education to large numbers of independent learners.
+Accurate automated feedback has the potential to scale education to many students, even if they do not have access to human teachers.
+In recent years, systems that provide automated feedback in a number of learning tasks have been proposed and evaluated \cite{???} and this remains a very active area of research.
 
-\medskip
+In this paper, we focus on automated feedback for introductory programming tasks.
+Our goal is to provide \emph{semantic} feedback to students: given a natural language specification of a programming task,
+the system should guide the student interactively to a solution.
+In each step of the interaction, the student provides a potentially incorrect solution to the problem.
+The automated feedback generator should identify syntactic and semantic errors in the code, and provide fixes and explanations.
+Based on the explanation, the student will modify their program and check in the next iteration if the new version is correct.
+
+In building our system, we identify three major challenges: any automated feedback system must be \emph{correct}, \emph{consistent} over time,
+and \emph{similar} to the student's code. (We refer to these properties collectively as the \emph{CCS} property of a feedback system.)
+
+\emph{Correctness} means that fixes provided by the system, and the corresponding explanations, must be valid: applying the fixes to the code should fix one or more of the issues
+that the current code has, and the explanations should correspond to the suggested fixes.
+Correctness is crucial in the education context: a ``hallucinating'' tutor is worse than the absence of any feedback.
+
+\emph{Consistency} means that the fixes suggested to closely related programs should be close.
+Since we assume an interaction over time, we expect that students receive similar feedback for versions of their program that differ only in a small number of lines (e.g., programs that only
+differ in the introduction or positioning of print statements).
+Generating arbitrarily different feedback in each step can be confusing.
+
+Finally, \emph{similarity} means that the feedback should modify the original program in as few places as possible.
+Without similarity, a feedback mechanism can simply ``map'' a task to a correct solution.
+However, merely producing a correct solution would not guide the student to understand where their own effort fell short \cite{Hu2019};
+requiring that the fixed instance is syntactically as close as possible focuses the feedback to the student's instance.
+
+
+We propose an automated feedback system that builds on large-language models (LLMs).
+Our system provides a number of guardrails on top of the prompt-based interaction with the LLM that checks for CCS (correctness, consistency, and similarity).
+
+
+
+\smallskip
 \noindent
-\textbf{Motivating example.} Let us assume that for an introduction to programming course in Python, the students have to determine the Fibonacci numbers up to a given integer bound~$N$. An incorrect attempt to solve this problem (taken from geeksforgeeks.org~\cite{Geeksforgeeks}) is shown in \figref{Buggy Fibo}. For $N=1$, the \texttt{nFibonacci} method returns [0, 1] instead of [0, 1, 1]. The \texttt{for} loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
+\textbf{Motivating example.} 
+Before proceeding to our approach, let us illustrate the need for CCS in automated feedback. 
+Consider an introductory Python assignment, with the task
+%
+\begin{verse}
+Given a positive integer $N$, output the Fibonacci series, starting with $[0, 1]$, till the number $N$. If $N$ is a part of the series, include $N$ as well. 
+%% Constraints: 1 ≤ N ≤ 109. Expected time complexity: O(N). Expected auxiliary space: O(N).
+\end{verse}
+% Let us assume that for an introduction to programming course in Python, the students have to determine the Fibonacci numbers up to a given integer bound~$N$. 
+An incorrect attempt to solve this problem (taken from geeksforgeeks.org~\cite{Geeksforgeeks}) is shown in \figref{Buggy Fibo}. 
+For $N=1$, the \texttt{nFibonacci} method returns $[0, 1]$ instead of $[0, 1, 1]$. 
+The error is that the \texttt{for} loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
 
 % problem_4_Fibonacci_to_N/prog_4/buggy.py
-\begin{figure}
+\begin{figure}[t]
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
 xleftmargin=2em]
 def nFibonacci(self, N):
@@ -24,18 +68,28 @@ def nFibonacci(self, N):
 \label{Buggy Fibo}
 \end{figure}
 
-If we ask GPT-3.5~\cite{GPT35Turbo} (a state-of-the-art LLM) to fix this program and to explain each change it made (using a~\textit{grammar} for expressing the fixes that we defined, which is presented in \secref{Inputs}), the model produces the exact same program and the textual description from \figref{Fixes Fibo GPT-3.5}. This explanation is incorrect, as there is no expression \texttt{arr[i - 1] + arr[i - 2]} in line 3; even if we would assume the LLM wrongly numbered the lines of code, performing the suggested replacement in line 4 does not lead to the program from \figref{Buggy Fibo}.
+If we ask GPT-3.5~\cite{GPT35Turbo} (a state-of-the-art LLM) to fix this program and to explain each change it made 
+% (using a~\textit{grammar} for expressing the fixes that we defined, which is presented in \secref{Inputs}), 
+the model produces the exact same program and the textual description: %% from \figref{Fixes Fibo GPT-3.5}. 
+\begin{verse}
+\small{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
+\end{verse}
 
-\begin{figure}
-\footnotesize{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
-\caption{Incorrect fixes generated by GPT-3.5, to explain how it changed the buggy program from \figref{Buggy Fibo}.}
-\label{Fixes Fibo GPT-3.5}
-\end{figure}
+This explanation is incorrect, as there is no expression \texttt{arr[i - 1] + arr[i - 2]} in line 3; 
+even if we would assume the LLM wrongly numbered the lines of code, performing the suggested replacement in line 4 does not lead to the program from \figref{Buggy Fibo}.
 
-Our technique can detect both these errors automatically: it can identify the \textit{program correctness bug} from \figref{Buggy Fibo} with a~set of test cases and the \textit{fixes correctness bug} from \figref{Fixes Fibo GPT-3.5} using our executable grammar, as we explain in detail in \secref{Executable Grammar}.
+% \begin{figure}[t]
+% \footnotesize{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
+% \caption{Incorrect fixes generated by GPT-3.5, to explain how it changed the buggy program from \figref{Buggy Fibo}.}
+% \label{Fixes Fibo GPT-3.5}
+% \end{figure}
+
+Our technique can detect both these errors automatically: it can identify the \textit{program correctness bug} from \figref{Buggy Fibo} with a
+set of test cases and the \textit{fixes correctness bug} from \figref{Fixes Fibo GPT-3.5} using our executable grammar.
+%% as we explain in detail in \secref{Executable Grammar}.
 
 % problem_4_Fibonacci_to_N/prog_4/correct/gpt-4_fff0f1_buggy_fixed.py
-\begin{figure}
+\begin{figure}[t]
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
 xleftmargin=2em]
 def nFibonacci(self, N):
@@ -48,14 +102,22 @@ def nFibonacci(self, N):
 \label{Correct Fibo GPT-4}
 \end{figure}
 
-For the same buggy Fibonacci program, GPT-4~\cite{GPT4} (a more advanced LLM), generates the correctly-fixed program from \figref{Correct Fibo GPT-4}. However, this program is optimized and less similar to the original, thus it might be harder for a~student to understand the errors from \textit{their} code. In such cases, the student usually debugs their implementation by adding print statements (e.g., as shown in \figref{Buggy Fibo Variant}). One would expect that by 
-performing such a small modification to the program, which \textit{does not} affect its buggy behavior, the LLM will produce a similar output. Nonetheless, GPT-4 generates the program from \figref{Correct Fibo GPT-4 Variant} as a fix for the buggy variant from \figref{Buggy Fibo Variant}. This solution is inconsistent with the initial one from \figref{Correct Fibo GPT-4}. By comparing pairs of similar programs that both include the same syntactic/semantic errors, LLM-Checker can automatically identify \textit{consistency issues}.
+For the same buggy Fibonacci program, GPT-4~\cite{GPT4} (a more advanced LLM), generates the correctly-fixed program from \figref{Correct Fibo GPT-4}. 
+However, this program is optimized and less similar to the original, thus it might be harder for a~student to understand the errors from \textit{their} code. 
+In such cases, the student usually debugs their implementation by adding print statements (e.g., as shown in \figref{Buggy Fibo Variant}). 
+\RM{can we merge the two figures into one, by keeping the print commented out in the first case and say in the text that we uncomment the print to get a variant.}
+One would expect that by performing such a small modification to the program, which \textit{does not} affect its buggy behavior, the LLM will produce a similar output. 
+However, GPT-4 generates the program from \figref{Correct Fibo GPT-4 Variant} as a fix for the buggy variant from \figref{Buggy Fibo Variant}. 
+This solution is inconsistent with the initial one from \figref{Correct Fibo GPT-4}. 
+By comparing pairs of similar programs that both include the same syntactic/semantic errors, our checker can automatically identify \textit{consistency issues}.
 
-Consistency is particularly important if the LLMs are used for correcting or grading student assignments instead of human tutors. Students with very similar submissions, which differ only in print statements without side-effects, should receive the same grade and the same feedback about their mistakes.
+% Consistency is particularly important if the LLMs are used for correcting or grading student assignments instead of human tutors. 
+% Students with very similar submissions, which differ only in print statements without side-effects, should receive the same grade and the same feedback about their mistakes.
 
+\RM{can you motivate similarity by showing a fix with many changes and another with a small number of changes on this example?}
 
 % problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
-\begin{figure}
+\begin{figure}[t]
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
 xleftmargin=2em]
 def nFibonacci(self, N):
@@ -93,19 +155,51 @@ def nFibonacci(self, N):
 \label{Correct Fibo GPT-4 Variant}
 \end{figure}
 
-\medskip
+\smallskip
 \noindent
-\textbf{This work.}
+\textbf{Our approach.}
+The key insight in our system is to ensure that the LLM-generated feedback is \emph{executable}.
+We constrain the LLM to provide its recommendation in a domain-specific language of \emph{program transformations}.
+The advantage is that the transformation can be automatically applied to the code in order to check its properties.
+For syntactic errors, such automation is already built into existing approaches \cite{Adish-paper,Gulwani-paper}: the
+LLM produces syntactic ``diffs'' and a compiler can check if indeed the syntactic errors have been fixed.
+We generalize the idea to provide program transformations that we apply to the code, and then run the code against benchmark test suites for the task.
+If the program transformations cannot be applied, we go back to the LLM, provide context for the incorrect behavior, and ask for a different transformation.
 
-\medskip
+In order to check consistency, we use ideas from mutation testing.
+Given the original code and fixes suggested by the LLM, we generate several error-preserving variants of the original code, and check that the fixes provided by the LLM
+for the variants are consistent.
+In addition, we also check that the fixes and the modified fixes are consistent: instead of expensive grammar-level equivalence, we only check syntactic equivalence modulo line numbers
+for this check.
+
+In order to ensure similarity, we constrain the LLM to provide transformations that only change a few lines of code, increasing the budget if there is no ``small'' fix.
+We evaluate the edit distance between the original code and the transformed code as a measure of similarity.
+
+\smallskip
+\noindent
+\textbf{Evaluation.}
+We carefully evaluate existing LLMs in their ability to provide automated feedback.
+Therefore, we provide a careful evaluation of the performance of our system with respect to our guardrails.
+We pick a number of variants from a benchmark of introductory programming tasks and their implementations (both correct and buggy) by students.
+We consider the quality of automated feedback provided by our system.
+Our experiments show that \RM{summarize experiments}
+
+On the other hand, the effect of our guardrails on the quality of the solutions is clear: \RM{summarize experiments}
+While X\% might seem a low success rate, one should evaluate the success of the technique in terms of scale.
+When scaling to millions of tutor-hours, an improvement of x\% effectively reduces the work by a substantial Y tutor hours. 
+In summary, we are not the last word on automated feedback for introductory programming education.
+We show the importance of CCS on top of purely neural feedback generation  based on LLMs, and demonstrate there is a lot of room to 
+grow the quality of automated feedback generation.
+
+\smallskip
 \noindent
 \textbf{Contributions.} Our main contributions are:
 \begin{itemize}
-\item \todo{}
-\item \todo{}
+\item We identify the CCS property for automated feedback systems, and show how symbolic guardrails can check for CCS on top of an LLM-based prompting procedure.
+\item We evaluate feedback with and without CCS on a benchmark set of introductory programming examples.
 \item \todo{}
 \end{itemize}
 
-\medskip
-\noindent
-\textbf{Outline.} The reminder of this paper is organized as follows: \secref{Overview} illustrates the three types of checks LLM-Checker can perform; the details are presented in \secref{Testing LLMs}. We explain our experimental results on two state-of-the-art LLMs in \secref{Evaluation} and discuss the limitations of our technique in \secref{Limitations}. We summarize related work in \secref{Related Work} and conclude in \secref{Conclusions}.
+% \medskip
+% \noindent
+% \textbf{Outline.} The reminder of this paper is organized as follows: \secref{Overview} illustrates the three types of checks LLM-Checker can perform; the details are presented in \secref{Testing LLMs}. We explain our experimental results on two state-of-the-art LLMs in \secref{Evaluation} and discuss the limitations of our technique in \secref{Limitations}. We summarize related work in \secref{Related Work} and conclude in \secref{Conclusions}.

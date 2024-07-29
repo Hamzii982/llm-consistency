@@ -2,21 +2,21 @@
 \footnotesize
 \[
 \begin{array}{@{}lll@{}}
-<\mathtt{output}> & ::= & \text{Line} <\mathtt{number}>:<\mathtt{fix}> \text{because} <\mathtt{reason}>  \\
-<\mathtt{fix}> & ::= & <\mathtt{create}> | <\mathtt{replace}> | <\mathtt{remove}> \\
-<\mathtt{create}> & ::= & \text{create new line and add} <\mathtt{indent}> <\mathtt{stmt}> \\ 
-<\mathtt{replace}> & ::= & \text{replace} <\mathtt{stmt}> \text{with} <\mathtt{stmt}> \\
-<\mathtt{remove}> & ::= & \text{remove entirely} \\
-<\mathtt{indent}> & ::= & <\mathtt{whitespace}>^* \\
-<\mathtt{stmt}> & ::= & \text{while} <\mathtt{expr}> | \: \text{for} <\mathtt{expr}> | \\
-& & \text{if} <\mathtt{expr}> | \: \text{elif} <\mathtt{expr}> | \\
-& & \text{return} <\mathtt{expr}> | \: \text{print(} <\mathtt{expr}>\text{)} \: | \\
-& & \text{class} <\mathtt{name}> | \: \text{def} <\mathtt{expr}> | \\
-& & <\mathtt{var}>^+ <\mathtt{op}> <\mathtt{expr}>^+ | \\
-& & <\mathtt{var}>^+ <\mathtt{op}> <\mathtt{cond}>^+ | \\ 
-& & <\mathtt{var}>.<\mathtt{fct \: call}> \\
-<\mathtt{op}> & ::= & = | += | -= \\
-<\mathtt{cond}> & ::= & \text{if} <\mathtt{expr}> \text{else} <\mathtt{expr}> \\
+\marker{\mathtt{output}} & ::= & \text{Line}\; \marker{\mathtt{number}}:\; \marker{\mathtt{fix}}\; \text{because}\; \marker{\mathtt{reason}}  \\
+\marker{\mathtt{fix}} & ::= & \marker{\mathtt{create}} | \marker{\mathtt{replace}} | \marker{\mathtt{remove}} \\
+\marker{\mathtt{create}} & ::= & \text{create new line and add} \marker{\mathtt{indent}} \marker{\mathtt{stmt}} \\ 
+\marker{\mathtt{replace}} & ::= & \text{replace}\; \marker{\mathtt{stmt}}\; \text{with}\; \marker{\mathtt{stmt}} \\
+\marker{\mathtt{remove}} & ::= & \text{remove entirely} \\
+\marker{\mathtt{indent}} & ::= & \marker{\mathtt{whitespace}}^* \\
+\marker{\mathtt{stmt}} & ::= & \text{while}\; \marker{\mathtt{expr}} | \: \text{for}\; \marker{\mathtt{expr}} | \\
+& & \text{if} \marker{\mathtt{expr}} | \: \text{elif}\; \marker{\mathtt{expr}} | \\
+& & \text{return} \marker{\mathtt{expr}} | \: \text{print(} \marker{\mathtt{expr}}\text{)} \: | \\
+& & \text{class} \marker{\mathtt{name}} | \: \text{def}\; \marker{\mathtt{expr}} | \\
+& & \marker{\mathtt{var}}^+ \marker{\mathtt{op}} \marker{\mathtt{expr}}^+ | \\
+& & \marker{\mathtt{var}}^+ \marker{\mathtt{op}} \marker{\mathtt{cond}}^+ | \\ 
+& & \marker{\mathtt{var}}.\marker{\mathtt{fct \: call}} \\
+\marker{\mathtt{op}} & ::= & = | += | -= \\
+\marker{\mathtt{cond}} & ::= & \text{if}\; \marker{\mathtt{expr}}\; \text{else}\; \marker{\mathtt{expr}} \\
 \end{array}
 \]
 \caption{Executable grammar for describing Python fixes, in a notation inspired from EBNF. For presentation purposes, we omit the quotes for the literals.}
