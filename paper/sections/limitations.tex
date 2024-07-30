@@ -9,3 +9,7 @@ Next, we present the conceptual limitations of our work.
 \medskip
 \noindent
 \textbf{Bounds.} The iterative correctness checking of the programs/fixes requires bounds on the number of possible attempts (or time bounds, but we did not use those in our experiments for a~fair comparison between the two LLMs, which have different response times due to the API usage limits). Our experimental results were obtained for a bound of 5. Higher bounds might lead to better results but too many hints may cause the LLMs' responses to diverge. The bounds are configurable in our tool but choosing optimal ones is still an open research problem. 
+
+\medskip
+\noindent
+\textbf{Consistency hints.} LLM-Checker provides feedback to the LLMs about failed test cases and fixes that do not satisfy the grammar but does not iteratively check consistency. Automatically generating consistency hints that can improve the LLMs' responses is a challenging task beyond the scope of this work. However, given a tool that can detect error-preserving transformations and the LLM's response for one version of the program, our approach can be easily extended to construct the feedback for subsequent, error-equivalent versions.
