@@ -4,11 +4,9 @@ In the following, we highlight the main differences we experimentally observed b
 
 \medskip
 \noindent
-\textbf{GPT-3.5 vs GPT-4.} Comparing the results from \tabref{Experimental Results} for the two LLMs, we observe that by default (C1), GPT-4 is considerably better at generating correct fixed programs. However, GPT-3.5's programs correctness rate can be significantly improved via failed test cases (C2).
+\textbf{GPT-3.5 vs GPT-4.} Comparing the results from \tabref{Experimental Results} for the two LLMs, we observe that by default (with C1), GPT-4 is considerably better at generating correct fixed programs. However, GPT-3.5's programs correctness rate can be significantly improved via failed test cases (C2). The fixes correctness rate can be increased for both models through hints (C3), however GPT-4 understands them better and outperforms GPT-3.5 at producing structured output that satisfies our grammar.
 
-\todo{discuss consistency}
-
-Moreover, GPT-4 has a much higher recall (99.2\% vs 58.4\% for the generated fixed programs and 99\% vs 49\% for the program-variant pairs), as it abstains for only one program, i.e., GCD-2. This correlates with the conclusion for RQ3 that GPT-4's fixed programs are much more similar with the original buggy programs when using incremental prompting than GPT-3.5's programs. This experiment shows that GPT-4 understands much better the instructions of performing localized changes.
+Our results also show that generating consistent fixes is very challenging for both LLMs but we can still notice the positive impact of incremental prompting (C5) in improving the consistency of GPT-4's fixes. Moreover, GPT-4 has a~much higher recall (99.2\% vs 58.4\% for the generated fixed programs and 99\% vs 49\% for the program-variant pairs), as it abstains for only one program (GCD-2). This correlates with the fact that GPT-4's fixed programs are much more similar with the original buggy programs when using incremental prompting than GPT-3.5's programs, and highlights GPT-4's ability to follow instructions for performing localized changes.
 
 \todo{Add results about the similarity to the manually-written solution}
 
