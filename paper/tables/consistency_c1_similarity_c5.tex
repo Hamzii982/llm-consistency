@@ -1,0 +1,54 @@
+\begin{table}
+\caption{Additional results for consistency (C1) and similarity with respect to a manually-written solution (C5), summarized per problem. $P_{=}$, $F_{=}$, $\bar{d}$, and $\sigma$ have the same values as in \tabref{Experimental Results}.}
+\label{Additional Results}
+\centering
+\setlength{\tabcolsep}{8pt}
+\scalebox{0.65}{%
+\begin{tabular}{@{}c|cccccc|cccc@{}}
+\toprule
+{\thead Configuration}  & \multicolumn{6}{c|}{\thead C1} & \multicolumn{4}{c}{\thead C5}\\
+\toprule
+{\thead Program} & {$\bm{P_{=}}$} & {$\bm{P_{\ne}}$} & {$\bm{P_{=U}}$} & {$\bm{F_{=}}$} & {$\bm{F_{\ne}}$} & {$\bm{F_{=U}}$} & {$\bm{\bar{d}}$} & {\thead $\sigma$} & {$\bm{\bar{d}_m}$} & {\thead $\sigma_m$}\\[-0.3em] 
+\midrule          
+                                    
+GCD-[1-5] & 70 & 15 & 15 & 10 & 90 & 0 & 118.14 & 12.57 & & \\
+
+Fibo-[7-10] & 60 & 20 & 20 & 20 & 80 & 0 & 66.12 & 20.42 & & \\
+
+Div3-[11-15] & 45 & 30 & 25 & 0 & 100 & 0 & 48.68 & 19.75 & & \\
+
+Pali-[16-20] & 85 & 0 & 15 & 15 & 85 & 0 & 52.21 & 5.68 & & \\
+    
+Merge-[21-25] & 60 & 40 & 0 & 0 & 100 & 0 & 32.2	& 9.85 & & \\
+
+\midrule
+\textbf{GPT-3.5} & \textbf{64} & \textbf{21} & \textbf{15} & \textbf{9} & \textbf{91} & \textbf{0} & \textbf{63.47} & \textbf{13.65} & &\\
+\midrule
+
+GCD-[1-5] & 45 & 35 & 20 & 0 & 100 & 0 & 116.85 & 8.3 & & \\
+
+Fibo-[7-10] & 50 & 25 & 25 & 0 & 100 & 0 & 90.44 & 27.26\\
+
+Div3-[11-15] & 50 & 0 & 50 & 5 & 95 & 0 & 66.12 & 19.56\\
+
+Pali-[16-20] & 70 & 10 & 20 & 10 & 90 & 0 & 44.64 & 3.56 & & \\
+    
+Merge-[21-25] & 80 & 20 & 0 & 0 & 100 & 0 & 154.04 & 11.65 & & \\
+
+\midrule
+\textbf{GPT-4} & \textbf{59} & \textbf{18} & \textbf{23} &  \textbf{3} & \textbf{97} & \textbf{0} & \textbf{94.42} & \textbf{14.07} &  &\\
+
+\bottomrule
+\multicolumn{11}{l}{
+$P_=/F_=$ = consistent
+\hspace{0.25cm}
+$P_{\ne}/F_{\ne}$ = inconsistent 
+\hspace{0.25cm}
+$P_{=U}/F_{=U}$ = unknown
+\hspace{0.25cm}
+$\bar{d}_m/\sigma_m$ = manually-written
+}\\
+
+\end{tabular}%
+}
+\end{table}
