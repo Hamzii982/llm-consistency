@@ -54,7 +54,7 @@ Consider an introductory Python assignment, with the task:
 % Let us assume that for an introduction to programming course in Python, the students have to determine the Fibonacci numbers up to a given integer bound~$N$. 
 
 
-An incorrect attempt to solve this problem (from geeksforgeeks.org~\cite{Geeksforgeeks}, without line 4) is shown in \figref{Buggy Fibo}. 
+An incorrect attempt to solve this task (submitted to geeksforgeeks.org~\cite{Geeksforgeeks} without line 4) is shown in \figref{Buggy Fibo}. 
 For $N=1$, the method returns $[0, 1]$ instead of $[0, 1, 1]$. 
 The issue is that the \texttt{for} loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
@@ -181,10 +181,8 @@ We generalize the idea to provide program transformations that we apply to the c
 If the program transformations cannot be applied, we go back to the LLM, provide context for the incorrect behavior, and ask for a different transformation.
 
 In order to check consistency, we use ideas from mutation testing.
-Given the original code and fixes suggested by the LLM, we generate several error-preserving variants of the original code, and check that the fixes provided by the LLM
-for the variants are consistent.
-In addition, we also check that the fixes and the modified fixes are consistent: instead of expensive grammar-level equivalence, we only check syntactic equivalence modulo line numbers
-for this check.
+Given the original code and fixed programs suggested by the LLM, we generate several error-preserving variants of the original code, and check that the fixed programs provided by the LLM for the variants are consistent.
+In addition, we also check that the fixes and the modified fixes are consistent: instead of expensive grammar-level equivalence, we only check syntactic equivalence modulo line numbers.
 
 In order to ensure similarity, we constrain the LLM to provide transformations that only change a few lines of code, increasing the budget if there is no ``small'' fix.
 We evaluate the edit distance between the original code and the transformed code as a measure of similarity.
