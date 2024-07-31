@@ -1,7 +1,7 @@
 \section{Introduction}
 
-Many students want to learn programming but may not have access to teaching assistants to provide feedback on their programmming assignments.
-Automating feedback to introductory learning tasks in programming and, indeed, to other areas of learning, is seen as a research challenge in scaling education to large numbers of independent learners.
+Many students who would like to learn programming may not have access to teaching assistants to provide feedback on their programmming assignments.
+Automating feedback to introductory learning tasks in programming and in other areas of learning is seen as a research challenge in scaling education to large numbers of independent learners.
 Accurate automated feedback has the potential to scale education to many students, even if they do not have access to human teachers.
 In recent years, systems that provide automated feedback in a number of learning tasks have been proposed and evaluated \cite{???} and this remains a very active area of research.
 
@@ -39,14 +39,22 @@ Our system provides a number of guardrails on top of the prompt-based interactio
 \noindent
 \textbf{Motivating example.} 
 Before proceeding to our approach, let us illustrate the need for CCS in automated feedback. 
-Consider an introductory Python assignment, with the task
-%
-\begin{verse}
-Given a positive integer $N$, output the Fibonacci series, starting with $[0, 1]$, till the number $N$. If $N$ is a part of the series, include $N$ as well. 
+Consider an introductory Python assignment, with the task:
+
+\begin{equation}
+\parbox{22em}{\small{\textit{Given a positive integer $N$, output the Fibonacci series, starting with $[0, 1]$, till the number $N$. If $N$ is a part of the series, include $N$ as well.}}}
+\label{Fibo Problem}
+\end{equation}
+
+%\begin{verse}
+%Given a positive integer $N$, output the Fibonacci series, starting with $[0, 1]$, till the number $N$. If $N$ is a part of the series, include $N$ as well. 
 %% Constraints: 1 ≤ N ≤ 109. Expected time complexity: O(N). Expected auxiliary space: O(N).
-\end{verse}
+%\end{verse}
+
 % Let us assume that for an introduction to programming course in Python, the students have to determine the Fibonacci numbers up to a given integer bound~$N$. 
-An incorrect attempt to solve this problem (taken from geeksforgeeks.org~\cite{Geeksforgeeks} without line 4) is shown in \figref{Buggy Fibo}. 
+
+
+An incorrect attempt to solve this problem (from geeksforgeeks.org~\cite{Geeksforgeeks}, without line 4) is shown in \figref{Buggy Fibo}. 
 For $N=1$, the method returns $[0, 1]$ instead of $[0, 1, 1]$. 
 The issue is that the \texttt{for} loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
@@ -73,10 +81,15 @@ def nFibonacci(self, N):
 If we ask GPT-3.5~\cite{GPT35Turbo} (a state-of-the-art LLM) to fix this program and to explain each change it made, 
 % (using a~\textit{grammar} for expressing the fixes that we defined, which is presented in \secref{Inputs}), 
 the model produces the exact same program and the textual description: %% from \figref{Fixes Fibo GPT-3.5}. 
-\begin{verse}
-\small{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
-\label{Fixes Fibo GPT-3.5}
-\end{verse}
+
+\begin{equation}
+\parbox{22em}{\small{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}}
+\end{equation}
+
+%\begin{verse}
+%\small{\textit{Line 3: replace arr[i - 1] + %arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
+%\label{Fixes Fibo GPT-3.5}
+%\end{verse}
 
 
 This explanation is incorrect, as line 3 does not contain \texttt{arr[i - 1] + arr[i - 2]}. Even if we would assume that the LLM wrongly numbered the lines of code, performing the replacement does not lead to the program from \figref{Buggy Fibo}.
