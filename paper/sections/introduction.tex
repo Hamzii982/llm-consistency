@@ -46,25 +46,27 @@ Given a positive integer $N$, output the Fibonacci series, starting with $[0, 1]
 %% Constraints: 1 ≤ N ≤ 109. Expected time complexity: O(N). Expected auxiliary space: O(N).
 \end{verse}
 % Let us assume that for an introduction to programming course in Python, the students have to determine the Fibonacci numbers up to a given integer bound~$N$. 
-An incorrect attempt to solve this problem (taken from geeksforgeeks.org~\cite{Geeksforgeeks}) is shown in \figref{Buggy Fibo}. 
+An incorrect attempt to solve this problem (taken from geeksforgeeks.org~\cite{Geeksforgeeks} without line 4) is shown in \figref{Buggy Fibo}. 
 For $N=1$, the method returns $[0, 1]$ instead of $[0, 1, 1]$. 
 The issue is that the \texttt{for} loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
 
 % problem_4_Fibonacci_to_N/prog_4/buggy.py
+% problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
 \begin{figure}[t]
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
 xleftmargin=2em]
 def nFibonacci(self, N):
     arr = [0, 1]
     for i in range(2, N + 1):
+        # print(i) # only present in the variant
         if arr[i - 1] + arr[i - 2] <= N:
            arr.append(arr[i - 1] + arr[i - 2])
         else:
            break
     return arr
 \end{lstlisting}
-\caption{Buggy program (taken from geeksforgeeks.org~\cite{Geeksforgeeks}) for computing the Fibonacci series. GPT-3.5 incorrectly produces the same program when asked to fix this one. Due to space constraints, here and in the following examples, we do not show the \texttt{main} method, since \texttt{main} is correctly implemented in all our programs. We also do not include the class that contains the buggy method, thus all the line numbers from the fixes displayed in this paper have been adapted to take into account the removed code.}
+\caption{Buggy program for computing the Fibonacci series up to a bound~$N$ (without the \texttt{print} in line 4, it corresponds to a submission from geeksforgeeks.org~\cite{Geeksforgeeks}). GPT-3.5 incorrectly produces the same program when asked to fix this. Due to space constraints, here and in the following examples, we do not show the \texttt{main} method, since \texttt{main} is correctly implemented in all our programs. We also do not include the class that contains the buggy method, thus all the line numbers from the fixes listed in this paper have been adapted to take into account the removed code. For a variant, we uncomment line 4.}
 \label{Buggy Fibo}
 \end{figure}
 
@@ -73,10 +75,11 @@ If we ask GPT-3.5~\cite{GPT35Turbo} (a state-of-the-art LLM) to fix this program
 the model produces the exact same program and the textual description: %% from \figref{Fixes Fibo GPT-3.5}. 
 \begin{verse}
 \small{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
+\label{Fixes Fibo GPT-3.5}
 \end{verse}
 
 
-This explanation is incorrect, as line 3 does not contain \texttt{arr[i - 1] + arr[i - 2]}; even if we assume that the LLM wrongly numbered the lines of code, performing the replacement in line 4 does not lead to the program from \figref{Buggy Fibo}.
+This explanation is incorrect, as line 3 does not contain \texttt{arr[i - 1] + arr[i - 2]}. Even if we would assume that the LLM wrongly numbered the lines of code, performing the replacement does not lead to the program from \figref{Buggy Fibo}.
 
 % \begin{figure}[t]
 % \footnotesize{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
@@ -84,8 +87,8 @@ This explanation is incorrect, as line 3 does not contain \texttt{arr[i - 1] + a
 % \label{Fixes Fibo GPT-3.5}
 % \end{figure}
 
-Our technique can detect both these errors automatically: it can identify the \textit{program correctness bug} from \figref{Buggy Fibo} with a
-set of test cases and the \textit{fixes correctness bug} from \figref{Fixes Fibo GPT-3.5} using our executable grammar.
+Our technique can detect both errors automatically: it can identify the \textit{program correctness bug} with a
+set of test cases and the \textit{fixes correctness bug} using our executable grammar.
 %% as we explain in detail in \secref{Executable Grammar}.
 
 % problem_4_Fibonacci_to_N/prog_4/correct/gpt-4_fff0f1_buggy_fixed.py
@@ -104,12 +107,10 @@ def nFibonacci(self, N):
 
 For the same buggy Fibonacci program, GPT-4~\cite{GPT4} (a more advanced LLM), generates the correctly-fixed program from \figref{Correct Fibo GPT-4}. 
 However, this program is optimized and less similar to the original, thus it might be harder for a~student to understand the errors from \textit{their} code. 
-In such cases, the student usually debugs their implementation by adding print statements (e.g., as shown in \figref{Buggy Fibo Variant}). 
-\RM{can we merge the two figures into one, by keeping the print commented out in the first case and say in the text that we uncomment the print to get a variant.}
-One would expect that by performing such a small modification to the program, which \textit{does not} affect its buggy behavior, the LLM will produce a similar output. 
-However, GPT-4 generates the program from \figref{Correct Fibo GPT-4 Variant} as a fix for the buggy variant from \figref{Buggy Fibo Variant}. 
+In such cases, the student usually debugs their implementation by adding print statements (as shown in \figref{Buggy Fibo} if we uncomment line 4). One would expect that by performing such a small modification to the program, which \textit{does not} affect its buggy behavior, the LLM will produce a similar output. 
+However, GPT-4 generates the program from \figref{Correct Fibo GPT-4 Variant} as a fix for the buggy variant with the print. 
 This solution is inconsistent with the initial one from \figref{Correct Fibo GPT-4}. 
-By comparing pairs of similar programs that both include the same syntactic/semantic errors, our checker can automatically identify \textit{consistency issues}.
+By comparing pairs of similar programs that both include the same syntactic and semantic errors, our checker can automatically identify \textit{consistency issues}.
 
 % Consistency is particularly important if the LLMs are used for correcting or grading student assignments instead of human tutors. 
 % Students with very similar submissions, which differ only in print statements without side-effects, should receive the same grade and the same feedback about their mistakes.
@@ -117,22 +118,22 @@ By comparing pairs of similar programs that both include the same syntactic/sema
 \RM{can you motivate similarity by showing a fix with many changes and another with a small number of changes on this example?}
 
 % problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
-\begin{figure}[t]
-\begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
-xleftmargin=2em]
-def nFibonacci(self, N):
-    arr = [0, 1]
-    for i in range(2, N + 1):
-        print(i)
-        if arr[i - 1] + arr[i - 2] <= N:
-           arr.append(arr[i - 1] + arr[i - 2])
-        else:
-           break
-    return arr
-\end{lstlisting}
-\caption{Variant of the buggy program from \figref{Buggy Fibo}, which was obtained by inserting a~\texttt{print} statement without side effects in line 4.}
-\label{Buggy Fibo Variant}
-\end{figure}
+%\begin{figure}[t]
+%\begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
+%xleftmargin=2em]
+%def nFibonacci(self, N):
+%    arr = [0, 1]
+%    for i in range(2, N + 1):
+%        print(i)
+%       if arr[i - 1] + arr[i - 2] <= N:
+%          arr.append(arr[i - 1] + arr[i - 2])
+%        else:
+%           break
+%   return arr
+%\end{lstlisting}
+%caption{Variant of the buggy program from \figref{Buggy Fibo}, which was obtained by inserting a~\texttt{print} statement without side effects in line 4.}
+%\label{Buggy Fibo Variant}
+%\end{figure}
 
 % problem_4_Fibonacci_to_N/prog_4/inconsistent/gpt-4_fff0f1_buggy_print_i_1_0_fixed.py
 \begin{figure}[t]
@@ -151,7 +152,7 @@ def nFibonacci(self, N):
          break
     return arr
 \end{lstlisting}
-\caption{Fixed program generated by GPT-4 for the buggy variant from \figref{Buggy Fibo Variant}. This program is inconsistent with the one from \figref{Correct Fibo GPT-4}.}
+\caption{Fixed program generated by GPT-4 for the buggy variant obtained by inserting a print statement in line 4 in \figref{Buggy Fibo}. This fixed program is inconsistent with the one from \figref{Correct Fibo GPT-4}.}
 \label{Correct Fibo GPT-4 Variant}
 \end{figure}
 
