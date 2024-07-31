@@ -175,7 +175,7 @@ def nFibonacci(self, N):
 The key insight in our system is to ensure that the LLM-generated feedback is \emph{executable}.
 We constrain the LLM to provide its recommendation in a domain-specific language of \emph{program transformations}.
 The advantage is that the transformation can be automatically applied to the code in order to check its properties.
-For syntactic errors, such automation is already built into existing approaches \cite{Adish-paper,Gulwani-paper}: the
+For syntactic errors, such automation is already built into existing approaches \cite{Phung2023,Zhang2024}: the
 LLM produces syntactic ``diffs'' and a compiler can check if indeed the syntactic errors have been fixed.
 We generalize the idea to provide program transformations that we apply to the code, and then run the code against benchmark test suites for the task.
 If the program transformations cannot be applied, we go back to the LLM, provide context for the incorrect behavior, and ask for a different transformation.
