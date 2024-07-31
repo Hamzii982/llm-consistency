@@ -35,6 +35,10 @@ The two correctness checks from \figref{Overview Correctness} can be performed i
 
 \figref{Overview Consistency} presents our approach for checking consistency based on differential testing~\cite{McKeeman1998}. Starting from the buggy program, we first generate a set of variants (i.e., modified programs) that all contain the original errors. We obtain these by applying various \textit{error-preserving transformations} that we defined (e.g., inserting print statements --- see \secref{Transformations} for more details on how we construct the test oracles automatically). We then compare the LLM's outputs for the original buggy program and for its modified variant. Our non-ambiguous grammar (from \figref{Grammar}) significantly simplifies the consistency checking for the fixes, as it enables direct equality comparisons.
 
+\todo{Merge the following text}
+
+We use \textit{differential testing} to automatically check the consistency of the LLM's fixed programs: given two buggy programs $P$ and $V$ that contain exactly the same syntactic and semantic errors, we ask the LLM to fix $P$ and $V$ \textit{separately}, and then compare the results for equivalence. A failed test identifies an inconsistency. $V=\mathcal{T}(P)$ is a \textit{variant} of $P$ (a~"modified buggy program" in \figref{Overview Consistency}), obtained by applying an \textit{error-preserving transformation} $\mathcal{T}$. We consider a program transformation to be error preserving if: (1) it has no side effects, (2) it does not remove any of the existing errors, (3) it does not introduce new errors, (4) it does not cause non termination for a program that otherwise terminates. Variable or method renaming (with a~fresh, valid name, different from any existing user-defined or library name) and the method extraction code refactoring are a few examples of error-preserving transformations. However, we believe these are more common in larger software systems than in introductory programming assignments.
+
 \begin{figure}[t]
 \centering
 \includegraphics[scale=0.34,trim={0 250 400 50},clip]{figures/overview_similarity.pdf}
