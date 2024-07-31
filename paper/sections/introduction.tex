@@ -1,37 +1,54 @@
 \section{Introduction}
 
-Many students who would like to learn programming may not have access to teaching assistants to provide feedback on their programmming assignments.
-Automating feedback to introductory learning tasks in programming and in other areas of learning is seen as a research challenge in scaling education to large numbers of independent learners.
-Accurate automated feedback has the potential to scale education to many students, even if they do not have access to human teachers.
-In recent years, systems that provide automated feedback in a number of learning tasks have been proposed and evaluated \cite{???} and this remains a very active area of research.
+Many students who would like to learn programming may not have access to teaching assistants to provide them feedback on their programming assignments.
+Automating feedback to introductory programming tasks and to other areas of learning is seen as a challenge in scaling education to large numbers of independent learners.
+%Accurate automated feedback has the potential to scale education to many students, even if they do not have access to human teachers.
+Recently, systems that provide automated feedback in various learning tasks have been proposed and evaluated \cite{???}; this remains a very active area of research.
 
-In this paper, we focus on automated feedback for introductory programming tasks.
-Our goal is to provide \emph{semantic} feedback to students: given a natural language specification of a programming task,
-the system should guide the student interactively to a solution.
-In each step of the interaction, the student provides a potentially incorrect solution to the problem.
+In this paper, we focus on \emph{automated semantic feedback} for introductory programming classes: given a natural language specification of a programming task,
+the system should guide the student interactively to a correct solution.
+In each step, the student provides an attempt to solve the problem.
 The automated feedback generator should identify syntactic and semantic errors in the code, and provide fixes and explanations.
-Based on the explanation, the student will modify their program and check in the next iteration if the new version is correct.
+Based on them, the student will modify their program and check in the next iteration if the new version is correct.
 
-In building our system, we identify three major challenges: any automated feedback system must be \emph{correct}, \emph{consistent} over time,
+In building our system, we identify three major challenges: any automated feedback must be \emph{correct}, \emph{consistent} over time,
 and \emph{similar} to the student's code. (We refer to these properties collectively as the \emph{CCS} property of a feedback system.)
 
-\emph{Correctness} means that fixes provided by the system, and the corresponding explanations, must be valid: applying the fixes to the code should fix one or more of the issues
+\emph{Correctness} means that fixes provided by the system, and the corresponding explanations, must be valid: applying the fixes to the code should solve the issues
 that the current code has, and the explanations should correspond to the suggested fixes.
 Correctness is crucial in the education context: a ``hallucinating'' tutor is worse than the absence of any feedback.
 
-\emph{Consistency} means that the fixes suggested to closely related programs should be close.
-Since we assume an interaction over time, we expect that students receive similar feedback for versions of their program that differ only in a small number of lines (e.g., programs that only
+\emph{Consistency} means that the fixes suggested to closely related programs should be similar.
+Since we assume an interaction over time, we expect that students receive consistent feedback for versions of their program that differ only in a small number of lines (e.g., programs that only
 differ in the introduction or positioning of print statements).
 Generating arbitrarily different feedback in each step can be confusing.
 
 Finally, \emph{similarity} means that the feedback should modify the original program in as few places as possible.
-Without similarity, a feedback mechanism can simply ``map'' a task to a correct solution.
-However, merely producing a correct solution would not guide the student to understand where their own effort fell short \cite{Hu2019};
-requiring that the fixed instance is syntactically as close as possible focuses the feedback to the student's instance.
+Without similarity, a feedback mechanism can simply ``map'' a task to a correct master solution.
+However, this would not guide the student to understand their own mistakes \cite{Hu2019};
+requiring that the fixed program is syntactically as close as possible to the buggy one focuses the feedback to the student's assignment.
 
 
-We propose an automated feedback system that builds on large-language models (LLMs).
-Our system provides a number of guardrails on top of the prompt-based interaction with the LLM that checks for CCS (correctness, consistency, and similarity).
+We propose an automated feedback system that builds on large-language models (LLMs) and provides various guardrails on top of the prompt-based interaction with the LLM that checks for CCS (correctness, consistency, and similarity).
+
+% problem_4_Fibonacci_to_N/prog_4/buggy.py
+% problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
+\begin{figure}[t]
+\begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
+xleftmargin=2em]
+def nFibonacci(self, N):
+    arr = [0, 1]
+    for i in range(2, N + 1):
+        # print(i) # only present in the variant
+        if arr[i - 1] + arr[i - 2] <= N:
+           arr.append(arr[i - 1] + arr[i - 2])
+        else:
+           break
+    return arr
+\end{lstlisting}
+\caption{Buggy program for computing the Fibonacci series up to a bound~$N$ (without the \texttt{print} in line 4, it corresponds to a submission from geeksforgeeks.org~\cite{Geeksforgeeks}). GPT-3.5 incorrectly produces the same program when asked to fix this. Due to space constraints, here and in the following examples, we do not show the \texttt{main} method, since \texttt{main} is correctly implemented in all our programs. We also do not include the class that contains the buggy method, thus all the line numbers from the fixes listed in this paper have been adapted to take into account the removed code. For a variant, we uncomment line 4.}
+\label{Buggy Fibo}
+\end{figure}
 
 
 
@@ -58,26 +75,6 @@ An incorrect attempt to solve this task (submitted to geeksforgeeks.org~\cite{Ge
 For $N=1$, the method returns $[0, 1]$ instead of $[0, 1, 1]$. 
 The issue is that the \texttt{for} loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
-
-% problem_4_Fibonacci_to_N/prog_4/buggy.py
-% problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
-\begin{figure}[t]
-\begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
-xleftmargin=2em]
-def nFibonacci(self, N):
-    arr = [0, 1]
-    for i in range(2, N + 1):
-        # print(i) # only present in the variant
-        if arr[i - 1] + arr[i - 2] <= N:
-           arr.append(arr[i - 1] + arr[i - 2])
-        else:
-           break
-    return arr
-\end{lstlisting}
-\caption{Buggy program for computing the Fibonacci series up to a bound~$N$ (without the \texttt{print} in line 4, it corresponds to a submission from geeksforgeeks.org~\cite{Geeksforgeeks}). GPT-3.5 incorrectly produces the same program when asked to fix this. Due to space constraints, here and in the following examples, we do not show the \texttt{main} method, since \texttt{main} is correctly implemented in all our programs. We also do not include the class that contains the buggy method, thus all the line numbers from the fixes listed in this paper have been adapted to take into account the removed code. For a variant, we uncomment line 4.}
-\label{Buggy Fibo}
-\end{figure}
-
 If we ask GPT-3.5~\cite{GPT35Turbo} (a state-of-the-art LLM) to fix this program and to explain each change it made, 
 % (using a~\textit{grammar} for expressing the fixes that we defined, which is presented in \secref{Inputs}), 
 the model produces the exact same program and the textual description: %% from \figref{Fixes Fibo GPT-3.5}. 
@@ -101,11 +98,18 @@ This explanation is incorrect, as line 3 does not contain \texttt{arr[i - 1] + a
 % \end{figure}
 
 Our technique can detect both errors automatically: it can identify the \textit{program correctness bug} with a
-set of test cases and the \textit{fixes correctness bug} using our executable grammar.
+set of test cases and the \textit{fixes correctness bug} using an \textit{executable grammar}.
 %% as we explain in detail in \secref{Executable Grammar}.
 
+For the same buggy Fibonacci program, GPT-4~\cite{GPT4} (a more advanced LLM), generates the correctly-fixed program from \figref{Correct Fibo GPT-4}. 
+However, this program is optimized and less similar to the original one, thus it might be harder for a~student to understand the errors from \textit{their} code. 
+In such cases, the student usually debugs their implementation by adding print statements (as shown in \figref{Buggy Fibo} if we uncomment line 4). One would expect that by performing such a small modification to the program, which \textit{does not} affect its buggy behavior, the LLM will produce a similar output. 
+However, GPT-4 generates the program from \figref{Correct Fibo GPT-4 Variant} as a fix for the buggy variant with the print. 
+This solution is inconsistent with the initial one from \figref{Correct Fibo GPT-4}. 
+By comparing pairs of similar programs that both include the same syntactic and semantic errors, our checker can automatically identify \textit{consistency issues}.
+
 % problem_4_Fibonacci_to_N/prog_4/correct/gpt-4_fff0f1_buggy_fixed.py
-\begin{figure}[t]
+\begin{figure}
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
 xleftmargin=2em]
 def nFibonacci(self, N):
@@ -117,13 +121,6 @@ def nFibonacci(self, N):
 \caption{Fixed program generated by GPT-4 for the buggy program from \figref{Buggy Fibo}.}
 \label{Correct Fibo GPT-4}
 \end{figure}
-
-For the same buggy Fibonacci program, GPT-4~\cite{GPT4} (a more advanced LLM), generates the correctly-fixed program from \figref{Correct Fibo GPT-4}. 
-However, this program is optimized and less similar to the original, thus it might be harder for a~student to understand the errors from \textit{their} code. 
-In such cases, the student usually debugs their implementation by adding print statements (as shown in \figref{Buggy Fibo} if we uncomment line 4). One would expect that by performing such a small modification to the program, which \textit{does not} affect its buggy behavior, the LLM will produce a similar output. 
-However, GPT-4 generates the program from \figref{Correct Fibo GPT-4 Variant} as a fix for the buggy variant with the print. 
-This solution is inconsistent with the initial one from \figref{Correct Fibo GPT-4}. 
-By comparing pairs of similar programs that both include the same syntactic and semantic errors, our checker can automatically identify \textit{consistency issues}.
 
 % Consistency is particularly important if the LLMs are used for correcting or grading student assignments instead of human tutors. 
 % Students with very similar submissions, which differ only in print statements without side-effects, should receive the same grade and the same feedback about their mistakes.
@@ -149,7 +146,7 @@ By comparing pairs of similar programs that both include the same syntactic and 
 %\end{figure}
 
 % problem_4_Fibonacci_to_N/prog_4/inconsistent/gpt-4_fff0f1_buggy_print_i_1_0_fixed.py
-\begin{figure}[t]
+\begin{figure}
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
 xleftmargin=2em]
 def nFibonacci(self, N):
@@ -165,7 +162,7 @@ def nFibonacci(self, N):
          break
     return arr
 \end{lstlisting}
-\caption{Fixed program generated by GPT-4 for the buggy variant obtained by inserting a print statement in line 4 in \figref{Buggy Fibo}. This fixed program is inconsistent with the one from \figref{Correct Fibo GPT-4}.}
+\caption{Fixed program generated by GPT-4 for the buggy variant obtained by inserting a print statement in \figref{Buggy Fibo} (for the variant, we uncomment line 4). This fixed program is inconsistent with the one from \figref{Correct Fibo GPT-4}.}
 \label{Correct Fibo GPT-4 Variant}
 \end{figure}
 
