@@ -47,8 +47,8 @@ Given a positive integer $N$, output the Fibonacci series, starting with $[0, 1]
 \end{verse}
 % Let us assume that for an introduction to programming course in Python, the students have to determine the Fibonacci numbers up to a given integer bound~$N$. 
 An incorrect attempt to solve this problem (taken from geeksforgeeks.org~\cite{Geeksforgeeks}) is shown in \figref{Buggy Fibo}. 
-For $N=1$, the \texttt{nFibonacci} method returns $[0, 1]$ instead of $[0, 1, 1]$. 
-The error is that the \texttt{for} loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
+For $N=1$, the method returns $[0, 1]$ instead of $[0, 1, 1]$. 
+The issue is that the \texttt{for} loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
 
 % problem_4_Fibonacci_to_N/prog_4/buggy.py
@@ -68,15 +68,15 @@ def nFibonacci(self, N):
 \label{Buggy Fibo}
 \end{figure}
 
-If we ask GPT-3.5~\cite{GPT35Turbo} (a state-of-the-art LLM) to fix this program and to explain each change it made 
+If we ask GPT-3.5~\cite{GPT35Turbo} (a state-of-the-art LLM) to fix this program and to explain each change it made, 
 % (using a~\textit{grammar} for expressing the fixes that we defined, which is presented in \secref{Inputs}), 
 the model produces the exact same program and the textual description: %% from \figref{Fixes Fibo GPT-3.5}. 
 \begin{verse}
 \small{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
 \end{verse}
 
-This explanation is incorrect, as there is no expression \texttt{arr[i - 1] + arr[i - 2]} in line 3; 
-even if we would assume the LLM wrongly numbered the lines of code, performing the suggested replacement in line 4 does not lead to the program from \figref{Buggy Fibo}.
+
+This explanation is incorrect, as line 3 does not contain \texttt{arr[i - 1] + arr[i - 2]}; even if we assume that the LLM wrongly numbered the lines of code, performing the replacement in line 4 does not lead to the program from \figref{Buggy Fibo}.
 
 % \begin{figure}[t]
 % \footnotesize{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
