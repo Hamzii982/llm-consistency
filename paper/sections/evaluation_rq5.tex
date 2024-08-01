@@ -9,11 +9,11 @@ reaches N.}}}
 \label{Fixes Fibo GPT-4}
 \end{equation}
 
-This answer does not include the removal of the \texttt{if-else} block, nor the updated array indices. To prove its incorrectness, LLM-Checker applies these fixes to the buggy program and shows that it differs from the LLM-generated fixed program.
+This answer does not include the removal of the $\mathtt{if-else}$ block, nor the updated array indices. To prove its incorrectness, LLM-Checker applies these fixes to the buggy program and shows that it differs from the LLM-generated fixed program.
 
 Modulo the semantic correctness of the $\marker{\mathtt{reason}}$ from \figref{Grammar}, which is currently not checked automatically (\secref{Limitations}), \textit{LLM-Checker does not produce false positives}. \textit{Also, it cannot generate false negatives}, since for all the incorrectness and incompleteness results it provides a counter-example. 
 
-As consistency is checked syntactically, by comparing the string representations of the programs/fixes, minor differences could lead to false negative consistency results. LLM-Checker addresses such issues by post-processing the LLM output before performing the checks. This step automatically formats the code, removes empty lines, reinserts the main method if it was removed by the LLM, and uses a uniform representation for the string literals, which supports various quotation marks. The unknown program consistency results from \tabref{Additional Results} occur because the initial fixed program cannot be determined, as the insert print transformation cannot be applied (see \secref{Checks}).
+As consistency is checked syntactically, by comparing the string representations of the programs/fixes, minor differences could lead to false negative consistency results. LLM-Checker addresses such issues by post-processing the LLM output~before performing the checks: it automatically formats the code, removes empty lines, reinserts the $\mathtt{main}$ method if the LLM removed it, and uses a uniform representation for the string literals, which supports various quotation marks. The unknown program consistency results from \tabref{Additional Results} occur because the insert print transformation cannot be applied (see \secref{Checks}).
 
 %problem_4_Fibonacci_to_N/prog_4/incorrect/gpt-4_fff0f1_buggy_fixes.txt
 %\begin{figure}
