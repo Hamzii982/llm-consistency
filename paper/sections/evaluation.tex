@@ -23,15 +23,15 @@ In the following, we evaluate our technique (and its implementation, LLM-Checker
 \textbf{RQ5 Accuracy.} Can LLM-Checker generate false positive or false negative results? 
 
 
-\medskip
+\smallskip
 Overall, our experiments show that \textit{LLM-Checker can identify a high number of correctness and consistency errors in the programming feedback provided by GPT-3.5 and GPT-4. Their reliability can be improved if our tool reports the identified issues. Through incremental prompting, GPT-4 can generate fixed programs that are much more similar to the buggy ones.} 
 
-\medskip
+\smallskip
 We discuss how our results compare to related work and the implications of our findings for the research community in \secref{Discussion}. We address the threats to validity in \secref{Threats}.
 
 \input{tables/benchmarks}
 
-\medskip
+\smallskip
 \noindent
 \textbf{Benchmarks selection.} We considered the same benchmarks as the closest related work that uses LLMs for education~\cite{PhungEDM2023}, i.e., 25 buggy submissions for 5 Python programming problems from geeksforgeeks.org~\cite{Geeksforgeeks} (5 submissions per problem). The problems require to: compute the greatest common divisor of two positive integers (GCD), calculate the Fibonacci series up to a bound (Fibo), count the number of divisors of a~positive integer that are divisible by 3 (Div3), check if a~given string is palindrome (Pali), and merge two strings by alternating their characters (Merge). The benchmarks are summarized in \tabref{Benchmarks}, columns 1 and 4 (the program's prefix identifies the problem).
 
