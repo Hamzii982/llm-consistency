@@ -90,7 +90,7 @@ the model produces the exact same program and the textual description: %% from \
 %\end{verse}
 
 
-The explanation from (\ref{Fixes Fibo GPT-3.5}) is incorrect, as line 3 does not contain \texttt{arr[i - 1] + arr[i - 2]}. Even if we assume that the LLM wrongly numbered the lines of code, performing the replacement does not lead to the program from \figref{Buggy Fibo}.
+The explanation from (\ref{Fixes Fibo GPT-3.5}) is incorrect, since line 3 does not contain $\mathtt{arr[i - 1] + arr[i - 2]}$. Even if we would assume that the LLM wrongly numbered the lines of code, performing the replacement does not lead to the program from \figref{Buggy Fibo}.
 
 % \begin{figure}[t]
 % \footnotesize{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
