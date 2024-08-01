@@ -9,24 +9,24 @@ In this paper, we focus on \emph{automated semantic feedback} for introductory p
 the system should guide the student interactively to a correct solution.
 In each step, the student provides an attempt to solve the problem.
 The automated feedback generator should identify syntactic and semantic errors in the code, and provide fixes and explanations.
-Based on them, the student will modify their program and check in the next iteration if the new version is correct.
+Based on them, the student modifies their program and checks in the next iteration if the new version is correct.
 
-In building our system, we identify three major challenges: any automated feedback must be \emph{correct}, \emph{consistent} over time,
+In building this  system, we identify three major challenges: any automated feedback must be \emph{correct}, \emph{consistent} over time,
 and \emph{similar} to the student's code. (We refer to these properties collectively as the \emph{CCS} property of a feedback system.)
 
 \emph{Correctness} means that fixes provided by the system, and the corresponding explanations, must be valid: applying the fixes to the code should solve the issues
 that the current code has, and the explanations should correspond to the suggested fixes.
 Correctness is crucial in the education context: a ``hallucinating'' tutor is worse than the absence of any feedback.
 
-\emph{Consistency} means that the fixes suggested to closely related programs should be similar.
-Since we assume an interaction over time, we expect that students receive consistent feedback for versions of their program that differ only in a small number of lines (e.g., programs that only
-differ in the introduction or positioning of print statements).
+\emph{Consistency} means that the fixes suggested for closely-related programs should be similar.
+As we assume an interaction over time, we expect the students to receive consistent feedback for versions of their programs that differ only in a~small number of lines (e.g., programs that
+differ only in the introduction or positioning of print statements).
 Generating arbitrarily different feedback in each step can be confusing.
 
 Finally, \emph{similarity} means that the feedback should modify the original program in as few places as possible.
 Without similarity, a feedback mechanism can simply ``map'' a task to a correct master solution.
 However, this would not guide the student to understand their own mistakes \cite{Hu2019};
-requiring that the fixed program is syntactically as close as possible to the buggy one focuses the feedback to the student's assignment.
+requiring that the fixed program is syntactically as close as possible to the buggy one focuses the feedback on the student's assignment.
 
 
 We propose an automated feedback system that builds on large-language models (LLMs) and provides various guardrails on top of the prompt-based interaction with the LLM that checks for CCS (correctness, consistency, and similarity).
@@ -90,7 +90,7 @@ the model produces the exact same program and the textual description: %% from \
 %\end{verse}
 
 
-This explanation is incorrect, as line 3 does not contain \texttt{arr[i - 1] + arr[i - 2]}. Even if we would assume that the LLM wrongly numbered the lines of code, performing the replacement does not lead to the program from \figref{Buggy Fibo}.
+The explanation from (\ref{Fixes Fibo GPT-3.5}) is incorrect, as line 3 does not contain \texttt{arr[i - 1] + arr[i - 2]}. Even if we assume that the LLM wrongly numbered the lines of code, performing the replacement does not lead to the program from \figref{Buggy Fibo}.
 
 % \begin{figure}[t]
 % \footnotesize{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
