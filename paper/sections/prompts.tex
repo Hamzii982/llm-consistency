@@ -37,10 +37,13 @@ The program you provided above is incorrect! For the inputs \textcolor{blue}{$<$
 ~\hfill
 \begin{minipage}[t]{0.49\linewidth}
 \begin{framed}
-\footnotesize{\todo{}}
+\footnotesize{The fix \textcolor{blue}{$<$fix$>$} does not follow the expected grammar: \textcolor{blue}{$<$hint$>$}.\\ \\
+Applying the changes: \textcolor{blue}{$<$fixes$>$} to the Buggy Program does not lead to the Fixed Program but to \textcolor{blue}{$<$actual output$>$}.
+}
 \end{framed}
 \end{minipage}
 
-\caption{Different prompts used by our technique. Up: Repair prompt adapted from~\cite{PhungEDM2023}. Center: Fixes prompt. Down: Feedback prompt. The text marked with \textcolor{blue}{$<$blue$>$} represents placeholders. The text in \textbf{bold} is used only for incremental prompting. The \underline{underlined} text is present only in the regular repair prompt.}
+\caption{Our prompts. Up: Repair prompt adapted from~\cite{PhungEDM2023}. Center: Fixes prompt. Down: Feedback prompt for test cases (left) and hints (right). The text in \textcolor{blue}{$<$blue$>$} represents placeholders. The text in \textbf{bold} is used only for incremental prompting. The \underline{underlined} text is present only in the regular repair prompt.
+}
 \label{Types of prompts}
 \end{figure*}
