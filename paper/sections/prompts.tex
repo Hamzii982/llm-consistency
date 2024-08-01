@@ -1,6 +1,6 @@
 \subsection{Prompts}\label{Prompts}
 
-We use three classes of prompts to interact with the LLMs: (1) \textit{repair prompt} (further extended for ensuring similarity into \textit{incremental repair prompt}), (2) \textit{fixes prompt}, and (3) \textit{feedback prompt} (for reporting the failed test cases and the hints for the errors found in the fixes). These are presented in \figref{Types of prompts}.
+We use three types of prompts to interact with the LLMs: (1) \textit{repair prompt} - to ask the model to fix a given buggy program. This prompt is adapted from~\cite{PhungEDM2023} and is further extended for ensuring similarity into an \textit{incremental repair prompt}, (2) \textit{fixes prompt} - to instruct the LLM to explain the changes it made to the buggy program using our executable grammar, and (3) \textit{feedback prompt} - to report the failed test cases and the hints for the errors found in the fixes. They are presented in \figref{Types of prompts}.
 
 \begin{figure*}
 \centering
@@ -8,24 +8,25 @@ We use three classes of prompts to interact with the LLMs: (1) \textit{repair pr
 \footnotesize{
 I’m working on a Python programming problem. The program below is incorrect.
 Can you help in fixing it with as few changes as possible? Below I first provide the problem description and then the buggy program.\\
-\textcolor{blue}{$<$Problem$>$} \\
-$<$Buggy Program$>$\\
-Can you fix the above buggy program? The code marked as \# Driver Code is correct and should not be modified. Make sure that you make the minimal possible changes needed to fix the program. \textit{Do not remove debugging statements. Provide the fixed program, do not comment, do not explain.}
+\textcolor{blue}{$<$Problem Description$>$} \\
+\textcolor{blue}{$<$Buggy Program$>$}\\
+Can you fix the above buggy program \textbf{by changing exactly \textcolor{blue}{$<$x$>$} line(s) of code}? The code marked as \# Driver Code is correct and should not be modified. \underline{Make sure that you make the minimal possible changes needed to fix the program.} \textit{Do not remove debugging statements.} \textbf{If this is not possible, answer 'Impossible'. Otherwise,} provide the fixed program, do not comment, do not explain.
 }
-\vspace{0.3cm}
+\vspace{0.4cm}
 \end{minipage}
+
 \begin{minipage}[t]{\linewidth}
 \footnotesize{
-<Fixed Program> \\
-Now compare the original Buggy Program with the Fixed Program above. For each line of the Buggy Program which is different from the corresponding line in the Fixed Program, reply with a single line of output of the form: <first line from the grammar> \\
-The program line numbers start at 1, empty program lines do not count. The output format is described by the following BNF grammar: <grammar> \\
-Make sure that your output follows the above grammar and includes only the program lines of the given Buggy Program
-that were modified. The program lines after a <create> which were not modified but only moved down due to the creation
+\textcolor{blue}{$<$Fixed Program$>$} \\
+Now compare the original Buggy Program with the Fixed Program above. For each line of the Buggy Program which is different from the corresponding line in the Fixed Program, reply with a single line of output of the form: \textcolor{blue}{$<$first line of the grammar from \figref{Grammar}$>$} \textit{The program line numbers start at 1, empty program lines do not count.} The output format is described by the following BNF grammar: \textcolor{blue}{$<$grammar from \figref{Grammar}, without the first line$>$} Make sure that your output follows the above grammar and includes only the program lines of the given Buggy Program
+that were modified. The program lines after a $\marker{\mathtt{create}}$ which were not modified but only moved down due to the creation
 of a new line do not need to be listed. Do not comment, do not explain.}
+\vspace{0.4cm}
 \end{minipage}
+
 \begin{minipage}[t]{\linewidth}
 \todo{}
 \end{minipage}
-\caption{Different prompts used by our technique. Up: Repair prompt. Center: Fixes prompt. Down: Feedback prompt.}
+\caption{Different prompts used by our technique. Up: Repair prompt adapted from~\cite{PhungEDM2023}. Center: Fixes prompt. Down: Feedback prompt. The text marked with \textcolor{blue}{$<$blue$>$} represents placeholders. The text in \textbf{bold} is used only for incremental prompting. The \underline{underlined} text is present only in the regular repair prompt.}
 \label{Types of prompts}
 \end{figure*}
