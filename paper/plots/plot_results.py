@@ -15,7 +15,7 @@ plt.rcParams.update({
     "font.sans-serif": ["Times"]})
 
 # Sample Data: Replace these with actual results
-categories = [r'$P_{\checkmark}$', r'$P_{=}$', r'$P$', r'$PV$']
+categories = [r'$\text{P}_{\checkmark}$', r'$\text{P}_{=}$', r'$\text{P}$', r'$\text{PV}$']
 
 # Generate random data for demonstration (replace with actual data)
 technique_A_final = [
@@ -32,7 +32,7 @@ technique_B_final = [
 ]
 
 # Second subplot: 2 metrics applicable to all configurations and techniques
-categories_2 = [r'$F_{\checkmark}$', r'$F_{=}$']
+categories_2 = [r'$\text{F}_{\checkmark}$', r'$\text{F}_{=}$']
 technique_A_2 = [
     [8, 3.2, 16.8, 3.2, 0.8],
     [9, 2, 8, 5, 4.17]
@@ -43,11 +43,13 @@ technique_B_2 = [
 ]
 
 # Third subplot: 1 metric with 5 pairs of stacked bars
-categories_3 = [r'$\bar{d}$']
+categories_3 = [r'$\bar{\mathrm{d}}$']
 technique_A_3_full = [36.16, 70.51, 36.16, 70.51, 63.47]
 technique_B_3_full = [112.14, 114.06, 112.14, 114.06, 94.42]
 errors_A_full = [14.16, 12.13, 14.16, 12.13, 13.65]
 errors_B_full = [21.5, 20.29, 21.5, 20.29, 14.07]
+
+hatches = ['/', '', '/', '', '/', '', '/', '', '/', '']
 
 # Adjust bar width and x-axis positions
 bar_width = 0.15
@@ -63,38 +65,55 @@ fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(18, 5), gridspec_kw={'width_r
 for i, (technique_a, technique_b) in enumerate(zip(technique_A_final, technique_B_final)):
     if len(technique_a) > 1:
         for j in range(len(technique_a)):
-            ax1.bar(index[i] + (j - 2) * bar_width, technique_B_final[i][j], bar_width, color=plt.get_cmap('tab20')(2*j + 1), label=f'C{j+1} - Technique B' if i == 0 else "")
-            ax1.bar(index[i] + (j - 2) * bar_width, technique_A_final[i][j], bar_width * 0.6, color=plt.get_cmap('tab20')(2*j), label=f'C{j+1} - Technique A' if i == 0 else "")
+            ax1.bar(index[i] + (j - 2) * bar_width, technique_B_final[i][j], bar_width, color=plt.get_cmap('tab20')(2*j + 1), label=f'C{j+1} - GPT-4' if i == 0 else "", edgecolor='black', hatch=hatches[2*j + 1])
+            ax1.bar(index[i] + (j - 2) * bar_width, technique_A_final[i][j], bar_width * 0.6, color=plt.get_cmap('tab20')(2*j), label=f'C{j+1} - GPT-3.5' if i == 0 else "", edgecolor='black', hatch=hatches[2*j])
     else:
-        ax1.bar(index[i], technique_B_final[i][0], bar_width, color=plt.get_cmap('tab20')(9), label=f'C5 - Technique B' if i == 0 else "")
-        ax1.bar(index[i], technique_A_final[i][0], bar_width * 0.6, color=plt.get_cmap('tab20')(8), label=f'C5 - Technique A' if i == 0 else "")
-ax1.set_ylabel('Percentage')
+        ax1.bar(index[i], technique_B_final[i][0], bar_width, color=plt.get_cmap('tab20')(9), label=f'C5 - GPT-4' if i == 0 else "", edgecolor='black', hatch=hatches[9])
+        ax1.bar(index[i], technique_A_final[i][0], bar_width * 0.6, color=plt.get_cmap('tab20')(8), label=f'C5 - GPT-3.5' if i == 0 else "", edgecolor='black', hatch=hatches[8])
+ax1.set_ylabel('Percentage', fontsize=18)
 ax1.set_xticks(index)
-ax1.set_xticklabels(categories)
+ax1.set_xticklabels(categories, fontsize=18)
+# set y labels size
+ax1.tick_params(axis='y', labelsize=16)
+ax1.tick_params(axis='x', pad=7)
+# set limit to 100
+ax1.set_ylim(0, 100)
 
 # Plot 2: Overlapping bars for 2 metrics
 for i, (technique_a, technique_b) in enumerate(zip(technique_A_2, technique_B_2)):
     for j in range(len(technique_a)):
-        ax2.bar(index_2[i] + (j - 2) * bar_width, technique_B_2[i][j], bar_width, color=plt.get_cmap('tab20')(2*j + 1))
-        ax2.bar(index_2[i] + (j - 2) * bar_width, technique_A_2[i][j], bar_width * 0.6, color=plt.get_cmap('tab20')(2*j))
+        ax2.bar(index_2[i] + (j - 2) * bar_width, technique_B_2[i][j], bar_width, color=plt.get_cmap('tab20')(2*j + 1), edgecolor='black', hatch=hatches[2*j + 1])
+        ax2.bar(index_2[i] + (j - 2) * bar_width, technique_A_2[i][j], bar_width * 0.6, color=plt.get_cmap('tab20')(2*j), edgecolor='black', hatch=hatches[2*j])
+ax2.set_ylabel('Percentage', fontsize=18)
 ax2.set_xticks(index_2)
-ax2.set_xticklabels(categories_2)
+ax2.set_xticklabels(categories_2, fontsize=18)
+ax2.tick_params(axis='y', labelsize=16)
+ax2.tick_params(axis='x', pad=7)
+ax2.set_ylim(0, 30)
 
 # Plot 3: Overlapping bars for single metric with 5 pairs
 for i in range(5):
-    ax3.bar(index_3_full + i * bar_width_3, technique_B_3_full[i], bar_width_3, yerr=errors_B_full[i], color=plt.get_cmap('tab20')(2*i + 1))
-    ax3.bar(index_3_full + i * bar_width_3, technique_A_3_full[i], bar_width_3 * 0.6, yerr=errors_A_full[i], color=plt.get_cmap('tab20')(2*i))
+    ax3.bar(index_3_full + i * bar_width_3, technique_B_3_full[i], bar_width_3, yerr=errors_B_full[i], color=plt.get_cmap('tab20')(2*i + 1), edgecolor='black', hatch=hatches[2*i + 1])
+    ax3.bar(index_3_full + i * bar_width_3, technique_A_3_full[i], bar_width_3 * 0.6, yerr=errors_A_full[i], color=plt.get_cmap('tab20')(2*i), edgecolor='black', hatch=hatches[2*i])
 
-ax3.set_ylabel('Absolute')
+ax3.set_ylabel('Absolute', fontsize=18)
 ax3.set_xticks(index_3_full + bar_width_3 * 2)
-ax3.set_xticklabels(categories_3)
+ax3.set_xticklabels(categories_3, fontsize=18)
+ax3.tick_params(axis='y', labelsize=16)
+ax3.tick_params(axis='x', pad=7)
+ax3.set_ylim(0, 140)
 
 # Customizing the shared legend
 handles, labels = ax1.get_legend_handles_labels()
 unique_labels = dict(zip(labels, handles))
 
-bbox_to_anchor = (0.5, 1.12)
-fig.legend(loc="upper center", bbox_to_anchor=bbox_to_anchor, ncol=5, fontsize=14)
+# bbox_to_anchor = (0.5, 1.02)
+# fig.legend(loc="upper center", bbox_to_anchor=bbox_to_anchor, ncol=5, fontsize=14)
+# plt.tight_layout(rect=[0, 0, 1, 0.9])
 
-plt.subplots_adjust(top=0.85)
+bbox_to_anchor = (1, 0.5)
+fig.legend(loc="center right", bbox_to_anchor=bbox_to_anchor, ncol=1, fontsize=14)
+plt.tight_layout(rect=[0, 0, 0.9, 1])
+
+# plt.show()
 plt.savefig('../plots/ccs_icse/plot.pdf', dpi=300)
