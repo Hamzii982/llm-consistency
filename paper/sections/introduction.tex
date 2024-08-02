@@ -71,7 +71,7 @@ Consider an introductory Python assignment, with the task:
 
 An incorrect attempt to solve this task (submitted to geeksforgeeks.org~\cite{Geeksforgeeks} without line 4) is shown in \figref{Buggy Fibo}. 
 For $N=1$, the method returns $[0, 1]$ instead of $[0, 1, 1]$. 
-The issue is that the \texttt{for} loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
+The issue is that the $\mathtt{for}$ loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
 If we ask GPT-3.5~\cite{GPT35Turbo} (a state-of-the-art LLM) to fix this program and to explain each change it made, 
 % (using a~\textit{grammar} for expressing the fixes that we defined, which is presented in \secref{Inputs}), 
