@@ -2,12 +2,12 @@
 
 \begin{figure*}
 \centering
-\includegraphics[scale=0.3,trim={20 0 0 0},clip]{plots/plot.pdf}
-\caption{Summary of our experimental results from \tabref{Experimental Results}.}
+\includegraphics[scale=0.3,trim={0 0 0 0},clip]{plots/plot.pdf}
+\caption{Summary of our experimental results from \tabref{Experimental Results}. The configurations are defined in \tabref{Configurations}. All of them use the same 4 randomly-selected variants (out of the \#Variants available --- \tabref{Benchmarks}) for each buggy program. $P_{\checkmark}$, $F_{\checkmark}$, $P$, $PV$, $P_{=}$, $F_{=}$ are explained in text (higher is better). For $\bar{d}$ lower is better.}
 \label{Overview Results}
 \end{figure*}
 
-Our experimental results are summarized in \figref{Overview Results}. For each configuration we show: (1) $P_{\checkmark}$~- correctly-fixed programs, (2) $F_{\checkmark}$~- correct fixes, (3) $P_{=}$ - consistently-fixed pairs of programs, (4) $F_{=}$ - consistent pairs of fixes, (5) $\bar{d}$ - the average edit distance between the fixed program and its buggy program/version, (6) $\sigma$ - the standard deviation of the edit distance. (1)-(4) refer to the buggy program and its variants and are expressed in percentages. C5 uses incremental prompting and the minimum number of lines that have to be changed to fix an arbitrary buggy program is not know by construction, thus C5 allows the LLM to abstain (i.e., to reply "Impossible" instead of providing a~fixed program --- see \figref{Types of prompts}). For C5 we report both \textit{precision} ($P_{\checkmark}$, $F_{\checkmark}$, $P_{=}$, and $F_{=}$) and \textit{recall} ($P$ and $PV$), in percentages. These are defined as follows:
+Our experimental results are summarized in \figref{Overview Results}. For each configuration we show: (1) $P_{\checkmark}$~- correctly-fixed programs, (2) $F_{\checkmark}$~- correct fixes, (3) $P_{=}$ - consistently-fixed pairs of programs, (4) $F_{=}$ - consistent pairs of fixes, (5) $\bar{d}$ - the average edit distance between the fixed program and its buggy program/version, together with its standard deviation $\sigma$. (1)-(4) refer to the buggy program and its variants and are expressed in percentages. C5 uses incremental prompting and the minimum number of lines that have to be changed to fix an arbitrary buggy program is not know by construction, thus C5 allows the LLM to abstain (i.e., to reply "Impossible" instead of providing a~fixed program --- see \figref{Types of prompts}). For C5 we report both \textit{precision} ($P_{\checkmark}$, $F_{\checkmark}$, $P_{=}$, and $F_{=}$) and \textit{recall} ($P$ and $PV$, in percentages). These are defined as follows:
 
 \smallskip
 
@@ -37,11 +37,9 @@ $PV =\frac{\mathtt{generated\_fixed\_pairs\_of\_programs}}{4} * 100$
 \noindent
 where $\mathtt{generated\_fixed\_programs} \le 5$ (one buggy program and its 4 variants, see our experimental setup). A pair of programs contains a~fixed buggy program and one of its fixed variants, thus $\mathtt{generated\_fixed\_pairs\_of\_programs} \le 4$. 
 
-Detailed results follow in \tabref{Experimental Results}. By reporting "Not a number" (NaN) in the table we express that the value is not defined or cannot be computed (e.g., due to division by 0).
+More detailed results follow in \tabref{Experimental Results}. By reporting "Not a number" (NaN) in the table we express that the value is not defined or cannot be computed (e.g., due to division by 0).
 
 $P_{\checkmark}$ and $F_{\checkmark}$ represent the percentages of programs, respectively fixes that LLM-Checker can \textit{guarantee} to be correct. The remaining ones are guaranteed to be incorrect, and our tool can provide a witness (i.e., a failed test case, the grammar rule violated by a fix, or the program obtained by applying the fixes that differs from the LLM's generated fixed program). Similarly, $P_{=}$ and $F_{=}$ are the percentages of programs/fixes that are definitely consistent. However, the remaining percentages are either provably inconsistent or unknown, i.e., our technique cannot show their (in)consistency automatically.
-
-\input{tables/results}
 
 \smallskip
 
@@ -66,3 +64,5 @@ Next, we discuss the answers to our 5 research questions.
 \smallskip
 \noindent
 \input{sections/evaluation_rq5}
+
+\input{tables/results}
