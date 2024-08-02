@@ -1,6 +1,6 @@
 \subsection{Prompts}\label{Prompts}
 
-We use three types of prompts to interact with the LLMs: (1) \textit{repair prompt} - to ask the model to fix a given buggy program. This prompt is adapted from~\cite{PhungEDM2023} and is further extended for ensuring similarity into an \textit{incremental repair prompt}, (2) \textit{fixes prompt} - to instruct the LLM to explain the changes it made to the buggy program using our executable grammar, and (3) \textit{feedback prompt} - to report the failed test cases and the hints for the errors found in the fixes. They are presented in \figref{Types of prompts}.
+We use three types of prompts to interact with the LLMs: (1) \textit{repair prompt} - to ask the model to fix a given buggy program. This prompt is adapted from~\cite{Phung2023} and is further extended for ensuring similarity into an \textit{incremental repair prompt}, (2) \textit{fixes prompt} - to instruct the LLM to explain the changes it made to the buggy program using our executable grammar, and (3) \textit{feedback prompt} - to report the failed test cases and the hints for the errors found in the fixes. They are presented in \figref{Types of prompts}.
 
 \begin{figure*}
 \centering
@@ -27,7 +27,7 @@ of a new line do not need to be listed. Do not comment, do not explain.}
 \end{minipage}
 
 
-\begin{minipage}[t]{0.49\linewidth}
+\begin{minipage}[t]{0.494\linewidth}
 \begin{framed}
 \footnotesize{
 \textcolor{blue}{$<$Fixed Program$>$} \\
@@ -35,7 +35,7 @@ The program you provided above is incorrect! For the inputs \textcolor{blue}{$<$
 \end{framed}
 \end{minipage}
 ~\hfill
-\begin{minipage}[t]{0.49\linewidth}
+\begin{minipage}[t]{0.494\linewidth}
 \begin{framed}
 \footnotesize{The fix \textcolor{blue}{$<$fix$>$} does not follow the expected grammar: \textcolor{blue}{$<$hint$>$}.\\ \\
 Applying the changes: \textcolor{blue}{$<$fixes$>$} to the Buggy Program does not lead to the Fixed Program but to \textcolor{blue}{$<$actual output$>$}.
@@ -43,7 +43,7 @@ Applying the changes: \textcolor{blue}{$<$fixes$>$} to the Buggy Program does no
 \end{framed}
 \end{minipage}
 
-\caption{Our prompts. Up: Repair prompt adapted from~\cite{PhungEDM2023}. Center: Fixes prompt. Down: Feedback prompt for test cases (left) and hints (right). The text in \textcolor{blue}{$<$blue$>$} represents placeholders. The text in \textbf{bold} is used only for incremental prompting. The \underline{underlined} text is present only in the regular repair prompt.
+\caption{Our prompts. Top: Repair prompt adapted from~\cite{Phung2023}. Center: Fixes prompt. Bottom: Feedback prompt for test cases (left) and hints (right). The text in \textcolor{blue}{$<$blue$>$} represents placeholders. The text in \textbf{bold} is used only for incremental prompting. The \underline{underlined} text is present only in the regular repair prompt.
 }
 \label{Types of prompts}
 \end{figure*}

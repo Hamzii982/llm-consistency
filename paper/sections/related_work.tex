@@ -1,11 +1,16 @@
 \section{Related Work}\label{Related Work}
 
-\noindent
-\textbf{Constraining the output of the LLMs.} LMQL~\cite{Beurer-Kellner2023}
+To the best of our knowledge, we are the first to define and check CCS properties for LLM-based programming feedback. Next we discuss related works with partially similar goals.
 
 \smallskip
 \noindent
-\textbf{Evaluating and validating LLMs.}\cite{Nguyen2022} \cite{Phung2023} Chatbot Arena~\cite{chatbot} ReLM~\cite{Kuchnik2023}
+\textbf{Constrained output.} The Language Model Query Language (LMQL)~\cite{Beurer-Kellner2023} allows one to specify constraints on the LLMs' output (e.g., it should be a number or a value from a given set). Our executable grammar has the same scope but it is more expressive: LMQL cannot encode the semantics of Python statements and due to technical limitations~\cite{LMQL-Limitations} it is not fully applicable to the two OpenAI API models we have tested.
+
+\smallskip
+\noindent
+\textbf{Evaluating and validating LLMs.} Other works~\cite{Nguyen2022,Phung2023} also use test cases to check the correctness of the code produced by the model but rely on human experts to interact with it or to annotate the quality of its responses~\cite{Phung2023}. Given the grammar, LLM-Checker is fully automated.
+
+Chatbot Arena~\cite{chatbot} ReLM~\cite{Kuchnik2023}
 Mutation-based testing for: correctness~\cite{Tanzil2024} and consistency~\cite{Li2024}
 
 \smallskip
