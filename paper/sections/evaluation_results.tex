@@ -1,17 +1,13 @@
 \subsection{Results}\label{Results}
 
-\begin{figure*}[t]
+\begin{figure*}
 \centering
 \includegraphics[scale=0.3,trim={20 0 0 0},clip]{plots/plot.pdf}
-\caption{.}
+\caption{Summary of our experimental results from \tabref{Experimental Results}.}
 \label{Overview Results}
 \end{figure*}
 
-\input{tables/results}
-
-Our experimental results are summarized in \figref{Overview Results} and presented in \tabref{Experimental Results}, columns C1-C5. The upper half of the table corresponds to GPT-3.5, the lower half to GPT-4. For each configuration we show: (1) $P_{\checkmark}$~- the percentage of correctly-fixed programs (including the original buggy program and the buggy variants), (2) $F_{\checkmark}$~- the percentage of correct fixes (for the buggy program and its variants), (3) $P_{=}$ - the percentage of consistently-fixed pairs of programs (i.e., buggy program and its variants), (4) $F_{=}$ - the percentage of consistent pairs of fixes (for the buggy program and its variants), (5) $\bar{d}$ - the average edit distance between the LLM fixed program and its original buggy program or version, (6) $\sigma$ - the standard deviation of the edit distance. 
-
-As C5 uses incremental prompting and the minimum number of lines that have to be changed to fix an arbitrary buggy program is not know by construction, C5 allows the LLM to abstain (i.e., to reply "Impossible" instead of providing a~fixed program --- see \figref{Types of prompts}). For C5 we thus report both \textit{precision} ($P_{\checkmark}$, $F_{\checkmark}$, $P_{=}$, and $F_{=}$) and \textit{recall} ($P$ and $PV$), in percentages. These are defined as follows:
+Our experimental results are summarized in \figref{Overview Results}. For each configuration we show: (1) $P_{\checkmark}$~- the percentage of correctly-fixed programs, (2) $F_{\checkmark}$~- the percentage of correct fixes, (3) $P_{=}$ - the percentage of consistently-fixed pairs of programs, (4) $F_{=}$ - the percentage of consistent pairs of fixes, (5) $\bar{d}$ - the average edit distance between the LLM fixed program and its buggy program or version, (6) $\sigma$ - the standard deviation of the edit distance. (1)-(4) all refer to the buggy program and its variants. As C5 uses incremental prompting and the minimum number of lines that have to be changed to fix an arbitrary buggy program is not know by construction, C5 allows the LLM to abstain (i.e., to reply "Impossible" instead of providing a~fixed program --- see \figref{Types of prompts}). For C5 we thus report both \textit{precision} ($P_{\checkmark}$, $F_{\checkmark}$, $P_{=}$, and $F_{=}$) and \textit{recall} ($P$ and $PV$), in percentages. These are defined as follows:
 
 \smallskip
 
@@ -39,9 +35,13 @@ $PV =\frac{\mathtt{generated\_fixed\_pairs\_of\_programs}}{4} * 100$
 
 \smallskip
 \noindent
-where $\mathtt{generated\_fixed\_programs} \le 5$ (one buggy program and its 4 variants, see our experimental setup). A pair of programs contains a~fixed buggy program and one of its fixed variants, thus $\mathtt{generated\_fixed\_pairs\_of\_programs} \le 4$. By reporting "Not a number" (NaN) in \tabref{Experimental Results} we express that the value is not defined: if $P=0\%$ then $P_{\checkmark}$, $F_{\checkmark}$, and $\bar{d}$ cannot be computed. Similarly, if $PV=0\%$ then $P_{=}$ and $F_{=}$ cannot be calculated. If $\mathtt{generated\_fixed\_programs} \le 1$, then the standard deviation is not defined.
+where $\mathtt{generated\_fixed\_programs} \le 5$ (one buggy program and its 4 variants, see our experimental setup). A pair of programs contains a~fixed buggy program and one of its fixed variants, thus $\mathtt{generated\_fixed\_pairs\_of\_programs} \le 4$. 
+
+Detailed results follow in \tabref{Experimental Results}. By reporting "Not a number" (NaN) in the table we express that the value is not defined or cannot be computed (e.g., due to division by 0).
 
 $P_{\checkmark}$ and $F_{\checkmark}$ represent the percentages of programs, respectively fixes that LLM-Checker can \textit{guarantee} to be correct. The remaining ones are guaranteed to be incorrect, and our tool can provide a witness (i.e., a failed test case, the grammar rule violated by a fix, or the program obtained by applying the fixes that differs from the LLM's generated fixed program). Similarly, $P_{=}$ and $F_{=}$ are the percentages of programs/fixes that are definitely consistent. However, the remaining percentages are either provably inconsistent or unknown, i.e., our technique cannot show their (in)consistency automatically.
+
+\input{tables/results}
 
 \smallskip
 
