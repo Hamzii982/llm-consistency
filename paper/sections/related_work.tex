@@ -1,10 +1,10 @@
 \section{Related Work}\label{Related Work}
 
-To the best of our knowledge, we are the first to define and check CCS properties for LLM-based programming feedback. We discuss next related works with partially similar goals.
+To the best of our knowledge, we are the first to define and check CCS properties for LLM-based programming feedback. Next we discuss related works with partially similar goals.
 
 \smallskip
 \noindent
-\textbf{Constrained ouput.} The Language Model Query Language (LMQL)~\cite{Beurer-Kellner2023} allows one to specify constraints that the LLMs' output should fulfil. Our executable grammar has the same scope but it is more expressive: LMQL cannot be used for defining fixes and due to technical limitations~\cite{LMQL-Limitations} is not fully applicable to the OpenAI API models we tested.
+\textbf{Constrained ouput.} The Language Model Query Language (LMQL)~\cite{Beurer-Kellner2023} allows one to specify constraints on the LLMs' output (e.g., it should be a number or a value from a given set). Our executable grammar has the same scope but it is more expressive: LMQL cannot encode the semantics of Python statements and due to technical limitations~\cite{LMQL-Limitations} it is not fully applicable to the two OpenAI API models we have tested.
 
 \smallskip
 \noindent
