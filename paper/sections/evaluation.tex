@@ -48,8 +48,6 @@ include the exact dates to enable the OpenAI developers to identify the actual v
 
 To assess the impact of each CCS check and the importance of their combinations (RQ4), we considered 5~configurations of our tool, described in \tabref{Configurations}. C1 is the base configuration and does not provide any feedback to the LLM, as it does not perform any check while prompting. C2-C5 have the properties from \tabref{Configurations} and offer the LLM maximum 5 attempts to generate correct programs/fixes. For a fair comparison between configurations (that takes into account the non-determinism), we cache the LLM's responses. C2 then uses the cached fixed program of C1 when starting the validation, C3 uses the cached fixes of C1 (and the fixed program), and C4 uses C2's fixed program and its fixes for the first iteration of the fixes correctness checks. C5 cannot reuse any cached results, as it has a different repair prompt. The variants are generated only once. Running C5 on GPT-3.5 takes $\approx$35 min for all 125 programs. C1-C4 are faster, as they require fewer checks and/or interactions with the LLM's API. All the configurations are slower for GPT-4, as this model has a much lower token per minute limit. Due to these constraints, we perform each LLM query only once (we do not repeat all the experiments multiple times and consider only the best CCS response).
 
-\input{tables/results}
-
 \input{sections/evaluation_results}
 \input{sections/evaluation_discussion}
 \input{sections/evaluation_threats}
