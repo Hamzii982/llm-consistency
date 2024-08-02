@@ -1,6 +1,6 @@
 \subsection{Threats to validity}\label{Threats}
 
-In the following, we discuss the main threats to the validity of our experiments, as well as solutions to mitigate them.
+In the following, we discuss the main threats to the validity of our experiments, as well as our solutions to mitigate them.
 
 \smallskip
 \noindent
@@ -16,8 +16,8 @@ In the following, we discuss the main threats to the validity of our experiments
 
 \smallskip
 \noindent
-\textbf{Prompts.} The results from \tabref{Experimental Results} were obtained for a~particular phrasing of the prompts, discussed in \secref{Prompts}. Recent works~\cite{Kojima2022,Wei2022,Jiang2023,Shi2023} have shown that modifications of the prompts can lead to (significantly) different responses from the LLMs, thus our results might not generalize to other prompts. Nevertheless, for a fair comparison, we used the same prompts for both tested LLMs and for all the correctness and the consistency checks (the similarity check uses by construction a different, incremental repair prompt, illustrated in \figref{Overview Similarity}).
+\textbf{Prompts.} The results from \tabref{Experimental Results} were obtained for the particular phrasing of the prompts from \figref{Types of prompts}. Recent works~\cite{Kojima2022,Wei2022,Jiang2023,Shi2023} have shown that modifications of the prompts can lead to (significantly) different responses from the LLMs, thus our results might not generalize to other prompts. Nevertheless, for a fair comparison, we used the same prompts for both LLMs and for all the correctness and consistency checks (the similarity check uses an incremental repair prompt).
 
 \smallskip
 \noindent
-\textbf{Transformations.} We obtained the variants used in our evaluation by applying the insert print transformation that we designed (see \secref{Checks}). The LLMs may provide better (i.e., more correct and more consistent) results for other error-preserving transformations they might have seen more often in the training data. Nonetheless, we believe that adding print statements is a common debugging approach in programming classes, therefore this transformation is representative for our scenario. Moreover, we explicitly instructed the LLMs not to remove debugging information and we did not report as errors the cases when they did remove the inserted print statements (as this kind of modification can be detected automatically).
+\textbf{Transformations.} We obtained the variants through the insert print transformation (see \secref{Checks}) but the LLMs may provide better CCS results for other error-preserving transformations they might have seen more often in the training data. Nonetheless, we believe that print statements are a common debugging approach in programming classes, thus this transformation is representative for our scenario. We also explicitly instructed the LLMs not to remove debugging information and we did not report as errors the cases when they did remove the inserted prints (as this modification can be detected automatically).
