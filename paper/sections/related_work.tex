@@ -1,17 +1,14 @@
 \section{Related Work}\label{Related Work}
 
-To the best of our knowledge, we are the first to define and check CCS properties for LLM-based programming feedback. Next, we discuss related works with partially similar goals.
+To the best of our knowledge, we are the first to define and check CCS properties for LLM-based programming feedback. Next, we discuss related works not yet covered in \secref{Discussion}.
 
 \smallskip
 \noindent
-\textbf{Constrained output.} The Language Model Query Language (LMQL)~\cite{Beurer-Kellner2023} allows one to specify constraints on the LLMs' output (e.g., it should be a number or a value from a given set). Our executable grammar has the same scope but it is more expressive: LMQL cannot encode the semantics of Python statements and due to technical limitations~\cite{LMQL-Limitations} it is not fully applicable to the two OpenAI API models we have tested.
+\textbf{Constrained output.} Using the Language Model Query Language (LMQL)~\cite{Beurer-Kellner2023} one can constrain the LLM's output (e.g., to be a number or a value from a~set). ReLM~\cite{Kuchnik2023} uses regular expressions to phrase LLM queries and to validate the result. Our executable grammar is more expressive than both LMQL and ReLM, which cannot encode Python's semantics. Due to technical limitations~\cite{LMQL-Limitations}, LMQL is also not fully applicable to the two OpenAI API models we have tested.
 
 \smallskip
 \noindent
-\textbf{Evaluating and validating LLMs.} Other works~\cite{Nguyen2022,Phung2023} also use test cases to check the correctness of the code produced by the model but rely on human experts to interact with it or to annotate the quality of its responses~\cite{Phung2023}. Given the grammar, LLM-Checker is fully automated.
-
-Chatbot Arena~\cite{chatbot} ReLM~\cite{Kuchnik2023}
-Mutation-based testing for: correctness~\cite{Tanzil2024} and consistency~\cite{Li2024}
+\textbf{Evaluating and validating LLMs.} Nguyen et al.~\cite{Nguyen2022} also use test cases to check the correctness of the code produced by the model but rely on human experts to interact with it. Chatbot Arena~\cite{chatbot} is a crowd-sourced platform that allows the users to ask a question to two different LLMs and choose the most suited answer. As opposed to them, given the grammar, LLM-Checker is fully automated. Other works use mutation-based correctness testing~\cite{Tanzil2024} for checking the LLM's responses or mutation-based consistency testing~\cite{Li2024} for assessing the model's understanding. Our transformations are more complex code mutations that preserve the buggy behavior.
 
 \smallskip
 \noindent
@@ -19,4 +16,4 @@ Mutation-based testing for: correctness~\cite{Tanzil2024} and consistency~\cite{
 
 \smallskip
 \noindent
-\textbf{LLMs for education.}\cite{Leinonen2022}\cite{Joshi2023}\cite{PhungEDM2023}\cite{Dai2023}\cite{Phung2024} PyDex~\cite{Zhang2024}
+\textbf{LLMs for education.} Recently, many research efforts focused on evaluating LLMs for various education tasks~\cite{Leinonen2022, Joshi2023, PhungEDM2023, Dai2023, Phung2024, Zhang2024}.
