@@ -1,8 +1,6 @@
 \subsection{Prompts}\label{Prompts}
 
-We use three types of prompts to interact with the LLMs: (1) \textit{repair prompt} - to ask the model to fix a given buggy program. This prompt is adapted from~\cite{Phung2023} and is further extended for ensuring similarity into an \textit{incremental repair prompt}, (2) \textit{fixes prompt} - to instruct the LLM to explain the changes it made to the buggy program using our executable grammar, and (3) \textit{feedback prompt} - to report the failed test cases and the hints for the errors found in the fixes. They are presented in \figref{Types of prompts}.
-
-\begin{figure*}
+\begin{figure*}[t]
 \centering
 \begin{minipage}[t]{\linewidth}
 \begin{framed}
@@ -47,3 +45,5 @@ Applying the changes: \textcolor{blue}{$<$fixes$>$} to the Buggy Program does no
 }
 \label{Types of prompts}
 \end{figure*}
+
+We use three types of prompts to interact with the LLMs: (1) \textit{repair prompt} - to ask the model to fix a given buggy program. This prompt is adapted from~\cite{Phung2023} and is further extended for ensuring similarity into an \textit{incremental repair prompt}, (2) \textit{fixes prompt} - to instruct the LLM to explain the changes it made to the buggy program using our executable grammar, and (3) \textit{feedback prompt} - to report the failed test cases and the hints for the errors found in the fixes. They are presented in \figref{Types of prompts}.
