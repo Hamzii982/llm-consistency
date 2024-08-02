@@ -97,5 +97,4 @@ bbox_to_anchor = (0.5, 1.12)
 fig.legend(loc="upper center", bbox_to_anchor=bbox_to_anchor, ncol=5, fontsize=14)
 
 plt.subplots_adjust(top=0.85)
-plt.show()
 plt.savefig('../plots/ccs_icse/plot.pdf', dpi=300)
