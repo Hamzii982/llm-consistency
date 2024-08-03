@@ -187,7 +187,7 @@ def delete_all_results(settings: List[Settings], extensions: List[str], trans: T
 def main():
     insert_print: Transformation = InsertPrint()
     generator: VariantGenerator = VariantGenerator([insert_print])
-    # generate(generator)
+    generate(generator)
 
     base_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
                                  percentage_for_validation=0, check_fixes=False, max_attempts=1)
@@ -235,48 +235,17 @@ def main():
     human_solution: Reference = Reference.MANUALLY_WRITTEN_SOLUTION
     buggy_program: Reference = Reference.BUGGY_PROGRAM
 
-    # run_and_check([base_35], insert_print, human_solution)
-    # copy_cached_results(base_35, fixes_35, ['.py'])
-    # delete_cached_results([program_fixes_35], ['.txt'])
-    # check_similarity(all_settings_35 + all_settings_4, insert_print, buggy_program)
-    # check([base_35], insert_print, buggy_program)
-    # check([fixes_35], insert_print, buggy_program)
-    # delete_correctness_results([program_fixes_35], ['.py', '.txt'], insert_print)
-    # copy_cached_results(program_35, program_fixes_35, ['.py'])
-    # delete_cached_results([program_fixes_35], ['.txt'])
-    # run_and_check([fixes_35], insert_print, buggy_program)
-    # run_and_check([program_fixes_35], insert_print, buggy_program)
+    run_and_check(all_settings_35 + all_settings_4, insert_print, buggy_program)
 
-    # run_and_check([base_4], insert_print, buggy_program)
-    # run_and_check([program_4], insert_print, buggy_program)
-    # copy_cached_results(base_4, fixes_4, ['.py'])
-    # run_and_check([fixes_4], transformation)
-    # copy_cached_results(program_4, program_fixes_4, ['.py'])
-    # delete_correctness_results([program_fixes_4], ['.py', '.txt'], insert_print)
-    # run_and_check([program_fixes_4], insert_print, buggy_program)
+    summary_statistics(all_settings_35, insert_print, buggy_program)
+    summary_statistics(all_settings_4, insert_print, buggy_program)
 
-    # delete_correctness_results(all_settings_35 + all_settings_4, ['.py', '.txt'], insert_print)
-    # delete_consistency_results(all_settings_35 + all_settings_4, ['.py', '.txt'], insert_print)
-    # delete_similarity_results(all_settings_35 + all_settings_4, insert_print, buggy_program)
-    # check_fixes_correctness(all_settings_35 + all_settings_4, insert_print)
-    # check_program_correctness(all_settings_35 + all_settings_4)
-    # check_consistency(all_settings_35 + all_settings_4, insert_print)
-    # check_similarity(all_settings_35 + all_settings_4, insert_print, buggy_program)
+    merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
+    merged_statistics(all_settings_4, insert_print, buggy_program, minimal=False)
 
-    # check_similarity(all_settings_35, insert_print, buggy_program)
-    # delete_correctness_results(all_settings_35 + all_settings_4, ['.txt'], insert_print)
-    # delete_consistency_results(all_settings_35 + all_settings_4, ['.py', '.txt'], insert_print)
-    # delete_similarity_results(all_settings_35 + all_settings_4, insert_print, buggy_program)
-    # check(all_settings_35 + all_settings_4, insert_print, buggy_program)
+    merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
+    merged_statistics(all_settings_4, insert_print, buggy_program, minimal=True)
 
-    # summary_statistics(all_settings_35, insert_print, buggy_program)
-    # summary_statistics(all_settings_4, insert_print, buggy_program)
-
-    # merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
-    # merged_statistics(all_settings_4, insert_print, buggy_program, minimal=False)
-
-    # merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
-    # merged_statistics(all_settings_4, insert_print, buggy_program, minimal=True)
     incremental: [Settings] = [program_fixes_incremental_35, program_fixes_incremental_4]
     check_similarity(incremental, insert_print, human_solution)
 
