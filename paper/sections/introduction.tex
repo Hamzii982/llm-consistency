@@ -185,14 +185,14 @@ To ensure similarity, we constrain the LLM to provide transformations that chang
 \smallskip
 \noindent
 \textbf{Results.}
-We evaluate the automated feedback for programming tasks provided by two widely-used LLMs (GPT-3.5 and GPT-4) and assess the 
-performance of our framework in detecting CCS errors. 
+We evaluate the automated programming feedback provided by two widely-used LLMs (GPT-3.5 and GPT-4) and assess the 
+performance of our framework in detecting~CCS errors. 
 We select 5 problems from a~publicly-available repository of introductory programming tasks and their 
 buggy implementations~\cite{Geeksforgeeks}. 
-Our results show that while 77.6\%~of GPT-4's fixed programs are correct, only 6.4\% of the explanations of its fixes are correct.
+Our results show that while 77.6\%~of GPT-4's fixed programs are correct, only 6.4\% of the explanations of its fixes are also correct. It is not enough that LLMs produce correct code, it is equally important that the feedback aligns with the fix. Our guardrails improve this metric:
 %We consider the quality of automated feedback provided by our system.
 %The effect of our guardrails on the quality of the feedback is clear: 
-Including failed test cases and hints from the CCS checks into prompting increases correctness of GPT-4's fixed programs 
+including failed test cases and hints from the CCS checks into prompting increases correctness of GPT-4's fixed programs 
 by 10.3\%, the correctness of its fixes by 19.7\%, and the similarity by 15.8\%. 
 % While these numbers might seem low, when scaling to millions of tutor-hours, they substantially reduce the human effort. 
 %In summary, we are not the last word on automated feedback for introductory programming education.
