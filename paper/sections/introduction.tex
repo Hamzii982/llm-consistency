@@ -7,7 +7,7 @@ Recently, systems that provide automated feedback in various learning tasks have
 
 In this paper, we focus on \emph{automated syntactic and semantic feedback} for introductory programming classes: given a natural language description of a task,
 the system interactively guides the student to a correct solution.
-In each step, the student submits an attempt to solve the problem; the automated~feedback generator identifies syntactic and semantic errors in the code and provides fixes and explanations.
+In each step, the student submits an attempt to solve the problem; the automated~feedback generator identifies syntactic and semantic errors in their code and provides fixes and explanations.
 Based on them, the student modifies their program and checks in the next~iteration if the new version is correct. There are three major challenges in building this system: the automated feedback must be \emph{correct}, \emph{consistent} over time,
 and \emph{similar} to the student's code. We refer to these properties collectively as \emph{CCS}.
 %(We refer to these properties collectively as the \emph{CCS} property of a feedback system.)
@@ -24,8 +24,9 @@ Without similarity, a feedback mechanism can simply ``map'' a task to a correct 
 However, this would not guide the student to understand their own mistakes \cite{Hu2019};
 requiring that the fixed program is syntactically as close as possible to the buggy one focuses the feedback on the student's assignment.
 
+\medskip
 
-We propose an automated feedback system that builds on large-language models (LLMs) and provides various guardrails on top of the prompt-based interaction with the LLM that checks for CCS (correctness, consistency, and similarity).
+We propose an automated feedback system that builds on large-language models (LLMs) and provides various guardrails on top of the prompt-based interaction with the LLM to check for CCS. While program correctness and similarity have been assessed before, to the best of our knowledge no other technique automatically checks the correctness of natural language explanations, nor supports consistency checks.
 
 % problem_4_Fibonacci_to_N/prog_4/buggy.py
 % problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
@@ -168,7 +169,7 @@ def nFibonacci(self, N):
 \noindent
 \textbf{Our approach.}
 The key insight of our technique is to ensure that the LLM-generated feedback is \emph{executable}.
-We constrain the LLM to provide its recommendation in a domain-specific language of \emph{program transformations}.
+We constrain the LLM to provide its explanations in a domain-specific language of \emph{program transformations}.
 The advantage is that these transformations can be automatically applied to the code and their CCS properties can be also automatically checked.
 For syntactic errors, such automation already exists \cite{Phung2023,Zhang2024}: the
 LLM produces syntactic ``diffs'' and a compiler can check if the syntactic errors have been indeed fixed. We generalize this idea to \textit{semantic errors} and, when a program transformation cannot be applied, we provide context to the LLM for the incorrect behavior and ask for a different transformation.
@@ -179,7 +180,7 @@ To check consistency, we rely on differential testing.
 Given the original buggy code and a fixed program suggested by the LLM for it, we generate several error-preserving variants of the original, and check that the fixed programs provided by the LLM for the variants are consistent with the fixed original.
 In addition, we also check that the fixes and the modified fixes are consistent: instead of expensive grammar-level equivalences, we only check syntactic equivalence modulo line numbers.
 
-To ensure similarity, we constrain the LLM to provide transformations that change only a few lines of code, increasing the budget if there is no ``small'' fix. As a similarity measure, we use the edit distance between the given and the modified code.
+To ensure similarity, we constrain the LLM to provide fixed programs that change only a few lines of code, increasing the budget if there is no ``small'' fix. As a similarity measure, we use the edit distance between the buggy and the fixed program.
 
 \smallskip
 \noindent
