@@ -26,7 +26,7 @@ requiring that the fixed program is syntactically as close as possible to the bu
 
 \medskip
 
-We propose an automated feedback system that builds on large language models (LLMs) and provides various guardrails on top of the prompt-based interaction with the LLM to check for CCS. While program correctness and similarity have been assessed before~\cite{Gulwani2018,Yang2019,Ahmed2022,Phung2023,Liu2024,Xia2024}, to the best of our knowledge no other technique automatically checks the correctness of natural language explanations, nor supports consistency checks.
+We propose a feedback system that builds on large language models (LLMs) and provides guardrails on top of the prompt-based interaction with the LLM to check for CCS. While the correctness and similarity of the fixed programs have been assessed before~\cite{Gulwani2018,Yang2019,Ahmed2022,Phung2023,Liu2024,Xia2024}, to the best of our knowledge no other technique automatically tests the correctness of natural language explanations, nor supports consistency checks.
 
 % problem_4_Fibonacci_to_N/prog_4/buggy.py
 % problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
@@ -101,7 +101,7 @@ Our technique can detect both errors automatically: it can identify the \textit{
 set of test cases and the \textit{fixes correctness bug} using an \textit{executable grammar}.
 %% as we explain in detail in \secref{Executable Grammar}.
 
-For the same buggy program from \figref{Buggy Fibo}, GPT-4~\cite{GPT4} (a~more advanced LLM), generates the correctly-fixed program from \figref{Correct Fibo GPT-4}. 
+For the same buggy program, GPT-4~\cite{GPT4} (a~more advanced LLM), generates the correctly-fixed program from \figref{Correct Fibo GPT-4}. 
 However, this program is optimized and very different from the original program, thus it might be harder for a~student to understand the errors from \textit{their} code. A human-written solution for \textit{this} buggy assignment would just replace the range $(2, N + 1)$ in line 3 with $(2, N + 2)$. Our work guides the LLM towards fixed programs that are more \textit{similar} to the given ones.
 
 Without a human tutor, the students usually debug their~code by adding print statements (as in \figref{Buggy Fibo}, if we uncomment line 4). One would expect that by performing such a small modification to the program, which \textit{does not} affect its buggy behavior, the LLM will produce the same output. 
@@ -202,9 +202,8 @@ by 10.3\%, the correctness of its fixes by 19.7\%, and the similarity by 15.8\%.
 \noindent
 \textbf{Contributions.} Our main contributions are:
 \begin{itemize}
-\item We identify the CCS property for automated feedback systems, and show how symbolic guardrails can check for CCS on top of an LLM-based prompting procedure.
-\item We provide a framework for automated CCS checks.
-\item We evaluate automated feedback with and without CCS on a set of introductory programming examples and show how integrating CCS checks into prompting can increase the quality of the LLM-generated programming feedback.
+\item We provide a framework for automated CCS checks that supports consistency and correctness checks for natural language explanations of syntactic and semantic errors.
+\item We evaluate LLM-based automated feedback with and without CCS on a set of introductory programming examples and show how integrating CCS checks into prompting can increase the quality of the feedback.
 \end{itemize}
 
 % \medskip
