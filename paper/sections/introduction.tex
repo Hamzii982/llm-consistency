@@ -7,9 +7,8 @@ Recently, systems that provide automated feedback in various learning tasks have
 
 In this paper, we focus on \emph{automated syntactic and semantic feedback} for introductory programming classes: given a natural language description of a task,
 the system interactively guides the student to a correct solution.
-In each step, the student submits an attempt to solve the problem.
-The automated~feedback generator identifies syntactic and semantic errors in the code and provide fixes and explanations.
-Based on them, the student modifies their program and checks in the next iteration if the new version is correct. In building this system, we identify three major challenges: the automated feedback must be \emph{correct}, \emph{consistent} over time,
+In each step, the student submits an attempt to solve the problem; the automated~feedback generator identifies syntactic and semantic errors in the code and provides fixes and explanations.
+Based on them, the student modifies their program and checks in the next~iteration if the new version is correct. There are three major challenges in building this system: the automated feedback must be \emph{correct}, \emph{consistent} over time,
 and \emph{similar} to the student's code. We refer to these properties collectively as \emph{CCS}.
 %(We refer to these properties collectively as the \emph{CCS} property of a feedback system.)
 
@@ -34,14 +33,14 @@ We propose an automated feedback system that builds on large-language models (LL
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
 xleftmargin=2em]
 def nFibonacci(self, N):
-    arr = [0, 1]
+    fibo = [0, 1]
     for i in range(2, N + 1):
         # print(i) # only present in the variant
-        if arr[i - 1] + arr[i - 2] <= N:
-           arr.append(arr[i - 1] + arr[i - 2])
+        if fibo[i - 1] + fibo[i - 2] <= N:
+           fibo.append(fibo[i - 1] + fibo[i - 2])
         else:
            break
-    return arr
+    return fibo
 \end{lstlisting}
 \caption{Buggy program for computing the Fibonacci series up to a bound~$N$ (without the $\mathtt{print}$ in line 4, it corresponds to a submission from geeksforgeeks.org~\cite{Geeksforgeeks}). GPT-3.5 incorrectly produces the same program when asked to fix this. Due to space constraints, here and in the following examples, we do not show the $\mathtt{main}$ method, since $\mathtt{main}$ is correctly implemented in all our programs. We also do not include the class that contains the buggy method, thus all the line numbers from the fixes listed in this paper have been adapted to take into account the removed code. For a variant, we uncomment line 4.}
 \label{Buggy Fibo}
@@ -56,7 +55,7 @@ Before proceeding to our approach, let us illustrate the need for CCS in automat
 Consider an introductory Python problem from geeksforgeeks.org~\cite{Geeksforgeeks}:
 
 \begin{equation}
-\parbox{22em}{\small{\textit{Given a positive integer $N$, output the Fibonacci series, starting with $[0, 1]$, till the number $N$. If $N$ is a part of the series, include $N$ as well.}}}
+\parbox{22em}{\small{\textit{Given a positive integer $N$, output the Fibonacci series, starting with $[0, 1]$, until the number $N$. If $N$ is a part of the series, include $N$ as well.}}}
 \label{Fibo Problem}
 \tag{a}
 \end{equation}
@@ -69,7 +68,7 @@ Consider an introductory Python problem from geeksforgeeks.org~\cite{Geeksforgee
 % Let us assume that for an introduction to programming course in Python, the students have to determine the Fibonacci numbers up to a given integer bound~$N$. 
 
 
-An incorrect attempt to solve this task (submitted to geeksforgeeks.org~\cite{Geeksforgeeks} without line 4) is shown in \figref{Buggy Fibo}. 
+An incorrect attempt to solve this task (inspired\footnote{Due to copyright restrictions, we only present modified versions of the actual solutions submitted to geeksforgeeks.org~\cite{Geeksforgeeks}.} from a~solution from~\cite{Geeksforgeeks}) is shown in \figref{Buggy Fibo}. 
 For $N=1$, the method returns $[0, 1]$ instead of $[0, 1, 1]$. 
 The issue is that the $\mathtt{for}$ loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
@@ -78,7 +77,7 @@ If we ask GPT-3.5~\cite{GPT35Turbo} (a state-of-the-art LLM) to fix this program
 the model produces the exact same program and the textual description: %% from \figref{Fixes Fibo GPT-3.5}. 
 
 \begin{equation}
-\parbox{22em}{\small{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}}
+\parbox{22em}{\small{\textit{Line 3: replace fibo[i - 1] + fibo[i - 2] with fibo[i - 1] + fibo[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}}
 \label{Fixes Fibo GPT-3.5}
 \tag{b}
 \end{equation}
@@ -89,7 +88,7 @@ the model produces the exact same program and the textual description: %% from \
 %\end{verse}
 
 
-The explanation from (\ref{Fixes Fibo GPT-3.5}) is incorrect, since line 3 does not contain $\mathtt{arr[i - 1] + arr[i - 2]}$. Even if we would assume that the LLM wrongly numbered the lines of code, performing the replacement does not lead to the program from \figref{Buggy Fibo}.
+The explanation from (\ref{Fixes Fibo GPT-3.5}) is incorrect, since line 3 does not contain $\mathtt{fibo[i - 1] + fibo[i - 2]}$. Even if we would assume that the LLM wrongly numbered the lines of code, performing the replacement does not lead to the program from \figref{Buggy Fibo}.
 
 % \begin{figure}[t]
 % \footnotesize{\textit{Line 3: replace arr[i - 1] + arr[i - 2] with arr[i - 1] + arr[i - 2] $<=$ N because the condition should check if the sum is less than or equal to N.}}
@@ -114,10 +113,10 @@ By comparing pairs of similar programs that both include the same syntactic and 
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
 xleftmargin=2em]
 def nFibonacci(self, N):
-    arr = [0, 1]
-    while arr[-1] + arr[-2] <= N: 
-       arr.append(arr[-1] + arr[-2])
-    return arr
+    fibo = [0, 1]
+    while fibo[-1] + fibo[-2] <= N: 
+       fibo.append(fibo[-1] + fibo[-2])
+    return fibo
 \end{lstlisting}
 \caption{Fixed program generated by GPT-4 for the buggy program from \figref{Buggy Fibo}.}
 \label{Correct Fibo GPT-4}
@@ -149,13 +148,13 @@ def nFibonacci(self, N):
 \begin{lstlisting}[language=Python,numbers=left,basicstyle=\footnotesize,
 xleftmargin=2em]
 def nFibonacci(self, N):
-    arr = [0, 1]
+    fibo = [0, 1]
     i = 2
     while True:
       print(i)
-      next_val = arr[i - 1] + arr[i - 2]
+      next_val = fibo[i - 1] + fibo[i - 2]
       if next_val <= N:
-         arr.append(next_val)
+         fibo.append(next_val)
          i += 1
       else:
          break
