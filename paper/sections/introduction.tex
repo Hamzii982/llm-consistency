@@ -21,12 +21,12 @@ As we assume an interaction over time, we expect the students to receive consist
 
 Finally, \emph{similarity} means that the feedback should modify the original program in as few places as possible.
 Without similarity, a feedback mechanism can simply ``map'' a task to a correct master solution.
-However, this would not guide the student to understand their own mistakes \cite{Hu2019};
+However, this would not guide the student to understand their own mistakes \cite{Yang2019};
 requiring that the fixed program is syntactically as close as possible to the buggy one focuses the feedback on the student's assignment.
 
 \medskip
 
-We propose an automated feedback system that builds on large-language models (LLMs) and provides various guardrails on top of the prompt-based interaction with the LLM to check for CCS. While program correctness and similarity have been assessed before, to the best of our knowledge no other technique automatically checks the correctness of natural language explanations, nor supports consistency checks.
+We propose an automated feedback system that builds on large language models (LLMs) and provides various guardrails on top of the prompt-based interaction with the LLM to check for CCS. While program correctness and similarity have been assessed before~\cite{Gulwani2018,Yang2019,Ahmed2022,Phung2023,Liu2024,Xia2024}, to the best of our knowledge no other technique automatically checks the correctness of natural language explanations, nor supports consistency checks.
 
 % problem_4_Fibonacci_to_N/prog_4/buggy.py
 % problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
@@ -43,7 +43,7 @@ def nFibonacci(self, N):
            break
     return fibo
 \end{lstlisting}
-\caption{Buggy program for computing the Fibonacci series up to a bound~$N$ (without the $\mathtt{print}$ in line 4, it corresponds to a submission from geeksforgeeks.org~\cite{Geeksforgeeks}). GPT-3.5 incorrectly produces the same program when asked to fix this. Due to space constraints, here and in the following examples, we do not show the $\mathtt{main}$ method, since $\mathtt{main}$ is correctly implemented in all our programs. We also do not include the class that contains the buggy method, thus all the line numbers from the fixes listed in this paper have been adapted to take into account the removed code. For a variant, we uncomment line 4.}
+\caption{Buggy program for computing the Fibonacci series up to a bound~$N$ (without line 4, it corresponds to a submission from geeksforgeeks.org~\cite{Geeksforgeeks}). GPT-3.5 incorrectly produces the same program when asked to fix this. Due to space constraints, here and in the following examples, we do not show the $\mathtt{main}$ method, since $\mathtt{main}$ is correctly implemented in all our programs. We also do not include the class that contains the buggy method, thus all the line numbers from the fixes listed in this paper have been adapted to take into account the removed code. For a variant, we uncomment line 4.}
 \label{Buggy Fibo}
 \end{figure}
 
