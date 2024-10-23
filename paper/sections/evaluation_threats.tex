@@ -12,11 +12,15 @@ In the following, we discuss the main threats to the validity of our experiments
 
 \smallskip
 \noindent
-\textbf{Benchmarks.} To cover diverse sources, we considered the same 25 benchmarks as~\cite{Phung2023} and a subset of those from~\cite{?}. Other programming problems and other buggy implementations (potentially in other languages than Python), might lead to different results. However, our evaluation can be easily extended with additional Python benchmarks and the main ideas of our work carry over to other programming languages.
+\textbf{Benchmarks.} 
+%To cover diverse sources, we considered the same 25 benchmarks as~\cite{Phung2023} and a subset of those from~\cite{Yang2019}. 
+We considered the same 25 benchmarks as~\cite{Phung2023}. Other programming problems and other buggy implementations (potentially in other languages than Python), might lead to different results. However, our evaluation can be easily extended with additional Python benchmarks and the main ideas of our work carry over to other programming languages.
 
 \smallskip
 \noindent
-\textbf{Data leakage.} The solutions from geeksforgeeks.org are visible only to those users who have an account (creating one is free) and cannot be made public due to copyright restrictions. The ones from~\cite{?} are open source. While we do not know for sure that the LLMs have not been trained on these benchmarks, we believe that the main ideas of our approach (using an executable grammar to express the fixes and integrating CCS checks into prompting) are applicable to arbitrary benchmarks. The obtained improvements may vary but the guarantees our technique provides (i.e., automatically filtering the LLM responses that are correct and consistent and can be directly given to the students) are not affected by data leakage.
+\textbf{Data leakage.} The solutions from~\cite{Geeksforgeeks} are visible only to users with an account (creating one is free) and cannot be made public due to copyright restrictions. 
+%The ones from~\cite{Yang2019} are open source.
+While we do not know for sure that the LLMs have not been trained on~these benchmarks, we believe that the main ideas of our approach (using an executable grammar to express the fixes and integrating CCS checks into prompting) are applicable to arbitrary benchmarks. The obtained improvements may vary but the guarantees our technique provides (i.e., automatically filtering the LLM responses that are correct and consistent and can be directly given to the students) are not affected by data leakage.
 
 \smallskip
 \noindent
