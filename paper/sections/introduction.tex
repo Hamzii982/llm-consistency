@@ -69,7 +69,7 @@ Consider an introductory Python problem from geeksforgeeks.org~\cite{Geeksforgee
 % Let us assume that for an introduction to programming course in Python, the students have to determine the Fibonacci numbers up to a given integer bound~$N$. 
 
 
-An incorrect attempt to solve this task (inspired\footnote{Due to copyright restrictions, we only present modified versions of the actual solutions submitted to geeksforgeeks.org~\cite{Geeksforgeeks}.} from a~solution from~\cite{Geeksforgeeks}) is shown in \figref{Buggy Fibo}. 
+An incorrect attempt to solve this task (inspired\footnote{Due to copyright restrictions, we present modified versions of the actual solutions submitted to geeksforgeeks.org~\cite{Geeksforgeeks} that contain the same errors.} from a~solution from~\cite{Geeksforgeeks}) is shown in \figref{Buggy Fibo}. 
 For $N=1$, the method returns $[0, 1]$ instead of $[0, 1, 1]$. 
 The issue is that the $\mathtt{for}$ loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
