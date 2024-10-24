@@ -3,9 +3,9 @@ There are proposals to use large language models (LLMs) as automated tutors for 
 Our framework automatically checks correctness and consistency by requiring the LLM to express its output in an \textit{executable grammar} that specifies fixes.
 To validate the fixes, we \textit{apply} them to the buggy program and compare the result to the LLM's fixed program. We check program correctness using test cases and consistency via metamorphic testing. We construct variants of the given buggy program using error-preserving transformations.
 
-Our evaluation shows that state-of-the-art LLMs (GPT-3.5 and GPT-4) cannot yet reliably replace human teaching assistants: while 77.6\%~of GPT-4's fixed programs are correct, only 6.4\% of the explanations of its fixes are also correct. 
+Our evaluation shows that state-of-the-art LLMs (GPT-3.5 and GPT-4) cannot yet reliably replace human teaching assistants: while 77.6\%~of GPT-4's fixed programs are correct, only 6.4\% of the textual descriptions of its fixes are also correct. 
 Our technique provides a~way to automatically identify valid LLM responses that can be given to students. 
 We also illustrate how the failed test cases and the errors discovered in the textual descriptions of the fixes can be used to 
 improve the accuracy of the LLMs' answers (e.g., by 10.3\% for the correctness of GPT-4's fixed programs 
-and by 19.7\% for the correctness of its fixes) and how incremental prompting can increase the \textit{similarity} 
-between the original buggy implementation and a correct solution (by 15.8\% for GPT-4).
+and by 19.7\% for the correctness of their descriptions) and how incremental prompting can increase the \textit{similarity} 
+between the buggy program and a correct solution (by 15.8\% for GPT-4).

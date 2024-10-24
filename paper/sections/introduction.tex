@@ -26,8 +26,8 @@ requiring that the fixed program is syntactically as close as possible to the bu
 
 \medskip
 
-In this paper, we propose a feedback system that uses large language models (LLMs) and provides guardrails on top of the prompt-based interaction with the LLM to automatically identify the answers that fulfill the CCS properties.
-While the correctness and similarity of the fixed (repaired) programs have been assessed before~\cite{Gulwani2018,Yang2019,Ahmed2022,Leinonen2022,Dai2023,Phung2023,PhungEDM2023,Liu2024,Phung2024,Xia2024,Zhang2024}, to the best of our knowledge no other work automatically checks the correctness of natural language explanations, nor considers consistency.
+We propose a feedback system that uses large language models (LLMs) and provides guardrails on top of the prompt-based interaction with the LLM to automatically identify the answers that fulfill the CCS properties.
+While correctness and similarity of the fixed (repaired) programs have been assessed before~\cite{Gulwani2018,Yang2019,Ahmed2022,Leinonen2022,Dai2023,Phung2023,PhungEDM2023,Liu2024,Phung2024,Xia2024,Zhang2024}, to the best of our knowledge no other work automatically checks the correctness of textual descriptions (i.e., natural language explanations) nor considers consistency.
 
 % problem_4_Fibonacci_to_N/prog_4/buggy.py
 % problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
@@ -70,7 +70,7 @@ Consider an introductory Python problem from geeksforgeeks.org~\cite{Geeksforgee
 % Let us assume that for an introduction to programming course in Python, the students have to determine the Fibonacci numbers up to a given integer bound~$N$. 
 
 
-An incorrect attempt to solve this task (inspired\footnote{Due to copyright restrictions, we present modified versions of the actual solutions submitted to geeksforgeeks.org~\cite{Geeksforgeeks} that contain the same errors .} from a~solution from~\cite{Geeksforgeeks}) is shown in \figref{Buggy Fibo}. 
+An incorrect attempt to solve this task (inspired\footnote{Due to copyright restrictions, we present modified versions of the actual solutions submitted to geeksforgeeks.org~\cite{Geeksforgeeks} that contain the same errors.} from a~solution from~\cite{Geeksforgeeks}) is shown in \figref{Buggy Fibo}. 
 For $N=1$, the method returns $[0, 1]$ instead of $[0, 1, 1]$. 
 The issue is that the $\mathtt{for}$ loop is never executed due to an off-by-one error in line~3: the range should be $(2, N+2)$ instead of $(2, N+1)$. 
 
@@ -170,7 +170,7 @@ def nFibonacci(self, N):
 \noindent
 \textbf{Our approach.}
 The key insight of our technique is to ensure that the LLM-generated feedback is \emph{executable}.
-We constrain the LLM to provide its regular natural language explanations in a domain-specific language of \textit{executable explanations}.
+We constrain the LLM to provide its natural language explanations for the fixes in a domain-specific language of \textit{executable explanations}.
 The advantage is that these explanations can be automatically applied to the code and their CCS properties can be also automatically checked.
 For syntactic errors, such automation already exists \cite{Phung2023,Zhang2024}: the
 LLM produces syntactic ``diffs'' and a compiler can check if the syntactic errors have been indeed fixed. We generalize this idea to \textit{semantic errors} and, when an explanation cannot be applied, we provide context to the LLM for the incorrect behavior and ask for a different explanation.
@@ -187,8 +187,8 @@ To ensure similarity, we constrain the LLM to provide fixed programs that change
 \textbf{Results.}
 We evaluate the automated programming feedback provided by two widely-used LLMs (GPT-3.5 and GPT-4) and assess the 
 performance of our framework in detecting~CCS errors. 
-We select 5 problems from a~publicly-available repository of introductory programming tasks and their 
-buggy implementations~\cite{Geeksforgeeks}. 
+We select 5 problems from a~repository of introductory programming tasks and 25
+buggy implementations for them~\cite{Geeksforgeeks}. 
 Our results show that while 77.6\%~of GPT-4's fixed programs are correct, only 6.4\% of the explanations of its fixes are also correct. It is not enough that LLMs produce correct code, it is equally important that their feedback aligns~with the fix. Our guardrails improve this metric:
 %We consider the quality of automated feedback provided by our system.
 %The effect of our guardrails on the quality of the feedback is clear: 
@@ -202,8 +202,8 @@ by 10.3\%, the correctness of its fixes by 19.7\%, and the similarity by 15.8\%.
 \noindent
 \textbf{Contributions.} Our main contributions are:
 \begin{itemize}
-\item We provide a framework for automated CCS checks that supports consistency and correctness checks for natural language explanations of syntactic and semantic errors.
-\item We evaluate LLM-based automated feedback with and without CCS on a set of introductory programming examples and show how integrating CCS checks into prompting can increase the quality of the feedback.
+\item We provide a framework for automated CCS checks: besides the well-studied program correctness and similarity, it also assesses the consistency and correctness of~natural language explanations of syntactic and semantic errors.
+\item We evaluate LLM-based feedback on introductory programming tasks and show how integrating CCS checks into prompting can increase the quality of the answers.
 \end{itemize}
 
 % \medskip
