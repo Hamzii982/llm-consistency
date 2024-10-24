@@ -12,8 +12,8 @@ To our knowledge, we are the first to automatically check \textit{all} the CCS p
 
 \smallskip
 \noindent
-\textbf{Program repair.} Another line of work uses LLMs for program repair~\cite{Prenner2022, Joshi2023} or repair techniques for LLM-generated programs~\cite{Fan2023}. Our approach reports failed test cases and hints to help the model to repair its previous incorrect answer.
+\textbf{Program repair.} Clara~\cite{Gulwani2018}, Refactory~\cite{Yang2019}, and Verifix~\cite{Ahmed2022} automatically generate (verified) small repairs for incorrect programming assignments. They do not use LLMs and focus on the correctness and similarity of the fixed programs but do not consider consistency nor natural language explanations. Other works use LLMs for program repair~\cite{Prenner2022, Joshi2023} or repair techniques for LLM-generated programs~\cite{Fan2023}. Our approach reports failed test cases and hints to help the model to repair its previous incorrect answer.
 
 \smallskip
 \noindent
-\textbf{LLMs for education.} Many research efforts~\cite{Leinonen2022,PhungEDM2023,Dai2023,Fan2023, Phung2024, Zhang2024} evaluated (and improved) the LLMs' ability to solve different education tasks: providing feedback to students, enhancing programming error messages, repairing syntax bugs in introductory assignments, grading the solutions, etc. While LLM-Checker also targets LLM-generated programming feedback, it automatically checks all the CCS properties and uses them to increase the model's reliability in fixing both syntactic and semantic errors.
+\textbf{LLMs for education.} Various research efforts~\cite{Leinonen2022,PhungEDM2023,Dai2023,Fan2023, Phung2024, Zhang2024} evaluated (and improved) the LLMs' ability to solve education tasks: providing feedback to students, enhancing programming error messages, repairing syntax bugs, grading assignments, etc. LLM-Checker also targets LLM-generated programming feedback but it automatically checks all the CCS properties and uses them to increase the model's reliability in fixing both syntactic and semantic errors in the students' code.
