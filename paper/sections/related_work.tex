@@ -12,7 +12,7 @@ To our knowledge, we are the first to automatically check \textit{all} the CCS p
 
 \smallskip
 \noindent
-\textbf{Program repair.} Clara~\cite{Gulwani2018}, Refactory~\cite{Yang2019}, and Verifix~\cite{Ahmed2022} automatically generate (verified) small repairs for incorrect programming assignments. They do not use LLMs and focus on the correctness and similarity of the fixed programs but do not consider consistency nor natural language explanations. Other works use LLMs for program repair~\cite{Prenner2022, Joshi2023} or repair techniques for LLM-generated programs~\cite{Fan2023}. Our approach reports failed test cases and hints to help the model to repair its previous incorrect answer.
+\textbf{Program repair.} Tools for program repair, such as  Clara~\cite{Gulwani2018}, Refactory~\cite{Yang2019}, and Verifix~\cite{Ahmed2022} automatically generate verified small repairs for incorrect programming assignments. They do not use LLMs and focus on the correctness and similarity of the fixed programs but do not consider consistency nor natural language explanations. Other works use LLMs for program repair~\cite{Prenner2022, Joshi2023} or repair techniques for LLM-generated programs~\cite{Fan2023}. Our approach reports failed test cases and hints to help the model repair its previous incorrect answer. Similar to us, Liu et al.~\cite{Liu2024} and ChatRepair~\cite{Xia2024} provide feedback to the LLM about the issues in its generated code (via static analysis~\cite{Liu2024} or failed tests and earlier patch attempts~\cite{Xia2024}). However, both~\cite{Fan2023} and~\cite{Liu2024} only target program correctness.
 
 \smallskip
 \noindent
