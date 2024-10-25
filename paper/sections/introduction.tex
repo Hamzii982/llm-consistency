@@ -170,7 +170,7 @@ def nFibonacci(self, N):
 \textbf{Our approach.}
 The key, novel insight of our work is to ensure that the LLM-generated feedback is \emph{executable}.
 We constrain the LLM to provide its natural language explanations for the fixes in a domain-specific language of \textit{executable explanations}.
-The advantage is that these explanations can be automatically applied to the code and their CCS properties can be also automatically checked.
+The advantage is that these can be automatically applied to the code and their CCS properties can be also automatically checked.
 For syntactic errors, such automation already exists \cite{Phung2023,Zhang2024}: the
 LLM produces syntactic ``diffs'' and a compiler can check if the syntactic errors have been indeed fixed. We generalize this idea to \textit{semantic errors} and, when an explanation cannot be applied, we provide context to the LLM for the incorrect behavior and ask for a different explanation.
 
