@@ -25,7 +25,6 @@ However, this would not guide the student to understand their own mistakes \cite
 requiring that the fixed program is syntactically as close as possible to the buggy one focuses the feedback on the student's assignment.
 
 \medskip
-
 We propose a feedback system that uses large language models (LLMs) and provides guardrails on top of the prompt-based interaction with the LLM to automatically identify the answers that fulfill the CCS properties.
 While correctness and similarity of the fixed (repaired) programs have been assessed before~\cite{Gulwani2018,Yang2019,Ahmed2022,Leinonen2022,Dai2023,Phung2023,PhungEDM2023,Liu2024,Phung2024,Xia2024,Zhang2024}, to the best of our knowledge no other work automatically checks the correctness of textual descriptions (i.e., natural language explanations) nor considers consistency.
 
@@ -185,10 +184,10 @@ To ensure similarity, we constrain the LLM to provide fixed programs that change
 \smallskip
 \noindent
 \textbf{Results.}
-We evaluate the automated programming feedback provided by two widely-used LLMs (GPT-3.5 and GPT-4) and assess the 
+We evaluate the programming feedback provided by two widely-used LLMs (GPT-3.5 and GPT-4) and assess the 
 performance of our framework in detecting~CCS errors. 
 We select 5 problems from a~repository of introductory programming tasks and 25
-buggy implementations for them~\cite{Geeksforgeeks}. 
+buggy implementations~\cite{Geeksforgeeks} (the same dataset as~\cite{Phung2023,Phung2024}). 
 Our results show that while 77.6\%~of GPT-4's fixed programs are correct, only 6.4\% of the explanations of its fixes are also correct. It is not enough that LLMs produce correct code, it is equally important that their feedback aligns~with the fix. Our guardrails improve this metric:
 %We consider the quality of automated feedback provided by our system.
 %The effect of our guardrails on the quality of the feedback is clear: 
