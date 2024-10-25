@@ -3,7 +3,7 @@
 Many students who would like to learn programming may not have access to teaching assistants to provide them feedback on their programming assignments.
 Automating feedback to introductory programming tasks and to other areas of learning is a challenge in scaling education to large numbers of learners.
 %Accurate automated feedback has the potential to scale education to many students, even if they do not have access to human teachers.
-Recently, systems that provide automated feedback in various learning tasks have been proposed and evaluated \cite{Leinonen2022, Dai2023, Phung2023, PhungEDM2023, Liu2024, Phung2024, Xia2024, Zhang2024}, as this remains a very active area of research.
+Recently, systems that provide automated feedback in various learning tasks have been proposed and evaluated \cite{Leinonen2022, Dai2023, Phung2023, PhungEDM2023, Liu2024, LiuZenke2024, Phung2024, Sierra2024, Xia2024, Zhang2024}, as this remains a very active area of research.
 
 In this paper, we focus on \emph{automated syntactic and semantic feedback} for introductory programming classes: given a natural language description of a task,
 the system interactively guides the student to a correct solution.
@@ -26,7 +26,7 @@ requiring that the fixed program is syntactically as close as possible to the bu
 
 \medskip
 We propose a feedback system that uses large language models (LLMs) and provides guardrails on top of the prompt-based interaction with the LLM to automatically identify the answers that fulfill the CCS properties.
-While correctness and similarity of the fixed (repaired) programs have been assessed before~\cite{Gulwani2018,Yang2019,Ahmed2022,Leinonen2022,Dai2023,Phung2023,PhungEDM2023,Liu2024,Phung2024,Xia2024,Zhang2024}, to the best of our knowledge no other work automatically checks the correctness of textual descriptions (i.e., natural language explanations) nor considers consistency.
+While correctness and similarity of the fixed programs have been assessed before~\cite{Gulwani2018, Yang2019, Ahmed2022, Leinonen2022, Dai2023, Phung2023, PhungEDM2023, Liu2024, Phung2024, Xia2024, Zhang2024}, to the best of our knowledge no other work automatically checks the correctness of textual descriptions (i.e., natural language explanations) nor considers consistency.
 
 % problem_4_Fibonacci_to_N/prog_4/buggy.py
 % problem_4_Fibonacci_to_N/prog_4/variants/buggy_print_i_1_0.py
