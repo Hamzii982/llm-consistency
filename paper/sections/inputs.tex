@@ -1,13 +1,13 @@
 \subsection{Inputs}\label{Inputs}
 
+\input{figures/grammar}
+
 Our approach takes as inputs: (1) a textual problem description in natural language (e.g., the Fibonacci task from~(\ref{Fibo Problem})), (2) a~(potentially incorrect) solution for it (i.e., a~buggy Python program that might contain syntax errors, semantic errors, and/or an inefficient implementation of the required algorithms --- as shown in \figref{Buggy Fibo}), (3) a set of test cases (input-output pairs) that a~\textit{correct} solution should fulfill, and (4) an \textit{executable} grammar in which the explanations for the fixes proposed by the LLM should be expressed.
 
 \smallskip
 \noindent
 \textbf{Test cases.} We assume that test cases are available for each problem, as this is the common way of automatically grading programming assignments. However, if this is not the case, they can be manually written or automatically obtained from the master solution (via fuzzing or random inputs generation).
 Moreover, our framework could be extended to also use other techniques for validating the generated programs, e.g., an LLM self-refinement method based on verification questions~\cite{Ngassom2024}.
-
-\input{figures/grammar}
 
 \smallskip
 \noindent

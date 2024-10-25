@@ -47,6 +47,52 @@ To check the consistency of the fixes, we use our executable grammar from \figre
 \label{Overview Similarity}
 \end{figure}
 
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{\linewidth}
+\begin{framed}
+\footnotesize{
+I’m working on a Python programming problem. The program below is incorrect.
+Can you help in fixing it with as few changes as possible? Below I first provide the problem description and then the buggy program.\\
+\textcolor{blue}{$<$Problem Description$>$} \\
+\textcolor{blue}{$<$Buggy Program$>$}\\
+Can you fix the above buggy program \textbf{by changing exactly \textcolor{blue}{$<$x$>$} line(s) of code}? The code marked as \# Driver Code is correct and should not be modified. \underline{Make sure that you make the minimal possible changes needed to fix the program.} \textit{Do not remove debugging statements.} \textbf{If this is not possible, answer 'Impossible'. Otherwise,} provide the fixed program, do not comment, do not explain.
+}
+\end{framed}
+\end{minipage}
+
+\begin{minipage}[t]{\linewidth}
+\begin{framed}
+\footnotesize{
+\textcolor{blue}{$<$Fixed Program$>$} \\
+Now compare the original Buggy Program with the Fixed Program above. For each line of the Buggy Program which is different from the corresponding line in the Fixed Program, reply with a single line of output of the form: \textcolor{blue}{$<$first line of the grammar from \figref{Grammar}$>$} \textit{The program line numbers start at 1, empty program lines do not count.} The output format is described by the following BNF grammar: \textcolor{blue}{$<$grammar from \figref{Grammar}, without the first line$>$} Make sure that your output follows the above grammar and includes only the program lines of the given Buggy Program
+that were modified. The program lines after a $\marker{\mathtt{create}}$ which were not modified but only moved down due to the creation
+of a new line do not need to be listed. Do not comment, do not explain.}
+\end{framed}
+\end{minipage}
+
+
+\begin{minipage}[t]{0.494\linewidth}
+\begin{framed}
+\footnotesize{
+\textcolor{blue}{$<$Fixed Program$>$} \\
+The program you provided above is incorrect! For the inputs \textcolor{blue}{$<$inputs$>$} the expected output is \textcolor{blue}{$<$output$>$} but your program outputs \textcolor{blue}{$<$actual output$>$}.}
+\end{framed}
+\end{minipage}
+~\hfill
+\begin{minipage}[t]{0.494\linewidth}
+\begin{framed}
+\footnotesize{The fix \textcolor{blue}{$<$fix$>$} does not follow the expected grammar: \textcolor{blue}{$<$hint$>$}.\\ \\
+Applying the changes: \textcolor{blue}{$<$fixes$>$} to the Buggy Program does not lead to the Fixed Program but to \textcolor{blue}{$<$actual output$>$}.
+}
+\end{framed}
+\end{minipage}
+
+\caption{Our prompts. Top: Repair prompt adapted from~\cite{Phung2023}. Center: Fixes prompt. Bottom: Feedback prompt for test cases (left) and hints (right). The text in \textcolor{blue}{$<$blue$>$} represents placeholders. The text in \textbf{bold} is used only for incremental prompting. The \underline{underlined} text is present only in the regular repair prompt.
+}
+\label{Types of prompts}
+\end{figure*}
+
 \smallskip
 \noindent
 \textbf{Similarity checking.} The LLM may correctly fix the buggy program, while also fulfilling the performance requirements from the problem description. However, its solution may be \textit{very different} from the buggy program, which makes it difficult for the student to understand the actual errors they made. The goal of an LLM-based tutor is to achieve on par performance with a human teaching assistant, who would give \textit{individual} feedback to each student assignment, instead of presenting the master solution. Thus, the third check our technique can perform measures the \textit{similarity} between the fixed program and the buggy program, in terms of the \textit{edit distance} between them (see \figref{Overview Similarity}). To ensure that this distance is as small as possible (without knowing how many modifications are actually required to fix each buggy program) we use \textit{incremental prompting}. That is, we initially ask the LLM to fix the program by changing exactly 1 line. If it cannot find a solution, then in the next iteration we allow it to modify exactly 2 lines, and we continue to increase this number until we either reach the total number of lines of the buggy program or the LLM generates a~fixed program that satisfies these constraints.
