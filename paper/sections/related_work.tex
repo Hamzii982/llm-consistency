@@ -8,7 +8,7 @@ To our knowledge, we are the first to automatically check \textit{all} the CCS p
 
 \smallskip
 \noindent
-\textbf{Evaluating and validating LLMs.} Nguyen et al.~\cite{Nguyen2022} also use test cases to check the correctness of the code produced by the model but rely on human experts to interact with it. Chatbot Arena~\cite{chatbot} is a crowd-sourced platform that allows the users to ask the same question to two different LLMs and choose the most suited answer. As opposed to them, given the grammar, LLM-Checker is fully automated. Other works use mutation-based correctness testing for checking the LLM's responses~\cite{Tanzil2024} or mutation-based consistency testing for assessing the model's understanding~\cite{Li2024}. Our transformations are more complex code mutations that preserve the buggy behavior. EvalPlus~\cite{LiuJiawei2024}
+\textbf{Evaluating and validating LLMs.} Nguyen et al.~\cite{Nguyen2022} also use test cases to check the correctness of the code produced by the model but rely on human experts to interact with it. Chatbot Arena~\cite{chatbot} is a crowd-sourced platform that allows the users to ask the same question to two different LLMs and choose the most suited answer. As opposed to them, given the grammar, LLM-Checker is fully automated. Other works use mutation-based correctness testing for checking the LLM's responses~\cite{Tanzil2024} or mutation-based consistency testing for assessing the model's understanding~\cite{Li2024}. Our transformations are more complex code mutations that preserve the buggy behavior. EvalPlus~\cite{LiuJiawei2024} addresses the orthogonal problem of automatically augmenting the test suites. LLM-Checker could use EvalPlus for benchmarks with a small number of test cases.
 
 \smallskip
 \noindent
