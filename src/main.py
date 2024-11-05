@@ -24,63 +24,63 @@ def generate(generator: VariantGenerator):
     generator.generate_all()
 
 
-def run(settings: List[Settings], transformation: Transformation):
+def run(settings: List[Settings], trans: Transformation):
     for some_settings in settings:
-        runner: ExperimentsRunner = ExperimentsRunner(some_settings, transformation)
+        runner: ExperimentsRunner = ExperimentsRunner(some_settings, trans)
         runner.run_all()
 
 
-def check_consistency(settings: List[Settings], transformation: Transformation):
+def check_consistency(settings: List[Settings], trans: Transformation):
     for some_settings in settings:
-        consistency_checker: ConsistencyChecker = ConsistencyChecker(some_settings, transformation)
-        consistency_checker.check_all()
-        consistency_checker.collect_statistics()
+        c_checker: ConsistencyChecker = ConsistencyChecker(some_settings, trans)
+        c_checker.check_all()
+        c_checker.collect_statistics()
 
 
 def check_program_correctness(settings: List[Settings]):
     for some_settings in settings:
-        program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(some_settings)
-        program_correctness_checker.check_all()
-        program_correctness_checker.collect_statistics()
+        pc_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(some_settings)
+        pc_checker.check_all()
+        pc_checker.collect_statistics()
 
 
-def check_fixes_correctness(settings: List[Settings], transformation: Transformation):
+def check_fixes_correctness(settings: List[Settings], trans: Transformation, ref: Reference):
     for some_settings in settings:
-        fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(some_settings, transformation)
-        fixes_correctness_checker.check_all()
-        fixes_correctness_checker.collect_statistics()
+        fc_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(some_settings, trans, ref)
+        fc_checker.check_all()
+        fc_checker.collect_statistics()
 
 
-def check_similarity(settings: List[Settings], transformation: Transformation, reference: Reference):
+def check_similarity(settings: List[Settings], trans: Transformation, ref: Reference):
     for some_settings in settings:
-        similarity_checker: SimilarityChecker = SimilarityChecker(some_settings, transformation, reference)
-        similarity_checker.check_all()
-        similarity_checker.collect_statistics()
+        s_checker: SimilarityChecker = SimilarityChecker(some_settings, trans, ref)
+        s_checker.check_all()
+        s_checker.collect_statistics()
 
 
-def check(settings: List[Settings], transformation: Transformation, reference: Reference):
+def check(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference):
     check_program_correctness(settings)
-    check_fixes_correctness(settings, transformation)
-    check_consistency(settings, transformation)
-    check_similarity(settings, transformation, reference)
+    check_fixes_correctness(settings, trans, fixes_ref)
+    check_consistency(settings, trans)
+    check_similarity(settings, trans, sim_ref)
 
 
-def run_and_check(settings: List[Settings], transformation: Transformation, reference: Reference):
-    run(settings, transformation)
-    check(settings, transformation, reference)
+def run_and_check(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference):
+    run(settings, trans)
+    check(settings, trans, fixes_ref, sim_ref)
 
 
-def summary_statistics_consistency(settings: List[Settings], transformation: Transformation):
+def summary_statistics_consistency(settings: List[Settings], trans: Transformation):
     checkers: List[Checker] = []
     for some_settings in settings:
-        checkers.append(ConsistencyChecker(some_settings, transformation))
+        checkers.append(ConsistencyChecker(some_settings, trans))
     collect_overall_statistics(checkers)
 
 
-def summary_statistics_fixes_correctness(settings: List[Settings], transformation: Transformation):
+def summary_statistics_fixes_correctness(settings: List[Settings], trans: Transformation, ref: Reference):
     checkers: List[Checker] = []
     for some_settings in settings:
-        checkers.append(FixesCorrectnessChecker(some_settings, transformation))
+        checkers.append(FixesCorrectnessChecker(some_settings, trans, ref))
     collect_overall_statistics(checkers)
 
 
@@ -91,29 +91,30 @@ def summary_statistics_program_correctness(settings: List[Settings]):
     collect_overall_statistics(checkers)
 
 
-def merged_statistics(settings: List[Settings], transformation: Transformation, reference: Reference, minimal: bool):
+def merged_statistics(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference,
+                      minimal: bool):
     checkers: List[Checker] = []
     for some_settings in settings:
         checkers.append(ProgramCorrectnessChecker(some_settings))
-        checkers.append(FixesCorrectnessChecker(some_settings, transformation))
-        checkers.append(ConsistencyChecker(some_settings, transformation))
-        checkers.append(SimilarityChecker(some_settings, transformation, reference))
+        checkers.append(FixesCorrectnessChecker(some_settings, trans, fixes_ref))
+        checkers.append(ConsistencyChecker(some_settings, trans))
+        checkers.append(SimilarityChecker(some_settings, trans, sim_ref))
     overview: Overview = Overview(checkers, minimal)
     overview.collect_statistics()
 
 
-def summary_statistics_similarity(settings: List[Settings], transformation: Transformation, reference: Reference):
+def summary_statistics_similarity(settings: List[Settings], trans: Transformation, ref: Reference):
     checkers: List[Checker] = []
     for some_settings in settings:
-        checkers.append(SimilarityChecker(some_settings, transformation, reference))
+        checkers.append(SimilarityChecker(some_settings, trans, ref))
     collect_overall_statistics(checkers)
 
 
-def summary_statistics(settings: List[Settings], transformation: Transformation, reference: Reference):
-    summary_statistics_consistency(settings, transformation)
-    summary_statistics_fixes_correctness(settings, transformation)
+def summary_statistics(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference):
+    summary_statistics_consistency(settings, trans)
+    summary_statistics_fixes_correctness(settings, trans, fixes_ref)
     summary_statistics_program_correctness(settings)
-    summary_statistics_similarity(settings, transformation, reference)
+    summary_statistics_similarity(settings, trans, sim_ref)
 
 
 def delete_results(folders: List[str], settings: Settings, extensions: List[str]):
@@ -144,10 +145,10 @@ def copy_cached_results(settings: Settings, new_settings: Settings, extensions: 
     copy_results(['cached'], settings, new_settings, extensions)
 
 
-def delete_consistency_results(settings: List[Settings], extensions: List[str], transformation: Transformation):
+def delete_consistency_results(settings: List[Settings], extensions: List[str], trans: Transformation):
     for some_settings in settings:
         delete_results(['consistent', 'inconsistent', 'unknown'], some_settings, extensions)
-        consistency_checker: ConsistencyChecker = ConsistencyChecker(some_settings, transformation)
+        consistency_checker: ConsistencyChecker = ConsistencyChecker(some_settings, trans)
         consistency_checker.delete_all_statistics()
 
 
@@ -155,14 +156,14 @@ def rename_consistency_results(settings: Settings, extensions: [str]):
     rename_results(['consistent', 'inconsistent', 'unknown'], settings, extensions)
 
 
-def delete_correctness_results(settings: List[Settings], extensions: List[str], transformation: Transformation):
+def delete_correctness_results(settings: List[Settings], extensions: List[str], trans: Transformation, ref: Reference):
     for some_settings in settings:
         delete_results(['correct', 'incorrect', 'no_program'], some_settings, extensions)
         if '.py' in extensions:
             program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(some_settings)
             program_correctness_checker.delete_all_statistics()
         if '.txt' in extensions:
-            fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(some_settings, transformation)
+            fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(some_settings, trans, ref)
             fixes_correctness_checker.delete_all_statistics()
 
 
@@ -170,18 +171,19 @@ def rename_correctness_results(settings: Settings, new_settings: Settings):
     rename_results(['correct', 'incorrect'], settings, new_settings)
 
 
-def delete_similarity_results(settings: List[Settings], transformation: Transformation, reference: Reference):
+def delete_similarity_results(settings: List[Settings], trans: Transformation, ref: Reference):
     for some_settings in settings:
-        similarity_checker: SimilarityChecker = SimilarityChecker(some_settings, transformation, reference)
+        similarity_checker: SimilarityChecker = SimilarityChecker(some_settings, trans, ref)
         similarity_checker.delete_results()
         similarity_checker.delete_all_statistics()
 
 
-def delete_all_results(settings: List[Settings], extensions: List[str], trans: Transformation, reference: Reference):
+def delete_all_results(settings: List[Settings], extensions: List[str], trans: Transformation, fixes_ref: Reference,
+                       sim_ref: Reference):
     delete_cached_results(settings, extensions)
     delete_consistency_results(settings, extensions, trans)
-    delete_correctness_results(settings, extensions, trans)
-    delete_similarity_results(settings, trans, reference)
+    delete_correctness_results(settings, extensions, trans, fixes_ref)
+    delete_similarity_results(settings, trans, sim_ref)
 
 
 def main():
@@ -234,17 +236,18 @@ def main():
 
     human_solution: Reference = Reference.MANUALLY_WRITTEN_SOLUTION
     buggy_program: Reference = Reference.BUGGY_PROGRAM
+    llm_fixed_program: Reference = Reference.LLM_FIXED_PROGRAM
 
-    run_and_check(all_settings_35 + all_settings_4, insert_print, buggy_program)
+    run_and_check(all_settings_35 + all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program)
 
-    summary_statistics(all_settings_35, insert_print, buggy_program)
-    summary_statistics(all_settings_4, insert_print, buggy_program)
+    summary_statistics(all_settings_35, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program)
+    summary_statistics(all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program)
 
-    merged_statistics(all_settings_35, insert_print, buggy_program, minimal=False)
-    merged_statistics(all_settings_4, insert_print, buggy_program, minimal=False)
+    merged_statistics(all_settings_35, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program, minimal=False)
+    merged_statistics(all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program, minimal=False)
 
-    merged_statistics(all_settings_35, insert_print, buggy_program, minimal=True)
-    merged_statistics(all_settings_4, insert_print, buggy_program, minimal=True)
+    merged_statistics(all_settings_35, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program, minimal=True)
+    merged_statistics(all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program, minimal=True)
 
     incremental: [Settings] = [program_fixes_incremental_35, program_fixes_incremental_4]
     check_similarity(incremental, insert_print, human_solution)

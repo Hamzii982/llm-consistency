@@ -4,6 +4,7 @@ from typing import List
 from src.checker.CorrectnessChecker import CorrectnessChecker
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
+from src.checker.Reference import Reference
 from src.checker.statistics.Constants import Consts
 from src.checker.statistics.FixesCorrectnessStatistics import FixesCorrectnessStatistics
 from src.fixes.Fix import Fix
@@ -19,15 +20,17 @@ from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixe
 
 class FixesCorrectnessChecker(CorrectnessChecker):
 
-    def __init__(self, settings: Settings, transformation: Transformation):
+    def __init__(self, settings: Settings, transformation: Transformation, reference: Reference):
         super().__init__(settings)
         self.tran = transformation
+        self.reference = reference
 
     def type(self) -> str:
-        return 'fixes_correctness'
+        return 'fixes_correctness_' + str(self.reference)
 
     def check_program(self, program_path: str):
-        print(str(self.settings) + ': checking the correctness of the LLM fixes for the buggy program: ' + program_path)
+        print(str(self.settings) + ': checking the correctness of the LLM fixes for the buggy program: ' + program_path
+              + ' with respect to ' + str(self.reference))
 
         buggy_program_name = get_buggy_program_name(program_path)
         results_folders = self.program_to_results[program_path]

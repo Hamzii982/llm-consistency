@@ -29,7 +29,7 @@ class FixTest(TestCase):
     def test_replace_range(self):
         self.assertRaises(InvalidFixError, self.factory.create, 6,
                           "replace \"range(len(S)) with \"range(len(S) // 2) because "
-                          "only have of the elements are relevant", True)
+                          "only half of the elements are relevant", True)
 
     def test_replace_conditional(self):
         self.factory.create(10, "replace \"c += b[i]\" with \"c += b[i] if i < m else \"\" because otherwise the array "
