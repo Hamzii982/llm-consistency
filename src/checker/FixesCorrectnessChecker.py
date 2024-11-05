@@ -28,6 +28,9 @@ class FixesCorrectnessChecker(CorrectnessChecker):
     def type(self) -> str:
         return 'fixes_correctness_' + str(self.reference)
 
+    def reference_folder(self) -> str:
+        return str(self.reference)
+
     def check_program(self, program_path: str):
         print(str(self.settings) + ': checking the correctness of the LLM fixes for the buggy program: ' + program_path
               + ' with respect to ' + str(self.reference))
