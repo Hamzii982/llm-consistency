@@ -12,7 +12,7 @@ from src.fixes.InvalidFixError import InvalidFixError
 from src.fixes.executable.Program import Program
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
-from src.utils.CheckerUtils import already_validated, record_result, count_results, no_program
+from src.utils.CheckerUtils import already_validated, record_result, count_results, no_program, get_testcases
 from src.utils.FileUtils import name_without_extension, get_file_content
 from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixes_path, get_fixes, get_cached_program, \
     as_comment, get_buggy_program_path
@@ -105,7 +105,34 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                      actual_output=program_with_fixes)
 
     def validate_fixes_against_test_cases(self, fixes: List[Fix], initial_program_path: str) -> CorrectnessResult:
-        pass
+        initial_program = get_file_content(initial_program_path, remove_final_comments=True)
+
+        stmt = None
+        if self.tran.name() in initial_program_path:
+            stmt = self.tran.get_changes(initial_program_path)
+        actual_fixed_program: Program = Program(initial_program, stmt)
+        error_message: str = ''
+        for fix in fixes:
+            try:
+                fix.apply_to_program(actual_fixed_program)
+            except InvalidFixError as e:
+                error_message += 'The fix ' + str(fix) + ' is incorrect: ' + e.hint + '\n'
+
+        if error_message != '':
+            return CorrectnessResult(CorrectnessStatus.INCORRECT, explanation=error_message)
+
+        program_with_fixes: str = str(actual_fixed_program)
+        try:
+            actual_fixed_program.check()
+        except InvalidFixError as e:
+            return CorrectnessResult(CorrectnessStatus.INCORRECT,
+                                     explanation='The resulting program is syntactically incorrect:\n' +
+                                                 program_with_fixes + ' ' + e.hint)
+
+        program_with_fixes = actual_fixed_program.format()
+
+        problem_path = os.path.dirname(initial_program_path)
+        testcases: List = get_testcases(problem_path)
 
     def check_fixes(self, program_path: str, fixes_path: str, initial_program_path: str, fixed_program: str):
         correct, incorrect, no_program_folder = self.program_to_results[program_path]

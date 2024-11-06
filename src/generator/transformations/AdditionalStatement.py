@@ -1,10 +1,11 @@
 from _ast import AST
 from abc import ABC
+from typing import Optional
 
 
 class AdditionalStatement(ABC):
 
-    def __init__(self, stmt: str, lineno: int, colno: int, program_ast: AST | None = None):
+    def __init__(self, stmt: str, lineno: int, colno: int, program_ast: Optional[AST] = None):
         self.stmt = stmt
         self.lineno = lineno
         self.colno = colno

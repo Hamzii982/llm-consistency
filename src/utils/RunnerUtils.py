@@ -1,12 +1,13 @@
 import re
 import os
-from typing import List
+import time
+from typing import List, Optional
 
 from src.fixes.Fix import Fix
 from src.fixes.FixesFactory import FixesFactory
 from src.fixes.InvalidFixError import InvalidFixError
 from src.runner.Settings import Settings
-from src.utils.FileUtils import index_start_driver_code, name_without_extension, get_file_content
+from src.utils.FileUtils import index_start_driver_code, name_without_extension, get_file_content, write_and_format
 
 
 def get_test_driver(program_path: str) -> str:
@@ -115,3 +116,25 @@ def as_comment(result: str) -> str:
 
 def as_string(fixes: List[Fix]) -> str:
     return '\n'.join([str(fix) for fix in fixes])
+
+
+def cache_results(program_path: str, program: str, fixes: Optional[List[Fix]], buggy_program_name: str,
+                  settings: Settings):
+    cache_program(program_path, program, buggy_program_name, settings)
+    cache_fixes(program_path, fixes, buggy_program_name, settings)
+
+
+def cache_program(program_path: str, program: str, buggy_program_name: str, settings: Settings):
+    fixed_program_path = get_llm_fixed_program_path(program_path, settings, buggy_program_name)
+    write_and_format(fixed_program_path, program)
+    with open(fixed_program_path, 'a') as cached_program:
+        today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
+        cached_program.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))
+
+
+def cache_fixes(program_path: str, fixes: Optional[List[Fix]], buggy_program_name: str, settings: Settings):
+    if fixes is not None:
+        with open(get_fixes_path(program_path, settings, buggy_program_name), 'w') as cached_fixes:
+            cached_fixes.write(as_string(fixes))
+            today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
+            cached_fixes.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))

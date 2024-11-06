@@ -4,7 +4,7 @@ import os
 import re
 
 from ast import Call, Name, Load, Expr, For, While, If, Return, Break, Continue
-from typing import List
+from typing import List, Optional
 
 from sortedcontainers import SortedSet
 
@@ -60,7 +60,7 @@ class InsertPrint(Transformation):
         return False
 
     @staticmethod
-    def is_within_scope(node_with_parents, local_var: Name, stmt: Expr or None) -> bool:
+    def is_within_scope(node_with_parents, local_var: Name, stmt: Optional[Expr]) -> bool:
         if local_var.lineno < stmt.lineno:  # defined before usage
             if local_var.col_offset <= stmt.col_offset:  # defined within this or the outers scope
                 parent = get_node(node_with_parents, local_var).parent
@@ -69,7 +69,7 @@ class InsertPrint(Transformation):
         return False
 
     def insert_all(self, program_ast, node_with_parents, start_node, body, var, folder, file, orelse=False,
-                   local_var=None):
+                   local_var: Optional[Name] = None):
         stmt = None
         index = 0
         for index, stmt in enumerate(body):
@@ -99,7 +99,8 @@ class InsertPrint(Transformation):
                          as_comment('Line ' + str(inserted_print.lineno) + ', column ' + str(inserted_print.colno) +
                                     ': inserted ' + inserted_print.stmt))
 
-    def insert_print(self, program_ast, node_with_parents, fun, var_name: str, folder: str, local_var: Name = None):
+    def insert_print(self, program_ast, node_with_parents, fun, var_name: str, folder: str,
+                     local_var: Optional[Name] = None):
         file_name = 'buggy_print_' + var_name + '_'
         if local_var is not None:
             self.insert_all(program_ast, node_with_parents, fun, fun.body, var_name, folder, file_name,

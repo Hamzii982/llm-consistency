@@ -1,5 +1,6 @@
 import ast
 from _ast import Return, Assign, AugAssign, Expr, Call, Attribute, Name, If, For
+from typing import Optional
 
 from src.fixes.executable.ExecutableFix import ExecutableFix
 from src.fixes.executable.Create import Create
@@ -103,7 +104,7 @@ class FixesFactory:
         result = self.remove_quotes(llm_fix, '\"')
         return self.remove_quotes(result, '\'')
 
-    def check_create(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
+    def check_create(self, lineno: int, fix: str, explanation: str) -> (Optional[ExecutableFix], str):
         stmt_with_indentation = fix.replace('create new line and add ', '')
         stmt = stmt_with_indentation.lstrip()
         indentation = stmt_with_indentation[0:stmt_with_indentation.index(stmt)]
@@ -112,7 +113,7 @@ class FixesFactory:
         return None, 'after add should follow exactly one Python statement with indentation; for multiple ' \
                      'statements please use separate <create>s'
 
-    def check_replace(self, lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
+    def check_replace(self, lineno: int, fix: str, explanation: str) -> (Optional[ExecutableFix], str):
         replacement = fix.replace('replace ', '').lstrip()
         try:
             hint = 'after replace should follow exactly one Python statement with indentation; for multiple ' \
@@ -139,13 +140,13 @@ class FixesFactory:
             return None, 'please add ' + str(Keyword.WITH)
 
     @staticmethod
-    def check_remove(lineno: int, fix: str, explanation: str) -> (ExecutableFix | None, str):
+    def check_remove(lineno: int, fix: str, explanation: str) -> (Optional[ExecutableFix], str):
         removal = fix.replace('remove entirely', '').lstrip()
         if removal == '':
             return Remove(lineno, fix, explanation), ''
         return None, 'only entire lines can be removed'
 
-    def check_grammar(self, lineno: int, llm_fix: str) -> (ExecutableFix | None, str):
+    def check_grammar(self, lineno: int, llm_fix: str) -> (Optional[ExecutableFix], str):
 
         if str(Keyword.BECAUSE) not in llm_fix:
             return None, 'the explanation is missing'

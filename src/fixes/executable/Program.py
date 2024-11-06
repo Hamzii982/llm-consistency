@@ -1,6 +1,6 @@
 import ast
 import os
-from typing import List
+from typing import List, Optional
 
 from src.fixes.InvalidFixError import InvalidFixError
 from src.fixes.executable.ProgramLine import ProgramLine
@@ -11,7 +11,7 @@ from src.utils.FileUtils import write_and_format, get_file_content, delete_file
 
 class Program:
 
-    def __init__(self, program: str, additional_stmt: AdditionalStatement = None):
+    def __init__(self, program: str, additional_stmt: Optional[AdditionalStatement] = None):
         self.program_lines: List[ProgramLine] = []
         lines = program.split('\n')
         test_driver = False

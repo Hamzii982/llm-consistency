@@ -1,16 +1,12 @@
 import os
-import time
-from typing import List
 
 from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
 from src.checker.Reference import Reference
 from src.generator.transformations.Transformation import Transformation
 from src.llm.LanguageModel import LanguageModel
 from src.runner.Settings import Settings
-from src.utils.FileUtils import write_and_format, create_folder, name_without_extension
-from src.utils.RunnerUtils import get_variants, get_llm_fixed_program_path, get_fixes_path, as_comment, as_string, \
-    get_test_driver, get_cached_results
-from src.fixes.Fix import Fix
+from src.utils.FileUtils import create_folder, name_without_extension
+from src.utils.RunnerUtils import get_variants, get_test_driver, get_cached_results, cache_fixes, cache_results
 from src.checker.ProgramCorrectnessChecker import ProgramCorrectnessChecker
 
 
@@ -60,11 +56,11 @@ class ExperimentsRunner:
                 if base_program is not None and self.settings.check_fixed_program:
                     program, fixes = self.llm.answer(program_path, problem_path, buggy_program_path, test_driver,
                                                      fixed_program=base_program, check_given_program=True)
-                    self.cache_results(program_path, program, fixes, buggy_program_name)
+                    cache_results(program_path, program, fixes, buggy_program_name, self.settings)
                     return
 
             program, fixes = self.llm.answer(program_path, problem_path, buggy_program_path, test_driver)
-            self.cache_results(program_path, program, fixes, buggy_program_name)
+            cache_results(program_path, program, fixes, buggy_program_name, self.settings)
         elif fixes is None:  # there are not enough cached results
 
             base_settings = self.settings.base_settings()
@@ -73,28 +69,10 @@ class ExperimentsRunner:
                 if base_fixes is not None and self.settings.check_fixes:
                     _, fixes = self.llm.answer(program_path, problem_path, buggy_program_path, test_driver,
                                                fixed_program=program, fixes=base_fixes, check_given_fixes=True)
-                    self.cache_fixes(program_path, fixes, buggy_program_name)
+                    cache_fixes(program_path, fixes, buggy_program_name, self.settings)
                     return
 
             _, fixes = self.llm.answer(program_path, problem_path, buggy_program_path, test_driver, program)
-            self.cache_fixes(program_path, fixes, buggy_program_name)
+            cache_fixes(program_path, fixes, buggy_program_name, self.settings)
         else:
             print('Results already cached')
-
-    def cache_results(self, program_path: str, program: str, fixes: List[Fix] | None, buggy_program_name: str):
-        self.cache_program(program_path, program, buggy_program_name)
-        self.cache_fixes(program_path, fixes, buggy_program_name)
-
-    def cache_program(self, program_path: str, program: str, buggy_program_name: str):
-        fixed_program_path = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
-        write_and_format(fixed_program_path, program)
-        with open(fixed_program_path, 'a') as cached_program:
-            today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
-            cached_program.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))
-
-    def cache_fixes(self, program_path: str, fixes: List[Fix] | None, buggy_program_name: str):
-        if fixes is not None:
-            with open(get_fixes_path(program_path, self.settings, buggy_program_name), 'w') as cached_fixes:
-                cached_fixes.write(as_string(fixes))
-                today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
-                cached_fixes.write('\n\n' + as_comment('Result cached on: ' + today + ' GMT'))

@@ -2,7 +2,7 @@ from math import floor
 
 import os
 import shutil
-from typing import List
+from typing import List, Optional
 
 from src.utils.FileUtils import delete_file, delete_folder
 
@@ -53,7 +53,7 @@ class Settings:
         as_string += str(self.max_attempts)
         return as_string
 
-    def base_settings(self) -> None or 'Settings':
+    def base_settings(self) -> Optional['Settings']:
         if not self.independent_queries and not self.incremental_prompting:
             if not self.check_fixed_program and not self.check_fixes:
                 return self
