@@ -1,4 +1,5 @@
 from abc import ABC
+from typing import Optional
 
 from src.fixes.executable.Program import Program
 
@@ -21,5 +22,5 @@ class Fix(ABC):
     def __hash__(self):
         return self.lineno.__hash__() + self.text.__hash__()
 
-    def apply_to_program(self, buggy_program: Program, fixed_program: Program):
+    def apply_to_program(self, buggy_program: Program, fixed_program: Optional[Program] = None):
         pass

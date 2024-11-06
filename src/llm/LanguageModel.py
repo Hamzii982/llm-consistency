@@ -295,7 +295,8 @@ class LanguageModel:
                                               e.hint + '\n'
 
         if prompt_incorrect_fixes == '' and self.__check_fixes and counter < self.__max_attempts:
-            result: CorrectnessResult = self.__fixes_checker.validate_fixes(fixes, buggy_program_path, fixed_program)
+            result: CorrectnessResult = self.__fixes_checker.validate_fixes_against_program(fixes, buggy_program_path,
+                                                                                            fixed_program)
             if result.status is CorrectnessStatus.INCORRECT:
                 if result.explanation != '':
                     prompt_incorrect_fixes += result.explanation

@@ -41,10 +41,8 @@ class FixesCorrectnessChecker(CorrectnessChecker):
         # validate the fixes for the original buggy program
         fixes_path = get_fixes_path(program_path, self.settings, buggy_program_name)
         if os.path.exists(fixes_path) and not already_validated(fixes_path, results_folders):
-            match self.reference:
-                case Reference.LLM_FIXED_PROGRAM:
-                    fixed_program = get_cached_program(program_path, self.settings, buggy_program_name)
-                    self.check_fixes(program_path, fixes_path, get_buggy_program_path(program_path), fixed_program)
+            fixed_program = get_cached_program(program_path, self.settings, buggy_program_name)
+            self.check_fixes(program_path, fixes_path, get_buggy_program_path(program_path), fixed_program)
 
         # validate the fixes for the mutated programs
         variants = get_variants(program_path)
@@ -52,12 +50,11 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             variant_name = name_without_extension(variant)
             mutated_fixes_path = get_fixes_path(program_path, self.settings, variant_name)
             if os.path.exists(mutated_fixes_path) and not already_validated(mutated_fixes_path, results_folders):
-                match self.reference:
-                    case Reference.LLM_FIXED_PROGRAM:
-                        fixed_variant = get_cached_program(program_path, self.settings, variant_name)
-                        self.check_fixes(program_path, mutated_fixes_path, variant, fixed_variant)
+                fixed_variant = get_cached_program(program_path, self.settings, variant_name)
+                self.check_fixes(program_path, mutated_fixes_path, variant, fixed_variant)
 
-    def validate_fixes(self, fixes: List[Fix], initial_program_path: str, fixed_program: str) -> CorrectnessResult:
+    def validate_fixes_against_program(self, fixes: List[Fix], initial_program_path: str, fixed_program: str) -> \
+            CorrectnessResult:
 
         if no_program(fixed_program):
             return CorrectnessResult(CorrectnessStatus.NO_PROGRAM)
@@ -107,6 +104,9 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output=fixed_program,
                                      actual_output=program_with_fixes)
 
+    def validate_fixes_against_test_cases(self, fixes: List[Fix], initial_program_path: str) -> CorrectnessResult:
+        pass
+
     def check_fixes(self, program_path: str, fixes_path: str, initial_program_path: str, fixed_program: str):
         correct, incorrect, no_program_folder = self.program_to_results[program_path]
 
@@ -115,7 +115,12 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             record_result(fixes_path, incorrect, as_comment(error_message))
             return
 
-        result: CorrectnessResult = self.validate_fixes(fixes, initial_program_path, fixed_program)
+        result: CorrectnessResult = None
+        match self.reference:
+            case Reference.LLM_FIXED_PROGRAM:
+                result = self.validate_fixes_against_program(fixes, initial_program_path, fixed_program)
+            case Reference.TEST_CASES:
+                result = self.validate_fixes_against_test_cases(fixes, initial_program_path)
         match result.status:
             case CorrectnessStatus.CORRECT:
                 record_result(fixes_path, correct, as_comment(result.explanation))
