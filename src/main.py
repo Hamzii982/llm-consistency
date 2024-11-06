@@ -24,9 +24,9 @@ def generate(generator: VariantGenerator):
     generator.generate_all()
 
 
-def run(settings: List[Settings], trans: Transformation):
+def run(settings: List[Settings], trans: Transformation, ref: Reference):
     for some_settings in settings:
-        runner: ExperimentsRunner = ExperimentsRunner(some_settings, trans)
+        runner: ExperimentsRunner = ExperimentsRunner(some_settings, trans, ref)
         runner.run_all()
 
 
@@ -66,7 +66,7 @@ def check(settings: List[Settings], trans: Transformation, fixes_ref: Reference,
 
 
 def run_and_check(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference):
-    run(settings, trans)
+    run(settings, trans, fixes_ref)
     check(settings, trans, fixes_ref, sim_ref)
 
 
