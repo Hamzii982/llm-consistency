@@ -24,7 +24,7 @@ class VariantGenerator:
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
             print('Generating variants for problem: ' + problem)
             counter = 0
-            for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+            for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
                 print('Program: ' + program)
                 number = self.generate_variants(program)
                 print('Finished generating %d variants for program: %s\n' % (number, program))
