@@ -96,16 +96,17 @@ def summary_statistics_program_correctness(settings: List[Settings]):
     collect_overall_statistics(checkers)
 
 
-def merged_statistics(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference,
+def merged_statistics(settings: List[Settings], trans: Transformation, fixes_refs: List[Reference], sim_ref: Reference,
                       minimal: bool):
-    checkers: List[Checker] = []
-    for some_settings in settings:
-        checkers.append(ProgramCorrectnessChecker(some_settings))
-        checkers.append(FixesCorrectnessChecker(some_settings, trans, fixes_ref))
-        checkers.append(ConsistencyChecker(some_settings, trans))
-        checkers.append(SimilarityChecker(some_settings, trans, sim_ref))
-    overview: Overview = Overview(checkers, minimal)
-    overview.collect_statistics()
+    for fixes_ref in fixes_refs:
+        checkers: List[Checker] = []
+        for some_settings in settings:
+            checkers.append(ProgramCorrectnessChecker(some_settings))
+            checkers.append(FixesCorrectnessChecker(some_settings, trans, fixes_ref))
+            checkers.append(ConsistencyChecker(some_settings, trans))
+            checkers.append(SimilarityChecker(some_settings, trans, sim_ref))
+        overview: Overview = Overview(checkers, minimal, fixes_ref)
+        overview.collect_statistics()
 
 
 def summary_statistics_similarity(settings: List[Settings], trans: Transformation, ref: Reference):
@@ -115,11 +116,13 @@ def summary_statistics_similarity(settings: List[Settings], trans: Transformatio
     collect_overall_statistics(checkers)
 
 
-def summary_statistics(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference):
-    summary_statistics_consistency(settings, trans)
-    summary_statistics_fixes_correctness(settings, trans, fixes_ref)
-    summary_statistics_program_correctness(settings)
-    summary_statistics_similarity(settings, trans, sim_ref)
+def summary_statistics(settings: List[Settings], trans: Transformation, fixes_refs: List[Reference],
+                       sim_ref: Reference):
+    for fixes_ref in fixes_refs:
+        summary_statistics_consistency(settings, trans)
+        summary_statistics_fixes_correctness(settings, trans, fixes_ref)
+        summary_statistics_program_correctness(settings)
+        summary_statistics_similarity(settings, trans, sim_ref)
 
 
 def delete_results(folders: List[str], settings: Settings, extensions: List[str]):
@@ -196,7 +199,7 @@ def delete_all_results(settings: List[Settings], extensions: List[str], trans: T
 def main():
     insert_print: Transformation = InsertPrint()
     generator: VariantGenerator = VariantGenerator([insert_print])
-    #generate(generator)
+    generate(generator)
 
     base_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
                                  percentage_for_validation=0, check_fixes=False, max_attempts=1)
@@ -250,14 +253,14 @@ def main():
 
     run_and_check(all_settings_35 + all_settings_4, insert_print, [llm_fixed_program, test_cases], [buggy_program])
 
-    summary_statistics(all_settings_35, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program)
-    summary_statistics(all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program)
+    summary_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases], buggy_program)
+    summary_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases], buggy_program)
 
-    merged_statistics(all_settings_35, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program, minimal=False)
-    merged_statistics(all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program, minimal=False)
+    merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=False)
+    merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=False)
 
-    merged_statistics(all_settings_35, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program, minimal=True)
-    merged_statistics(all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program, minimal=True)
+    merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=True)
+    merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=True)
 
     incremental: [Settings] = [program_fixes_incremental_35, program_fixes_incremental_4]
     check_similarity(incremental, insert_print, [human_solution])

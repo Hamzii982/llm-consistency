@@ -3,6 +3,7 @@ import os
 from typing import List, Dict
 
 from src.checker.Checker import Checker
+from src.checker.Reference import Reference
 from src.checker.statistics.Constants import Consts
 from src.checker.statistics.Statistics import Statistics
 from src.runner.Settings import Settings
@@ -12,10 +13,11 @@ from src.utils.StatisticsUtils import summary, merge, sorted_programs
 
 class Overview:
 
-    def __init__(self, checkers: List[Checker], minimal: bool):
+    def __init__(self, checkers: List[Checker], minimal: bool, ref: Reference):
         self.checkers = checkers
         self.llm_model = self.checkers[0].settings.llm_model
         self.minimal = minimal
+        self.ref = ref
 
         # all the checkers should be for the same LLM model
         for checker in self.checkers:
@@ -23,9 +25,9 @@ class Overview:
 
     def collect_statistics(self):
         if self.minimal:
-            results_file_name = 'statistical_results_%s_min.csv' % self.llm_model
+            results_file_name = 'statistical_results_%s_%s_min.csv' % (self.ref, self.llm_model)
         else:
-            results_file_name = 'statistical_results_%s.csv' % self.llm_model
+            results_file_name = 'statistical_results_%s_%s.csv' % (self.ref, self.llm_model)
         with open(results_file_name, 'w') as csv_file:
             writer = csv.writer(csv_file)
             first = True

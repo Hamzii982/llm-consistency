@@ -117,5 +117,6 @@ class Statistics(ABC):
         for key in self.sum_keys:
             self.data[key] = sum(self.not_nan_values([s.data[key] for s in statistics]))
         for key in self.mean_keys:
-            self.data[key] = mean(self.not_nan_values([s.data[key] for s in statistics]))
+            non_nan = self.not_nan_values([s.data[key] for s in statistics])
+            self.data[key] = mean(non_nan) if len(non_nan) > 0 else float('nan')
         self.already_computed_summary = True
