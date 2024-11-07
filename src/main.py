@@ -196,7 +196,7 @@ def delete_all_results(settings: List[Settings], extensions: List[str], trans: T
 def main():
     insert_print: Transformation = InsertPrint()
     generator: VariantGenerator = VariantGenerator([insert_print])
-    generate(generator)
+    #generate(generator)
 
     base_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
                                  percentage_for_validation=0, check_fixes=False, max_attempts=1)
@@ -246,7 +246,7 @@ def main():
     llm_fixed_program: Reference = Reference.LLM_FIXED_PROGRAM
     test_cases: Reference = Reference.TEST_CASES
 
-    delete_correctness_results(all_settings_35 + all_settings_4, ['.txt'], insert_print, test_cases)
+    #delete_correctness_results(all_settings_35 + all_settings_4, ['.txt'], insert_print, test_cases)
 
     run_and_check(all_settings_35 + all_settings_4, insert_print, [llm_fixed_program, test_cases], [buggy_program])
 
