@@ -9,7 +9,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Transformation import Transformation
 from src.runner.Settings import Settings
 from src.utils.FileUtils import name_without_extension, get_file_content
-from src.utils.RunnerUtils import get_llm_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
+from src.utils.RunnerUtils import get_fixed_program_path, as_comment, get_buggy_program_name, get_fixed_variants, \
     llm_fixed_program_path, get_variants, get_buggy_program_path
 from src.utils.CheckerUtils import get_edit_distance, already_validated, get_fixed_program_path, \
     already_has_edit_distance
@@ -42,7 +42,7 @@ class SimilarityChecker(Checker):
         # validate the fixed mutated programs
         variants = get_variants(program_path)
         for variant in variants:
-            fixed_variant = get_llm_fixed_program_path(program_path, self.settings, name_without_extension(variant))
+            fixed_variant = get_fixed_program_path(program_path, self.settings, name_without_extension(variant))
             match self.reference:
                 case Reference.MANUALLY_WRITTEN_SOLUTION:
                     try:
@@ -100,7 +100,7 @@ class SimilarityChecker(Checker):
         stats.data[Consts.TESTED_PROGS] = len([fixed_variant for fixed_variant in fixed_variants if
                                                already_validated(fixed_variant, [cached_folder])])
         buggy_program_name = get_buggy_program_name(program_path)
-        fixed_program = get_llm_fixed_program_path(program_path, self.settings, buggy_program_name)
+        fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
         if already_validated(fixed_program, [cached_folder]):
             stats.data[Consts.TESTED_PROGS] += 1
             stats.data[Consts.DISTANCE_PROG] = get_edit_distance(fixed_program, self.reference)

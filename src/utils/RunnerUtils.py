@@ -23,19 +23,25 @@ def is_test_driver(program_code: str) -> bool:
     return index == 0
 
 
-def get_llm_fixed_program_path(program_path: str, settings: Settings, buggy_program_name: str) -> str:
-    return os.path.join(program_path, 'cached', str(settings) + '_' + buggy_program_name + '_' + 'fixed.py')
+def get_fixed_program_path(program_path: str, settings: Settings, buggy_program_name: str,
+                           applied_fixes: bool = False) -> str:
+    fixed_program_name = str(settings) + '_' + buggy_program_name + '_'
+    if applied_fixes:
+        fixed_program_name += 'applied_fixes.py'
+    else:
+        fixed_program_name += 'fixed.py'
+    return os.path.join(program_path, 'cached', fixed_program_name)
 
 
 def llm_fixed_program_path(program_path: str, settings: Settings) -> str:
     buggy_program_path = get_buggy_program_path(program_path)
     buggy_program_name = name_without_extension(buggy_program_path)
-    return get_llm_fixed_program_path(program_path, settings, buggy_program_name)
+    return get_fixed_program_path(program_path, settings, buggy_program_name)
 
 
 def get_fixed_variants(program_path: str, settings: Settings) -> List:
     variants = get_variants(program_path)
-    return [get_llm_fixed_program_path(program_path, settings, name_without_extension(variant)) for variant in variants]
+    return [get_fixed_program_path(program_path, settings, name_without_extension(variant)) for variant in variants]
 
 
 def get_buggy_program_name(program_path: str) -> str:
@@ -43,18 +49,18 @@ def get_buggy_program_name(program_path: str) -> str:
     return name_without_extension(buggy_program_path)
 
 
-def get_cached_program(program_path: str, settings: Settings, buggy_program_name: str) -> str | None:
-    fixed_program_path = get_llm_fixed_program_path(program_path, settings, buggy_program_name)
+def get_cached_program(program_path: str, settings: Settings, buggy_program_name: str) -> Optional[str]:
+    fixed_program_path = get_fixed_program_path(program_path, settings, buggy_program_name)
     return get_file_content(fixed_program_path)
 
 
-def get_cached_fixes(program_path: str, settings: Settings, buggy_program_name: str) -> List[Fix] | None:
+def get_cached_fixes(program_path: str, settings: Settings, buggy_program_name: str) -> Optional[List[Fix]]:
     fixes_path = get_fixes_path(program_path, settings, buggy_program_name)
     cached_fixes, _ = get_fixes(fixes_path)
     return cached_fixes
 
 
-def get_fixes(fixes_path: str, check_fixes=False) -> (List[Fix] | None, str):
+def get_fixes(fixes_path: str, check_fixes=False) -> (Optional[List[Fix]], str):
     fixes_file_content = get_file_content(fixes_path)
     if fixes_file_content is None:
         return None, ''
@@ -62,7 +68,7 @@ def get_fixes(fixes_path: str, check_fixes=False) -> (List[Fix] | None, str):
 
 
 def get_cached_results(program_path: str, settings: Settings, buggy_program_name: str) -> \
-        (str | None, List[Fix] | None):
+        (Optional[str], Optional[List[Fix]]):
     fixed_program = get_cached_program(program_path, settings, buggy_program_name)
     fixes = get_cached_fixes(program_path, settings, buggy_program_name)
     return fixed_program, fixes
@@ -124,8 +130,9 @@ def cache_results(program_path: str, program: str, fixes: Optional[List[Fix]], b
     cache_fixes(program_path, fixes, buggy_program_name, settings)
 
 
-def cache_program(program_path: str, program: str, buggy_program_name: str, settings: Settings):
-    fixed_program_path = get_llm_fixed_program_path(program_path, settings, buggy_program_name)
+def cache_program(program_path: str, program: str, buggy_program_name: str, settings: Settings,
+                  applied_fixes: bool = False):
+    fixed_program_path = get_fixed_program_path(program_path, settings, buggy_program_name, applied_fixes)
     write_and_format(fixed_program_path, program)
     with open(fixed_program_path, 'a') as cached_program:
         today = time.strftime("%d/%m/%Y - %H:%M:%S", time.gmtime())
