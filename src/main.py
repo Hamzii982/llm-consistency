@@ -24,10 +24,11 @@ def generate(generator: VariantGenerator):
     generator.generate_all()
 
 
-def run(settings: List[Settings], trans: Transformation, ref: Reference):
-    for some_settings in settings:
-        runner: ExperimentsRunner = ExperimentsRunner(some_settings, trans, ref)
-        runner.run_all()
+def run(settings: List[Settings], trans: Transformation, refs: List[Reference]):
+    for ref in refs:
+        for some_settings in settings:
+            runner: ExperimentsRunner = ExperimentsRunner(some_settings, trans, ref)
+            runner.run_all()
 
 
 def check_consistency(settings: List[Settings], trans: Transformation):
@@ -44,30 +45,33 @@ def check_program_correctness(settings: List[Settings]):
         pc_checker.collect_statistics()
 
 
-def check_fixes_correctness(settings: List[Settings], trans: Transformation, ref: Reference):
-    for some_settings in settings:
-        fc_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(some_settings, trans, ref)
-        fc_checker.check_all()
-        fc_checker.collect_statistics()
+def check_fixes_correctness(settings: List[Settings], trans: Transformation, refs: List[Reference]):
+    for ref in refs:
+        for some_settings in settings:
+            fc_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(some_settings, trans, ref)
+            fc_checker.check_all()
+            fc_checker.collect_statistics()
 
 
-def check_similarity(settings: List[Settings], trans: Transformation, ref: Reference):
-    for some_settings in settings:
-        s_checker: SimilarityChecker = SimilarityChecker(some_settings, trans, ref)
-        s_checker.check_all()
-        s_checker.collect_statistics()
+def check_similarity(settings: List[Settings], trans: Transformation, refs: List[Reference]):
+    for ref in refs:
+        for some_settings in settings:
+            s_checker: SimilarityChecker = SimilarityChecker(some_settings, trans, ref)
+            s_checker.check_all()
+            s_checker.collect_statistics()
 
 
-def check(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference):
+def check(settings: List[Settings], trans: Transformation, fixes_refs: List[Reference], sim_refs: List[Reference]):
     check_program_correctness(settings)
-    check_fixes_correctness(settings, trans, fixes_ref)
+    check_fixes_correctness(settings, trans, fixes_refs)
     check_consistency(settings, trans)
-    check_similarity(settings, trans, sim_ref)
+    check_similarity(settings, trans, sim_refs)
 
 
-def run_and_check(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference):
-    run(settings, trans, fixes_ref)
-    check(settings, trans, fixes_ref, sim_ref)
+def run_and_check(settings: List[Settings], trans: Transformation, fixes_refs: List[Reference],
+                  sim_refs: List[Reference]):
+    run(settings, trans, fixes_refs)
+    check(settings, trans, fixes_refs, sim_refs)
 
 
 def summary_statistics_consistency(settings: List[Settings], trans: Transformation):
@@ -231,14 +235,15 @@ def main():
                                                      check_fixed_program=True, percentage_for_validation=0.5,
                                                      check_fixes=True, max_attempts=5)
 
-    all_settings_35: [Settings] = [base_35, program_35, fixes_35, program_fixes_35, program_fixes_incremental_35]
-    all_settings_4: [Settings] = [base_4, program_4, fixes_4, program_fixes_4, program_fixes_incremental_4]
+    all_settings_35: List[Settings] = [base_35, program_35, fixes_35, program_fixes_35, program_fixes_incremental_35]
+    all_settings_4: List[Settings] = [base_4, program_4, fixes_4, program_fixes_4, program_fixes_incremental_4]
 
     human_solution: Reference = Reference.MANUALLY_WRITTEN_SOLUTION
     buggy_program: Reference = Reference.BUGGY_PROGRAM
     llm_fixed_program: Reference = Reference.LLM_FIXED_PROGRAM
+    test_cases: Reference = Reference.TEST_CASES
 
-    run_and_check(all_settings_35 + all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program)
+    run_and_check(all_settings_35 + all_settings_4, insert_print, [llm_fixed_program, test_cases], [buggy_program])
 
     summary_statistics(all_settings_35, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program)
     summary_statistics(all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program)
@@ -250,7 +255,7 @@ def main():
     merged_statistics(all_settings_4, insert_print, fixes_ref=llm_fixed_program, sim_ref=buggy_program, minimal=True)
 
     incremental: [Settings] = [program_fixes_incremental_35, program_fixes_incremental_4]
-    check_similarity(incremental, insert_print, human_solution)
+    check_similarity(incremental, insert_print, [human_solution])
 
 
 if __name__ == '__main__':

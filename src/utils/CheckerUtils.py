@@ -3,7 +3,7 @@ import re
 import shutil
 import time
 from functools import cmp_to_key
-from typing import List
+from typing import List, Tuple
 
 from sortedcontainers import SortedSet
 
@@ -28,7 +28,7 @@ def record_result(file: str, folder: str, expected_output: str, explanation=''):
             updated_file.write('\n' + as_comment('Reason: ' + explanation))
 
 
-def get_fixed_program_path(program_path: str) -> str:
+def get_master_solution_path(program_path: str) -> str:
     return os.path.join(program_path, 'fixed.py')
 
 
@@ -63,7 +63,7 @@ def impossible(program_path: str) -> bool:
     return no_program(fixed_program)
 
 
-def get_testcases(problem_path: str) -> List:
+def get_testcases(problem_path: str) -> List[Tuple[str, str]]:
     testcases_path = os.path.join(problem_path, 'testcases')
     if os.path.isdir(testcases_path):
         inputs = SortedSet([f.path for f in os.scandir(testcases_path) if f.is_file() and '_inp.txt' in f.name],
