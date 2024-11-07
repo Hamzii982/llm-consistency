@@ -1,3 +1,4 @@
+import os
 from typing import List
 
 import openai
@@ -162,7 +163,9 @@ def rename_consistency_results(settings: Settings, extensions: [str]):
 
 def delete_correctness_results(settings: List[Settings], extensions: List[str], trans: Transformation, ref: Reference):
     for some_settings in settings:
-        delete_results(['correct', 'incorrect', 'no_program'], some_settings, extensions)
+        delete_results([os.path.join('correct', str(ref)),
+                        os.path.join('incorrect', str(ref)),
+                        os.path.join('no_program', str(ref))], some_settings, extensions)
         if '.py' in extensions:
             program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(some_settings)
             program_correctness_checker.delete_all_statistics()
@@ -242,6 +245,8 @@ def main():
     buggy_program: Reference = Reference.BUGGY_PROGRAM
     llm_fixed_program: Reference = Reference.LLM_FIXED_PROGRAM
     test_cases: Reference = Reference.TEST_CASES
+
+    delete_correctness_results(all_settings_35 + all_settings_4, ['.txt'], insert_print, test_cases)
 
     run_and_check(all_settings_35 + all_settings_4, insert_print, [llm_fixed_program, test_cases], [buggy_program])
 
