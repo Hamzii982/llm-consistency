@@ -8,7 +8,7 @@ include your OpenAI API key (required to interact with the LLMs via the API). Th
 ```
 python3 -m venv .venv
 source .venv/bin/activate
-pip3 install openai sortedcontainers
+pip3 install openai sortedcontainers Levenshtein
 export PYTHONPATH=$(pwd)
 cd src
 python3 main.py
