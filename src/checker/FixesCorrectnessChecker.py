@@ -105,6 +105,18 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                      actual_output=program_with_fixes)
 
     def validate_fixes_against_test_cases(self, program_path: str, fixes: List[Fix], initial_program_path: str):
+        buggy_program_name = get_buggy_program_name(program_path)
+        program_with_fixes_path = get_fixed_program_path(program_path, self.settings, buggy_program_name,
+                                                         applied_fixes=True)
+        results_folders = self.program_to_results[program_path]
+        problem_path = os.path.dirname(initial_program_path)
+        testcases: List = get_testcases(problem_path)
+
+        if os.path.isfile(program_with_fixes_path):  # already cached
+            if not already_validated( program_with_fixes_path, results_folders):
+                self.check_file(program_with_fixes_path, program_path, testcases)
+            return
+
         initial_program = get_file_content(initial_program_path, remove_final_comments=True)
 
         stmt = None
@@ -130,13 +142,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                                  program_with_fixes + ' ' + e.hint)
 
         program_with_fixes = actual_fixed_program.format()
-        buggy_program_name = get_buggy_program_name(program_path)
         cache_program(program_path, program_with_fixes, buggy_program_name, self.settings, applied_fixes=True)
-
-        program_with_fixes_path = get_fixed_program_path(program_path, self.settings, buggy_program_name,
-                                                         applied_fixes=True)
-        problem_path = os.path.dirname(initial_program_path)
-        testcases: List = get_testcases(problem_path)
         self.check_file(program_with_fixes_path, program_path, testcases)
 
     def check_fixes(self, program_path: str, fixes_path: str, initial_program_path: str, fixed_program: str):
