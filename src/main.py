@@ -21,11 +21,6 @@ from src.utils.CheckerUtils import collect_overall_statistics
 openai.api_key_path = 'api_key'
 
 
-def generate(generator: VariantGenerator):
-    generator.delete_all()
-    generator.generate_all()
-
-
 def run(settings: List[Settings], trans: Transformation, refs: List[Reference]):
     for ref in refs:
         for some_settings in settings:
@@ -201,7 +196,7 @@ def main():
     # insert_print: Transformation = InsertPrint()
     insert_print: Transformation = VariableRenaming()
     generator: VariantGenerator = VariantGenerator([insert_print])
-    generate(generator)
+    generator.generate_all()
 
     base_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
                                  percentage_for_validation=0, check_fixes=False, max_attempts=1)
@@ -250,8 +245,6 @@ def main():
     buggy_program: Reference = Reference.BUGGY_PROGRAM
     llm_fixed_program: Reference = Reference.LLM_FIXED_PROGRAM
     test_cases: Reference = Reference.TEST_CASES
-
-    #delete_correctness_results(all_settings_35 + all_settings_4, ['.txt'], insert_print, test_cases)
 
     run_and_check(all_settings_35 + all_settings_4, insert_print, [llm_fixed_program, test_cases], [buggy_program])
 
