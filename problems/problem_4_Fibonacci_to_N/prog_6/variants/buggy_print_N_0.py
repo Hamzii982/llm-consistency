@@ -1,4 +1,5 @@
 class Solution:
+
     def nFibonacci(self, N):
         print(N)
         A = []

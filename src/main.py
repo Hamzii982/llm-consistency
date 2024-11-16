@@ -9,6 +9,7 @@ from src.checker.Reference import Reference
 from src.checker.statistics.Overview import Overview
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
+from src.generator.transformations.VariableRenaming import VariableRenaming
 from src.generator.transformations.Transformation import Transformation
 from src.runner.ExperimentsRunner import ExperimentsRunner
 from src.runner.Settings import Settings
@@ -197,7 +198,8 @@ def delete_all_results(settings: List[Settings], extensions: List[str], trans: T
 
 
 def main():
-    insert_print: Transformation = InsertPrint()
+    # insert_print: Transformation = InsertPrint()
+    insert_print: Transformation = VariableRenaming()
     generator: VariantGenerator = VariantGenerator([insert_print])
     generate(generator)
 
