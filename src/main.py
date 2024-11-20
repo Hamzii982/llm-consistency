@@ -7,6 +7,7 @@ from src.checker.Checker import Checker
 from src.checker.FixesCorrectnessChecker import FixesCorrectnessChecker
 from src.checker.Reference import Reference
 from src.checker.statistics.Overview import Overview
+from src.generator.BenchmarkGenerator import BenchmarkGenerator
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
 from src.generator.transformations.Transformation import Transformation
@@ -192,6 +193,9 @@ def delete_all_results(settings: List[Settings], extensions: List[str], trans: T
 
 
 def main():
+    benchmark_generator = BenchmarkGenerator(10)
+    benchmark_generator.select()
+
     insert_print: Transformation = InsertPrint()
     generator: VariantGenerator = VariantGenerator([insert_print])
     generator.generate_all()
