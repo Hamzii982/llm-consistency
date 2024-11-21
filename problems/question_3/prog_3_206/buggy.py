@@ -5,3 +5,7 @@ def remove_extras(lst):
         if i not in result:
             result = result + [i]
     return result
+
+
+# Driver Code Starts
+# Driver Code Ends

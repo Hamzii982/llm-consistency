@@ -1,7 +1,9 @@
 import os
 import random
+import shutil
 from random import sample
 
+from src.utils.DriverCode import DriverCode
 from src.utils.FileUtils import get_extension, name_without_extension, create_folder
 
 
@@ -22,4 +24,8 @@ class BenchmarkGenerator:
                 program_name = benchmark_name.replace('wrong', 'prog')
                 program_path = os.path.join(question, program_name)
                 create_folder(program_path)
-                os.rename(benchmark, os.path.join(program_path, 'buggy.py'))
+                buggy_program_path = os.path.join(program_path, 'buggy.py')
+                shutil.copy(benchmark, buggy_program_path)
+                with open(buggy_program_path, 'a') as buggy_file:
+                    buggy_file.write(str(DriverCode.START) + '\n' + str(DriverCode.END) + '\n')
+                os.system('black -q ' + buggy_program_path)

@@ -1,6 +1,6 @@
 def search(x, seq):
-    """ Takes in a value x and a sorted sequence seq, and returns the
-    position that x should go to such that the sequence remains sorted """
+    """Takes in a value x and a sorted sequence seq, and returns the
+    position that x should go to such that the sequence remains sorted"""
     counter = 0
     if len(seq) == 0:
         return 0
@@ -12,3 +12,7 @@ def search(x, seq):
             counter += 1
 
     return counter
+
+
+# Driver Code Starts
+# Driver Code Ends

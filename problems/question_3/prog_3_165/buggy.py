@@ -6,3 +6,6 @@ def remove_extras(lst):
         i = i + 1
     return lst
 
+
+# Driver Code Starts
+# Driver Code Ends

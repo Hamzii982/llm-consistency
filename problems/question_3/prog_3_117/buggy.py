@@ -6,3 +6,7 @@ def remove_extras(lst):
         else:
             newlist += i
     return newlist
+
+
+# Driver Code Starts
+# Driver Code Ends

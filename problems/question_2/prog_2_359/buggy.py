@@ -7,6 +7,7 @@ def unique_day(day, possible_birthdays):
         return False
     return True
 
+
 def unique_month(month, possible_birthdays):
     bag = ()
     for date in possible_birthdays:
@@ -15,6 +16,7 @@ def unique_month(month, possible_birthdays):
     if len(bag) >= 2:
         return False
     return True
+
 
 def contains_unique_day(month, possible_birthdays):
     for date in possible_birthdays:
@@ -25,3 +27,7 @@ def contains_unique_day(month, possible_birthdays):
             else:
                 continue
     return False
+
+
+# Driver Code Starts
+# Driver Code Ends

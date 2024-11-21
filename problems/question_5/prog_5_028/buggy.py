@@ -6,5 +6,8 @@ def top_k(lst, k):
             if i > largest:
                 largest = i
         sort.append(i)
-    return sort[:k-1]
-        
+    return sort[: k - 1]
+
+
+# Driver Code Starts
+# Driver Code Ends

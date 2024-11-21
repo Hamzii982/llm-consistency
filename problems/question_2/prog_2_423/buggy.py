@@ -7,7 +7,8 @@ def unique_day(date, possible_birthdays):
         return False
     else:
         return True
-            
+
+
 def unique_month(month, possible_birthdays):
     counter = 0
     for birthdate in possible_birthdays:
@@ -17,6 +18,8 @@ def unique_month(month, possible_birthdays):
         return False
     else:
         return True
+
+
 def contains_unique_day(month, possible_birthdays):
     counter = 0
     for birthdate in possible_birthdays:
@@ -28,3 +31,7 @@ def contains_unique_day(month, possible_birthdays):
         return True
     else:
         return False
+
+
+# Driver Code Starts
+# Driver Code Ends
