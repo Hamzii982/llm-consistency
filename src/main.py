@@ -10,6 +10,7 @@ from src.checker.statistics.Overview import Overview
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
 from src.generator.transformations.VariableRenaming import VariableRenaming
+from src.generator.transformations.VariableRenaming import VariableRenaming
 from src.generator.transformations.Transformation import Transformation
 from src.runner.ExperimentsRunner import ExperimentsRunner
 from src.runner.Settings import Settings
