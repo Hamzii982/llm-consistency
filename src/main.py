@@ -9,6 +9,7 @@ from src.checker.Reference import Reference
 from src.checker.statistics.Overview import Overview
 from src.generator.VariantGenerator import VariantGenerator
 from src.generator.transformations.InsertPrint import InsertPrint
+from src.generator.transformations.VariableRenaming import VariableRenaming
 from src.generator.transformations.Transformation import Transformation
 from src.runner.ExperimentsRunner import ExperimentsRunner
 from src.runner.Settings import Settings
@@ -193,8 +194,10 @@ def delete_all_results(settings: List[Settings], extensions: List[str], trans: T
 
 def main():
     insert_print: Transformation = InsertPrint()
-    generator: VariantGenerator = VariantGenerator([insert_print])
+    variable_renaming: Transformation = VariableRenaming()
+    generator: VariantGenerator = VariantGenerator([insert_print, variable_renaming])
     generator.generate_all()
+    exit()
 
     base_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
                                  percentage_for_validation=0, check_fixes=False, max_attempts=1)

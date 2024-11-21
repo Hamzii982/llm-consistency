@@ -1,4 +1,5 @@
 class Solution:
+
     def isPalindrome(self, S):
         i = 0
         print(S)
