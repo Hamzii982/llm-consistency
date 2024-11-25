@@ -92,17 +92,31 @@ def summary_statistics_program_correctness(settings: List[Settings]):
     collect_overall_statistics(checkers)
 
 
+def create_overview(settings: List[Settings], trans: Transformation, fixes_ref: Reference, sim_ref: Reference,
+                    minimal: bool) -> Overview:
+    checkers: List[Checker] = []
+    for some_settings in settings:
+        checkers.append(ProgramCorrectnessChecker(some_settings))
+        checkers.append(FixesCorrectnessChecker(some_settings, trans, fixes_ref))
+        checkers.append(ConsistencyChecker(some_settings, trans))
+        checkers.append(SimilarityChecker(some_settings, trans, sim_ref))
+    overview: Overview = Overview(checkers, minimal, fixes_ref)
+    return overview
+
+
 def merged_statistics(settings: List[Settings], trans: Transformation, fixes_refs: List[Reference], sim_ref: Reference,
                       minimal: bool):
     for fixes_ref in fixes_refs:
-        checkers: List[Checker] = []
-        for some_settings in settings:
-            checkers.append(ProgramCorrectnessChecker(some_settings))
-            checkers.append(FixesCorrectnessChecker(some_settings, trans, fixes_ref))
-            checkers.append(ConsistencyChecker(some_settings, trans))
-            checkers.append(SimilarityChecker(some_settings, trans, sim_ref))
-        overview: Overview = Overview(checkers, minimal, fixes_ref)
+        overview = create_overview(settings, trans, fixes_ref, sim_ref, minimal)
         overview.collect_statistics()
+
+
+def delete_merged_statistics(settings: List[Settings], trans: Transformation, fixes_refs: List[Reference],
+                             sim_refs: List[Reference], minimal: bool):
+    for fixes_ref in fixes_refs:
+        for sim_ref in sim_refs:
+            overview = create_overview(settings, trans, fixes_ref, sim_ref, minimal)
+            overview.delete_statistics()
 
 
 def summary_statistics_similarity(settings: List[Settings], trans: Transformation, ref: Reference):
@@ -252,6 +266,14 @@ def main():
 
     delete_all_results(all_settings_35 + all_settings_4, ['.py', '.txt', ], insert_print,
                        [llm_fixed_program, test_cases], [buggy_program, human_solution])
+    delete_merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases],
+                             [buggy_program, human_solution], minimal=True)
+    delete_merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases],
+                             [buggy_program, human_solution], minimal=False)
+    delete_merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases],
+                             [buggy_program, human_solution], minimal=True)
+    delete_merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases],
+                             [buggy_program, human_solution], minimal=False)
 
     run_and_check(all_settings_35 + all_settings_4, insert_print, [llm_fixed_program, test_cases], [buggy_program])
 

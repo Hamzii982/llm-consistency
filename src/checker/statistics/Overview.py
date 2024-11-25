@@ -8,6 +8,7 @@ from src.checker.statistics.Constants import Consts
 from src.checker.statistics.Statistics import Statistics
 from src.runner.Settings import Settings
 from src.utils import StatisticsUtils
+from src.utils.FileUtils import delete_file
 from src.utils.StatisticsUtils import summary, merge, sorted_programs
 
 
@@ -23,11 +24,13 @@ class Overview:
         for checker in self.checkers:
             assert (self.llm_model == checker.settings.llm_model)
 
-    def collect_statistics(self):
+    def get_results_file_name(self):
         if self.minimal:
-            results_file_name = 'statistical_results_%s_%s_min.csv' % (self.ref, self.llm_model)
-        else:
-            results_file_name = 'statistical_results_%s_%s.csv' % (self.ref, self.llm_model)
+            return os.path.join('results', 'statistical_results_%s_%s_min.csv' % (self.ref, self.llm_model))
+        return os.path.join('results', 'statistical_results_%s_%s.csv' % (self.ref, self.llm_model))
+
+    def collect_statistics(self):
+        results_file_name = self.get_results_file_name()
         with open(results_file_name, 'w') as csv_file:
             writer = csv.writer(csv_file)
             first = True
@@ -70,3 +73,7 @@ class Overview:
                 writer.writerow([])
             for summaries in settings_to_summaries.values():
                 writer.writerow(summary(summaries, overall=True).as_csv(minimal=self.minimal))
+
+    def delete_statistics(self):
+        results_file_name = self.get_results_file_name()
+        delete_file(results_file_name)
