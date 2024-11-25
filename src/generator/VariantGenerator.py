@@ -33,4 +33,5 @@ class VariantGenerator:
 
     @staticmethod
     def delete_all(transformations: List[Transformation]):
-        delete_variants(transformations)
+        names = [transformation.name() for transformation in transformations]
+        delete_variants(name)
