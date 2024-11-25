@@ -5,7 +5,8 @@ import time
 from typing import List
 
 import openai
-from openai import ChatCompletion, RateLimitError, APIError, APITimeoutError
+from openai import ChatCompletion
+from openai.error import RateLimitError, ServiceUnavailableError, APIError
 
 from src.checker.CorrectnessResult import CorrectnessResult
 from src.checker.CorrectnessStatus import CorrectnessStatus
@@ -54,7 +55,7 @@ class LanguageModel:
                         messages=conversation
                     )
                 break
-            except (RateLimitError, APITimeoutError, APIError) as e:
+            except (RateLimitError, ServiceUnavailableError, APIError) as e:
                 print(e)
                 time.sleep(waiting_time)
         return answer['choices'][0]['message']['content']
