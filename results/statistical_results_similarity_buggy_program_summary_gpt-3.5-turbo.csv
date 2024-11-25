@@ -1,6 +1,2 @@
 Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested fixed programs (program + variants),Average edit distance (program + variants),Standard deviation edit distance (program + variants),Edit distance fixed program,Standard deviation edit distance (variants),Average edit distance (variants)
-Overall,,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,5,36.16,14.16,31.68,9.64,37.28
-Overall,,gpt-3.5-turbo_fft50f5,gpt-3.5-turbo,False,False,True,0.5,False,5,5,70.51,12.13,60.88,8.98,72.92
-Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,5,36.16,14.16,31.68,9.64,37.28
-Overall,,gpt-3.5-turbo_fft50t5,gpt-3.5-turbo,False,False,True,0.5,True,5,5,70.51,12.13,60.88,8.98,72.92
-Overall,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,5,63.47,13.65,56.41,18.44,65.88
+Overall,,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,125,71.384,14.102326494042252,55.72,9.473180303415596,75.3

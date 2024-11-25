@@ -47,8 +47,8 @@ class Checker(ABC):
             return 'statistical_results' + '_' + self.type() + '_summary_' + self.settings.llm_model + '.csv'
 
     def delete_all_statistics(self):
-        delete_file(self.statistics_file_name())
-        delete_file(self.statistics_file_name(summary_file=True))
+        delete_file(os.path.join('results', self.statistics_file_name()))
+        delete_file(os.path.join('results', self.statistics_file_name(summary_file=True)))
 
     @abstractmethod
     def statistics_for_program(self, problem_path, program_path) -> Statistics:
