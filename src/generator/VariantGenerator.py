@@ -32,5 +32,5 @@ class VariantGenerator:
             print('Finished generating all %d variants for problem: %s\n' % (counter, problem))
 
     @staticmethod
-    def delete_all():
-        delete_variants()
+    def delete_all(transformations: List[Transformation]):
+        delete_variants(transformations)

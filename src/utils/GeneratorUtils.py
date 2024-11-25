@@ -6,7 +6,8 @@ from typing import List
 
 from sortedcontainers import SortedSet
 
-from src.utils.FileUtils import delete_folder
+from src.generator.transformations.Transformation import Transformation
+from src.utils.FileUtils import delete_folder, delete_file, is_empty
 from src.utils.ParentTransformer import ParentTransformer
 
 
@@ -82,8 +83,13 @@ def get_line_of_main(program_lines: List[str]) -> int:
     return -1
 
 
-def delete_variants():
+def delete_variants(transformations: List[Transformation]):
     for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
         for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
             variants_path = os.path.join(program, 'variants')
-            delete_folder(variants_path)
+            for transformation in transformations:
+                name = transformation.name()
+                for variant in [f.path for f in os.scandir(variants_path) if f.is_file() and name in f.name]:
+                    delete_file(variant)
+            if is_empty(variants_path):
+                delete_folder(variants_path)

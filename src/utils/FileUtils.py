@@ -20,6 +20,10 @@ def delete_file(file_path):
         os.remove(file_path)
 
 
+def is_empty(folder_path):
+    return len(os.listdir(folder_path)) == 0
+
+
 def write_and_format(program_path: str, program: str):
     with open(program_path, 'w') as cached_program:
         cached_program.write(program)
