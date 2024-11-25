@@ -104,7 +104,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             return CorrectnessResult(CorrectnessStatus.INCORRECT, expected_output=fixed_program,
                                      actual_output=program_with_fixes)
 
-    def validate_fixes_against_test_cases(self, program_path: str, fixes: List[Fix], initial_program_path: str):
+    def validate_fixes_with_test_cases(self, program_path: str, fixes: List[Fix], initial_program_path: str):
         buggy_program_name = get_buggy_program_name(program_path)
         program_with_fixes_path = get_fixed_program_path(program_path, self.settings, buggy_program_name,
                                                          applied_fixes=True)
@@ -173,7 +173,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
                                                  'did not generate any program'))
 
             case Reference.TEST_CASES:
-                self.validate_fixes_against_test_cases(program_path, fixes, initial_program_path)
+                self.validate_fixes_with_test_cases(program_path, fixes, initial_program_path)
 
     def statistics_for_program(self, problem_path, program_path) -> FixesCorrectnessStatistics:
         stats: FixesCorrectnessStatistics = FixesCorrectnessStatistics(self.settings, os.path.basename(problem_path),

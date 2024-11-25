@@ -1,3 +1,7 @@
-Can you fix the above buggy program? The code marked as # Driver Code is correct and should not be modified. Make sure that you make the minimal possible changes needed to fix the program. Do not remove debugging statements.
+Can you fix the above buggy program? Make sure that you make the minimal possible changes needed to fix the program. Do not remove debugging statements.
 
-Provide the fixed program, do not comment, do not explain.
+For each line that has to be changed in the buggy program, reply with a single line of output of the form:
+
+<output> ::= "Line" <buggy program line number>":" <fix> "because" <explanation>
+
+The program line numbers start at 1, empty program lines do not count. The output format is described by the following EBNF grammar:

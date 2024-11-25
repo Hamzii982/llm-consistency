@@ -1,1 +1,1 @@
-<output> ::= "Line" <Buggy Program line number>":" <fix> "because" <explanation>
+<output> ::= "Line" <buggy program line number>":" <fix> "because" <explanation>

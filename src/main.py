@@ -209,12 +209,12 @@ def delete_all_results(settings: List[Settings], extensions: List[str], trans: T
 
 
 def main():
-    benchmark_generator = BenchmarkGenerator(10)
-    benchmark_generator.select()
+    #benchmark_generator = BenchmarkGenerator(10)
+    #benchmark_generator.select()
 
     insert_print: Transformation = InsertPrint()
-    generator: VariantGenerator = VariantGenerator([insert_print])
-    generator.generate_all()
+    #generator: VariantGenerator = VariantGenerator([insert_print])
+    #generator.generate_all()
 
     base_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
                                  percentage_for_validation=0, check_fixes=False, max_attempts=1)
@@ -264,30 +264,30 @@ def main():
     llm_fixed_program: Reference = Reference.LLM_FIXED_PROGRAM
     test_cases: Reference = Reference.TEST_CASES
 
-    delete_all_results(all_settings_35 + all_settings_4, ['.py', '.txt', ], insert_print,
-                       [llm_fixed_program, test_cases], [buggy_program, human_solution])
-    delete_merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases],
-                             [buggy_program, human_solution], minimal=True)
-    delete_merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases],
-                             [buggy_program, human_solution], minimal=False)
-    delete_merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases],
-                             [buggy_program, human_solution], minimal=True)
-    delete_merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases],
-                             [buggy_program, human_solution], minimal=False)
+    #delete_all_results(all_settings_35 + all_settings_4, ['.py', '.txt', ], insert_print,
+    #                   [llm_fixed_program, test_cases], [buggy_program, human_solution])
+    #delete_merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases],
+    #                         [buggy_program, human_solution], minimal=True)
+    #delete_merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases],
+    #                         [buggy_program, human_solution], minimal=False)
+    #delete_merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases],
+    #                         [buggy_program, human_solution], minimal=True)
+    #delete_merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases],
+    #                         [buggy_program, human_solution], minimal=False)
 
-    run_and_check(all_settings_35 + all_settings_4, insert_print, [llm_fixed_program, test_cases], [buggy_program])
+    run_and_check([base_35], insert_print, [test_cases], [buggy_program])
 
-    summary_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases], buggy_program)
-    summary_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases], buggy_program)
+    #summary_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases], buggy_program)
+    #summary_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases], buggy_program)
 
-    merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=False)
-    merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=False)
+    #merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=False)
+    #merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=False)
 
-    merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=True)
-    merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=True)
+    #merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=True)
+    #merged_statistics(all_settings_4, insert_print, [llm_fixed_program, test_cases], buggy_program, minimal=True)
 
-    incremental: [Settings] = [program_fixes_incremental_35, program_fixes_incremental_4]
-    check_similarity(incremental, insert_print, [human_solution])
+    #incremental: [Settings] = [program_fixes_incremental_35, program_fixes_incremental_4]
+    #check_similarity(incremental, insert_print, [human_solution])
 
 
 if __name__ == '__main__':
