@@ -4,13 +4,15 @@ import os
 import shutil
 from typing import List, Optional
 
+from src.checker.Reference import Reference
 from src.utils.FileUtils import delete_file, delete_folder, is_empty
 
 
 class Settings:
 
     def __init__(self, model: str, independent_queries=False, incremental_prompting=False, check_fixed_program=False,
-                 percentage_for_validation=0.0, check_fixes=False, max_attempts=1, random_seed=42, variants=4):
+                 percentage_for_validation=0.0, check_fixes=False, max_attempts=1, fixes_ref=Reference.TEST_CASES,
+                 sim_ref=Reference.BUGGY_PROGRAM, random_seed=42, variants=4):
         self.llm_model: str = model
         self.independent_queries: bool = independent_queries
         self.incremental_prompting: bool = incremental_prompting
@@ -30,6 +32,8 @@ class Settings:
             self.max_attempts: int = 1
         self.random_seed = random_seed  # used for deterministically sampling the testcases
         self.variants = variants  # how many variants should be tested (during consistency testing)
+        self.fixes_reference = fixes_ref
+        self.similarity_reference = sim_ref
 
     def __str__(self):
         as_string = self.llm_model + '_'
@@ -51,6 +55,16 @@ class Settings:
         else:
             as_string += 'f'
         as_string += str(self.max_attempts)
+        match self.fixes_reference:
+            case Reference.TEST_CASES:
+                as_string += 't'
+            case Reference.LLM_FIXED_PROGRAM:
+                as_string += 'p'
+        match self.similarity_reference:
+            case Reference.BUGGY_PROGRAM:
+                as_string += 'b'
+            case Reference.MANUALLY_WRITTEN_SOLUTION:
+                as_string += 'm'
         return as_string
 
     def base_settings(self) -> Optional['Settings']:

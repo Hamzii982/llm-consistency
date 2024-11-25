@@ -20,20 +20,19 @@ from src.utils.RunnerUtils import get_buggy_program_name, get_variants, get_fixe
 
 class FixesCorrectnessChecker(CorrectnessChecker):
 
-    def __init__(self, settings: Settings, transformation: Transformation, reference: Reference):
+    def __init__(self, settings: Settings, transformation: Transformation):
         super().__init__(settings)
         self.tran = transformation
-        self.reference = reference
 
     def type(self) -> str:
-        return 'fixes_correctness_' + str(self.reference)
+        return 'fixes_correctness_' + str(self.settings.fixes_reference)
 
     def reference_folder(self) -> str:
-        return str(self.reference)
+        return str(self.settings.fixes_reference)
 
     def check_program(self, program_path: str):
         print(str(self.settings) + ': checking the correctness of the LLM fixes for the buggy program: ' + program_path
-              + ' with respect to ' + str(self.reference))
+              + ' with respect to ' + str(self.settings.fixes_reference))
 
         buggy_program_name = get_buggy_program_name(program_path)
         results_folders = self.program_to_results[program_path]
@@ -153,7 +152,7 @@ class FixesCorrectnessChecker(CorrectnessChecker):
             record_result(fixes_path, incorrect, as_comment(error_message))
             return
 
-        match self.reference:
+        match self.settings.fixes_reference:
             case Reference.LLM_FIXED_PROGRAM:
                 result = self.validate_fixes_against_program(fixes, initial_program_path, fixed_program)
                 match result.status:
