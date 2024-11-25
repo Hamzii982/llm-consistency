@@ -38,7 +38,7 @@ def get_extension(file_path: str) -> str:
     return os.path.splitext(os.path.basename(file_path))[1]
 
 
-def get_file_content(path: str, remove_final_comments: bool = False) -> Optional[str]:
+def get_file_content(path: str, remove_final_comments: bool = False, remove_test_driver=False) -> Optional[str]:
     if os.path.isfile(path):
         with open(path, 'r') as cached_result:
             file_content = cached_result.read()
@@ -49,6 +49,8 @@ def get_file_content(path: str, remove_final_comments: bool = False) -> Optional
                 file_content_without_comments = ''
                 lines = file_content.split('\n')
                 for line in lines:
+                    if remove_test_driver and line.startswith(str(DriverCode.START)):
+                        break
                     file_content_without_comments += line + '\n'
                     if line.startswith(str(DriverCode.END)):
                         break  # do not include anything after the driver code (e.g., info about the mutation)
