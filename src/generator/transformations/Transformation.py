@@ -50,8 +50,12 @@ class Transformation(ABC):
     def to_file(path: str, program_ast: AST, mutation: str):
         program_lines = ast.unparse(program_ast).split('\n')
         index_main = get_line_of_main(program_lines)
-        before_main = '\n'.join(program_lines[:index_main]) + '\n'
-        main = '\n'.join(program_lines[index_main:])
+        if index_main == -1:
+            before_main = '\n'.join(program_lines) + '\n'
+            main = ''
+        else:
+            before_main = '\n'.join(program_lines[:index_main]) + '\n'
+            main = '\n'.join(program_lines[index_main:])
 
         # the AST parser removes the comments, so we need to add them back
         mutated_program = before_main + '\n' + str(DriverCode.START) + '\n' + main + '\n' + str(DriverCode.END) + '\n'

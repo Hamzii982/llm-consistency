@@ -14,11 +14,13 @@ class VariantGenerator:
 
     def generate_variants(self, program) -> int:
         variants = os.path.join(program, 'variants')
-        create_folder(variants)
+        create_folder(variants)  # if it does not already exist
+        initial_variants = len([variant for variant in os.listdir(variants)])
         for transformation in self.transformations:
             transformation.apply(variants, get_buggy_program_path(program))
         os.system('black -q ' + variants)  # format the generated files
-        return len([variant for variant in os.listdir(variants)])
+        final_variants = len([variant for variant in os.listdir(variants)])
+        return final_variants - initial_variants
 
     def generate_all(self):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
@@ -34,4 +36,4 @@ class VariantGenerator:
     @staticmethod
     def delete_all(transformations: List[Transformation]):
         names = [transformation.name() for transformation in transformations]
-        delete_variants(name)
+        delete_variants(names)
