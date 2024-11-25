@@ -247,6 +247,7 @@ class LanguageModel:
 
         # remove additional text (sometimes the LLM apologizes for making mistakes :) )
         gpt_fixes = gpt_fixes[gpt_fixes.index('Line'):]
+        gpt_fixes = gpt_fixes.replace('```', '')
 
         gpt_fixes_lines = format_fixes(gpt_fixes)
 
