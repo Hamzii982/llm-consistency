@@ -264,8 +264,8 @@ def main():
     llm_fixed_program: Reference = Reference.LLM_FIXED_PROGRAM
     test_cases: Reference = Reference.TEST_CASES
 
-    #delete_all_results(all_settings_35 + all_settings_4, ['.py', '.txt', ], insert_print,
-    #                   [llm_fixed_program, test_cases], [buggy_program, human_solution])
+    #delete_correctness_results(all_settings_35 + all_settings_4, ['.py', '.txt', ], insert_print,
+    #                   [llm_fixed_program, test_cases])
     #delete_merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases],
     #                         [buggy_program, human_solution], minimal=True)
     #delete_merged_statistics(all_settings_35, insert_print, [llm_fixed_program, test_cases],
