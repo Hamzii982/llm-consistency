@@ -1,3 +1,0 @@
-Line 13: replace "c += a[i]" with "if i < m: c += b[i]" because the logic to merge strings was incorrect.
-
-# Result cached on: 01/03/2024 - 17:47:33 GMT

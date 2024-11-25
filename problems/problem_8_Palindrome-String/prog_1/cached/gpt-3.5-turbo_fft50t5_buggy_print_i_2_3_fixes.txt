@@ -1,3 +1,0 @@
-Line 5: replace while i < j: with while i <= j: because the condition should include the case where i is equal to j.
-
-# Result cached on: 04/03/2024 - 17:25:19 GMT

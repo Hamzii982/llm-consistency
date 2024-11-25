@@ -1,3 +1,0 @@
-Line 6: replace "if N == 1:" with "elif N == 1:" because it should be an elif statement to avoid unnecessary checks.
-
-# Result cached on: 01/03/2024 - 17:53:53 GMT

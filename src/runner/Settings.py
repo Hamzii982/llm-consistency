@@ -4,7 +4,7 @@ import os
 import shutil
 from typing import List, Optional
 
-from src.utils.FileUtils import delete_file, delete_folder
+from src.utils.FileUtils import delete_file, delete_folder, is_empty
 
 
 class Settings:
@@ -83,12 +83,12 @@ class Settings:
 
     def delete_results(self, folder_name: str, extensions: List[str]):
         for problem in [f.path for f in os.scandir('problems') if f.is_dir()]:
-            for program in [f.path for f in os.scandir(problem) if f.is_dir()]:
+            for program in [f.path for f in os.scandir(problem) if f.is_dir() and f.name != 'testcases']:
                 folder = os.path.join(program, folder_name)
                 if os.path.isdir(folder):
                     for file in self.get_files(folder, extensions):
                         delete_file(file)
-                    if len(os.listdir(folder)) == 0:
+                    if is_empty(folder):
                         delete_folder(folder)
 
     def copy_results(self, folder_name: str, new_settings: 'Settings', extensions: List[str]):

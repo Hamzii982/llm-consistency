@@ -1,5 +1,0 @@
-Line 6: replace "for i in range(3, x + 1, 3):" with "for i in range(1, x + 1):" because the loop should iterate over all possible divisors, not just those divisible by 3.
-Line 8: replace "cnt += 1" with "if i % 3 == 0: cnt += 1" because we need to check if the divisor is divisible by 3.
-Line 8: create new line and add "                if i != N // i and (N // i) % 3 == 0: cnt += 1" because we need to check if the quotient is divisible by 3.
-
-# Result cached on: 15/07/2024 - 11:46:37 GMT

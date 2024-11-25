@@ -1,9 +1,0 @@
-Line 10: replace "if N / i % 3 == 0:" with "if N / i % 3 == 0 and N / i != i:" because the original line was counting the divisor twice when i and N/i are the same.
-
-# Result cached on: 15/07/2024 - 11:51:01 GMT
-
-# Experiment performed on: 27/07/2024 - 08:13:57 GMT
-
-# Initial set of fixes:
-# Line 10: replace "if (N / i) % 3 == 0:" with "if N // i % 3 == 0 and N // i != i:" because the original line was incorrectly counting divisors that were the same as i and divisible by 3 twice.
-# Line 11: replace "if N / i > i:" with "" because the condition "if N / i > i:" is already included in the updated line 10.

@@ -1,8 +1,0 @@
-Line 5: replace B % A with A % B because the order of the operands is incorrect for calculating the modulus.
-
-# Result cached on: 01/03/2024 - 17:51:00 GMT
-
-# Experiment performed on: 27/07/2024 - 08:13:55 GMT
-
-# Initial set of fixes:
-# Line 7: replace self.gcd(A, B % A) with self.gcd(B, A % B) because the arguments of the gcd function were swapped.

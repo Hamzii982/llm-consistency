@@ -1,3 +1,0 @@
-Line 8: replace elif i != N // i and N // i % 3 == 0 with if i != N // i and N // i % 3 == 0 because the condition should be checked independently.
-
-# Result cached on: 08/07/2024 - 11:14:41 GMT

@@ -1,8 +1,0 @@
-Line 15: replace return k with break because we need to exit the loop when the current Fibonacci number exceeds n.
-
-# Result cached on: 01/03/2024 - 17:54:29 GMT
-
-# Experiment performed on: 27/07/2024 - 08:13:55 GMT
-
-# Initial set of fixes:
-# Line 8: replace k.append(c) with k.append(c) because the condition c <= n should be checked before appending c to the list.

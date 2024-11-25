@@ -1,7 +1,0 @@
-Line 3: replace "a = min(A, B)" with "while B != 0:" because the original statement is not necessary for the Euclidean algorithm.
-Line 4: replace "for i in range(a + 1, 1, -1):" with "A, B = B, A % B" because the original loop is not part of the Euclidean algorithm.
-Line 5: remove entirely because the original condition is not part of the Euclidean algorithm.
-Line 6: replace "return i" with "return A" because the greatest common divisor is A after the while loop.
-Line 7: remove entirely because the print statement is not necessary.
-
-# Result cached on: 15/07/2024 - 13:55:52 GMT

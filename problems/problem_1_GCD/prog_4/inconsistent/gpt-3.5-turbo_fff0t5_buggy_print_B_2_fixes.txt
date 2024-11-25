@@ -1,8 +1,0 @@
-Line 8: replace if A > B: with if A > B: because the original code incorrectly swaps A and B when A is greater than B.
-
-# Result cached on: 01/03/2024 - 17:52:54 GMT
-
-# Experiment performed on: 27/07/2024 - 08:13:55 GMT
-
-# Initial set of fixes:
-# Line 6: replace A = B % A with A, B = (B % A, A) because the order of assignment was incorrect.

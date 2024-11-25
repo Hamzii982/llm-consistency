@@ -1,5 +1,0 @@
-Line 3: replace "j = len(S)" with "j = len(S) - 1" because the index of the last character in a string is length - 1.
-Line 10: replace "return False" with "return 0" because the expected output is 0 for non-palindrome strings.
-Line 12: replace "return True" with "return 1" because the expected output is 1 for palindrome strings.
-
-# Result cached on: 04/03/2024 - 11:22:28 GMT

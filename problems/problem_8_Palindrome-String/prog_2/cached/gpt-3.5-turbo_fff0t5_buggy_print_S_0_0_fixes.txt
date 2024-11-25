@@ -1,3 +1,0 @@
-Line 6: replace for i in range(len(S)): with for i in range(len(S) // 2): because the loop should only iterate until the middle of the string.
-
-# Result cached on: 01/03/2024 - 17:50:34 GMT

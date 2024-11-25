@@ -1,7 +1,0 @@
-Line 5: replace "while B % A:" with "while B % A != 0:" because the condition should check if the remainder of B divided by A is not zero.
-Line 6: replace "A = B % A" with "B, A = (A, B % A)" because we need to update both B and A in each iteration.
-Line 7: remove entirely because there is no need to swap A and B in each iteration.
-Line 8: remove entirely because there is no need to print B.
-Line 9: replace "return A" with "return A" because the gcd is A, not B.
-
-# Result cached on: 04/03/2024 - 11:26:54 GMT

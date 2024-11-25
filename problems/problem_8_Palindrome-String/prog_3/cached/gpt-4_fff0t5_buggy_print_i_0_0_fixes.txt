@@ -1,3 +1,0 @@
-Line 6: replace "return int(1)" with "return int(0)" because the original code was returning 1 (true) when a non-matching pair was found, which is incorrect for a palindrome check.
-
-# Result cached on: 01/03/2024 - 20:38:18 GMT

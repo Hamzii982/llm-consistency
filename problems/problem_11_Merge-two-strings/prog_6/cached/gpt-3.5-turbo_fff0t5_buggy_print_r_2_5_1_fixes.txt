@@ -1,3 +1,0 @@
-Line 11: replace print(r) with print(r) because it was missing in the original program.
-
-# Result cached on: 01/03/2024 - 17:47:04 GMT

@@ -1,4 +1,0 @@
-Line 5: replace "n + 1" with "int(n**0.5) + 1" because the loop should only iterate up to the square root of n.
-Line 7: remove "print(n)" because it is a debugging statement.
-
-# Result cached on: 08/02/2024 - 11:28:24 GMT

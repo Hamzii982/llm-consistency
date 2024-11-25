@@ -1,8 +1,0 @@
-Line 9: replace "elif i != N // i and N // i % 3 == 0:" with "if i != N // i and N // i % 3 == 0:" because the original condition was not checking for divisors that are divisible by 3 when i is not equal to N // i.
-
-# Result cached on: 04/03/2024 - 11:20:53 GMT
-
-# Experiment performed on: 21/07/2024 - 21:38:13 GMT
-
-# Applying the fixes leads to the fixed program
-# 

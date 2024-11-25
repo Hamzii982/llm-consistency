@@ -1,3 +1,0 @@
-Line 5: replace if S[i] == S[len(S) - i - 1]: with if S[i] != S[len(S) - i - 1] because the condition should check for inequality.
-
-# Result cached on: 08/07/2024 - 11:18:29 GMT

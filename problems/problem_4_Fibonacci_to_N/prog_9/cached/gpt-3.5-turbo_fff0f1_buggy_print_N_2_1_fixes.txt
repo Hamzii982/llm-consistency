@@ -1,5 +1,0 @@
-Line 6: replace print(N) with ans.append(1) because the original line was printing the value instead of appending it to the list.
-Line 11: replace a = 1 with a = 0 because the initial value of a should be 0 to correctly calculate the Fibonacci series.
-Line 12: replace b = 1 with b = 1 because the initial value of b should be 1 to correctly calculate the Fibonacci series.
-
-# Result cached on: 29/01/2024 - 21:06:31 GMT

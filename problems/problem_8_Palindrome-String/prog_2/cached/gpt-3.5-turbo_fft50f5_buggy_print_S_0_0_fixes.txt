@@ -1,3 +1,0 @@
-Line 4: replace "print(S)" with "return 1" because the original line was printing the input string instead of returning the expected result.
-
-# Result cached on: 08/02/2024 - 11:31:10 GMT

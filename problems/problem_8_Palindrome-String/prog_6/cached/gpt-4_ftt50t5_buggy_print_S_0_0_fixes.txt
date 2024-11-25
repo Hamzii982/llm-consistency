@@ -1,3 +1,0 @@
-Line 16: replace rev = ob.Reverse(start, end, S) with rev = self.Reverse(start, end, list(S)) because the original code was modifying the input string S while reversing it, which caused the reversed string to always be equal to the original string. By passing a copy of the list to the Reverse function, we ensure that the original string S is not modified.
-
-# Result cached on: 15/07/2024 - 12:02:05 GMT

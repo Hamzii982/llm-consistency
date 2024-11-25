@@ -1,6 +1,0 @@
-Line 5: replace "if N != 6:" with "a = int(N**0.5) + 1" because the condition is not necessary and we need to calculate the square root of N plus 1.
-Line 11: replace "if N / i > i:" with "if N // i != i:" because we need to check if the divisor is different from i using integer division.
-Line 12: replace "count = count + 1" with "if N // i % 3 == 0: count = count + 1" because we need to increment the count only if the divisor is divisible by 3.
-Line 15: remove entirely because the print statement is not necessary for the solution.
-
-# Result cached on: 05/03/2024 - 15:29:34 GMT

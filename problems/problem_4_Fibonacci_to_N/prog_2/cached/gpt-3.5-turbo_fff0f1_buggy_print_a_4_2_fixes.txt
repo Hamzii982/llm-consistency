@@ -1,6 +1,0 @@
-Line 9: replace a = b with a = c because the value of a should be updated with the new Fibonacci number.
-Line 11: replace b = c with b = a because the value of b should be updated with the previous Fibonacci number.
-Line 13: create new line and add if c <= n: because we need to check if the current Fibonacci number is less than or equal to n before appending it to the list.
-Line 15: replace return k with break because we need to exit the loop when the current Fibonacci number exceeds n.
-
-# Result cached on: 29/01/2024 - 21:07:44 GMT

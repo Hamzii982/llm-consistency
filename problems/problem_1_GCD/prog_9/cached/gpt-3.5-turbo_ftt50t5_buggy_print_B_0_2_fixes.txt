@@ -1,3 +1,0 @@
-Line 7: replace B = B % A with A = A % B because the incorrect line was updating the wrong variable.
-
-# Result cached on: 08/07/2024 - 11:21:36 GMT

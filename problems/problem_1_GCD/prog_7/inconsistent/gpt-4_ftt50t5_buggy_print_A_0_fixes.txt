@@ -1,9 +1,0 @@
-Line 4: replace "if B == 0:" with "if A == 0:" because the base case of the recursion should check if A is 0, not B.
-
-# Result cached on: 15/07/2024 - 12:11:43 GMT
-
-# Experiment performed on: 27/07/2024 - 08:13:57 GMT
-
-# Initial set of fixes:
-# Line 4: replace "if B == 0:" with "if A == 0:" because the base case of the recursion should check if A is 0, not B.
-# Line 5: replace "return A" with "return B" because when A is 0, the GCD is B.

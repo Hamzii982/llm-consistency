@@ -1,5 +1,0 @@
-Line 5: replace j = len(S) with j = len(S) - 1 because the index of the last character in the string is len(S) - 1, not len(S).
-Line 8: replace return False with return 0 because the expected output for a palindrome is 1 for True and 0 for False.
-Line 11: remove print(i) entirely because it is a debugging statement and not required for the correct program.
-
-# Result cached on: 08/02/2024 - 11:30:15 GMT

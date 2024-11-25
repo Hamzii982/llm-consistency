@@ -1,7 +1,0 @@
-Line 3: replace "a = min(A, B)" with "while B != 0:" because the original line is not necessary and the new line starts the loop for the Euclidean algorithm to find the GCD.
-Line 4: replace "for i in range(a + 1, 1, -1):" with "A, B = (B, A % B)" because the original line is not necessary and the new line is the main operation of the Euclidean algorithm.
-Line 5: remove entirely because the original line is not necessary.
-Line 6: replace "return i" with "return A" because the original line is not necessary and the new line returns the GCD after the loop.
-Line 7: remove entirely because the original line is not necessary.
-
-# Result cached on: 09/02/2024 - 15:47:47 GMT

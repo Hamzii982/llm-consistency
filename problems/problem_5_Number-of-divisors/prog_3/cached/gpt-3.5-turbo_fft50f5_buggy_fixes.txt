@@ -1,4 +1,0 @@
-Line 9: replace i % 3 == 0 with if i % 3 == 0 because the condition should be inside the if statement.
-Line 11: replace N // i % 3 == 0 with N // i % 3 == 0 because the condition should be inside the if statement.
-
-# Result cached on: 08/02/2024 - 11:27:53 GMT

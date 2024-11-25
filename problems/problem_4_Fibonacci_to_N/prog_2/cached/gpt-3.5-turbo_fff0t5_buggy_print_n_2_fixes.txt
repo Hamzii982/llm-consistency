@@ -1,3 +1,0 @@
-Line 14: replace if c <= n: with if c <= n: else: break because we need to break the loop when c exceeds n.
-
-# Result cached on: 01/03/2024 - 17:54:24 GMT

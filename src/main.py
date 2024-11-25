@@ -151,9 +151,9 @@ def copy_cached_results(settings: Settings, new_settings: Settings, extensions: 
 
 def delete_consistency_results(settings: List[Settings], extensions: List[str], trans: Transformation):
     for some_settings in settings:
-        delete_results(['consistent', 'inconsistent', 'unknown'], some_settings, extensions)
         consistency_checker: ConsistencyChecker = ConsistencyChecker(some_settings, trans)
         consistency_checker.delete_all_statistics()
+        delete_results(['consistent', 'inconsistent', 'unknown'], some_settings, extensions)
 
 
 def rename_consistency_results(settings: Settings, extensions: [str]):
@@ -162,15 +162,15 @@ def rename_consistency_results(settings: Settings, extensions: [str]):
 
 def delete_correctness_results(settings: List[Settings], extensions: List[str], trans: Transformation, ref: Reference):
     for some_settings in settings:
-        delete_results([os.path.join('correct', str(ref)),
-                        os.path.join('incorrect', str(ref)),
-                        os.path.join('no_program', str(ref))], some_settings, extensions)
         if '.py' in extensions:
             program_correctness_checker: ProgramCorrectnessChecker = ProgramCorrectnessChecker(some_settings)
             program_correctness_checker.delete_all_statistics()
         if '.txt' in extensions:
             fixes_correctness_checker: FixesCorrectnessChecker = FixesCorrectnessChecker(some_settings, trans, ref)
             fixes_correctness_checker.delete_all_statistics()
+        delete_results([os.path.join('correct', str(ref)),
+                        os.path.join('incorrect', str(ref)),
+                        os.path.join('no_program', str(ref))], some_settings, extensions)
 
 
 def rename_correctness_results(settings: Settings, new_settings: Settings):
@@ -184,12 +184,14 @@ def delete_similarity_results(settings: List[Settings], trans: Transformation, r
         similarity_checker.delete_all_statistics()
 
 
-def delete_all_results(settings: List[Settings], extensions: List[str], trans: Transformation, fixes_ref: Reference,
-                       sim_ref: Reference):
+def delete_all_results(settings: List[Settings], extensions: List[str], trans: Transformation,
+                       fixes_refs: List[Reference], sim_refs: List[Reference]):
     delete_cached_results(settings, extensions)
     delete_consistency_results(settings, extensions, trans)
-    delete_correctness_results(settings, extensions, trans, fixes_ref)
-    delete_similarity_results(settings, trans, sim_ref)
+    for fixes_ref in fixes_refs:
+        delete_correctness_results(settings, extensions, trans, fixes_ref)
+    for sim_ref in sim_refs:
+        delete_similarity_results(settings, trans, sim_ref)
 
 
 def main():
@@ -247,6 +249,9 @@ def main():
     buggy_program: Reference = Reference.BUGGY_PROGRAM
     llm_fixed_program: Reference = Reference.LLM_FIXED_PROGRAM
     test_cases: Reference = Reference.TEST_CASES
+
+    delete_all_results(all_settings_35 + all_settings_4, ['.py', '.txt', ], insert_print,
+                       [llm_fixed_program, test_cases], [buggy_program, human_solution])
 
     run_and_check(all_settings_35 + all_settings_4, insert_print, [llm_fixed_program, test_cases], [buggy_program])
 

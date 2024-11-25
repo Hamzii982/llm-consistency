@@ -1,4 +1,0 @@
-Line 3: create new line and add 4 spaces and "return 1" because it needs to be indented.
-Line 7: create new line and add 4 spaces and "return 0" because it needs to be indented.
-
-# Result cached on: 01/03/2024 - 17:50:53 GMT

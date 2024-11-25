@@ -1,3 +1,0 @@
-Line 7: replace result += S1[len(S1) - len(S2) + 1 :] with result += S1[len(S2):] because the original code had incorrect slicing logic.
-
-# Result cached on: 01/03/2024 - 17:47:54 GMT

@@ -1,4 +1,0 @@
-Line 11: replace "a += c[i]" with "a += S1[k]" because we need to add characters from S1 and S2 alternatively.
-Line 12: replace "a += c[j]" with "a += S2[k]" because we need to add characters from S1 and S2 alternatively.
-
-# Result cached on: 15/07/2024 - 11:39:58 GMT

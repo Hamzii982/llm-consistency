@@ -1,3 +1,0 @@
-Line 5: replace l.append(i) with l.append(A) because the original program appends the value of i to the list l, but it should append the value of A.
-
-# Result cached on: 08/02/2024 - 11:32:37 GMT
