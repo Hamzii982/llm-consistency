@@ -1,0 +1,18 @@
+def top_k(lst, k):
+    count = 0
+    op = []
+    big = lst[0]
+    while count < k:
+        op += [max(lst)]
+        count += 1
+    print(op)
+    return op
+
+
+# Driver Code Starts
+
+# Driver Code Ends
+
+
+# Mutations:
+# Line 8, column 5: inserted print(op)

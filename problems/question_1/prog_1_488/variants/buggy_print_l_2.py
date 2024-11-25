@@ -1,0 +1,16 @@
+def search(x, seq):
+    l = len(seq)
+    for i in range(l):
+        if x <= seq[i]:
+            break
+    print(l)
+    return i
+
+
+# Driver Code Starts
+
+# Driver Code Ends
+
+
+# Mutations:
+# Line 6, column 5: inserted print(l)

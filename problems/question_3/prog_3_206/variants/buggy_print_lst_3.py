@@ -1,0 +1,17 @@
+def remove_extras(lst):
+    lst.sort()
+    result = []
+    for i in lst:
+        if i not in result:
+            result = result + [i]
+    print(lst)
+    return result
+
+
+# Driver Code Starts
+
+# Driver Code Ends
+
+
+# Mutations:
+# Line 7, column 5: inserted print(lst)
