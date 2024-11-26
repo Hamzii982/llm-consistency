@@ -1,0 +1,3 @@
+Line 6: replace lst1 += item with lst1.append(item) because the current code is trying to add a single element to a list using the += operator, which is incorrect.
+
+# Result cached on: 26/11/2024 - 09:31:14 GMT

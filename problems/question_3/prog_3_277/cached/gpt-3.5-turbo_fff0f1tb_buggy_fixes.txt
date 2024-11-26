@@ -1,0 +1,5 @@
+Line 3: replace lst[0], with [] because initializing result as an empty list will avoid adding the first element unnecessarily
+Line 6: remove entirely because the if condition is not needed as the result list is initialized with the first element of lst
+Line 8: replace for e in lst: with for e in lst[1:] because the loop should start from the second element of lst
+
+# Result cached on: 26/11/2024 - 09:31:21 GMT

@@ -1,0 +1,5 @@
+Line 8: replace d = [(i, j) for i, j in zip(r, t)] with d = list(zip(r, t)) because list(zip()) is more concise.
+Line 16: replace d = [(i, j) for i, j in zip(r, t)] with d = list(zip(r, t)) because list(zip()) is more concise.
+Line 24: replace d = [(i, j) for i, j in zip(r, t)] with d = list(zip(r, t)) because list(zip()) is more concise.
+
+# Result cached on: 26/11/2024 - 09:27:58 GMT

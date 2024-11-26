@@ -1,0 +1,3 @@
+Line 10: replace print(m) with ans.append(a[i]) because the current line is appending the characters to the answer list.
+
+# Result cached on: 26/11/2024 - 09:24:25 GMT

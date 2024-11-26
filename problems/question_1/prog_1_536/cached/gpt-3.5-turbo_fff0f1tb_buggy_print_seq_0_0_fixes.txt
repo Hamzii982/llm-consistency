@@ -1,0 +1,3 @@
+Line 3: replace print(seq) with return len(seq) because to return the correct position.
+
+# Result cached on: 26/11/2024 - 09:24:08 GMT

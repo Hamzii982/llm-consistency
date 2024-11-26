@@ -1,0 +1,5 @@
+Line 10: replace ans.append(b[i]) with ans.append(b[i]) because it should append the character from the second string
+Line 12: replace ans = ("").join(ans) with ans = "".join(ans) because the parentheses are not needed
+Line 13: replace if p > m: with if p >= m: because we need to consider the case when lengths are equal
+
+# Result cached on: 26/11/2024 - 09:24:23 GMT

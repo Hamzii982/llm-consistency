@@ -1,0 +1,4 @@
+Line 2: replace print(final) with create new line and add   print(final) because debugging statement should be kept
+Line 10: replace lst.remove(biggest) with create new line and add   lst.remove(biggest) because modifying a list while iterating over it can cause unexpected behavior.
+
+# Result cached on: 26/11/2024 - 09:30:35 GMT

@@ -1,0 +1,4 @@
+Line 2: replace while lst: with while lst:
+Line 5: replace print(lst) with print(lst) because debugging statement.
+
+# Result cached on: 26/11/2024 - 09:30:30 GMT

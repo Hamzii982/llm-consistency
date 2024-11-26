@@ -1,0 +1,3 @@
+Line 3: replace print(x) with return 0 because the condition x <= min(seq) should return the position.
+
+# Result cached on: 26/11/2024 - 09:24:06 GMT

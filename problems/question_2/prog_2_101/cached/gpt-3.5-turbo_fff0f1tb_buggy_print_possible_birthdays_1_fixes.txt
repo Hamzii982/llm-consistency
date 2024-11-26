@@ -1,0 +1,4 @@
+Line 7: replace return count with create new line and add 4 spaces return count because the return statement should be after the if condition check.
+Line 8: create new line and add 4 spaces if count == 1: return True because this line should be inside the function before the final return statement.
+
+# Result cached on: 26/11/2024 - 09:32:05 GMT

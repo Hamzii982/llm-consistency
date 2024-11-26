@@ -1,0 +1,3 @@
+Line 9: replace ans.append(c) with ans.append(c) because N should be included in the Fibonacci series if it is part of it.
+
+# Result cached on: 26/11/2024 - 09:29:34 GMT

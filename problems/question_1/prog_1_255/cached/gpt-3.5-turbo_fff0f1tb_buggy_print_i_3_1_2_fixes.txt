@@ -1,0 +1,4 @@
+Line 6: replace elif x <= a[i][1] and x >= a[i - 1][1]: with elif i > 0 and x <= a[i][1] and x >= a[i - 1][1] because to fix the comparison and indexing issues.
+Line 8: replace elif x > a[len(seq) - 1][1]: with elif i == len(seq) - 1 and x > a[i][1] because to fix the comparison and indexing issues.
+
+# Result cached on: 26/11/2024 - 09:23:59 GMT

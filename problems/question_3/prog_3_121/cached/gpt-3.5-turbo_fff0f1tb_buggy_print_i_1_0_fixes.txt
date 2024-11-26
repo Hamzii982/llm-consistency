@@ -1,0 +1,4 @@
+Line 2: replace seq = (lst[0],) with seq = (lst[0],) because the initial element should be added to the sequence.
+Line 4: replace seq = seq + (i,) with seq = seq + (i,) because the new element should be added to the sequence.
+
+# Result cached on: 26/11/2024 - 09:30:50 GMT

@@ -1,0 +1,4 @@
+Line 3: replace lst.sort() with create new line and add    lst = sorted(lst) because sorting the original list changes the order of elements
+Line 5: replace result = result + [i] with replace result = result + [i] with result.append(i) because using append is more efficient than concatenating lists.
+
+# Result cached on: 26/11/2024 - 09:31:06 GMT

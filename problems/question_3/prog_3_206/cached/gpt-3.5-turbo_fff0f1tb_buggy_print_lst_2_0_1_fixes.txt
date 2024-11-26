@@ -1,0 +1,3 @@
+Line 3: replace lst.sort() with lst = sorted(lst) because sorting the original list changes the order of elements and affects the result.
+
+# Result cached on: 26/11/2024 - 09:31:07 GMT

@@ -1,0 +1,4 @@
+Line 5: replace tis with min(len(S1), len(S2)) because tis is incorrectly calculated
+Line 7: replace for k in range(0, tis): with for k in range(0, min(len(S1), len(S2))): because tis is incorrectly calculated
+
+# Result cached on: 26/11/2024 - 09:28:13 GMT

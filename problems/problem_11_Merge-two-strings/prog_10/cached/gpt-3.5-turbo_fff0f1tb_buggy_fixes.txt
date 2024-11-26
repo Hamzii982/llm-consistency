@@ -1,0 +1,5 @@
+Line 5: replace result += S1[i] + S2[i] with result += S1[i] + S2[i] + because to merge characters from both strings alternatively.
+Line 7: replace result += S1[len(S1) - len(S2) + 1 :] with result += S1[len(S2):] because to add the remaining characters of S1 when S2 is empty.
+Line 8: replace result += S2[len(S2) - len(S1) + 1 :] with result += S2[len(S1):] because to add the remaining characters of S2 when S1 is empty.
+
+# Result cached on: 26/11/2024 - 09:28:19 GMT

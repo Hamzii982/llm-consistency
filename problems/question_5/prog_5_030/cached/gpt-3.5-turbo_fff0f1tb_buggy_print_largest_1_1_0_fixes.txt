@@ -1,0 +1,6 @@
+Line 2: replace sort, output = ([], []) with sort, output = [], [] because the current syntax is incorrect.
+Line 5: replace for i in lst: with for i in lst[1:]: because the current implementation always compares with the first element.
+Line 7: replace lst.remove(largest) with lst.remove(largest) because the current line is correct.
+Line 11: replace for j in sort: with for j in sort: because the current line is correct.
+
+# Result cached on: 26/11/2024 - 09:32:22 GMT

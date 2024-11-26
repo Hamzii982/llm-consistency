@@ -1,0 +1,6 @@
+Line 3: replace j = len(S) with j = len(S) - 1 because the index of the last character in a string is len(S) - 1
+Line 6: replace if S[i] == S[j]: with if S[i] == S[j - 1]: because the index j should be decremented by 1
+Line 7: replace i += 1 with i += 1 because i should be incremented by 1
+Line 8: replace j -= 1 with j -= 1 because j should be decremented by 1
+
+# Result cached on: 26/11/2024 - 09:28:55 GMT

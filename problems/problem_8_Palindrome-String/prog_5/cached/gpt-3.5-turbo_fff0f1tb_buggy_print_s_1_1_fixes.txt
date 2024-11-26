@@ -1,0 +1,3 @@
+Line 6: replace check(s, si + 1, ri - 1) with return check(s, si + 1, ri - 1) because the recursive call should return the result.
+
+# Result cached on: 26/11/2024 - 09:29:10 GMT

@@ -1,0 +1,3 @@
+Line 27: replace total = total + unique_day(i[1], possible_birthdays) with total += unique_day(i[1], possible_birthdays) because it is a more concise way to increment the total variable.
+
+# Result cached on: 26/11/2024 - 09:32:01 GMT

@@ -1,0 +1,5 @@
+Line 4: replace result = [lst[0]] with result = []
+Line 6: remove entirely because unnecessary initialization
+Line 8: replace print(lst) with print(result) because printing the original list is unnecessary
+
+# Result cached on: 26/11/2024 - 09:31:25 GMT

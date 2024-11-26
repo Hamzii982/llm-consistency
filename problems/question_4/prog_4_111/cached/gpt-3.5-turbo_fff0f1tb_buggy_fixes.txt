@@ -1,0 +1,4 @@
+Line 2: replace while lst: with while lst:
+Line 5: replace lst.remove(oldest) with lst.remove(oldest) because we need to remove the oldest person from the list.
+
+# Result cached on: 26/11/2024 - 09:29:59 GMT

@@ -1,0 +1,4 @@
+Line 2: replace while lst: with while lst:
+Line 6: replace lst.remove(oldest) with lst.remove(oldest) because oldest is not removed from the list.
+
+# Result cached on: 26/11/2024 - 09:30:01 GMT

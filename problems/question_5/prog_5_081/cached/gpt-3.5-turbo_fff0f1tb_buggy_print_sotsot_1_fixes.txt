@@ -1,0 +1,5 @@
+Line 2: replace print(sotsot) with create new line and add    print(sotsot) because debugging statement should not be removed
+Line 4: replace while len(sotsot) <= k: with while len(sotsot) < k: because the condition should be strictly less than k
+Line 5: replace return sotsot with create new line and add        return sotsot because the return statement should be outside the loop
+
+# Result cached on: 26/11/2024 - 10:36:06 GMT

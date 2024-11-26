@@ -1,0 +1,4 @@
+Line 3: replace lst[0] in lst[1:] with lst[i] in lst[i+1:] because the current implementation always checks the first element of the list for duplicates.
+Line 4: replace lst.remove(lst[0]) with lst.remove(lst[i]) because the current implementation always removes the first element of the list.
+
+# Result cached on: 26/11/2024 - 09:31:16 GMT

@@ -1,0 +1,4 @@
+Line 3: replace while len(sotsot) <= k: with if len(sotsot) >= k: because the current condition allows more than k elements to be added to sotsot.
+Line 4: create new line and add      sotsot.append(max(lst)) because the current implementation does not handle the case when len(sotsot) == k.
+
+# Result cached on: 26/11/2024 - 10:36:07 GMT

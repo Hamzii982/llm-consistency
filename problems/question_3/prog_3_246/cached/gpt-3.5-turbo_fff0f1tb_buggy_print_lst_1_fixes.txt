@@ -1,0 +1,6 @@
+Line 2: replace i = 1 with i = 0 because the index should start from 0 for list access.
+Line 4: replace while i != len(lst): with while i < len(lst): because the loop condition should be based on index comparison.
+Line 5: create new line and add     if lst[i] in lst[:i]: because the if condition should check for duplicates.
+Line 6: replace del lst[i] with lst.pop(i) because deleting elements while iterating can cause skipping elements.
+
+# Result cached on: 26/11/2024 - 09:31:34 GMT

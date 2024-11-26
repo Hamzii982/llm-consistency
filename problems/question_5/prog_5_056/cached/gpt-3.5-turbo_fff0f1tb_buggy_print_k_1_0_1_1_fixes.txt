@@ -1,0 +1,4 @@
+Line 4: replace greatest = lst[0] with greatest = max(lst) because it correctly finds the greatest value in the list.
+Line 6: replace print(k) with greatest = item because it updates the greatest value correctly.
+
+# Result cached on: 26/11/2024 - 10:35:57 GMT

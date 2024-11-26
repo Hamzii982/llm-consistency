@@ -1,0 +1,4 @@
+Line 7: replace possible_birthdays[1:] with possible_birthdays[1:] because slicing should be done on new_list instead of possible_birthdays
+Line 19: replace possible_birthdays[1:] with possible_birthdays[1:] because slicing should be done on new_list instead of possible_birthdays
+
+# Result cached on: 26/11/2024 - 09:31:49 GMT

@@ -1,0 +1,4 @@
+Line 3: replace if max(seq) < x: with if x > max(seq): because the condition should check if x is greater than the maximum value in seq.
+Line 4: replace if x <= min(seq): with return 0 because this condition should return the position 0 if x is less than or equal to the minimum value in seq.
+
+# Result cached on: 26/11/2024 - 09:24:07 GMT

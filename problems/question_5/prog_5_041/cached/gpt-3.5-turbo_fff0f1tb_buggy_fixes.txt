@@ -1,0 +1,4 @@
+Line 4: replace lst.extend([i]) with lst.insert(i + 1, lst[i]) because to correctly insert the element at the right position.
+Line 5: remove entirely because it is not needed.
+
+# Result cached on: 26/11/2024 - 10:35:43 GMT

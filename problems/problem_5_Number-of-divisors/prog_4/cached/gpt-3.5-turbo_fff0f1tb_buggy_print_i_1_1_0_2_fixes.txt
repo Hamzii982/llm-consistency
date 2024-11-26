@@ -1,0 +1,5 @@
+Line 6: replace if N != 6: with if N == 6: because the condition should check if N is equal to 6
+Line 8: replace for i in range(1, a + 1): with for i in range(1, a): because the upper limit should be exclusive
+Line 11: replace if N / i % 3 == 0: with if i != N / i and N / i % 3 == 0: because we want to avoid counting the same divisor twice
+
+# Result cached on: 26/11/2024 - 09:28:32 GMT

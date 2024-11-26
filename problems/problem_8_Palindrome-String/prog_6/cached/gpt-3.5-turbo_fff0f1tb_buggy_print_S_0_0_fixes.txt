@@ -1,0 +1,4 @@
+Line 6: replace ob.Reverse(start, end, S) with self.Reverse(start, end, S) because using the correct method call.
+Line 10: replace if rev == S: with if rev == S[::-1]: because comparing the reversed string correctly.
+
+# Result cached on: 26/11/2024 - 09:28:48 GMT

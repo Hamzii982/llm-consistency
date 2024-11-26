@@ -1,0 +1,5 @@
+Line 9: replace ans.append(b[i]) with ans.append(b[i]) because it should append the character from the second string.
+Line 13: replace ans = ans + S1[-(p - n) :] with ans = ans + "".join(a[n:]) because it should add the remaining characters from the first string.
+Line 15: replace ans = ans + S2[-(m - n) :] with ans = ans + "".join(b[n:]) because it should add the remaining characters from the second string.
+
+# Result cached on: 26/11/2024 - 09:24:26 GMT

@@ -1,0 +1,3 @@
+Line 15: replace r == True with r because unnecessary comparison to True.
+
+# Result cached on: 26/11/2024 - 09:31:45 GMT

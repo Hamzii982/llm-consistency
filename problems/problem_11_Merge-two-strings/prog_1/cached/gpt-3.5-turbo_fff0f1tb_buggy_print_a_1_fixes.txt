@@ -1,0 +1,3 @@
+Line 11: replace c += b[i] with c += b[i] if i < m because to ensure that characters from S2 are added only if i is within the length of S2.
+
+# Result cached on: 26/11/2024 - 09:28:08 GMT

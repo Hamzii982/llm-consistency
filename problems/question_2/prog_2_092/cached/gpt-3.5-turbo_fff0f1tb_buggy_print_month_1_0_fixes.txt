@@ -1,0 +1,4 @@
+Line 7: replace possible_birthdays[1:] with possible_birthdays[1:] because we need to remove the first element from the list
+Line 20: replace possible_birthdays[1:] with possible_birthdays[1:] because we need to remove the first element from the list
+
+# Result cached on: 26/11/2024 - 09:31:51 GMT

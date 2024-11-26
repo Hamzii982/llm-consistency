@@ -1,0 +1,5 @@
+Line 2: replace seq = (lst[0],) with seq = set()
+Line 4: replace seq = seq + (i,) with seq.add(i)
+Line 5: replace return seq with return list(seq)
+
+# Result cached on: 26/11/2024 - 09:30:49 GMT

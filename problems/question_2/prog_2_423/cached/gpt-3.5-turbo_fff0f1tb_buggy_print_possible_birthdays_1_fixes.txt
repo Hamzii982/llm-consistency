@@ -1,0 +1,3 @@
+Line 7: replace if month == birthdate[0]: with if month == birthdate[1]: because we are checking for the month in the birthdate list.
+
+# Result cached on: 26/11/2024 - 09:31:46 GMT

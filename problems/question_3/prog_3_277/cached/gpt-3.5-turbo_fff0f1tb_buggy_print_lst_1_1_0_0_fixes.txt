@@ -1,0 +1,4 @@
+Line 4: replace result = [lst[0]] with create new line and add result = [] because we need to initialize an empty list for the result instead of adding the first element of lst.
+Line 6: remove entirely because the print statement is a debugging statement and should be removed.
+
+# Result cached on: 26/11/2024 - 09:31:22 GMT

@@ -64,7 +64,7 @@ def check(settings: List[Settings], trans: Transformation):
 
 def run_and_check(settings: List[Settings], trans: Transformation):
     run(settings, trans)
-    check(settings, trans)
+    #check(settings, trans)
 
 
 def summary_statistics_consistency(settings: List[Settings], trans: Transformation):
@@ -256,11 +256,11 @@ def main():
     all_settings_35: List[Settings] = [base_35, program_35, fixes_35, program_fixes_35, program_fixes_incremental_35]
     all_settings_4: List[Settings] = [base_4, program_4, fixes_4, program_fixes_4, program_fixes_incremental_4]
 
-    delete_correctness_results(all_settings_35 + all_settings_4, ['.py', '.txt', ], insert_print)
-    delete_merged_statistics(all_settings_35, insert_print, minimal=True)
-    delete_merged_statistics(all_settings_35, insert_print, minimal=False)
-    delete_merged_statistics(all_settings_4, insert_print, minimal=True)
-    delete_merged_statistics(all_settings_4, insert_print, minimal=False)
+    #delete_all_results(all_settings_35 + all_settings_4, ['.py', '.txt', ], insert_print)
+    #delete_merged_statistics(all_settings_35, insert_print, minimal=True)
+    #delete_merged_statistics(all_settings_35, insert_print, minimal=False)
+    #delete_merged_statistics(all_settings_4, insert_print, minimal=True)
+    #delete_merged_statistics(all_settings_4, insert_print, minimal=False)
 
     run_and_check([base_35], insert_print)
 

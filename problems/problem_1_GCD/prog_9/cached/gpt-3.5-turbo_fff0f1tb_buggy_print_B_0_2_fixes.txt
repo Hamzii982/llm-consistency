@@ -1,0 +1,3 @@
+Line 4: replace B = B % A with A = A % B because A should be updated with the remainder, not B.
+
+# Result cached on: 26/11/2024 - 09:29:17 GMT

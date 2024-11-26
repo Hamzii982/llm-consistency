@@ -1,0 +1,4 @@
+Line 38: replace if unique_day(x, possible_birthdays): with if unique_day(days(month, possible_birthdays)[x], possible_birthdays) because the index 'x' should be used to access elements in the list.
+Line 40: replace elif unique_day(days(month, possible_birthdays)[-1], possible_birthdays): with elif unique_day(days(month, possible_birthdays)[-1], possible_birthdays) because the last element of the list should be accessed directly.
+
+# Result cached on: 26/11/2024 - 09:32:12 GMT

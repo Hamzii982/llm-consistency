@@ -1,0 +1,5 @@
+Line 3: replace k = [0, 1] with k = [0, 1] + [n] because to include N in the series.
+Line 7: replace for i in range(1, n + 1): with for i in range(2, n + 1): because starting from the second Fibonacci number.
+Line 11: replace if c <= n: with if c < n: because to include N in the series.
+
+# Result cached on: 26/11/2024 - 09:29:56 GMT

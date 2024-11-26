@@ -1,0 +1,5 @@
+Line 4: replace result = [lst[0]] with create new line and add result = [] because initializing result with the first element of lst is unnecessary
+Line 6: replace for e in lst: with for e in lst[1:]: because the loop should start from the second element of lst
+Line 8: replace print(lst) with remove entirely because the print statement is not needed
+
+# Result cached on: 26/11/2024 - 09:31:24 GMT

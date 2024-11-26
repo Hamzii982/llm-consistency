@@ -1,0 +1,8 @@
+Line 3: replace print(n) with print(n) because debugging statement is needed
+Line 7: create new line and add        if n == 0:
+Line 8: create new line and add            return [0]
+Line 9: create new line and add        if n == 1:
+Line 10: create new line and add            return [0, 1]
+Line 11: create new line and add        k = [0, 1]
+
+# Result cached on: 26/11/2024 - 09:29:53 GMT

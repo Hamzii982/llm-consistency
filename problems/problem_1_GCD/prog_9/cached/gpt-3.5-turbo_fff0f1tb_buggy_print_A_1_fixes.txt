@@ -1,0 +1,3 @@
+Line 4: replace A = A % B with A, B = B, A because swap A and B to maintain consistency in variable names.
+
+# Result cached on: 26/11/2024 - 09:29:16 GMT

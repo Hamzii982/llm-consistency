@@ -1,0 +1,3 @@
+Line 11: replace ans = "".join(ans) with ans = "".join(ans) + S1[n:] because the current implementation does not handle the case where one string is longer than the other.
+
+# Result cached on: 26/11/2024 - 09:24:24 GMT

@@ -1,0 +1,7 @@
+Line 2: replace i = 1 with i = 0 because we want to start checking from the first element
+Line 3: replace while i != len(lst): with while i < len(lst): because we want to iterate until the end of the list
+Line 4: create new line and add     if lst[i] in lst[:i]: because we need to check for duplicates
+Line 5: replace del lst[i] with lst.pop(i) because we want to remove the duplicate element
+Line 6: replace continue with pass because continue is not needed here
+
+# Result cached on: 26/11/2024 - 09:31:27 GMT

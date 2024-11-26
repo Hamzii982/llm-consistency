@@ -1,0 +1,3 @@
+Line 6: replace list1 += s with list1.append(s) because we need to append the tuple s to the list instead of concatenating it.
+
+# Result cached on: 26/11/2024 - 09:30:15 GMT

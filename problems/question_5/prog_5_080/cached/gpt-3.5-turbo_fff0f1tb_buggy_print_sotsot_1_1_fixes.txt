@@ -1,0 +1,3 @@
+Line 3: replace while len(sotsot) <= k: with while len(sotsot) < k: because the current condition includes k in the loop.
+
+# Result cached on: 26/11/2024 - 10:36:14 GMT

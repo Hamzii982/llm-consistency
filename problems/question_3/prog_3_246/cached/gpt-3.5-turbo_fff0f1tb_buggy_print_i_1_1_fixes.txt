@@ -1,0 +1,6 @@
+Line 2: replace i = 1 with i = 0 because the loop should start from the first element of the list
+Line 3: replace while i != len(lst): with while i < len(lst): because the loop condition should be based on the index
+Line 4: create new line and add       if lst[i] in lst[:i]: because this condition should check for duplicates
+Line 5: remove entirely because this line is no longer needed
+
+# Result cached on: 26/11/2024 - 09:31:28 GMT

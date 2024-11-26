@@ -1,0 +1,4 @@
+Line 4: replace for i in range(1, A): with for i in range(1, A+1): because the loop should include A itself.
+Line 10: replace for i in range(1, B): with for i in range(1, B+1): because the loop should include B itself.
+
+# Result cached on: 26/11/2024 - 09:29:27 GMT

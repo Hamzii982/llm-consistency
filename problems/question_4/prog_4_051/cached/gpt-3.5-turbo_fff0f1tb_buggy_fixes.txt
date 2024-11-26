@@ -1,0 +1,4 @@
+Line 2: replace while lst: with while lst: because the loop should continue as long as there are elements in the list.
+Line 5: replace lst.remove(biggest) with lst.remove(biggest) because the biggest element should be removed from the list.
+
+# Result cached on: 26/11/2024 - 09:30:33 GMT

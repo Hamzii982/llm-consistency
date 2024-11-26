@@ -1,0 +1,3 @@
+Line 4: replace self.gcd(A, B % A) with self.gcd(B, A % B) because the current implementation is incorrect for calculating the GCD.
+
+# Result cached on: 26/11/2024 - 09:29:13 GMT

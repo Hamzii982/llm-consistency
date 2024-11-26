@@ -1,0 +1,3 @@
+Line 2: replace def isPalindrome(self, S): with def isPalindrome(S): because the method does not use any class-specific attributes.
+
+# Result cached on: 26/11/2024 - 09:29:05 GMT

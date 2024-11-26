@@ -1,0 +1,5 @@
+Line 4: replace if i[1] > largest: with if i[1] > largest:
+Line 5: replace largest = i[1] with largest = i[1]
+Line 6: replace lst.remove(i) with lst.remove(i)
+
+# Result cached on: 26/11/2024 - 09:30:26 GMT

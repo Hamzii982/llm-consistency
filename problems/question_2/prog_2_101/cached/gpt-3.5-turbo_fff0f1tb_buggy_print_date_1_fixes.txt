@@ -1,0 +1,5 @@
+Line 7: replace return count with create new line and add 4 spaces and return count because the return statement should be moved below the if condition.
+Line 8: create new line and add 4 spaces and return True because the function should return True if count is 1.
+Line 9: create new line and add 4 spaces and return False because the function should return False if count is not 1.
+
+# Result cached on: 26/11/2024 - 09:32:06 GMT

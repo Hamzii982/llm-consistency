@@ -1,0 +1,6 @@
+Line 3: replace largest = lst[0][1] with largest = lst[0] because we need to compare the entire tuple for sorting
+Line 4: replace if i[1] > largest: with if i > largest: because we are comparing the entire tuple
+Line 5: replace lst.remove(i) with lst.remove(lst[0]) because we want to remove the first element from the list
+Line 6: replace sort1.append(i) with sort1.append(lst[0]) because we want to append the first element to the sorted list
+
+# Result cached on: 26/11/2024 - 09:30:22 GMT

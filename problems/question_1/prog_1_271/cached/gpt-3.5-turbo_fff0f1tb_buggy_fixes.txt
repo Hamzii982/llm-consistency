@@ -1,0 +1,3 @@
+Line 3: replace while position < len(seq) - 1: with while position < len(seq) and seq[position] <= x: because to correctly handle the case when x is greater than the last element in seq.
+
+# Result cached on: 26/11/2024 - 09:24:19 GMT

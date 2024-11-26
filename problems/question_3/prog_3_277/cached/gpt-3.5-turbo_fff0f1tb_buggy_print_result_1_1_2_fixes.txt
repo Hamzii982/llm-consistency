@@ -1,0 +1,6 @@
+Line 4: replace for e in lst: with for e in lst[1:]:
+Line 6: replace if e not in result: with if e not in result[1:]:
+Line 7: create new line and add     result.append(e) because append should be outside the if condition
+Line 8: remove entirely
+
+# Result cached on: 26/11/2024 - 09:31:23 GMT
