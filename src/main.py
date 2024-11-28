@@ -128,9 +128,9 @@ def delete_results(folders: List[str], settings: Settings, extensions: List[str]
         settings.delete_results(folder, extensions)
 
 
-def rename_results(folders: List[str], settings: Settings, new_settings: Settings):
+def rename_results(folders: List[str], new_settings: Settings, old_settings_str: str):
     for folder in folders:
-        settings.rename_results(folder, new_settings)
+        new_settings.rename_results(folder, old_settings_str)
 
 
 def copy_results(folders: List[str], settings: Settings, new_settings: Settings, extensions: List[str]):
@@ -143,8 +143,8 @@ def delete_cached_results(settings: [Settings], extensions: List[str]):
         delete_results(['cached'], some_settings, extensions)
 
 
-def rename_cached_results(settings: Settings, new_settings: Settings):
-    rename_results(['cached'], settings, new_settings)
+def rename_cached_results(new_settings: Settings, old_settings_str: str):
+    rename_results(['cached'], new_settings, old_settings_str)
 
 
 def copy_cached_results(settings: Settings, new_settings: Settings, extensions: List[str]):
@@ -158,8 +158,8 @@ def delete_consistency_results(settings: List[Settings], extensions: List[str], 
         delete_results(['consistent', 'inconsistent', 'unknown'], some_settings, extensions)
 
 
-def rename_consistency_results(settings: Settings, extensions: [str]):
-    rename_results(['consistent', 'inconsistent', 'unknown'], settings, extensions)
+def rename_consistency_results(new_settings: Settings, old_settings_str: str):
+    rename_results(['consistent', 'inconsistent', 'unknown'], new_settings, old_settings_str)
 
 
 def delete_correctness_results(settings: List[Settings], extensions: List[str], trans: Transformation):
@@ -175,8 +175,8 @@ def delete_correctness_results(settings: List[Settings], extensions: List[str], 
                         os.path.join('no_program', str(some_settings.fixes_reference))], some_settings, extensions)
 
 
-def rename_correctness_results(settings: Settings, new_settings: Settings):
-    rename_results(['correct', 'incorrect'], settings, new_settings)
+def rename_correctness_results(new_settings: Settings, old_settings_str: str):
+    rename_results(['correct', 'incorrect'], new_settings, old_settings_str)
 
 
 def delete_similarity_results(settings: List[Settings], trans: Transformation):
@@ -201,60 +201,52 @@ def main():
     # generator: VariantGenerator = VariantGenerator([insert_print])
     # generator.generate_all()
 
-    base_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_fixed_program=False,
+    base_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False, check_program=False,
                                  percentage_for_validation=0, check_fixes=False, max_attempts=1)
 
-    program_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
-                                    check_fixed_program=True, percentage_for_validation=0.5,
-                                    check_fixes=False, max_attempts=5)
-
     fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
-                                  check_fixed_program=False, percentage_for_validation=0,
+                                  check_program=False, percentage_for_validation=0,
                                   check_fixes=True, max_attempts=5)
 
-    program_fixes_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
-                                          check_fixed_program=True, percentage_for_validation=0.5,
+    fixes_program_35: Settings = Settings(model='gpt-3.5-turbo', incremental_prompting=False,
+                                          check_program=True, percentage_for_validation=0.5,
                                           check_fixes=True, max_attempts=5)
 
-    program_fixes_incremental_35: Settings = Settings(model='gpt-3.5-turbo',
+    fixes_program_incremental_35: Settings = Settings(model='gpt-3.5-turbo',
                                                       incremental_prompting=True,
-                                                      check_fixed_program=True,
+                                                      check_program=True,
                                                       percentage_for_validation=0.5,
                                                       check_fixes=True, max_attempts=5)
 
-    program_fixes_incremental_manual_35: Settings = Settings(model='gpt-3.5-turbo',
+    fixes_program_incremental_manual_35: Settings = Settings(model='gpt-3.5-turbo',
                                                              incremental_prompting=True,
-                                                             check_fixed_program=True,
+                                                             check_program=True,
                                                              percentage_for_validation=0.5,
                                                              check_fixes=True, max_attempts=5,
                                                              sim_ref=Reference.MANUALLY_WRITTEN_SOLUTION)
 
-    base_4: Settings = Settings(model='gpt-4', incremental_prompting=False, check_fixed_program=False,
+    base_4: Settings = Settings(model='gpt-4', incremental_prompting=False, check_program=False,
                                 percentage_for_validation=0, check_fixes=False, max_attempts=1)
 
-    program_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
-                                   check_fixed_program=True, percentage_for_validation=0.5,
-                                   check_fixes=False, max_attempts=5)
-
     fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
-                                 check_fixed_program=False, percentage_for_validation=0,
+                                 check_program=False, percentage_for_validation=0,
                                  check_fixes=True, max_attempts=5)
 
-    program_fixes_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
-                                         check_fixed_program=True, percentage_for_validation=0.5,
+    fixes_program_4: Settings = Settings(model='gpt-4', incremental_prompting=False,
+                                         check_program=True, percentage_for_validation=0.5,
                                          check_fixes=True, max_attempts=5)
 
-    program_fixes_incremental_4: Settings = Settings(model='gpt-4', incremental_prompting=True,
-                                                     check_fixed_program=True, percentage_for_validation=0.5,
+    fixes_program_incremental_4: Settings = Settings(model='gpt-4', incremental_prompting=True,
+                                                     check_program=True, percentage_for_validation=0.5,
                                                      check_fixes=True, max_attempts=5)
 
     program_fixes_incremental_manual_4: Settings = Settings(model='gpt-4', incremental_prompting=True,
-                                                            check_fixed_program=True, percentage_for_validation=0.5,
+                                                            check_program=True, percentage_for_validation=0.5,
                                                             check_fixes=True, max_attempts=5,
                                                             sim_ref=Reference.MANUALLY_WRITTEN_SOLUTION)
 
-    all_settings_35: List[Settings] = [base_35, program_35, fixes_35, program_fixes_35, program_fixes_incremental_35]
-    all_settings_4: List[Settings] = [base_4, program_4, fixes_4, program_fixes_4, program_fixes_incremental_4]
+    all_settings_35: List[Settings] = [base_35, fixes_35, fixes_program_35, fixes_program_incremental_35]
+    all_settings_4: List[Settings] = [base_4, fixes_4, fixes_program_4, fixes_program_incremental_4]
 
     #delete_all_results(all_settings_35 + all_settings_4, ['.py', '.txt', ], insert_print)
     #delete_merged_statistics(all_settings_35, insert_print, minimal=True)
@@ -273,7 +265,7 @@ def main():
     merged_statistics(all_settings_35, insert_print, minimal=True)
     merged_statistics(all_settings_4, insert_print, minimal=True)
 
-    incremental: [Settings] = [program_fixes_incremental_manual_35, program_fixes_incremental_manual_4]
+    incremental: [Settings] = [fixes_program_incremental_manual_35, program_fixes_incremental_manual_4]
     check_similarity(incremental, insert_print)
 
 

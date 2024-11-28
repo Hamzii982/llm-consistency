@@ -14,7 +14,7 @@ class ExperimentsRunner:
     def __init__(self, settings: Settings, transformation: Transformation):
         self.settings = settings
         self.llm = LanguageModel(self.settings.llm_model, self.settings.independent_queries,
-                                 self.settings.incremental_prompting, self.settings.check_fixed_program,
+                                 self.settings.incremental_prompting, self.settings.check_program,
                                  self.settings.check_fixes, self.settings.max_attempts,
                                  ProgramCorrectnessChecker(self.settings),
                                  FixesCorrectnessChecker(self.settings, transformation))
