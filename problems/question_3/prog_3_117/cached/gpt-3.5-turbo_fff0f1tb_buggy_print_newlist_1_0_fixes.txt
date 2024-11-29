@@ -1,0 +1,3 @@
+Line 6: replace newlist += i with newlist.append(i) because the buggy code is trying to concatenate a list with an element, which is incorrect.
+
+# Result cached on: 26/11/2024 - 09:30:56 GMT

@@ -1,0 +1,2 @@
+Task: Sequential Search
+Given a value x and a sorted sequence seq, return the position that x should go to such that the sequence remains sorted.

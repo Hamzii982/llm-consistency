@@ -1,0 +1,4 @@
+Line 2: replace largest = lst[0] with largest = lst.pop(0) because we need to remove the largest element from the list.
+Line 6: replace sort.append(i) with sort.append(largest) because we want to append the largest element found in the loop.
+
+# Result cached on: 26/11/2024 - 10:36:09 GMT

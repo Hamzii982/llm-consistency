@@ -1,0 +1,3 @@
+Line 5: replace op += [max(lst)] with op += [big] because we need to add the current maximum value to the output list.
+
+# Result cached on: 26/11/2024 - 09:32:26 GMT

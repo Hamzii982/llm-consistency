@@ -1,3 +1,0 @@
-Line 6: replace l.append(i) with l.append(A) because we need to append A instead of i in the list l.
-
-# Result cached on: 08/02/2024 - 11:32:53 GMT

@@ -1,5 +1,0 @@
-Line 10: replace "if (N / i) % 3 == 0:" with "if N // i % 3 == 0 and N // i != i:" because the original condition does not correctly check for distinct divisors that are divisible by 3.
-Line 12: remove entirely because the condition is already checked in the updated line 10.
-Line 15: remove entirely because the else condition is not necessary and does not contribute to the solution.
-
-# Result cached on: 05/03/2024 - 15:28:36 GMT

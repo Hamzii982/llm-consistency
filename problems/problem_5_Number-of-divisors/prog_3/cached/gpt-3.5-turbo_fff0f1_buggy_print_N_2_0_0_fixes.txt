@@ -1,3 +1,0 @@
-Line 10: replace print(N) with c += 1 because the condition is already checked in the previous if statement.
-
-# Result cached on: 29/01/2024 - 20:57:59 GMT

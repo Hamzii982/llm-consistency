@@ -1,0 +1,5 @@
+Line 6: replace result += S1[i] + S2[i] with result += S1[i] + S2[i] + " " because to merge strings alternatively, a space should be added between characters
+Line 8: replace result += S1[len(S1) - len(S2) + 1 :] with result += S1[len(S2):] because the slicing logic was incorrect
+Line 9: replace result += S2[len(S2) - len(S1) + 1 :] with result += S2[len(S1):] because the slicing logic was incorrect
+
+# Result cached on: 26/11/2024 - 09:28:20 GMT

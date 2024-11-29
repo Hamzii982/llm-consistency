@@ -1,0 +1,4 @@
+Line 7: replace elif x >= seq[len(seq) - 1]: with if i == len(seq) - 1:
+Line 8: create new line and add      return len(seq) because to handle the case when x is greater than all elements in seq.
+
+# Result cached on: 26/11/2024 - 09:23:43 GMT

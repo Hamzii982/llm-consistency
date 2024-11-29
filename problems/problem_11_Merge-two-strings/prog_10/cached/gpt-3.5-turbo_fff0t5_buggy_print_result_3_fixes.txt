@@ -1,3 +1,0 @@
-Line 11: replace result += S2[len(S2) - len(S1) + 1 :] with return result because the original line adds extra characters from S2 when S1 is shorter.
-
-# Result cached on: 01/03/2024 - 17:48:09 GMT

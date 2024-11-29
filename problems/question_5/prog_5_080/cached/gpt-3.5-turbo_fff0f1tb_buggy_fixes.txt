@@ -1,0 +1,3 @@
+Line 3: replace while len(sotsot) <= k: with while len(sotsot) < k: because we want to append k greatest values, not k+1.
+
+# Result cached on: 26/11/2024 - 10:36:12 GMT

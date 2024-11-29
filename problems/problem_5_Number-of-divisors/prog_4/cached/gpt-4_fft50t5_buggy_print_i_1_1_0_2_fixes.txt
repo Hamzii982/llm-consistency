@@ -1,6 +1,0 @@
-Line 4: remove entirely because the condition is not necessary for the problem.
-Line 10: replace "if N / i % 3 == 0:" with "if N // i % 3 == 0 and N // i != i:" because we need to check if the other divisor is not equal to i to avoid counting twice.
-Line 11: replace "if N / i > i:" with "count = count + 1" because we need to increment the count if the condition is met.
-Line 13: remove entirely because the special case for N = 6 is not necessary.
-
-# Result cached on: 05/03/2024 - 15:28:56 GMT

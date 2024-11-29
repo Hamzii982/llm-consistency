@@ -1,0 +1,5 @@
+Line 3: replace while lst: with while lst: because the loop should continue as long as there are elements in the list
+Line 5: replace print(lst) with pass because the print statement is unnecessary for debugging
+Line 10: replace print(final) with pass because the print statement is unnecessary for debugging
+
+# Result cached on: 26/11/2024 - 09:30:34 GMT

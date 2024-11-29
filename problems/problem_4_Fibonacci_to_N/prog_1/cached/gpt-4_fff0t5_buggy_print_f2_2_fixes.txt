@@ -1,5 +1,0 @@
-Line 6: replace "for i in range(1, N + 1):" with "while True:" because the Fibonacci series should continue until the sum exceeds N, not until N iterations.
-Line 7: create new line and add "            if sum > N:" because we need to check if the sum has exceeded N.
-Line 8: create new line and add "                break" because if the sum has exceeded N, we need to stop the loop.
-
-# Result cached on: 01/03/2024 - 21:20:47 GMT

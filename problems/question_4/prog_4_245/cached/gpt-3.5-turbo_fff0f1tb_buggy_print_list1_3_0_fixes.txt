@@ -1,0 +1,4 @@
+Line 4: replace s = (lst[i],) with s = lst[i] because we want to update the tuple s with the current person tuple.
+Line 7: replace list1 += s with list1.append(s) because we want to append the tuple s to the list1.
+
+# Result cached on: 26/11/2024 - 09:30:16 GMT

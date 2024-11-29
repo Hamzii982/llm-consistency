@@ -1,0 +1,3 @@
+Line 6: replace i += 1 with i += 2 because we can increment i by 2 to check both factors simultaneously
+
+# Result cached on: 26/11/2024 - 09:28:44 GMT

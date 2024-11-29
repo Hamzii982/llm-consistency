@@ -1,0 +1,4 @@
+Line 3: replace while len(sotsot) <= k: with if len(sotsot) >= k: because the condition should check if the length of sotsot has reached k.
+Line 4: create new line and add      sotsot.append(max(lst)) because the append operation should be outside the inner while loop.
+
+# Result cached on: 26/11/2024 - 10:36:05 GMT

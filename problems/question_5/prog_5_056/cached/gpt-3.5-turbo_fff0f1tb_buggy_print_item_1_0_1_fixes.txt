@@ -1,0 +1,3 @@
+Line 4: replace greatest = lst[0] with greatest = item because the current implementation always compares with lst[0] instead of the current item.
+
+# Result cached on: 26/11/2024 - 10:35:54 GMT

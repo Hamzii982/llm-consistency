@@ -1,0 +1,3 @@
+Line 5: replace result += result + i with result.append(i) because the current statement is incorrectly trying to concatenate the list with the element.
+
+# Result cached on: 26/11/2024 - 09:31:03 GMT

@@ -1,3 +1,0 @@
-Line 9: replace i != N // i and N // i % 3 == 0 with if N // i % 3 == 0 because the condition is already checked in the previous if statement.
-
-# Result cached on: 08/02/2024 - 11:28:37 GMT

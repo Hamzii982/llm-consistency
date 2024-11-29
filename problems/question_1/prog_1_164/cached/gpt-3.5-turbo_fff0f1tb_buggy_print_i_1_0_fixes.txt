@@ -1,0 +1,4 @@
+Line 5: replace if x <= seq[0]: with if x <= seq[i]: because the comparison should be with the current element in the sequence.
+Line 7: replace if x >= seq[-1]: with if x >= seq[i + 1]: because the comparison should be with the next element in the sequence.
+
+# Result cached on: 26/11/2024 - 09:24:10 GMT

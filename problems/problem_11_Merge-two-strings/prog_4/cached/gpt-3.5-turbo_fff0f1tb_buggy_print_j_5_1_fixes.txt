@@ -1,0 +1,5 @@
+Line 4: replace c = S1 + S2[::-1] with c = S1 + S2 because the current concatenation is incorrect.
+Line 6: replace tis = len(min([S1, S2])) with tis = min(len(S1), len(S2)) because the current logic is incorrect.
+Line 9: replace a += c[i] with a += c[i] + c[j] because the current logic is incorrect.
+
+# Result cached on: 26/11/2024 - 09:28:14 GMT

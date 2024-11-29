@@ -1,0 +1,5 @@
+Line 2: replace while lst: with while lst:
+Line 5: replace lst.remove(biggest) with lst.remove(biggest) because to remove the biggest element from the list.
+Line 7: replace print(final) with print(final) because to print the final list after each iteration.
+
+# Result cached on: 26/11/2024 - 09:30:38 GMT

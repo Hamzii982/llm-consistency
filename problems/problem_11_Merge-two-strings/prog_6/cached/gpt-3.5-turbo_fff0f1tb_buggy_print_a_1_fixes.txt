@@ -1,0 +1,5 @@
+Line 9: replace r = S1[:b] with r = S1[:a] because the slicing should be based on the minimum length of the two strings.
+Line 10: replace t = S2 with t = S2[:a] because the slicing should be based on the minimum length of the two strings.
+Line 17: replace r = S2[:a] with r = S2[:b] because the slicing should be based on the minimum length of the two strings.
+
+# Result cached on: 26/11/2024 - 09:27:59 GMT

@@ -1,0 +1,6 @@
+Line 2: replace print(A) with create new line and add    print(A) because to keep the debugging statement.
+Line 6: replace A.append(0) with create new line and add        A.append(0) because to handle the case when N is 0.
+Line 8: replace A.append(0) with create new line and add        A.append(0) because to handle the case when N is 1.
+Line 9: replace A.append(1) with create new line and add        A.append(1) because to handle the case when N is 1.
+
+# Result cached on: 26/11/2024 - 09:29:40 GMT

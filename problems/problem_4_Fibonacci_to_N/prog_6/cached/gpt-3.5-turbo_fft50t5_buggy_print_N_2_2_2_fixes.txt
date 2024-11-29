@@ -1,4 +1,0 @@
-Line 12: create new line and add "A.append(n1)" because the Fibonacci series should include the initial value of n1.
-Line 13: create new line and add "A.append(n2)" because the Fibonacci series should include the initial value of n2.
-
-# Result cached on: 04/03/2024 - 17:28:32 GMT

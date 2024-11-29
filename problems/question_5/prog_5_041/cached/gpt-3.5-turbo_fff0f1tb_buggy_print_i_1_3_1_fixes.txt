@@ -1,0 +1,5 @@
+Line 4: replace lst.extend([i]) with lst.insert(i + 1, lst[i]) because to correctly insert the element at the correct position.
+Line 5: remove entirely because it is not needed.
+Line 6: replace lst.pop(i) with lst.pop(i + 1) because we want to remove the element that was inserted at line 4.
+
+# Result cached on: 26/11/2024 - 10:35:48 GMT

@@ -1,0 +1,19 @@
+Line -1: Line6:replace w = a - b with w = b - a because the calculation should be reversed for the case when a < b.
+Line -1: Line7:replace r = S1[:b] with r = S1[b:] because we need to consider the remaining characters of S1.
+Line -1: Line8:replace t = S2 with t = S2[b:] because we need to consider the remaining characters of S2.
+Line -1: Line9:replace d = [(i, j) for i, j in zip(r, t)] with d = [(i, j) for i, j in zip(t, r)] because the order of strings should be reversed.
+Line -1: Line10:remove entirely because the nested loop is unnecessary.
+Line -1: Line11:replace for i in d: with for i, j in d: because we need to unpack the tuple directly.
+Line -1: Line12:replace for j in i: with v += j because we can directly concatenate the characters.
+Line -1: Line13:replace return v + S1[-w:] with return v + S1[b:] because we need to consider the remaining characters of S1.
+Line -1: Line14:create new line and add     elif a < b:
+Line -1: Line15:create new line and add         v = ""
+Line -1: Line16:create new line and add         w = b - a
+Line -1: Line17:create new line and add         r = S2[:a]
+Line -1: Line18:create new line and add         t = S1[a:]
+Line -1: Line19:create new line and add         d = [(i, j) for i, j in zip(t, r)]
+Line -1: Line20:create new line and add         for i, j in d:
+Line -1: Line21:create new line and add             v += j
+Line -1: Line22:create new line and add         return v + S2[a:]
+
+# Result cached on: 26/11/2024 - 09:28:05 GMT

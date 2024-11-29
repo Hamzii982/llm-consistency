@@ -1,0 +1,3 @@
+Line 11: replace c = a + b with c = a + b because c should be updated inside the loop to calculate the next Fibonacci number.
+
+# Result cached on: 26/11/2024 - 09:29:34 GMT

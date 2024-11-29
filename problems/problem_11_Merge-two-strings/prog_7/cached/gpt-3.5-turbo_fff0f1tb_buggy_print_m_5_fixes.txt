@@ -1,0 +1,3 @@
+Line 9: replace n with min(p, m) because n is not being updated inside the loop.
+
+# Result cached on: 26/11/2024 - 09:27:57 GMT

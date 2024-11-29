@@ -1,0 +1,6 @@
+Line 3: replace while lst: with while lst:
+Line 6: replace print(biggest) with print(biggest) because debugging statement.
+Line 7: replace lst.remove(i) with lst.remove(i) because removing the current element from the list.
+Line 8: replace sort.append(i) with sort.append(i) because adding the current element to the sorted list.
+
+# Result cached on: 26/11/2024 - 09:30:09 GMT

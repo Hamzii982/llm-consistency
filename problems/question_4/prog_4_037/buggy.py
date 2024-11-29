@@ -1,0 +1,7 @@
+def sort_age(lst):
+    lst.sort(key=lambda x: x[1], reverse=True)
+    print(lst)
+
+
+# Driver Code Starts
+# Driver Code Ends

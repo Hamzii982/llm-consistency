@@ -1,4 +1,5 @@
 api_key
+venv
 src/generator/__pycache__/
 src/checker/__pycache__/
 src/fixes/__pycache__/

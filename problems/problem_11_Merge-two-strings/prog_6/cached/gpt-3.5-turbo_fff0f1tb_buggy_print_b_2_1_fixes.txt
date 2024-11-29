@@ -1,0 +1,7 @@
+Line 5: replace w = a - b with w = b - a because the calculation should be based on the difference between the lengths of S1 and S2
+Line 7: replace t = S2 with t = S2[:a] because we need to consider only the first 'a' characters of S2
+Line 15: replace w = b - a with w = a - b because the calculation should be based on the difference between the lengths of S1 and S2
+Line 17: replace r = S2[:a] with r = S2 because we need to consider the whole string S2
+Line 25: replace r = S1[:b] with r = S1 because we need to consider the whole string S1
+
+# Result cached on: 26/11/2024 - 09:28:06 GMT

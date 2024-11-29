@@ -1,0 +1,3 @@
+Line 2: replace for i in len(seq): with for i in range(len(seq)): because the loop should iterate over the range of indices of the sequence.
+
+# Result cached on: 26/11/2024 - 09:24:04 GMT

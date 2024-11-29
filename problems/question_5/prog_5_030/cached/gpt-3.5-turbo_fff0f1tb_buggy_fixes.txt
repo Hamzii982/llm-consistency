@@ -1,0 +1,5 @@
+Line 2: replace sort, output = [], [] with sort = [] because output list is not needed.
+Line 6: replace for i in lst: with for i in lst[1:] because the current largest element is already lst[0].
+Line 8: replace for j in sort: with for j in range(k): because we need to iterate k times to get the top k elements.
+
+# Result cached on: 26/11/2024 - 09:32:21 GMT

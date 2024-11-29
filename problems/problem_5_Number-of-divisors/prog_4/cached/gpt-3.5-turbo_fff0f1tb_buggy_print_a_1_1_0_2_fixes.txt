@@ -1,0 +1,3 @@
+Line 6: replace a = int(N**0.5) + 1 with a = int(N**0.5) + 1 if N != 1 else int(N**0.5) + 1 because to handle the case when N is 1.
+
+# Result cached on: 26/11/2024 - 09:28:35 GMT

@@ -1,0 +1,4 @@
+Line 4: replace greatest = lst[0] with greatest = item because we need to update the greatest value within the loop.
+Line 6: replace lst.remove(greatest) with lst.remove(greatest) because we need to remove the current greatest value from the list.
+
+# Result cached on: 26/11/2024 - 10:35:56 GMT

@@ -1,0 +1,6 @@
+Line 2: replace bag = () with bag = []
+Line 6: replace bag = () with bag = []
+Line 18: replace bag += (date[1],) with bag.append(date[1])
+Line 24: replace bag += (date[0],) with bag.append(date[0])
+
+# Result cached on: 26/11/2024 - 09:32:19 GMT

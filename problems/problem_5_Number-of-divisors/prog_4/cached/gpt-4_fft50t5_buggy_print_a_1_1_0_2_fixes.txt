@@ -1,6 +1,0 @@
-Line 10: replace "if N / i % 3 == 0:" with "if N // i % 3 == 0 and N // i != i:" because the original condition does not correctly check if the divisor is different from i and if it is divisible by 3.
-Line 11: remove entirely because the condition is not necessary for the solution.
-Line 12: remove entirely because the print statement is a debugging statement that is not necessary for the final solution.
-Line 14: remove entirely because the else condition is not necessary and does not contribute to the solution.
-
-# Result cached on: 05/03/2024 - 15:30:27 GMT

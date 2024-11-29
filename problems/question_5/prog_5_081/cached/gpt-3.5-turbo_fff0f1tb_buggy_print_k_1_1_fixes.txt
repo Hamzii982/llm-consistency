@@ -1,0 +1,3 @@
+Line 3: replace while len(sotsot) <= k: with if len(sotsot) >= k: because the current condition is incorrect for finding the top k values.
+
+# Result cached on: 26/11/2024 - 10:36:04 GMT

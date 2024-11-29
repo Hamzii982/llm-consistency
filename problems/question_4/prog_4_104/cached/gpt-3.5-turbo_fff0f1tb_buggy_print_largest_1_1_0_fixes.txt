@@ -1,0 +1,4 @@
+Line 4: replace if i[1] > largest: with if lst[0][1] > largest: because we need to compare the age of the current person in the list.
+Line 6: replace lst.remove(i) with i = lst.pop(0) because we need to remove the first person from the list.
+
+# Result cached on: 26/11/2024 - 09:30:23 GMT

@@ -1,0 +1,4 @@
+Line 4: replace A = A % B with A, B = B, A because swapping A and B to maintain consistency
+Line 5: replace B = B % A with B because updating B directly after swapping A and B
+
+# Result cached on: 26/11/2024 - 09:29:18 GMT

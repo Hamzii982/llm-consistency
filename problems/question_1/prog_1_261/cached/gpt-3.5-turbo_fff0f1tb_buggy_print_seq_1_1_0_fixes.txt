@@ -1,0 +1,4 @@
+Line 4: replace if seq[i] >= x: with if seq[i] > x:
+Line 6: replace return len(seq) with return i + 1 because to return the correct position.
+
+# Result cached on: 26/11/2024 - 09:23:42 GMT

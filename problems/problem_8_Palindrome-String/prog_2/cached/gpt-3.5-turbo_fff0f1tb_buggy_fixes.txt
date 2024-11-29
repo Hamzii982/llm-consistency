@@ -1,0 +1,4 @@
+Line 3: replace if len(S) % 2 != 0: with if len(S) % 2 == 0: because the condition should check for even length strings to determine if it can be a palindrome.
+Line 5: replace for i in range(len(S)): with for i in range(len(S)//2): because we only need to iterate over half of the string to check for palindrome.
+
+# Result cached on: 26/11/2024 - 09:29:03 GMT

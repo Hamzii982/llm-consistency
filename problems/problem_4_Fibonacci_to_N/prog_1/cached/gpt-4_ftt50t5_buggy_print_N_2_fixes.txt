@@ -1,3 +1,0 @@
-Line 10: replace "l.append(sum)" with "if sum <= N: l.append(sum)" because we need to check if the next number in the Fibonacci sequence is less than or equal to N before adding it to the list.
-
-# Result cached on: 15/07/2024 - 14:06:00 GMT

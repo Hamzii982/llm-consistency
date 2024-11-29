@@ -19,17 +19,16 @@ from src.checker.statistics.SimilarityStatistics import SimilarityStatistics
 
 class SimilarityChecker(Checker):
 
-    def __init__(self, settings: Settings, transformation: Transformation, reference: Reference):
+    def __init__(self, settings: Settings, transformation: Transformation):
         super().__init__(settings)
         self.tran = transformation
-        self.reference = reference
 
     def check_program(self, program_path: str):
         print(str(self.settings) + ': computing the edit distance between the LLM fixed program and the ' +
-              str(self.reference) + ' for: ' + program_path)
+              str(self.settings.similarity_reference) + ' for: ' + program_path)
 
         reference_program: str = None
-        match self.reference:
+        match self.settings.similarity_reference:
             case Reference.MANUALLY_WRITTEN_SOLUTION:
                 reference_program = get_file_content(get_master_solution_path(program_path), remove_final_comments=True)
             case Reference.BUGGY_PROGRAM:
@@ -43,7 +42,7 @@ class SimilarityChecker(Checker):
         variants = get_variants(program_path)
         for variant in variants:
             fixed_variant = get_fixed_program_path(program_path, self.settings, name_without_extension(variant))
-            match self.reference:
+            match self.settings.similarity_reference:
                 case Reference.MANUALLY_WRITTEN_SOLUTION:
                     try:
                         fixed_program = self.tran.apply_to_program(reference_program, variant)
@@ -54,7 +53,8 @@ class SimilarityChecker(Checker):
                     self.check_file(get_file_content(variant, remove_final_comments=True), fixed_variant)
 
     def check_file(self, reference_program: str, fixed_program_path: str):
-        if os.path.exists(fixed_program_path) and not already_has_edit_distance(fixed_program_path, self.reference):
+        if os.path.exists(fixed_program_path) and \
+                not already_has_edit_distance(fixed_program_path, self.settings.similarity_reference):
             fixed_program: str = get_file_content(fixed_program_path, remove_final_comments=True)
             if fixed_program.startswith('# Impossible') or reference_program.startswith('# Impossible'):
                 print('Cannot compute the edit distance for the program: ' + fixed_program_path)
@@ -63,11 +63,11 @@ class SimilarityChecker(Checker):
                 print('Computing the edit distance for the program: ' + fixed_program_path)
                 edit_distance = distance(fixed_program, reference_program)
             with open(fixed_program_path, 'a') as fixed_program_file:
-                fixed_program_file.write(as_comment('Edit distance to ' + str(self.reference) + ': ' +
-                                                    str(edit_distance)))
+                fixed_program_file.write(as_comment('Edit distance to ' + str(self.settings.similarity_reference) +
+                                                    ': ' + str(edit_distance)))
 
     def type(self) -> str:
-        return 'similarity_' + str(self.reference)
+        return 'similarity_' + str(self.settings.similarity_reference)
 
     @staticmethod
     def remove_edit_distance(program_path: str, file_path: str):
@@ -103,9 +103,10 @@ class SimilarityChecker(Checker):
         fixed_program = get_fixed_program_path(program_path, self.settings, buggy_program_name)
         if already_validated(fixed_program, [cached_folder]):
             stats.data[Consts.TESTED_PROGS] += 1
-            stats.data[Consts.DISTANCE_PROG] = get_edit_distance(fixed_program, self.reference)
+            stats.data[Consts.DISTANCE_PROG] = get_edit_distance(fixed_program, self.settings.similarity_reference)
 
         for fixed_variant in fixed_variants:
             if os.path.exists(fixed_variant):
-                stats.data[Consts.DISTANCE_VARIANTS].append(get_edit_distance(fixed_variant, self.reference))
+                stats.data[Consts.DISTANCE_VARIANTS].append(get_edit_distance(fixed_variant,
+                                                                              self.settings.similarity_reference))
         return stats

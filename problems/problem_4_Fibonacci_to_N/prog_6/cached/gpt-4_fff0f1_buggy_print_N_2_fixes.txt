@@ -1,9 +1,0 @@
-Line 3: replace "A = []" with "A = [0, 1]" because the initial list should contain the first two numbers of the Fibonacci series.
-Line 6: replace "A.append(0)" with "return [0]" because if N is 0, we should return a list with only 0.
-Line 8: replace "A.append(0)" and "A.append(1)" with "return A" because if N is 1, we should return a list with 0 and 1.
-Line 11: replace "for i in range(2, N + 1):" with "while True:" because we need to keep generating Fibonacci numbers until we exceed N.
-Line 13: create new line and add "if n > N:" and "break" because we need to stop generating Fibonacci numbers once we exceed N.
-Line 16: remove entirely because we don't need to print N.
-Line 17: replace "return A" with "return A" because we need to return the list of Fibonacci numbers.
-
-# Result cached on: 09/02/2024 - 20:31:01 GMT

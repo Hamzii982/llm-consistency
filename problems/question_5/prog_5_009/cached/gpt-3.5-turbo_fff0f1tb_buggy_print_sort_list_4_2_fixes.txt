@@ -1,0 +1,3 @@
+Line 8: <replace> "sort_lst.append(max(lst))" with "sort_list.append(max(lst))" because of the typo in the variable name.
+
+# Result cached on: 26/11/2024 - 09:32:32 GMT

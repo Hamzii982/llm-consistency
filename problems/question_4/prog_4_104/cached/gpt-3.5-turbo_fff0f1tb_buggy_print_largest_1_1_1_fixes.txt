@@ -1,0 +1,7 @@
+Line 3: replace largest = lst[0][1] with largest = lst[0] because we need to compare the entire tuple, not just the age
+Line 4: replace if i[1] > largest: with if i[1] > largest: because we need to compare the age of the current person with the largest age
+Line 5: replace largest = i[1] with largest = i[1] because we need to update the largest age if we find a larger one
+Line 6: replace lst.remove(i) with lst.remove(i) because we need to remove the current person from the list
+Line 7: replace sort1.append(i) with sort1.append(i) because we need to add the current person to the sorted list
+
+# Result cached on: 26/11/2024 - 09:30:28 GMT

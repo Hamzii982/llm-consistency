@@ -1,0 +1,4 @@
+Line 4: replace lst[j] = lst[j + 1] with temp = lst[j] because the current assignment is incorrect.
+Line 5: replace lst[j + 1] = lst[j] with lst[j + 1] = temp because the current assignment is incorrect.
+
+# Result cached on: 26/11/2024 - 10:35:58 GMT

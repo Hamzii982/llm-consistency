@@ -1,0 +1,5 @@
+Line 5: replace if x <= seq[0]: with if x <= seq[i]: because it should compare x with the current element being checked in the loop
+Line 7: replace if seq[i] <= x <= seq[i + 1]: with if seq[i] <= x < seq[i + 1]: because the upper bound check should be exclusive to maintain sorted order
+Line 9: replace if x >= seq[-1]: with if x >= seq[i + 1]: because it should compare x with the last element checked in the loop
+
+# Result cached on: 26/11/2024 - 09:24:11 GMT

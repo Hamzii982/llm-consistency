@@ -1,0 +1,3 @@
+Line 6: replace for i in range(1, n + 1): with for i in range(1, int(n**0.5) + 1): because changing the range limit to square root of n satisfies the expected time complexity of O(sqrt(N)) and still covers all divisors.
+
+# Result cached on: 26/11/2024 - 09:28:40 GMT

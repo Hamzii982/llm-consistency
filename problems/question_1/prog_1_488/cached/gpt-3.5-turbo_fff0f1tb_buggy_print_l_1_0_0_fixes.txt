@@ -1,0 +1,3 @@
+Line 4: replace if x <= seq[i]: with if x < seq[i]: because the current condition includes equality which is not correct for the task.
+
+# Result cached on: 26/11/2024 - 09:24:16 GMT

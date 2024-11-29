@@ -1,5 +1,0 @@
-Line 4: remove entirely because the condition is not necessary and it's causing the function to skip the main logic when N equals 6.
-Line 10: replace "if N / i % 3 == 0:" with "if N / i % 3 == 0 and N / i != i:" because we need to avoid counting the same divisor twice when i equals sqrt(N).
-Line 12: remove entirely because the condition is redundant after the modification in line 10.
-
-# Result cached on: 01/03/2024 - 20:27:54 GMT

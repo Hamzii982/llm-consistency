@@ -1,0 +1,3 @@
+Line 4: replace lst.remove(i) with lst.remove(i) because we need to remove the current element i from the list.
+
+# Result cached on: 26/11/2024 - 09:30:09 GMT

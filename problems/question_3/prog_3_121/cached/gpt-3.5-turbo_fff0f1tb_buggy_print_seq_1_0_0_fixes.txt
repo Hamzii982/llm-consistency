@@ -1,0 +1,4 @@
+Line 2: replace seq = (lst[0],) with create new line and add seq = (lst[0],) because we need to initialize seq with the first element of the list
+Line 4: replace seq = seq + (i,) with seq += (i,) because it is a more concise way to update seq
+
+# Result cached on: 26/11/2024 - 09:30:53 GMT

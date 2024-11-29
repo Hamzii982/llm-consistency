@@ -1,4 +1,0 @@
-Line 12: replace "rev = ob.Reverse(start, end, S)" with "rev = self.Reverse(start, end, S.copy())" because the method Reverse should be called on self and a copy of the list S should be passed to avoid modifying the original list.
-Line 20: replace "ob = Solution()" with "ob = Solution()" because the object ob is already created and does not need to be created again.
-
-# Result cached on: 04/03/2024 - 11:21:20 GMT

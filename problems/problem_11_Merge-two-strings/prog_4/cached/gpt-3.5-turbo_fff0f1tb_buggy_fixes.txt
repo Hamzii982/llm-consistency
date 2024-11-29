@@ -1,0 +1,4 @@
+Line 6: replace tis with min(len(S1), len(S2)) because tis is not defined in the buggy program.
+Line 8: replace if i != j: with if i <= j: because we want to iterate until i is less than or equal to j.
+
+# Result cached on: 26/11/2024 - 09:28:12 GMT

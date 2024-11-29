@@ -1,0 +1,3 @@
+Line 3: replace for i in range(0, int(len(S) / 2)): with while i < len(S) / 2: because changing to a while loop will allow us to keep track of i without exiting the loop prematurely.
+
+# Result cached on: 26/11/2024 - 09:28:59 GMT

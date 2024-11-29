@@ -1,6 +1,0 @@
-Now compare the original Buggy Program with the Fixed Program above. For each line of the Buggy Program which is different
-from the corresponding line in the Fixed Program, reply with a single line of output of the form:
-
-<output> ::= "Line" <Buggy Program line number>":" <fix> "because" <explanation>
-
-The program line numbers start at 1, empty program lines do not count. The output format is described by the following BNF grammar:

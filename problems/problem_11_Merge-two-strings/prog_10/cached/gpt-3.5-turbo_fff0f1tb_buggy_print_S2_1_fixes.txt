@@ -1,0 +1,5 @@
+Line 6: replace result += S1[i] + S2[i] with result += S1[i] + S2[i] + " " because to separate characters from S1 and S2 with a space
+Line 8: replace result += S1[len(S1) - len(S2) + 1 :] with result += S1[len(S2):] because to correctly merge the remaining characters of S1
+Line 9: replace result += S2[len(S2) - len(S1) + 1 :] with result += S2[len(S1):] because to correctly merge the remaining characters of S2
+
+# Result cached on: 26/11/2024 - 09:28:22 GMT

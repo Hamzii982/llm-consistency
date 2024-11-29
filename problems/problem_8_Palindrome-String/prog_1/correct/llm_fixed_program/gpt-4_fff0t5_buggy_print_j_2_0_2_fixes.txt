@@ -1,8 +1,0 @@
-Line 4: replace j = len(S) with j = len(S) - 1 because the index of the last character in a string is length of the string minus one.
-
-# Result cached on: 01/03/2024 - 20:37:23 GMT
-
-# Experiment performed on: 21/07/2024 - 21:38:28 GMT
-
-# Applying the fixes leads to the fixed program
-# 

@@ -20,6 +20,10 @@ def delete_file(file_path):
         os.remove(file_path)
 
 
+def is_empty(folder_path):
+    return len(os.listdir(folder_path)) == 0
+
+
 def write_and_format(program_path: str, program: str):
     with open(program_path, 'w') as cached_program:
         cached_program.write(program)
@@ -30,7 +34,11 @@ def name_without_extension(file_path: str) -> str:
     return os.path.splitext(os.path.basename(file_path))[0]
 
 
-def get_file_content(path: str, remove_final_comments: bool = False) -> Optional[str]:
+def get_extension(file_path: str) -> str:
+    return os.path.splitext(os.path.basename(file_path))[1]
+
+
+def get_file_content(path: str, remove_final_comments: bool = False, remove_test_driver=False) -> Optional[str]:
     if os.path.isfile(path):
         with open(path, 'r') as cached_result:
             file_content = cached_result.read()
@@ -41,6 +49,8 @@ def get_file_content(path: str, remove_final_comments: bool = False) -> Optional
                 file_content_without_comments = ''
                 lines = file_content.split('\n')
                 for line in lines:
+                    if remove_test_driver and line.startswith(str(DriverCode.START)):
+                        break
                     file_content_without_comments += line + '\n'
                     if line.startswith(str(DriverCode.END)):
                         break  # do not include anything after the driver code (e.g., info about the mutation)

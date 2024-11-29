@@ -1,3 +1,0 @@
-Line 13: replace "rev = ob.Reverse(start, end, S)" with "rev = self.Reverse(start, end, S.copy())" because the method Reverse should be called on self and a copy of the list S should be passed to avoid modifying the original list.
-
-# Result cached on: 09/02/2024 - 15:31:26 GMT

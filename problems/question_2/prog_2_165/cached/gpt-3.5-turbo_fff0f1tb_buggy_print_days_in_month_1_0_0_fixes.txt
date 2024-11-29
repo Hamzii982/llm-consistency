@@ -1,0 +1,3 @@
+Line 33: replace if unique_day(x, possible_birthdays): with if unique_day(days(month, possible_birthdays)[x], possible_birthdays): because the index x should be used to access elements in the list.
+
+# Result cached on: 26/11/2024 - 09:32:14 GMT

@@ -1,5 +1,0 @@
-Line 4: remove because it is not necessary to check if the length of S is odd before checking for palindrome.
-Line 6: replace S with S // 2 because we only need to iterate up to half of the string length.
-Line 8: remove print(S) because it is a debugging statement and not necessary for the final program.
-
-# Result cached on: 08/02/2024 - 11:31:17 GMT

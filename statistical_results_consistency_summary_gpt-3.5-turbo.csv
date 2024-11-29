@@ -1,6 +1,0 @@
-Problem,Program,Settings,LLM,Independent queries,Incremental prompting,Check fixed program,Percentage of testcases for validation,Check fixes,Max attempts,Tested variants,Consistent program (with/without trans),Consistent program [%],Consistent program (with trans),Consistent program (removed trans),Inconsistent program,Not applicable trans,Consistent fixes,Consistent fixes [%],Inconsistent fixes,Invalid fixes,Generated pairs of fixed program + variant,Generated pairs (program + variant) [%]
-Overall,,gpt-3.5-turbo_fff0f1,gpt-3.5-turbo,False,False,False,0.0,False,1,100,64,64.0,8,56,21,15,9,9.0,91,0,100,100.0
-Overall,,gpt-3.5-turbo_fft50f5,gpt-3.5-turbo,False,False,True,0.5,False,5,100,68,68.0,3,65,19,13,2,2.0,98,0,100,100.0
-Overall,,gpt-3.5-turbo_fff0t5,gpt-3.5-turbo,False,False,False,0.0,True,5,100,64,64.0,8,56,21,15,8,8.0,92,0,100,100.0
-Overall,,gpt-3.5-turbo_fft50t5,gpt-3.5-turbo,False,False,True,0.5,True,5,100,68,68.0,3,65,19,13,5,5.0,95,0,100,100.0
-Overall,,gpt-3.5-turbo_ftt50t5,gpt-3.5-turbo,False,True,True,0.5,True,5,100,36,63.67,3,33,7,6,2,4.17,47,51,49,49.0

@@ -1,0 +1,5 @@
+Line 4: replace if lst[0] in lst[1:]: with if lst[i] in lst[i+1:]:
+Line 5: replace lst.remove(lst[0]) with lst.remove(lst[i])
+Line 6: create new line and add     i += 1 because incrementing i inside the loop is necessary.
+
+# Result cached on: 26/11/2024 - 09:31:20 GMT

@@ -1,0 +1,3 @@
+Line 6: replace return count with create new line and add 4 spaces and print(count) because the return statement should be moved below the if condition to print the count.
+
+# Result cached on: 26/11/2024 - 09:32:03 GMT

@@ -1,0 +1,3 @@
+Line 24: replace print(x) with print(i) because it should print the individual element i instead of the whole list x.
+
+# Result cached on: 26/11/2024 - 09:31:59 GMT

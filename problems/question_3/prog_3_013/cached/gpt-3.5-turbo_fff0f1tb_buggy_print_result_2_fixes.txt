@@ -1,0 +1,3 @@
+Line 4: replace result += result + i with result.append(i) because the current operation is incorrect.
+
+# Result cached on: 26/11/2024 - 09:31:04 GMT

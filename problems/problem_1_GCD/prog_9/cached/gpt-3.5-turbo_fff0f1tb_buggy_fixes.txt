@@ -1,0 +1,4 @@
+Line 3: replace A = A % B with A, B = B, A because swapping values is more efficient than using modulo operation
+Line 4: replace B = B % A with B because the GCD is stored in B at the end of the loop
+
+# Result cached on: 26/11/2024 - 09:29:16 GMT

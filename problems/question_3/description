@@ -1,0 +1,2 @@
+Task: Duplicate elimination
+Write a function remove_extras(lst) that takes in a list and returns a new list with all repeated occurrences of any element removed.

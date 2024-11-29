@@ -1,8 +1,0 @@
-Line 6: replace self.gcd(A, B % A) with self.gcd(B, A % B) because the arguments of the gcd function were swapped.
-
-# Result cached on: 01/03/2024 - 17:50:59 GMT
-
-# Experiment performed on: 21/07/2024 - 21:37:26 GMT
-
-# Applying the fixes leads to the fixed program
-# 

@@ -1,0 +1,4 @@
+Line 3: replace largest = lst[0] with largest = lst.pop(0) because the current implementation does not remove the largest element from the list.
+Line 7: replace sort.append(i) with sort.append(largest) because the largest element should be appended to the sorted list.
+
+# Result cached on: 26/11/2024 - 10:36:11 GMT

@@ -1,3 +1,0 @@
-Line 6: replace B % A with A % B because the order of the operands is incorrect.
-
-# Result cached on: 04/03/2024 - 17:26:21 GMT

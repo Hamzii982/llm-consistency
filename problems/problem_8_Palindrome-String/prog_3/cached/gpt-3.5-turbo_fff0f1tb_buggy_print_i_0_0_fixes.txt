@@ -1,0 +1,4 @@
+Line 3: replace for i in range(0, int(len(S) / 2)): with for i in range(0, len(S) // 2): because to ensure integer division.
+Line 5: replace if S[i] == S[len(S) - i - 1]: with if S[i] != S[len(S) - i - 1]: because the condition should check for inequality.
+
+# Result cached on: 26/11/2024 - 09:29:02 GMT

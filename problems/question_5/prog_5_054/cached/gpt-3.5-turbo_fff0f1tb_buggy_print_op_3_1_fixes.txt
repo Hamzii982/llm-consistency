@@ -1,0 +1,3 @@
+Line 4: replace big = lst[0] with big = max(lst) because the initial value of big should be the maximum value in the list.
+
+# Result cached on: 26/11/2024 - 09:32:27 GMT

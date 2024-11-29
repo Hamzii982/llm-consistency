@@ -1,3 +1,0 @@
-Line 6: replace l.append(i) with l.append(A) because the original program was appending the wrong variable to the list.
-
-# Result cached on: 08/02/2024 - 11:32:32 GMT

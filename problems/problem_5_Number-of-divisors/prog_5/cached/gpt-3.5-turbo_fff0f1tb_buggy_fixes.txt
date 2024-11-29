@@ -1,0 +1,4 @@
+Line 6: replace if i % 3 == 0: with if i % 3 == 0 and i != N // i:
+Line 7: remove entirely
+
+# Result cached on: 26/11/2024 - 09:28:43 GMT

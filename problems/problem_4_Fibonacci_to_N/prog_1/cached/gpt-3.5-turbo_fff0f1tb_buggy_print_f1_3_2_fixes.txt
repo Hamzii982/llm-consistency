@@ -1,0 +1,3 @@
+Line 6: replace print(f1) with print(sum) because the current print statement is printing the wrong Fibonacci number.
+
+# Result cached on: 26/11/2024 - 09:29:46 GMT

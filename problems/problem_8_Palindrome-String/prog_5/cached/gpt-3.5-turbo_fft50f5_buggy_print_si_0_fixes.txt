@@ -1,5 +1,0 @@
-Line 3: replace "return 1" with "return 1" because the return statement should be outside the if statement.
-Line 6: create new line and add "    " before "return 0" because the return statement should be indented to be inside the function.
-Line 8: remove entirely because the check function is defined inside the isPalindrome method.
-
-# Result cached on: 08/02/2024 - 11:32:02 GMT

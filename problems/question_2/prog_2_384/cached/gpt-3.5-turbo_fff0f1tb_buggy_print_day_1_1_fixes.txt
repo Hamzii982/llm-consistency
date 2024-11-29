@@ -1,0 +1,4 @@
+Line 17: replace return with return False because the function should return False if counter is not 1
+Line 23: replace return with return False because the function should return False if counter is not 1
+
+# Result cached on: 26/11/2024 - 09:31:36 GMT

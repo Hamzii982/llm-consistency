@@ -1,3 +1,0 @@
-Line 16: replace rev = ob.Reverse(start, end, S) with rev = self.Reverse(start, end, S.copy()) because the original list S was being modified in the Reverse function, which caused the comparison with the reversed list to always return true. By passing a copy of S to the Reverse function, the original list remains unchanged for the comparison.
-
-# Result cached on: 15/07/2024 - 12:02:36 GMT

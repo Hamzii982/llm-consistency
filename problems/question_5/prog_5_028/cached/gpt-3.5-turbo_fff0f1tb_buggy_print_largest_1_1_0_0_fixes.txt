@@ -1,0 +1,4 @@
+Line 3: replace largest = lst[0] with largest = lst[0] because the initial largest value should be set correctly
+Line 6: replace sort.append(i) with sort.append(largest) because the largest value should be appended to the result list
+
+# Result cached on: 26/11/2024 - 10:36:10 GMT

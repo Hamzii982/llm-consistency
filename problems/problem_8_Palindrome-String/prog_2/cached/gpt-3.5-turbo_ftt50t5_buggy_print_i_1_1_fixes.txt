@@ -1,3 +1,0 @@
-Line 3: replace if len(S) % 2 != 0: with for i in range(len(S) // 2): because the original condition was incorrect for checking palindromes.
-
-# Result cached on: 08/07/2024 - 11:19:34 GMT

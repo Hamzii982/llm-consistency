@@ -1,0 +1,4 @@
+Line 6: replace lst.extend([i]) with lst.insert(0, lst.pop(i)) because to correctly insert the element at the beginning of the list.
+Line 7: replace lst.pop(i) with lst.pop() because to remove the last element from the list.
+
+# Result cached on: 26/11/2024 - 10:35:44 GMT

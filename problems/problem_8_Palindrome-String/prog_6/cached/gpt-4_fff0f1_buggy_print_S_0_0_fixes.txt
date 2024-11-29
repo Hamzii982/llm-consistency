@@ -1,3 +1,0 @@
-Line 12: replace "rev = ob.Reverse(start, end, S)" with "rev = self.Reverse(start, end, S.copy())" because the original code was trying to call the Reverse method on an undefined object 'ob' instead of 'self', and it was not creating a copy of the list 'S' before reversing it, which caused the reversed list to always be equal to the original list 'S'.
-
-# Result cached on: 09/02/2024 - 15:30:55 GMT

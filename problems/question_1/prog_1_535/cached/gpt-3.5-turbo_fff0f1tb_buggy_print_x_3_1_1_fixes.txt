@@ -1,0 +1,4 @@
+Line 6: replace for i in seq: with for i in range(len(seq)): because we need to iterate over the indices of the sequence.
+Line 8: replace if x < seq[i]: with if x < seq[i]: because we need to compare x with the element at index i in the sequence.
+
+# Result cached on: 26/11/2024 - 09:23:49 GMT

@@ -1,6 +1,0 @@
-Line 5: replace "range(1, n + 1)" with "range(1, int(n**0.5) + 1)" because the loop only needs to iterate up to the square root of n.
-Line 6: add "if n % i == 0:" because we need to check if i is a divisor of n before checking if it is divisible by 3.
-Line 7: replace "print(n)" with "c += 1" because we need to increment the count of divisors divisible by 3, not print the value of n.
-Line 9: remove entirely because the list l is not used in the fixed program.
-
-# Result cached on: 29/01/2024 - 20:58:23 GMT

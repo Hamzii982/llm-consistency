@@ -1,0 +1,4 @@
+Line 8: replace rev = ob.Reverse(start, end, S) with rev = self.Reverse(start, end, S) because the Reverse method is a member of the class Solution and should be accessed using self.
+Line 10: replace if rev == S: with if rev == S[::-1]: because we need to compare the reversed string correctly.
+
+# Result cached on: 26/11/2024 - 09:28:50 GMT

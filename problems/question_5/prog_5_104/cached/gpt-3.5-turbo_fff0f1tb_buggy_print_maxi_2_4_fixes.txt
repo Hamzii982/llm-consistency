@@ -1,0 +1,3 @@
+Line 5: replace lst.remove(maxi) with lst = lst[:lst.index(maxi)] + lst[lst.index(maxi)+1:] because modifying a list while iterating over it can lead to unexpected behavior.
+
+# Result cached on: 26/11/2024 - 10:35:50 GMT

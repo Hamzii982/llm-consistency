@@ -1,3 +1,0 @@
-Make sure that your output follows the above grammar and includes only the program lines of the given Buggy Program
-that were modified. The program lines after a <create> which were not modified but only moved down due to the creation
-of a new line do not need to be listed. Do not comment, do not explain.

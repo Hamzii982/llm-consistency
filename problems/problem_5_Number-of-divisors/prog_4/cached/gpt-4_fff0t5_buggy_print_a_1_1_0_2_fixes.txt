@@ -1,4 +1,0 @@
-Line 6: replace "if N != 6:" with "a = int(N**0.5) + 1" because the original condition is not necessary for the problem.
-Line 12: replace "if N / i > i:" with "and N / i != i" because we need to avoid counting the same divisor twice when i equals sqrt(N).
-
-# Result cached on: 01/03/2024 - 20:28:14 GMT

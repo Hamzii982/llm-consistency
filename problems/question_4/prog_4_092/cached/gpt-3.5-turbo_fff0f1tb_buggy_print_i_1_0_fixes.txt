@@ -1,0 +1,4 @@
+Line 2: replace for i in range(0, len(lst), -1): with for i in range(len(lst) - 1, -1, -1): because the original range function is incorrect for iterating in reverse order.
+Line 8: replace answer += biggest with answer.append(biggest) because the original code is trying to concatenate a tuple to a list, but it should append the tuple instead.
+
+# Result cached on: 26/11/2024 - 09:30:40 GMT

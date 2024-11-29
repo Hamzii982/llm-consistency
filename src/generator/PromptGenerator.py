@@ -12,7 +12,7 @@ class PromptGenerator:
             if path.endswith('.py'):
                 self.prompt += 'Buggy Program:\n'
                 self.prompt += '```' + '\n'
-                self.prompt += get_file_content(path, remove_final_comments=True)
+                self.prompt += get_file_content(path, remove_final_comments=True, remove_test_driver=True)
                 self.prompt += '```' + '\n'
             else:
                 self.prompt += Path(path).read_text()
