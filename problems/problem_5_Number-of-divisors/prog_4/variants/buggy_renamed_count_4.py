@@ -7,10 +7,10 @@ class Solution:
             for i in range(1, a + 1):
                 if N % i == 0:
                     if i % 3 == 0:
-                        count = count + 1
+                        renamed_count = renamed_count + 1
                     if N / i % 3 == 0:
                         if N / i > i:
-                            renamed_count = renamed_count + 1
+                            count = count + 1
             return count
         else:
             return 2

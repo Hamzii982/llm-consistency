@@ -3,11 +3,11 @@ class Solution:
     def nFibonacci(self, n):
         k = [0, 1]
         a = 0
-        renamed_b = 1
+        b = 1
         c = 0
         for i in range(1, n + 1):
-            c = a + renamed_b
-            a = renamed_b
+            c = a + b
+            a = b
             renamed_b = c
             if c <= n:
                 k.append(c)

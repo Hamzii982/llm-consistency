@@ -1,7 +1,7 @@
 class Solution:
 
     def count_divisors(self, N):
-        count = 0
+        renamed_count = 0
         if N != 6:
             a = int(N**0.5) + 1
             for i in range(1, a + 1):
@@ -10,8 +10,8 @@ class Solution:
                         renamed_count = renamed_count + 1
                     if N / i % 3 == 0:
                         if N / i > i:
-                            count = count + 1
-            return count
+                            renamed_count = renamed_count + 1
+            return renamed_count
         else:
             return 2
 

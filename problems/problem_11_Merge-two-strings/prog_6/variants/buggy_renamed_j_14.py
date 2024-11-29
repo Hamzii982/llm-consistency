@@ -20,14 +20,14 @@ class Solution:
             t = S1
             d = [(i, j) for i, j in zip(r, t)]
             for i in d:
-                for j in i:
-                    v += j
+                for renamed_j in i:
+                    v += renamed_j
             return v + S2[-w:]
         else:
             v = ""
             r = S1[:b]
             t = S2
-            d = [(i, renamed_j) for i, renamed_j in zip(r, t)]
+            d = [(i, j) for i, j in zip(r, t)]
             for i in d:
                 for j in i:
                     v += j

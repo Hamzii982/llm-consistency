@@ -6,13 +6,13 @@ class Solution:
         c = ""
         n = len(a)
         m = len(b)
-        i = 0
+        renamed_i = 0
         d = n + m
         while len(c) < d:
-            if i < n:
-                c += a[i]
-                if i < m:
-                    c += b[i]
+            if renamed_i < n:
+                c += a[renamed_i]
+                if renamed_i < m:
+                    c += b[renamed_i]
             renamed_i += 1
         return c
 

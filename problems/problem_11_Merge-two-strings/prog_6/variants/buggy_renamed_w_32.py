@@ -5,24 +5,24 @@ class Solution:
         b = len(S2)
         if a > b:
             v = ""
-            w = a - b
+            renamed_w = a - b
             r = S1[:b]
             t = S2
             d = [(i, j) for i, j in zip(r, t)]
             for i in d:
                 for j in i:
                     v += j
-            return v + S1[-w:]
+            return v + S1[-renamed_w:]
         elif a < b:
             v = ""
-            renamed_w = b - a
+            w = b - a
             r = S2[:a]
             t = S1
             d = [(i, j) for i, j in zip(r, t)]
             for i in d:
                 for j in i:
                     v += j
-            return v + S2[-renamed_w:]
+            return v + S2[-w:]
         else:
             v = ""
             r = S1[:b]

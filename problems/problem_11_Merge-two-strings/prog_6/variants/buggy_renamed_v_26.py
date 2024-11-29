@@ -11,7 +11,7 @@ class Solution:
             d = [(i, j) for i, j in zip(r, t)]
             for i in d:
                 for j in i:
-                    v += j
+                    renamed_v += j
             return v + S1[-w:]
         elif a < b:
             v = ""
@@ -30,7 +30,7 @@ class Solution:
             d = [(i, j) for i, j in zip(r, t)]
             for i in d:
                 for j in i:
-                    renamed_v += j
+                    v += j
             return v
 
 

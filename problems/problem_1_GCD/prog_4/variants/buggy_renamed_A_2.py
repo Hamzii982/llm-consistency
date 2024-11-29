@@ -2,11 +2,11 @@ class Solution:
 
     def gcd(self, renamed_A, B):
         if A > B:
-            renamed_A, B = (B, renamed_A)
+            A, B = (B, A)
         while B % A:
-            A = B % A
-            if A > B:
-                A, B = (B, A)
+            renamed_A = B % renamed_A
+            if renamed_A > B:
+                renamed_A, B = (B, renamed_A)
         return A
 
 

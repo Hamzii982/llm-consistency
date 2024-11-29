@@ -4,8 +4,8 @@ class Solution:
         if A > B:
             A, B = (B, A)
         while B % A:
-            renamed_A = B % renamed_A
-            if renamed_A > B:
+            A = B % A
+            if A > B:
                 renamed_A, B = (B, renamed_A)
         return A
 

@@ -9,8 +9,8 @@ class Solution:
             r = S1[:b]
             t = S2
             d = [(i, j) for i, j in zip(r, t)]
-            for renamed_i in d:
-                for j in renamed_i:
+            for i in d:
+                for j in i:
                     v += j
             return v + S1[-w:]
         elif a < b:
@@ -19,8 +19,8 @@ class Solution:
             r = S2[:a]
             t = S1
             d = [(i, j) for i, j in zip(r, t)]
-            for i in d:
-                for j in i:
+            for renamed_i in d:
+                for j in renamed_i:
                     v += j
             return v + S2[-w:]
         else:

@@ -2,9 +2,9 @@ class Solution:
 
     def isPalindrome(self, S):
         i = 0
-        renamed_j = len(S)
-        while i < renamed_j:
-            if S[i] == S[renamed_j]:
+        j = len(S)
+        while i < j:
+            if S[i] == S[j]:
                 i += 1
                 renamed_j -= 1
             else:

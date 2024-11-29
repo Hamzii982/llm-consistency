@@ -3,20 +3,20 @@ class Solution:
     def merge(self, S1, S2):
         a = list(S1)
         b = list(S2)
-        ans = []
+        renamed_ans = []
         p = len(a)
         m = len(b)
         n = min(p, m)
         for i in range(0, n):
-            ans.append(a[i])
-            ans.append(b[i])
-        ans = "".join(ans)
+            renamed_ans.append(a[i])
+            renamed_ans.append(b[i])
+        renamed_ans = "".join(renamed_ans)
         if p > m:
             renamed_ans = renamed_ans + S1[-(p - n) :]
             return renamed_ans
         else:
-            ans = ans + S2[-(m - n) :]
-            return ans
+            renamed_ans = renamed_ans + S2[-(m - n) :]
+            return renamed_ans
 
 
 # Driver Code Starts

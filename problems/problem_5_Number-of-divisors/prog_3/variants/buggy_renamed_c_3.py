@@ -8,9 +8,9 @@ class Solution:
         c = 0
         for i in range(1, s + 1):
             if N % i == 0 and i % 3 == 0:
-                c += 1
-            if i != N // i and N // i % 3 == 0:
                 renamed_c += 1
+            if i != N // i and N // i % 3 == 0:
+                c += 1
         return
 
 

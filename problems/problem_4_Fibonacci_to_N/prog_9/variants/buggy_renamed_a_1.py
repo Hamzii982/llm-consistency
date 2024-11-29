@@ -8,13 +8,13 @@ class Solution:
             ans.append(0)
             ans.append(1)
             ans.append(1)
-        a = 1
+        renamed_a = 1
         b = 1
-        c = a + b
+        c = renamed_a + b
         while c <= N:
             ans.append(c)
             renamed_a, b = (b, c)
-            c = a + b
+            c = renamed_a + b
         return ans
 
 

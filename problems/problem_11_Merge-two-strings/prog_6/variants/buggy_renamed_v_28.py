@@ -11,7 +11,7 @@ class Solution:
             d = [(i, j) for i, j in zip(r, t)]
             for i in d:
                 for j in i:
-                    renamed_v += j
+                    v += j
             return v + S1[-w:]
         elif a < b:
             v = ""
@@ -24,14 +24,14 @@ class Solution:
                     v += j
             return v + S2[-w:]
         else:
-            v = ""
+            renamed_v = ""
             r = S1[:b]
             t = S2
             d = [(i, j) for i, j in zip(r, t)]
             for i in d:
                 for j in i:
-                    v += j
-            return v
+                    renamed_v += j
+            return renamed_v
 
 
 # Driver Code Starts

@@ -4,12 +4,12 @@ class Solution:
         a = ""
         c = S1 + S2[::-1]
         i = 0
-        j = len(c) - 1
+        renamed_j = len(c) - 1
         tis = len(min([S1, S2]))
         for k in range(0, tis):
-            if i != j:
+            if i != renamed_j:
                 a += c[i]
-                a += c[j]
+                a += c[renamed_j]
             i += 1
             renamed_j -= 1
         if len(S1) > len(S2):

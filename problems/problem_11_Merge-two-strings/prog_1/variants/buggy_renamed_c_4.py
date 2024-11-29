@@ -3,18 +3,18 @@ class Solution:
     def merge(self, S1, S2):
         a = S1
         b = S2
-        renamed_c = ""
+        c = ""
         n = len(a)
         m = len(b)
         i = 0
         d = n + m
-        while len(renamed_c) < d:
+        while len(c) < d:
             if i < n:
                 renamed_c += a[i]
                 if i < m:
                     renamed_c += b[i]
             i += 1
-        return renamed_c
+        return c
 
 
 # Driver Code Starts

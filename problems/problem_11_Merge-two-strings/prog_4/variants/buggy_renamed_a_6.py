@@ -8,7 +8,7 @@ class Solution:
         tis = len(min([S1, S2]))
         for k in range(0, tis):
             if i != j:
-                a += c[i]
+                renamed_a += c[i]
                 renamed_a += c[j]
             i += 1
             j -= 1

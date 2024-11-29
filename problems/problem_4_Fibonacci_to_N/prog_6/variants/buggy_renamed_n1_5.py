@@ -8,10 +8,10 @@ class Solution:
             A.append(0)
             A.append(1)
         else:
-            n1 = 0
+            renamed_n1 = 0
             n2 = 1
             for i in range(2, N + 1):
-                n = n1 + n2
+                n = renamed_n1 + n2
                 A.append(n)
                 renamed_n1 = n2
                 n2 = n

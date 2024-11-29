@@ -4,7 +4,7 @@ class Solution:
         k = [0, 1]
         a = 0
         b = 1
-        renamed_c = 0
+        c = 0
         for i in range(1, n + 1):
             renamed_c = a + b
             a = b
