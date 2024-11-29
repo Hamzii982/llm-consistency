@@ -9,13 +9,13 @@ class Solution:
         for k in range(0, tis):
             if i != j:
                 a += c[i]
-                renamed_a += c[j]
+                a += c[j]
             i += 1
             j -= 1
         if len(S1) > len(S2):
             a = a + S1[tis:]
         else:
-            a = a + S2[tis:]
+            renamed_a = renamed_a + S2[tis:]
         return a
 
 

@@ -176,6 +176,17 @@ class VariableRenaming(Transformation):
                 self.variable_rename(program_ast, node_with_parents, fun, param, variants_folder, index)
                 index += 1
             local_variables: SortedSet[Name] = get_local_variables(fun)
+            
+            # Remove variables that are in current scope
+            for var in local_variables:
+                for stmt in local_variables[:]:
+                    if self.is_within_scope(node_with_parents, var, stmt) and var.lineno < stmt.lineno and var.id == stmt.id:
+                        local_variables.remove(stmt)
+            for var in local_variables[:]:    
+                for param in parameters:
+                    if param == var.id:
+                        local_variables.remove(var)
+            
             for var in local_variables:
                 self.variable_rename(program_ast, node_with_parents, fun, var.id, variants_folder, index, local_var=var)
                 index += 1

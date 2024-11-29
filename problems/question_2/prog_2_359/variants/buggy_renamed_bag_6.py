@@ -1,9 +1,9 @@
 def unique_day(day, possible_birthdays):
-    bag = ()
+    renamed_bag = ()
     for date in possible_birthdays:
         if date[1] == day:
             renamed_bag += (date[1],)
-    if len(bag) >= 2:
+    if len(renamed_bag) >= 2:
         return False
     return True
 

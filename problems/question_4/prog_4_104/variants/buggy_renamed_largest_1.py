@@ -1,8 +1,8 @@
 def sort_age(lst):
     sort1 = []
     while lst:
-        largest = lst[0][1]
-        if i[1] > largest:
+        renamed_largest = lst[0][1]
+        if i[1] > renamed_largest:
             renamed_largest = i[1]
         lst.remove(i)
         sort1.append(i)

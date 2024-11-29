@@ -1,20 +1,20 @@
 class Solution:
 
-    def Reverse(self, renamed_s, e, S):
+    def Reverse(self, s, e, S):
         while s < e:
             temp = S[s]
             S[s] = S[e]
             S[e] = temp
-            renamed_s = renamed_s + 1
+            s = s + 1
             e = e - 1
         return S
 
-    def isPalindrome(self, S):
-        S = list(S)
+    def isPalindrome(self, renamed_S):
+        renamed_S = list(renamed_S)
         start = 0
-        end = len(S) - 1
-        rev = ob.Reverse(start, end, S)
-        if rev == S:
+        end = len(renamed_S) - 1
+        rev = ob.Reverse(start, end, renamed_S)
+        if rev == renamed_S:
             return 1
         return 0
 
@@ -31,4 +31,4 @@ if __name__ == "__main__":
 
 
 # Mutations:
-# Renamed s to renamed_s
+# Renamed S to renamed_S

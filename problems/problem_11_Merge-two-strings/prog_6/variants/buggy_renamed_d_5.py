@@ -8,8 +8,8 @@ class Solution:
             w = a - b
             r = S1[:b]
             t = S2
-            d = [(i, j) for i, j in zip(r, t)]
-            for i in d:
+            renamed_d = [(i, j) for i, j in zip(r, t)]
+            for i in renamed_d:
                 for j in i:
                     v += j
             return v + S1[-w:]
@@ -18,8 +18,8 @@ class Solution:
             w = b - a
             r = S2[:a]
             t = S1
-            renamed_d = [(i, j) for i, j in zip(r, t)]
-            for i in renamed_d:
+            d = [(i, j) for i, j in zip(r, t)]
+            for i in d:
                 for j in i:
                     v += j
             return v + S2[-w:]

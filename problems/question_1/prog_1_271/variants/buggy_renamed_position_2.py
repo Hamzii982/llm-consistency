@@ -1,14 +1,14 @@
 def search(x, seq):
-    position = 0
-    while position < len(seq) - 1:
-        if seq[position] == x:
+    renamed_position = 0
+    while renamed_position < len(seq) - 1:
+        if seq[renamed_position] == x:
             break
-        elif seq[position] > x:
+        elif seq[renamed_position] > x:
             break
-        position = position + 1
-    if seq[position] < x:
         renamed_position = renamed_position + 1
-    return position
+    if seq[renamed_position] < x:
+        renamed_position = renamed_position + 1
+    return renamed_position
 
 
 # Driver Code Starts

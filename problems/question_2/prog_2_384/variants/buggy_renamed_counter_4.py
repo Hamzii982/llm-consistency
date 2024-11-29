@@ -1,9 +1,9 @@
 def unique_day(day, possible_birthdays):
-    counter = 0
+    renamed_counter = 0
     for item in possible_birthdays:
         if item[1] == day:
             renamed_counter = renamed_counter + 1
-    if counter != 1:
+    if renamed_counter != 1:
         return False
     return True
 

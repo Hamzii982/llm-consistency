@@ -22,12 +22,12 @@ def unique_month(month, possible_birthdays):
 
 def contains_unique_day(month, possible_birthdays):
     x = ()
-    for i in possible_birthdays:
-        if i[0] == month:
-            x = x + (i,)
+    for renamed_i in possible_birthdays:
+        if renamed_i[0] == month:
+            x = x + (renamed_i,)
     total = 0
-    for renamed_i in x:
-        total = total + unique_day(renamed_i[1], possible_birthdays)
+    for i in x:
+        total = total + unique_day(i[1], possible_birthdays)
     if total != 0:
         return True
     else:

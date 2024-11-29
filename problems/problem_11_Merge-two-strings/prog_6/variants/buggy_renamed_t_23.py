@@ -7,8 +7,8 @@ class Solution:
             v = ""
             w = a - b
             r = S1[:b]
-            t = S2
-            d = [(i, j) for i, j in zip(r, t)]
+            renamed_t = S2
+            d = [(i, j) for i, j in zip(r, renamed_t)]
             for i in d:
                 for j in i:
                     v += j
@@ -26,8 +26,8 @@ class Solution:
         else:
             v = ""
             r = S1[:b]
-            renamed_t = S2
-            d = [(i, j) for i, j in zip(r, renamed_t)]
+            t = S2
+            d = [(i, j) for i, j in zip(r, t)]
             for i in d:
                 for j in i:
                     v += j

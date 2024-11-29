@@ -1,8 +1,8 @@
 def remove_extras(lst):
-    i = 1
-    while i != len(lst):
-        if lst[i] in lst[:i]:
-            del lst[i]
+    renamed_i = 1
+    while renamed_i != len(lst):
+        if lst[renamed_i] in lst[:renamed_i]:
+            del lst[renamed_i]
             continue
         renamed_i += 1
     return lst

@@ -1,12 +1,12 @@
 def top_k(lst, k):
-    i = 0
-    while i + 1 < len(lst):
-        if lst[i] < lst[i + 1]:
-            lst.extend([i])
-            lst.pop(i)
+    renamed_i = 0
+    while renamed_i + 1 < len(lst):
+        if lst[renamed_i] < lst[renamed_i + 1]:
+            lst.extend([renamed_i])
+            lst.pop(renamed_i)
             renamed_i = 0
         else:
-            i += 1
+            renamed_i += 1
     return lst[:k]
 
 

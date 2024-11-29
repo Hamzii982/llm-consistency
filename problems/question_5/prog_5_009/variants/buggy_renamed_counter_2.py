@@ -1,7 +1,7 @@
 def top_k(lst, k):
     n = len(lst) - k
-    counter = 0
-    while counter < k:
+    renamed_counter = 0
+    while renamed_counter < k:
         lst.remove(min(lst))
         renamed_counter = renamed_counter + 1
     sort_list = []

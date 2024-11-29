@@ -1,7 +1,7 @@
 def top_k(lst, k):
-    counter = 0
+    renamed_counter = 0
     new_lst = []
-    while counter < k:
+    while renamed_counter < k:
         maxi = max(lst)
         new_lst.append(maxi)
         lst.remove(maxi)

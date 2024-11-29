@@ -8,12 +8,12 @@ class Solution:
         tis = len(min([S1, S2]))
         for k in range(0, tis):
             if i != j:
-                a += c[i]
-                a += c[j]
+                renamed_a += c[i]
+                renamed_a += c[j]
             i += 1
             j -= 1
         if len(S1) > len(S2):
-            renamed_a = renamed_a + S1[tis:]
+            a = a + S1[tis:]
         else:
             a = a + S2[tis:]
         return a

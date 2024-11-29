@@ -1,11 +1,11 @@
 def remove_extras(lst):
-    lst1 = []
+    renamed_lst1 = []
     for item in lst:
-        if item in lst1:
+        if item in renamed_lst1:
             continue
         else:
             renamed_lst1 += item
-    return lst1
+    return renamed_lst1
 
 
 # Driver Code Starts

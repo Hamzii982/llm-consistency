@@ -4,11 +4,11 @@ class Solution:
         if N % 3 != 0:
             return 0
         x = int(N**0.5)
-        cnt = 1
+        renamed_cnt = 1
         for i in range(3, x + 1, 3):
             if N % i == 0:
                 renamed_cnt += 1
-        return cnt
+        return renamed_cnt
 
 
 # Driver Code Starts
