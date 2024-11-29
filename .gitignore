@@ -21,3 +21,4 @@ paper/*.pdf
 paper/*.bbl
 paper/*.blg
 paper/*.synctex.gz
+.venv
