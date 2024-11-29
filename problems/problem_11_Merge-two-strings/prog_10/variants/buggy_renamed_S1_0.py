@@ -1,13 +1,13 @@
 class Solution:
 
-    def merge(self, S1, S2):
+    def merge(self, renamed_S1, S2):
         result = ""
-        for i in range(min(len(S1), len(S2))):
-            result += S1[i] + S2[i]
-        if len(S1) > len(S2):
-            result += S1[len(S1) - len(S2) + 1 :]
-        elif len(S1) < len(S2):
-            result += S2[len(S2) - len(S1) + 1 :]
+        for i in range(min(len(renamed_S1), len(S2))):
+            result += renamed_S1[i] + S2[i]
+        if len(renamed_S1) > len(S2):
+            result += renamed_S1[len(renamed_S1) - len(S2) + 1 :]
+        elif len(renamed_S1) < len(S2):
+            result += S2[len(S2) - len(renamed_S1) + 1 :]
         return result
 
 
@@ -22,4 +22,4 @@ if __name__ == "__main__":
 
 
 # Mutations:
-# Line 3, column 9: inserted result = ''
+# Renamed S1 to renamed_S1

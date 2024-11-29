@@ -33,7 +33,18 @@ class VariableRenaming(Transformation):
     def is_exit_statement(stmt):
         return isinstance(stmt, Break) or isinstance(stmt, Continue)
     
-    def rename_function_args(self, node, var):
+    @staticmethod
+    def is_within_scope(node_with_parents, local_var: Name, stmt: Optional[Expr]) -> bool:
+        if local_var.lineno == stmt.lineno:  # defined before usage
+            return True
+        elif local_var.lineno <= stmt.lineno:  # defined before usage
+            if local_var.col_offset <= stmt.col_offset:  # defined within this or the outers scope
+                parent = get_node(node_with_parents, local_var).parent
+                if get_end_scope(parent) >= stmt.lineno:  # still in scope
+                    return True
+        return False
+    
+    def rename_function_args(self, node, node_with_parents, var, local_var):
         """Rename function arguments."""
         if isinstance(node, ast.FunctionDef):
             for param in node.args.args:
@@ -41,98 +52,113 @@ class VariableRenaming(Transformation):
                     param.arg = 'renamed_' + var
         return node
 
-    def rename_assign_targets(self, node, var):
+    def rename_assign_targets(self, node, node_with_parents, var, local_var):
         """Rename variables in assignment targets."""
         if isinstance(node, ast.Assign):
-            for target in node.targets:
-                if isinstance(target, ast.Name) and target.id == var:
-                    target.id = 'renamed_' + var
+            if local_var is None or self.is_within_scope(node_with_parents, local_var, node):
+                for target in node.targets:
+                    if isinstance(target, ast.Name) and target.id == var:
+                        target.id = 'renamed_' + var
         return node
 
-    def rename_assign_values(self, node, var):
+    def rename_assign_values(self, node, node_with_parents, var, local_var):
         """Rename variables in assignment values."""
         if isinstance(node, ast.Name) and node.id == var:
-            node.id = 'renamed_' + var
+            if local_var is None or self.is_within_scope(node_with_parents, local_var, node):
+                node.id = 'renamed_' + var
         if isinstance(node, ast.Assign):
-            if isinstance(node.value, ast.Name) and node.value.id == var:
-                node.value.id = 'renamed_' + var
-            elif isinstance(node.value, ast.BinOp):
-                if isinstance(node.value.left, ast.Name) and node.value.left.id == var:
-                    node.value.left.id = 'renamed_' + var
-                if isinstance(node.value.right, ast.Name) and node.value.right.id == var:
-                    node.value.right.id = 'renamed_' + var
-            elif isinstance(node.value, ast.List):
-                for elt in node.value.elts:
-                    if isinstance(elt, ast.Name) and elt.id == var:
-                        elt.id = 'renamed_' + var
-            elif isinstance(node.value, ast.Call):
-                for arg in node.value.args:
-                    if isinstance(arg, ast.Name) and arg.id == var:
-                        arg.id = 'renamed_' + var
+            if local_var is None or self.is_within_scope(node_with_parents, local_var, node):
+                if isinstance(node.value, ast.Name) and node.value.id == var:
+                    node.value.id = 'renamed_' + var
+                elif isinstance(node.value, ast.BinOp):
+                    if isinstance(node.value.left, ast.Name) and node.value.left.id == var:
+                        node.value.left.id = 'renamed_' + var
+                    if isinstance(node.value.right, ast.Name) and node.value.right.id == var:
+                        node.value.right.id = 'renamed_' + var
+                elif isinstance(node.value, ast.List):
+                    for elt in node.value.elts:
+                        if isinstance(elt, ast.Name) and elt.id == var:
+                            elt.id = 'renamed_' + var
+                elif isinstance(node.value, ast.Call):
+                    for arg in node.value.args:
+                        if isinstance(arg, ast.Name) and arg.id == var:
+                            arg.id = 'renamed_' + var
+
         return node
 
-    def rename_loop_variables(self, node, var):
+    def rename_loop_variables(self, node, node_with_parents, var, local_var, current_scope):
         """Rename variables in For and While loops."""
         if isinstance(node, ast.For):
+            current_scope = node.body
             for body_stmt in node.body:
-                self.rename_all_nodes(body_stmt, var)
+                self.rename_all_nodes(body_stmt, node_with_parents, var, local_var, current_scope)
         elif isinstance(node, ast.While):
+            current_scope = node.body
             if isinstance(node.test, ast.Compare):
                 for left in [node.test.left] + node.test.comparators:
-                    self.rename_all_nodes(left, var)
+                    self.rename_all_nodes(left, node_with_parents, var, local_var, current_scope)
             for body_stmt in node.body:
-                self.rename_all_nodes(body_stmt, var)
+                self.rename_all_nodes(body_stmt, node_with_parents, var, local_var, current_scope)
         return node
 
-    def rename_if_variables(self, node, var):
+    def rename_if_variables(self, node, node_with_parents, var, local_var, current_scope):
         """Rename variables in If conditions and bodies."""
         if isinstance(node, ast.If):
+            current_scope = node.body
             if isinstance(node.test, ast.Compare):
                 for left in [node.test.left] + node.test.comparators:
-                    self.rename_all_nodes(left, var)
+                    self.rename_all_nodes(left, node_with_parents, var, local_var, current_scope)
             for body_stmt in node.body:
-                self.rename_all_nodes(body_stmt, var)
+                self.rename_all_nodes(body_stmt, node_with_parents, var, local_var, current_scope)
             for orelse_stmt in node.orelse:
-                self.rename_all_nodes(orelse_stmt, var)
+                self.rename_all_nodes(orelse_stmt, node_with_parents, var, local_var, node.orelse)
         return node
 
-    def rename_return_values(self, node, var):
+    def rename_return_values(self, node, node_with_parents, var, local_var, current_scope):
         """Rename variables in Return statements."""
         if isinstance(node, ast.Return):
             if isinstance(node.value, ast.Name) and node.value.id == var:
-                node.value.id = 'renamed_' + var
+                if local_var is None or self.is_within_scope(node_with_parents, local_var, node):
+                    node.value.id = 'renamed_' + var
             else:
-                self.rename_all_nodes(node.value, var)
+                self.rename_all_nodes(node.value, node_with_parents, var, local_var, current_scope)
         return node
 
-    def rename_all_nodes(self, node, var):
-        """Apply renaming to all relevant node types."""
-        self.rename_function_args(node, var)
-        self.rename_assign_targets(node, var)
-        self.rename_assign_values(node, var)
-        self.rename_loop_variables(node, var)
-        self.rename_if_variables(node, var)
-        self.rename_return_values(node, var)
+    def rename_all_nodes(self, node, node_with_parents, var, local_var, current_scope):
+        """Apply renaming to all relevant node types but limit it to the given scope."""
+        # Ensure the variable is within the current scope
+        self.rename_function_args(node, node_with_parents, var, local_var)
+        self.rename_assign_targets(node, node_with_parents, var, local_var)
+        self.rename_assign_values(node, node_with_parents, var, local_var)
+        self.rename_loop_variables(node, node_with_parents, var, local_var, current_scope)
+        self.rename_if_variables(node, node_with_parents, var, local_var, current_scope)
+        self.rename_return_values(node, node_with_parents, var, local_var, current_scope)
+        # self.rename_list_comprehension_variables(node, node_with_parents, var, local_var, current_scope)
+        # self.rename_tuple_elements(node, node_with_parents, var, local_var, current_scope)
         if hasattr(node, '_fields'):
             for child in ast.iter_child_nodes(node):
-                self.rename_all_nodes(child, var)
+                self.rename_all_nodes(child, node_with_parents, var, local_var, current_scope)
+                    
 
-    def rename_all(self, program_ast, node_with_parents, start_node, body, var, folder, file, orelse=False,
+    def rename_all(self, program_ast, node_with_parents, start_node, body, var, folder, file,
                    local_var: Optional[Name] = None):
         """Rename variables in the provided AST."""
         renamed_program_ast = copy.deepcopy(program_ast)
         node_copy = get_node(renamed_program_ast, start_node)  # Locate node
+        
+        # Define the scope for this renaming operation
+        current_scope = body  # The body of the current function or block
 
         # Start renaming process
-        self.rename_all_nodes(node_copy, var)
+        self.rename_all_nodes(node_copy, node_with_parents, var, local_var, current_scope)
 
         # Write the modified AST to a file
         self.to_file(os.path.join(folder, file + '.py'), renamed_program_ast,
                      as_comment('Renamed ' + var + ' to renamed_' + var))
 
-    def variable_rename(self, program_ast, node_with_parents, fun, var_name: str, folder: str,
+    def variable_rename(self, program_ast, node_with_parents, fun, var_name: str, folder: str, index,
                      local_var: Optional[Name] = None):
-        file_name = 'buggy_renamed_' + var_name
+        file_name = 'buggy_renamed_' + var_name + '_' + str(index)
         if local_var is not None:
             self.rename_all(program_ast, node_with_parents, fun, fun.body, var_name, folder, file_name,
                             local_var=local_var)
@@ -143,13 +169,16 @@ class VariableRenaming(Transformation):
         program_ast = ast.parse(open(program_path, 'r').read())
         node_with_parents = ParentTransformer().visit(program_ast)
         functions = get_functions(program_ast)  # user-defined methods
+        index = 0
         for fun in functions:
             parameters: SortedSet[str] = get_parameters(fun)
             for param in parameters:
-                self.variable_rename(program_ast, node_with_parents, fun, param, variants_folder)
+                self.variable_rename(program_ast, node_with_parents, fun, param, variants_folder, index)
+                index += 1
             local_variables: SortedSet[Name] = get_local_variables(fun)
             for var in local_variables:
-                self.variable_rename(program_ast, node_with_parents, fun, var.id, variants_folder, local_var=var)
+                self.variable_rename(program_ast, node_with_parents, fun, var.id, variants_folder, index, local_var=var)
+                index += 1
 
     def apply_to_program(self, initial_program: str, variant: str):
         rename_var = self.get_changes(variant)

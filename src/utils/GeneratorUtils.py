@@ -58,6 +58,8 @@ def get_end_scope(parent) -> int:
             return gparent.body[-1].end_lineno
         if parent in gparent.orelse:
             return gparent.orelse[-1].end_lineno
+    if isinstance(gparent, ast.comprehension):
+            return parent.end_lineno
     return gparent.end_lineno
 
 
