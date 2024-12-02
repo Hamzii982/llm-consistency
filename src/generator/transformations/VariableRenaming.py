@@ -3,7 +3,7 @@ import copy
 import os
 import re
 
-from ast import Call, Name, Load, Expr, For, While, If, Return, Break, Continue
+from ast import Name, Expr, Break, Continue
 from typing import List, Optional
 
 from sortedcontainers import SortedSet
@@ -13,8 +13,7 @@ from src.generator.transformations.InvalidTransformationError import InvalidTran
 from src.generator.transformations.Print import Print
 from src.generator.transformations.Transformation import Transformation
 from src.generator.transformations.UnsupportedTransformationError import UnsupportedTransformationError
-from src.utils.GeneratorUtils import get_parameters, get_functions, get_node, get_local_variables, \
-    get_indentation_level, get_end_scope
+from src.utils.GeneratorUtils import get_parameters, get_functions, get_node, get_local_variables, get_end_scope
 from src.utils.ParentTransformer import ParentTransformer
 from src.utils.CheckerUtils import as_comment
 from src.fixes.Fix import Fix
@@ -32,7 +31,7 @@ class VariableRenaming(Transformation):
     @staticmethod
     def is_exit_statement(stmt):
         return isinstance(stmt, Break) or isinstance(stmt, Continue)
-    
+
     @staticmethod
     def is_within_scope(node_with_parents, local_var: Name, stmt: Optional[Expr]) -> bool:
         if local_var.lineno == stmt.lineno:  # defined before usage
@@ -43,8 +42,9 @@ class VariableRenaming(Transformation):
                 if get_end_scope(parent) >= stmt.lineno:  # still in scope
                     return True
         return False
-    
-    def rename_function_args(self, node, node_with_parents, var, local_var):
+
+    @staticmethod
+    def rename_function_args(node, var):
         """Rename function arguments."""
         if isinstance(node, ast.FunctionDef):
             for param in node.args.args:
@@ -86,7 +86,7 @@ class VariableRenaming(Transformation):
 
         return node
 
-    def rename_loop_variables(self, node, node_with_parents, var, local_var, current_scope):
+    def rename_loop_variables(self, node, node_with_parents, var, local_var):
         """Rename variables in For and While loops."""
         if isinstance(node, ast.For):
             current_scope = node.body
@@ -101,7 +101,7 @@ class VariableRenaming(Transformation):
                 self.rename_all_nodes(body_stmt, node_with_parents, var, local_var, current_scope)
         return node
 
-    def rename_if_variables(self, node, node_with_parents, var, local_var, current_scope):
+    def rename_if_variables(self, node, node_with_parents, var, local_var):
         """Rename variables in If conditions and bodies."""
         if isinstance(node, ast.If):
             current_scope = node.body
@@ -127,25 +127,24 @@ class VariableRenaming(Transformation):
     def rename_all_nodes(self, node, node_with_parents, var, local_var, current_scope):
         """Apply renaming to all relevant node types but limit it to the given scope."""
         # Ensure the variable is within the current scope
-        self.rename_function_args(node, node_with_parents, var, local_var)
+        self.rename_function_args(node, var)
         self.rename_assign_targets(node, node_with_parents, var, local_var)
         self.rename_assign_values(node, node_with_parents, var, local_var)
-        self.rename_loop_variables(node, node_with_parents, var, local_var, current_scope)
-        self.rename_if_variables(node, node_with_parents, var, local_var, current_scope)
+        self.rename_loop_variables(node, node_with_parents, var, local_var)
+        self.rename_if_variables(node, node_with_parents, var, local_var)
         self.rename_return_values(node, node_with_parents, var, local_var, current_scope)
         # self.rename_list_comprehension_variables(node, node_with_parents, var, local_var, current_scope)
         # self.rename_tuple_elements(node, node_with_parents, var, local_var, current_scope)
         if hasattr(node, '_fields'):
             for child in ast.iter_child_nodes(node):
                 self.rename_all_nodes(child, node_with_parents, var, local_var, current_scope)
-                    
 
     def rename_all(self, program_ast, node_with_parents, start_node, body, var, folder, file,
                    local_var: Optional[Name] = None):
         """Rename variables in the provided AST."""
         renamed_program_ast = copy.deepcopy(program_ast)
         node_copy = get_node(renamed_program_ast, start_node)  # Locate node
-        
+
         # Define the scope for this renaming operation
         current_scope = body  # The body of the current function or block
 
@@ -157,7 +156,7 @@ class VariableRenaming(Transformation):
                      as_comment('Renamed ' + var + ' to renamed_' + var))
 
     def variable_rename(self, program_ast, node_with_parents, fun, var_name: str, folder: str, index,
-                     local_var: Optional[Name] = None):
+                        local_var: Optional[Name] = None):
         file_name = 'buggy_renamed_' + var_name + '_' + str(index)
         if local_var is not None:
             self.rename_all(program_ast, node_with_parents, fun, fun.body, var_name, folder, file_name,
@@ -176,17 +175,18 @@ class VariableRenaming(Transformation):
                 self.variable_rename(program_ast, node_with_parents, fun, param, variants_folder, index)
                 index += 1
             local_variables: SortedSet[Name] = get_local_variables(fun)
-            
+
             # Remove variables that are in current scope
             for var in local_variables:
                 for stmt in local_variables[:]:
-                    if self.is_within_scope(node_with_parents, var, stmt) and var.lineno < stmt.lineno and var.id == stmt.id:
+                    if self.is_within_scope(node_with_parents, var,
+                                            stmt) and var.lineno < stmt.lineno and var.id == stmt.id:
                         local_variables.remove(stmt)
-            for var in local_variables[:]:    
+            for var in local_variables[:]:
                 for param in parameters:
                     if param == var.id:
                         local_variables.remove(var)
-            
+
             for var in local_variables:
                 self.variable_rename(program_ast, node_with_parents, fun, var.id, variants_folder, index, local_var=var)
                 index += 1
@@ -215,7 +215,7 @@ class VariableRenaming(Transformation):
             return changed_program
         except (IndentationError, SyntaxError, AttributeError):
             raise InvalidTransformationError
-        
+
     def apply_to_initial_fixes(self, fixes: List[Fix], variant: str, explanation) -> List[Fix]:
         if self.description() in explanation:  # the LLM removed the print, so the fixes remain the same
             return fixes
@@ -237,7 +237,6 @@ class VariableRenaming(Transformation):
                     continue
             modified_fixes.append(fix)
         return modified_fixes
-
 
     def get_changes(self, variant_file: str) -> Print:
         mutation = self.get_mutation(variant_file)
