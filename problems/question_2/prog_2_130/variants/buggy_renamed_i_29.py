@@ -1,7 +1,7 @@
 def unique_day(day, possible_birthdays):
     counter = 0
-    for renamed_i in possible_birthdays:
-        if renamed_i[1] == day:
+    for i in possible_birthdays:
+        if i[1] == day:
             counter = counter + 1
     if counter > 1:
         return False
@@ -26,8 +26,8 @@ def contains_unique_day(month, possible_birthdays):
         if i[0] == month:
             x = x + (i,)
     total = 0
-    for i in x:
-        total = total + unique_day(i[1], possible_birthdays)
+    for renamed_i in x:
+        total = total + unique_day(renamed_i[1], possible_birthdays)
     if total != 0:
         return True
     else:

@@ -1,9 +1,9 @@
 class Solution:
 
-    def gcd(self, A, B):
-        renamed_a = min(A, B)
-        for i in range(renamed_a + 1, 1, -1):
-            if A % i == 0 and B % i == 0:
+    def gcd(self, renamed_A, B):
+        a = min(renamed_A, B)
+        for i in range(a + 1, 1, -1):
+            if renamed_A % i == 0 and B % i == 0:
                 return i
 
 
@@ -18,4 +18,4 @@ if __name__ == "__main__":
 
 
 # Mutations:
-# Renamed a to renamed_a
+# Renamed A to renamed_A

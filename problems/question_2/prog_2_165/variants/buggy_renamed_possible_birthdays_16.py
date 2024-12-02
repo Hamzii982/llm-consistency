@@ -6,16 +6,16 @@ def count_dates(date, possible_birthdays):
     return count
 
 
-def unique_day(date, renamed_possible_birthdays):
-    if count_dates(date, renamed_possible_birthdays) == 1:
+def unique_day(date, possible_birthdays):
+    if count_dates(date, possible_birthdays) == 1:
         return True
     else:
         return False
 
 
-def count_months(month, possible_birthdays):
+def count_months(month, renamed_possible_birthdays):
     count = 0
-    for i in possible_birthdays:
+    for i in renamed_possible_birthdays:
         if i[0] == month:
             count += 1
     return count

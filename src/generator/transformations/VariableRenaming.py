@@ -169,27 +169,26 @@ class VariableRenaming(Transformation):
         program_ast = ast.parse(open(program_path, 'r').read())
         node_with_parents = ParentTransformer().visit(program_ast)
         functions = get_functions(program_ast)  # user-defined methods
-        index = 0
         for fun in functions:
             parameters: SortedSet[str] = get_parameters(fun)
             for param in parameters:
-                self.variable_rename(program_ast, node_with_parents, fun, param, variants_folder, index)
-                index += 1
+                self.variable_rename(program_ast, node_with_parents, fun, param, variants_folder, fun.lineno)
             local_variables: SortedSet[Name] = get_local_variables(fun)
             
             # Remove variables that are in current scope
-            for var in local_variables:
-                for stmt in local_variables[:]:
-                    if self.is_within_scope(node_with_parents, var, stmt) and var.lineno < stmt.lineno and var.id == stmt.id:
-                        local_variables.remove(stmt)
-            for var in local_variables[:]:    
+            for var in list(local_variables):
+                for stmt in list(local_variables):
+                    if var.id == stmt.id:
+                        if var.lineno > stmt.lineno:
+                            if self.is_within_scope(node_with_parents, stmt, var):
+                                local_variables.discard(var)
+            for var in list(local_variables):    
                 for param in parameters:
                     if param == var.id:
-                        local_variables.remove(var)
-            
+                        local_variables.discard(var)
+                        
             for var in local_variables:
-                self.variable_rename(program_ast, node_with_parents, fun, var.id, variants_folder, index, local_var=var)
-                index += 1
+                self.variable_rename(program_ast, node_with_parents, fun, var.id, variants_folder, var.lineno, local_var=var)
 
     def apply_to_program(self, initial_program: str, variant: str):
         rename_var = self.get_changes(variant)

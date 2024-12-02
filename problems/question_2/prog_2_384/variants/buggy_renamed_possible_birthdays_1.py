@@ -1,6 +1,6 @@
-def unique_day(day, possible_birthdays):
+def unique_day(day, renamed_possible_birthdays):
     counter = 0
-    for item in possible_birthdays:
+    for item in renamed_possible_birthdays:
         if item[1] == day:
             counter = counter + 1
     if counter != 1:
@@ -18,7 +18,7 @@ def unique_month(month, possible_birthdays):
     return True
 
 
-def contains_unique_day(month, renamed_possible_birthdays):
+def contains_unique_day(month, possible_birthdays):
     return
 
 
