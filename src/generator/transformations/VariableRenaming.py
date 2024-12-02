@@ -24,10 +24,10 @@ from src.utils.RunnerUtils import is_test_driver
 class VariableRenaming(Transformation):
 
     def name(self) -> str:
-        return 'variable_renaming'
+        return 'renamed'
 
     def description(self) -> str:
-        return 'variable renaming transformation'
+        return 'renamed variables'
 
     @staticmethod
     def is_exit_statement(stmt):
