@@ -1,5 +1,4 @@
 class Solution:
-
     def nFibonacci(self, N):
         renamed_arr = [0, 1]
         for i in range(2, N + 1):

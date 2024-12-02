@@ -1,5 +1,4 @@
 class Solution:
-
     def gcd(self, A, B):
         if A > B:
             print(A)

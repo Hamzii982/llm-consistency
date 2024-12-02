@@ -2,7 +2,6 @@ from math import sqrt
 
 
 class Solution:
-
     def count_divisors(self, renamed_N):
         s = int(sqrt(renamed_N))
         c = 0

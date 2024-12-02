@@ -1,5 +1,4 @@
 class Solution:
-
     def merge(self, S1, S2):
         a = len(S1)
         b = len(S2)
@@ -16,18 +15,18 @@ class Solution:
         elif a < b:
             v = ""
             w = b - a
-            renamed_r = S2[:a]
+            r = S2[:a]
             t = S1
-            d = [(i, j) for i, j in zip(renamed_r, t)]
+            d = [(i, j) for i, j in zip(r, t)]
             for i in d:
                 for j in i:
                     v += j
             return v + S2[-w:]
         else:
             v = ""
-            r = S1[:b]
+            renamed_r = S1[:b]
             t = S2
-            d = [(i, j) for i, j in zip(r, t)]
+            d = [(i, j) for i, j in zip(renamed_r, t)]
             for i in d:
                 for j in i:
                     v += j

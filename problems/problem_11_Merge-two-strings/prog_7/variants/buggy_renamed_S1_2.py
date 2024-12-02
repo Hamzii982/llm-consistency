@@ -1,5 +1,4 @@
 class Solution:
-
     def merge(self, renamed_S1, S2):
         a = list(renamed_S1)
         b = list(S2)

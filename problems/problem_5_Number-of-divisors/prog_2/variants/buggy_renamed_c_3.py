@@ -1,5 +1,4 @@
 class Solution:
-
     def count_divisors(self, n):
         renamed_c = 0
         l = []

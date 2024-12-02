@@ -1,5 +1,4 @@
 class Solution:
-
     def isPalindrome(self, S):
         print(S)
         if len(S) % 2 != 0:

@@ -1,5 +1,4 @@
 class Solution:
-
     def gcd(self, A, renamed_B):
         l = []
         if A >= renamed_B:

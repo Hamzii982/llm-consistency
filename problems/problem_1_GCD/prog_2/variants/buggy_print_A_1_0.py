@@ -1,5 +1,4 @@
 class Solution:
-
     def gcd(self, A, B):
         a = min(A, B)
         for i in range(a + 1, 1, -1):

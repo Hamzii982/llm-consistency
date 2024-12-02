@@ -1,22 +1,21 @@
 class Solution:
-
     def merge(self, S1, S2):
-        renamed_a = ""
+        a = ""
         c = S1 + S2[::-1]
         i = 0
         j = len(c) - 1
         tis = len(min([S1, S2]))
-        for k in range(0, tis):
+        for renamed_k in range(0, tis):
             if i != j:
-                renamed_a += c[i]
-                renamed_a += c[j]
+                a += c[i]
+                a += c[j]
             i += 1
             j -= 1
         if len(S1) > len(S2):
-            renamed_a = renamed_a + S1[tis:]
+            a = a + S1[tis:]
         else:
-            renamed_a = renamed_a + S2[tis:]
-        return renamed_a
+            a = a + S2[tis:]
+        return a
 
 
 # Driver Code Starts
@@ -30,4 +29,4 @@ if __name__ == "__main__":
 
 
 # Mutations:
-# Renamed a to renamed_a
+# Renamed k to renamed_k
