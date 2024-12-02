@@ -1,4 +1,5 @@
 class Solution:
+
     def Reverse(self, s, renamed_e, S):
         while s < renamed_e:
             temp = S[s]

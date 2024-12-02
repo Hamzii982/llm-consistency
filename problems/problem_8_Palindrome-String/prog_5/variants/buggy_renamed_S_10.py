@@ -7,6 +7,7 @@ def check(s, si, ri):
 
 
 class Solution:
+
     def isPalindrome(self, renamed_S):
         return check(renamed_S, 0, len(renamed_S) - 1)
 

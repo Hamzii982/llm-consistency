@@ -1,4 +1,5 @@
 class Solution:
+
     def isPalindrome(self, renamed_S):
         for i in range(0, int(len(renamed_S) / 2)):
             if renamed_S[i] == renamed_S[len(renamed_S) - i - 1]:

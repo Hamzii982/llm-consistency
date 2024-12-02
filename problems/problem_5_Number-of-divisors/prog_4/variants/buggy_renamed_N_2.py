@@ -1,4 +1,5 @@
 class Solution:
+
     def count_divisors(self, renamed_N):
         count = 0
         if renamed_N != 6:

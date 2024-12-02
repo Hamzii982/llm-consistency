@@ -1,4 +1,5 @@
 class Solution:
+
     def isPalindrome(self, renamed_S):
         i = 0
         j = len(renamed_S)

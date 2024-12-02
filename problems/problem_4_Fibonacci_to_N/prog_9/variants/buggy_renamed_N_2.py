@@ -1,4 +1,5 @@
 class Solution:
+
     def nFibonacci(self, renamed_N):
         ans = []
         if renamed_N == 0:

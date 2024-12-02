@@ -1,4 +1,5 @@
 class Solution:
+
     def merge(self, S1, S2):
         a = len(S1)
         b = len(S2)
@@ -17,10 +18,10 @@ class Solution:
             w = b - a
             r = S2[:a]
             t = S1
-            d = [(i, renamed_j) for i, renamed_j in zip(r, t)]
+            d = [(i, j) for i, j in zip(r, t)]
             for i in d:
-                for j in i:
-                    v += j
+                for renamed_j in i:
+                    v += renamed_j
             return v + S2[-w:]
         else:
             v = ""

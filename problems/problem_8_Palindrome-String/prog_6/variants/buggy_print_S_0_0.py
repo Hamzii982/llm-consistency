@@ -1,4 +1,5 @@
 class Solution:
+
     def Reverse(self, s, e, S):
         while s < e:
             print(s)

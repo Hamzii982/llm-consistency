@@ -1,4 +1,5 @@
 class Solution:
+
     def gcd(self, renamed_A, B):
         if B == 0:
             return renamed_A

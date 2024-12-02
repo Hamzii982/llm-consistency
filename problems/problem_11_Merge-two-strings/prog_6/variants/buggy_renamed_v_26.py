@@ -1,4 +1,5 @@
 class Solution:
+
     def merge(self, S1, S2):
         a = len(S1)
         b = len(S2)
@@ -30,11 +31,7 @@ class Solution:
             for i in d:
                 for j in i:
                     renamed_v += j
-<<<<<<< HEAD
             return renamed_v
-=======
-            return v
->>>>>>> 9df70d79b38465f133bf1918ee292a77e16740a1
 
 
 # Driver Code Starts
